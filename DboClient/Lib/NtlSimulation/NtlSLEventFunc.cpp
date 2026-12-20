@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLEventFunc.h"
 #include "NtlDebug.h"
 #include "NtlSobActor.h"
@@ -5090,7 +5091,7 @@ void CNtlSLEventGenerator::TMQCleintState(EWorldPlayConcept eWorldConcept, RwUIn
 	_SendMsg(msg);	
 }
 
-void CNtlSLEventGenerator::ShowToolTip( RwBool bShow, RwInt32 nX, RwInt32 nY, const std::wstring& wstrText ) 
+void CNtlSLEventGenerator::ShowToolTip( RwBool bShow, RwInt32 nX, RwInt32 nY, const NtlWString& wstrText ) 
 {
 	SNtlEventToolTip data;
 	data.bShow = bShow;
@@ -5228,7 +5229,7 @@ void CNtlSLEventGenerator::BroadMsgNfy_TSEnd( void )
 	SEND_MSG( g_EventBroadMsgEndNfy, &data );
 }
 
-void CNtlSLEventGenerator::BroadMsgNfy_Emergency( std::wstring& wstrSpeech )
+void CNtlSLEventGenerator::BroadMsgNfy_Emergency( NtlWString& wstrSpeech )
 {
 	sBROAD_MSG_DATA sBroadMsgData;
 

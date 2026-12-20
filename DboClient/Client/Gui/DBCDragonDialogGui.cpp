@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DBCDragonDialogGui.h"
 
 #include "DboGlobal.h"
@@ -124,7 +125,7 @@ VOID CDBCDragonDialogGUI::SetText(RwInt32 nTblIdx, EDialogType eDialogType /* = 
 	SetText(m_pDragonTextTable->GetText(nTblIdx), eDialogType);
 }
 
-VOID CDBCDragonDialogGUI::SetText(std::wstring& strWString, EDialogType eDialogType /* = E_DIALOG_FIRST */)
+VOID CDBCDragonDialogGUI::SetText(NtlWString& strWString, EDialogType eDialogType /* = E_DIALOG_FIRST */)
 {
 	// 시간을 설정하지만 실제로는 경고 대사창만 시간이 경과한 후에 사라진다.
 	m_SDragonDialog[eDialogType].m_fLifeTime = WARNNING_DIALOG_TIME;	

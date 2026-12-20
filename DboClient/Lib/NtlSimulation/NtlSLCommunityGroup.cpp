@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLCommunityGroup.h"
 
 // core
@@ -46,7 +47,7 @@ sCommunityMember* CNtlSLCommunityGroup::GetMemberbyName(WCHAR* pwcName)
 		return NULL;
 
     // NOTE: 서버에서 보내는 이름은 NULL 보장을 안한다. 그래서 새로 담아야 한다.
-    std::wstring strCharName = pwcName;
+    NtlWString strCharName = pwcName;
 
 	COMMUNITY_ITER it_list = m_listMember.begin();
 	for( ; it_list != m_listMember.end() ; ++it_list )

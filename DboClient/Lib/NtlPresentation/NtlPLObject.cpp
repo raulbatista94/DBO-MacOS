@@ -728,7 +728,7 @@ void CNtlPLObject::AttachLightObject()
 RwBool CNtlPLObject::SaveLightObjectAttachData(FILE* pFile)
 {
 	RwInt32 iLightObjectNum = 0;
-	for each(SPLAttachAttr* pPLAttachAttr in m_listAttachAttr)
+	for (SPLAttachAttr* pPLAttachAttr : m_listAttachAttr)
 	{
 		if(!pPLAttachAttr->pPLEntity)
 		{
@@ -742,7 +742,7 @@ RwBool CNtlPLObject::SaveLightObjectAttachData(FILE* pFile)
 	}
 	fwrite(&iLightObjectNum, sizeof(RwInt32), 1, pFile);
 
-	for each(SPLAttachAttr* pPLAttachAttr in m_listAttachAttr)
+	for (SPLAttachAttr* pPLAttachAttr : m_listAttachAttr)
 	{
 		if(!pPLAttachAttr->pPLEntity)
 		{
@@ -825,7 +825,7 @@ void CNtlPLObject::Destroy(void)
 	}
 
 	// delete lightobject 
-	for each(SPLAttachAttr* pPLAttachAttr in m_listAttachAttr)
+	for (SPLAttachAttr* pPLAttachAttr : m_listAttachAttr)
 	{
 		if(!pPLAttachAttr->pPLEntity)
 		{
@@ -2715,7 +2715,7 @@ RwV3d CNtlPLObject::GetDirection()
 
 void CNtlPLObject::UpdateLoopSoundPos() 
 {
-	for each(SOUND_HANDLE hSound in m_listLoopSound)
+	for (SOUND_HANDLE hSound : m_listLoopSound)
 	{
 		GetSoundManager()->SetSoundPosition(hSound, m_vWorldPosition.x, m_vWorldPosition.y, m_vWorldPosition.z);
 	}
@@ -2725,7 +2725,7 @@ void CNtlPLObject::CheckToonData()
 {
 	RpAtomic* pAtomic = NULL;
 	RpToonGeo *pToonGeo = NULL;
-	for each(SEntityAtomicData* pAtomicData in m_vecAtomicList)
+	for (SEntityAtomicData* pAtomicData : m_vecAtomicList)
 	{
 		pAtomic = pAtomicData->pData;         
 		if(pAtomic)
@@ -5284,7 +5284,7 @@ void CNtlPLObject::AttachLightObject()
 RwBool CNtlPLObject::SaveLightObjectAttachData(FILE* pFile)
 {
 	RwInt32 iLightObjectNum = 0;
-	for each(SPLAttachAttr* pPLAttachAttr in m_listAttachAttr)
+	for (SPLAttachAttr* pPLAttachAttr : m_listAttachAttr)
 	{
 		if(!pPLAttachAttr->pPLEntity)
 		{
@@ -5298,7 +5298,7 @@ RwBool CNtlPLObject::SaveLightObjectAttachData(FILE* pFile)
 	}
 	fwrite(&iLightObjectNum, sizeof(RwInt32), 1, pFile);
 
-	for each(SPLAttachAttr* pPLAttachAttr in m_listAttachAttr)
+	for (SPLAttachAttr* pPLAttachAttr : m_listAttachAttr)
 	{
 		if(!pPLAttachAttr->pPLEntity)
 		{
@@ -5363,7 +5363,7 @@ void CNtlPLObject::Destroy(void)
 	}
 
 	// delete lightobject 
-	for each(SPLAttachAttr* pPLAttachAttr in m_listAttachAttr)
+	for (SPLAttachAttr* pPLAttachAttr : m_listAttachAttr)
 	{
 		if(!pPLAttachAttr->pPLEntity)
 		{
@@ -7304,7 +7304,7 @@ RwV3d CNtlPLObject::GetDirection()
 
 void CNtlPLObject::UpdateLoopSoundPos() 
 {
-	for each(SOUND_HANDLE hSound in m_listLoopSound)
+	for (SOUND_HANDLE hSound : m_listLoopSound)
 	{
 		GetSoundManager()->SetSoundPosition(hSound, m_vWorldPosition.x, m_vWorldPosition.y, m_vWorldPosition.z);
 	}
@@ -7314,7 +7314,7 @@ void CNtlPLObject::CheckToonData()
 {
 	RpAtomic* pAtomic = NULL;
 	RpToonGeo *pToonGeo = NULL;
-	for each(SEntityAtomicData* pAtomicData in m_vecAtomicList)
+	for (SEntityAtomicData* pAtomicData : m_vecAtomicList)
 	{
 		pAtomic = pAtomicData->pData;         
 		if(pAtomic)

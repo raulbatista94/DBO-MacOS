@@ -7,6 +7,7 @@
 //***********************************************************************************
 
 #pragma once
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 
 // 입력받은 스트링의 char형 바이트 수를 반환한다
@@ -15,7 +16,7 @@
 
 // 인자를 char 형으로 받는다면 일부 문자를 제대로 인식하지 못한다
 // 예) 夢 : 실제로는 2바이트이나 인식을 못해 ?로 변환되고 1바이트로 인식된다
-RwUInt32 GetByte(const wchar_t* pwcText);
+RwUInt32 GetByte(const WCHAR* pwcText);
 
 
 // 입력받은 숫자가 몇자리 숫자인지 알아본다

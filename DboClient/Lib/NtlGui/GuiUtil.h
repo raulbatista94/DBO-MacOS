@@ -9,6 +9,7 @@
 
 #ifndef __GUI_UTIL_H__
 #define __GUI_UTIL_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 START_GUI
 
@@ -20,9 +21,9 @@ FLOAT RandomNumber( FLOAT fMin, FLOAT fMax );
 UINT  _ttoh(const CHAR *String);
 UINT  _ttoh(const WCHAR *String); 
 
-std::wstring GetHtmlFromFileString(const CHAR *pFileName);
-std::wstring GetHtmlFromMemoryString(const CHAR *pMemory, INT nSize, BOOL bNewLine = FALSE);
-std::wstring GetHtmlFromMemoryString(const WCHAR *pMemory, INT nSize, BOOL bNewLine = FALSE);
+NtlWString GetHtmlFromFileString(const CHAR *pFileName);
+NtlWString GetHtmlFromMemoryString(const CHAR *pMemory, INT nSize, BOOL bNewLine = FALSE);
+NtlWString GetHtmlFromMemoryString(const WCHAR *pMemory, INT nSize, BOOL bNewLine = FALSE);
 
 FLOAT GetResultLineInterpolation( FLOAT fTime, FLOAT fGoalTime, FLOAT fStartValue, FLOAT fEndValue );
 FLOAT GetResult2BezierInterpolation( FLOAT fTime, FLOAT fGoalTime, FLOAT fStartValue, FLOAT fControlValue, FLOAT fEndValue );
@@ -34,9 +35,9 @@ FLOAT GetValueByPercentOfStart( FLOAT fStartValue, FLOAT fEndValue, INT nPercent
 
 VOID SetComponentColor( CComponent* pComopnent, DWORD dwColor );
 
-VOID RemoveLineFeed( std::wstring& wstr );
-VOID RemoveCStyleLineFeed( std::wstring& wstr );
-VOID ChangeLineFeedToCStyle( std::wstring& wstr );
+VOID RemoveLineFeed( NtlWString& wstr );
+VOID RemoveCStyleLineFeed( NtlWString& wstr );
+VOID ChangeLineFeedToCStyle( NtlWString& wstr );
 
 float RwV2dLineInterpolation( RwV2d* v2dOutput, RwV2d* v2dStart, RwV2d* v2dEnd, float fTime, float fGoalTime );
 

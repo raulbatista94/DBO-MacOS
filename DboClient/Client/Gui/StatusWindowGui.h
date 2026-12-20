@@ -12,6 +12,7 @@
 #define __STATUS_WINDOW_GUI_H__
 
 #include "InfoWndManager.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "GuiLineTree.h"
 
 #include <map>
@@ -216,7 +217,7 @@ protected:
 	gui::CSlot			m_slotTitleComboListToggled;
 
 	// per-title stat effect text, shown via the shared InfoWndManager tooltip while hovering the dropdown
-	std::map<TBLIDX, std::wstring>	m_mapTitleEffectText;
+	std::map<TBLIDX, NtlWString>	m_mapTitleEffectText;
 
 	gui::CStaticBox*	m_pstbBattleAttrTitle;
 	gui::CPanel*		m_pnlBattleAttribute;

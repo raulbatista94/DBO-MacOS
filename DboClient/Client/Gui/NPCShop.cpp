@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NPCShop.h"
 
 // shared
@@ -131,9 +132,9 @@ RwBool CNPCShop::Create()
 
 	// background
 	m_BackLineSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackLineSurface.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineTop" ) );
-	m_BackLineSurface.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineCenter" ) );
-	m_BackLineSurface.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineBottom" ) );
+	m_BackLineSurface.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineTop" )) );
+	m_BackLineSurface.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineCenter" )) );
+	m_BackLineSurface.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineBottom" )) );
 	m_BackLineSurface.SetSize(303, 351);
 	m_BackLineSurface.SetPositionfromParent(9, 50);
 
@@ -142,17 +143,17 @@ RwBool CNPCShop::Create()
 	m_slotTab = m_pTabButton->SigSelectChanged().Connect( this, &CNPCShop::OnSelectChangeTabButton );	
 
 	// Slot focus effect
-	m_FocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_FocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 
 	// Slot Select Effect
-	m_SelectEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
+	m_SelectEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" )) );
 
 	// Zeni background
-	m_MoneyBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "MoneyBackPanel" ) );
+	m_MoneyBackPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "MoneyBackPanel" )) );
 	m_MoneyBackPanel.SetPositionfromParent(194, 439);
 
 	// Page background
-	m_PageBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "PageBackPanel" ) );
+	m_PageBackPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "PageBackPanel" )) );
 	m_PageBackPanel.SetPositionfromParent(203, 406);
 
 	// Exit Button
@@ -191,7 +192,7 @@ RwBool CNPCShop::Create()
 
 
 		// Need Item
-		m_ItemPanel[i].srfNeedItem.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("TenkaichiShop.srf", "srfNeedItemBackpanel"));
+		m_ItemPanel[i].srfNeedItem.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("TenkaichiShop.srf", "srfNeedItemBackpanel")));
 		m_ItemPanel[i].srfNeedItem.SetPositionfromParent(dITEM_NAME_START_X + 55, iItemNamePosY + 20);
 		m_ItemPanel[i].srfNeedItem.Show(false); // hide by default
 
@@ -202,7 +203,7 @@ RwBool CNPCShop::Create()
 		rect.SetRectWH(dITEM_NAME_START_X + 75, iPricePosY, 68, 16);
 		m_ItemPanel[i].pstbNeedItemCount = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_LEFT);
 		m_ItemPanel[i].pstbNeedItemCount->SetTextColor(INFOCOLOR_0);
-		m_ItemPanel[i].pstbNeedItemCount->SetText(L"1 x");
+		m_ItemPanel[i].pstbNeedItemCount->SetText(NTL_W("1 x"));
 		m_ItemPanel[i].pstbNeedItemCount->Enable(false);
 		m_ItemPanel[i].pstbNeedItemCount->Show(false); // hide by default
 
@@ -238,7 +239,7 @@ RwBool CNPCShop::Create()
 	m_pPocketMoney = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT );
 	m_pPocketMoney->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pPocketMoney->SetTextColor( RGB(202, 202, 202) );
-	m_pPocketMoney->SetText(L"");
+	m_pPocketMoney->SetText(NTL_W(""));
 	m_pPocketMoney->Enable(false);
 
 	// Repair button
@@ -359,7 +360,7 @@ VOID CNPCShop::OpenShop(SERIAL_HANDLE hNPC, sNPC_TBLDAT* pNPC_TBLDAT)
 			continue;
 
 		// Tab 이름			
-		const wchar_t* pwcMerchantName = pMerchantTextTable->GetText(pMERCHANT_TBLDAT->Tab_Name).c_str();
+		const WCHAR* pwcMerchantName = pMerchantTextTable->GetText(pMERCHANT_TBLDAT->Tab_Name).c_str();
 		WideCharToMultiByte(GetACP(), 0, pwcMerchantName, -1, acBuffer, 256, NULL, NULL);
 		std::string str = acBuffer;
 		m_pTabButton->AddTab(str);
@@ -603,7 +604,7 @@ RwBool CNPCShop::SetPage(RwInt32 iPage)
 	else
 	{
 		RwUInt8 byPageCount = GetPageCount_of_CurTab();
-		m_pCurrentPage->Format(L"%d / %d", m_iCurPage+1, byPageCount);
+		m_pCurrentPage->Format(NTL_W("%d / %d"), m_iCurPage+1, byPageCount);
 		return TRUE;		
 	}
 }
@@ -710,7 +711,7 @@ VOID CNPCShop::SelectItem(RwInt32 iPanelIndex)
 	CDboEventGenerator::ShopEvent(TRM_REG_ITEM_BY_NPCSHOP,
 		m_aShopItem[m_iCurTab][iItemIndex].hItem,
 		m_aShopItem[m_iCurTab][iItemIndex].uiPrice,
-		(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
+		(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
 		m_iCurTab, iItemIndex, 1);
 }
 
@@ -726,13 +727,13 @@ VOID CNPCShop::SetMudosaPoint()
 
 VOID CNPCShop::SetRepairAllTooltip()
 {
-	WCHAR		awcBuffer[512]	= L"";
+	WCHAR		awcBuffer[512]	= NTL_W("");
 	RwUInt32	uiRepairCost	= Logic_AllRepairCost();
 
 	if( 0 < uiRepairCost )
 	{
 		const WCHAR* pwcText = GetDisplayStringManager()->GetString("DST_NPCSHOP_ITEM_ALL_REPAIR");
-		swprintf_s(awcBuffer, 512, L"%s : %sZ", pwcText, Logic_FormatZeni(uiRepairCost));
+		swprintf_s(awcBuffer, 512, NTL_W("%s : %sZ"), pwcText, Logic_FormatZeni(uiRepairCost));
 		m_pRepairAllButton->SetToolTip(awcBuffer);
 	}
 	else
@@ -930,7 +931,7 @@ VOID CNPCShop::OnMouseUp( const CKey& key )
 				CDboEventGenerator::ShopEvent(TRM_REG_ITEM_BY_NPCSHOP_LARGE_BUY,
 												m_aShopItem[m_iCurTab][iItemIndex].hItem,
 												m_aShopItem[m_iCurTab][iItemIndex].uiPrice,
-												(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
+												(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
 												m_iCurTab, iItemIndex, m_aShopItem[m_iCurTab][iItemIndex].pITEM_DATA->byMax_Stack);
 			}
 			else
@@ -938,7 +939,7 @@ VOID CNPCShop::OnMouseUp( const CKey& key )
 				CDboEventGenerator::ShopEvent(TRM_REG_ITEM_BY_NPCSHOP,
 												m_aShopItem[m_iCurTab][iItemIndex].hItem,
 												m_aShopItem[m_iCurTab][iItemIndex].uiPrice,
-												(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
+												(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
 												m_iCurTab, iItemIndex, 1);
 			}
 		}
@@ -1030,8 +1031,8 @@ VOID CNPCShop::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 					}
 					else
 					{
-						WCHAR awcBuffer[128] = L"";
-						swprintf_s(awcBuffer, 128, L"Not exist item table of index : %u", m_aShopItem[m_iCurTab][m_iCurPage*dMAX_ITEM_PANEL + iSmallIconSlot].pITEM_DATA->NeedItemTblidx);
+						WCHAR awcBuffer[128] = NTL_W("");
+						swprintf_s(awcBuffer, 128, NTL_W("Not exist item table of index : %u"), m_aShopItem[m_iCurTab][m_iCurPage*dMAX_ITEM_PANEL + iSmallIconSlot].pITEM_DATA->NeedItemTblidx);
 						GetInfoWndManager()->ShowInfoWindow( TRUE, CInfoWndManager::INFOWND_JUST_WTEXT,
 											rtScreen.left + m_ItemPanel[iSmallIconSlot].slot.GetX_fromParent(),
 											rtScreen.top + m_ItemPanel[iSmallIconSlot].slot.GetY_fromParent(),

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "CharInfoGui.h"
 
 // core
@@ -50,13 +51,13 @@ RwBool CCharacterInfoGui::Create()
 
 	// 배경
 	m_Background.SetType(CWindowby3::WT_HORIZONTAL);
-	m_Background.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBackgroundUp"));
-	m_Background.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBackgroundCenter"));
-	m_Background.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBackgroundBottom"));
+	m_Background.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBackgroundUp")));
+	m_Background.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBackgroundCenter")));
+	m_Background.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBackgroundBottom")));
 	m_Background.SetSize(233, 298);
 
 	// 캐릭터 정보 배경
-	m_srtInfoBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBar"));
+	m_srtInfoBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBar")));
 
 	// 'title box'
 	rect.SetRect(52, 6, 172, 26);
@@ -311,10 +312,10 @@ VOID CCharacterInfoGui::HandleEvents(RWS::CMsg &msg)
 
 				RwUInt32			uiMapNameIndex = pLOBBY_CHARACTER->tSummary.dwMapInfoIndex;
 				CMapNameTextTable*	pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-				std::wstring		wstrText;
+				NtlWString		wstrText;
 
 				m_pName->SetText(pLOBBY_CHARACTER->tSummary.awchName);
-				m_pLevel->Format(L"%d", pLOBBY_CHARACTER->tSummary.byLevel);
+				m_pLevel->Format(NTL_W("%d"), pLOBBY_CHARACTER->tSummary.byLevel);
 				m_pClass->SetText(Logic_GetClassName(pLOBBY_CHARACTER->tSummary.byClass));
 
 				if (pLOBBY_CHARACTER->tSummary.dwMoney == 0)
@@ -323,7 +324,7 @@ VOID CCharacterInfoGui::HandleEvents(RWS::CMsg &msg)
 				}
 				else
 				{
-					m_pZenny->Format(L"%s %s", Logic_FormatZeni(pLOBBY_CHARACTER->tSummary.dwMoney),
+					m_pZenny->Format(NTL_W("%s %s"), Logic_FormatZeni(pLOBBY_CHARACTER->tSummary.dwMoney),
 						GetDisplayStringManager()->GetString("DST_ZENNY"));
 				}
 

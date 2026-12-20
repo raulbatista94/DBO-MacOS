@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ChannelSelectGui.h"
 
 // core
@@ -93,9 +94,9 @@ RwBool CChannelSelectGui::Create()
 	m_pCancelButton->SetText(GetDisplayStringManager()->GetString("DST_LOBBY_CANCLE2"));
 	m_slotCancelButton = m_pCancelButton->SigClicked().Connect( this, &CChannelSelectGui::OnClickCancleButton );
 
-	m_srfFocusBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharChannelSelect.srf", "srfFocusBar" ));
-	m_srfSelectBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharChannelSelect.srf", "srfSelectBar" ));
-	m_srfDownBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharChannelSelect.srf", "srfDownBar" ));
+	m_srfFocusBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharChannelSelect.srf", "srfFocusBar" )));
+	m_srfSelectBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharChannelSelect.srf", "srfSelectBar" )));
+	m_srfDownBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharChannelSelect.srf", "srfDownBar" )));
 
 	// dafault set
 	// avooo's comment : 마지막에 접속했던 서버가 없는 상태에서 게임에 들어갔다가 로비로 나오면 여전히 마지막에 접속했던 서버의 인덱스가 없다.
@@ -150,7 +151,7 @@ VOID CChannelSelectGui::CreateChannels()
 	RwInt32			iButtonY		= dCHANNEL_SLOT_START_Y;
 	RwInt32			iTextY			= dCHANNEL_TEXT_START_Y;
 	RwInt32			iGaugeY			= dCHANNEL_GAUGE_START_Y;
-	WCHAR			awcBuffer[64]	= L"";
+	WCHAR			awcBuffer[64]	= NTL_W("");
 	CRectangle		rect;
 	SERVER_HANDLE	hServer			= GetLobbyManager()->GetSelectedServerHandle();
 	CLobby*			pLobby			= GetLobbyManager()->GetLobby(hServer);
@@ -186,7 +187,7 @@ VOID CChannelSelectGui::CreateChannels()
 		rect.SetRectWH(dCHANNEL_TEXT__CHANNEL_NUM_X, iTextY + dCHANNEL_TEXT__CHANNEL_NUM_ADJUST_Y, 100, 25);
 		pChannelGui->pChannelNum = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER );	
 		pChannelGui->pChannelNum->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
-		swprintf_s(awcBuffer, 64, L"%s %d", GetDisplayStringManager()->GetString("DST_LOBBY_CHANNEL"), i+1);
+		swprintf_s(awcBuffer, 64, NTL_W("%s %d"), GetDisplayStringManager()->GetString("DST_LOBBY_CHANNEL"), i+1);
 		pChannelGui->pChannelNum->SetTextColor(RGB(255, 192, 0));
 		pChannelGui->pChannelNum->SetText(awcBuffer);
 		pChannelGui->pChannelNum->Enable(false);
@@ -199,7 +200,7 @@ VOID CChannelSelectGui::CreateChannels()
 		pChannelGui->pChannelState->Enable(false);
 
 		// 채널 사용 게이지 배경
-		pChannelGui->srfGaugeBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharChannelSelect.srf", "srfGaugeBack" ));
+		pChannelGui->srfGaugeBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharChannelSelect.srf", "srfGaugeBack" )));
 
 		iButtonY	+= dCHANNEL_HEIGHT_BUTTON_GAP;
 		iTextY		+= dCHANNEL_HEIGHT_GAP;
@@ -276,7 +277,7 @@ VOID CChannelSelectGui::SetServerInfo()
 		return;
 	}
 
-	m_pServerName->Format(L"%s", pLobby->GetServerName());
+	m_pServerName->Format(NTL_W("%s"), pLobby->GetServerName());
 }
 
 VOID CChannelSelectGui::SetChannelState(sChannelGui* pChannelGui, sDBO_GAME_SERVER_CHANNEL_INFO* pChannelInfo)

@@ -291,7 +291,7 @@ VOID CCounterGui::RelocatePosition_2()
 	{
 		case COUNTER_QUADRANT_1:
 		{
-			CRectangle& rtFlash =m_pflashBackground->GetFrameResolution();
+			CRectangle rtFlash =m_pflashBackground->GetFrameResolution();
 			RwInt32 iHeight = rtFlash.GetHeight();
 
 			m_MinuteNumberGui.SetPosition(iX, iY - iHeight);
@@ -301,7 +301,7 @@ VOID CCounterGui::RelocatePosition_2()
 		}
 		case COUNTER_QUADRANT_2:
 		{
-			CRectangle& rtFlash =m_pflashBackground->GetFrameResolution();
+			CRectangle rtFlash =m_pflashBackground->GetFrameResolution();
 			RwInt32 iWidth = rtFlash.GetWidth();
 			RwInt32 iHeight = rtFlash.GetHeight();
 
@@ -312,7 +312,7 @@ VOID CCounterGui::RelocatePosition_2()
 		}
 		case COUNTER_QUADRANT_3:
 		{
-			CRectangle& rtFlash =m_pflashBackground->GetFrameResolution();
+			CRectangle rtFlash =m_pflashBackground->GetFrameResolution();
 			RwInt32 iWidth = rtFlash.GetWidth();
 
 			m_MinuteNumberGui.SetPosition(iX - iWidth, iY);
@@ -334,7 +334,7 @@ VOID CCounterGui::LoadSurface_1()
 {	
 	LoadNumberSurface();
 
-	m_srfNumberBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfNumberBack" ));	
+	m_srfNumberBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfNumberBack" )));	
 	m_OriginalNumberBackGuiSize.x = m_srfNumberBack.GetWidth();
 	m_OriginalNumberBackGuiSize.y = m_srfNumberBack.GetHeight();
 }
@@ -360,30 +360,30 @@ VOID CCounterGui::LoadSurface_2()
 VOID CCounterGui::LoadNumberSurface()
 {
 	m_MinuteNumberGui.Create(ND_CENTER);
-	m_MinuteNumberGui.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_0" ));
-	m_MinuteNumberGui.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_1" ));
-	m_MinuteNumberGui.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_2" ));
-	m_MinuteNumberGui.SetSurface(3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_3" ));
-	m_MinuteNumberGui.SetSurface(4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_4" ));
-	m_MinuteNumberGui.SetSurface(5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_5" ));
-	m_MinuteNumberGui.SetSurface(6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_6" ));
-	m_MinuteNumberGui.SetSurface(7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_7" ));
-	m_MinuteNumberGui.SetSurface(8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_8" ));
-	m_MinuteNumberGui.SetSurface(9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_9" ));
+	m_MinuteNumberGui.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_0" )));
+	m_MinuteNumberGui.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_1" )));
+	m_MinuteNumberGui.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_2" )));
+	m_MinuteNumberGui.SetSurface(3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_3" )));
+	m_MinuteNumberGui.SetSurface(4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_4" )));
+	m_MinuteNumberGui.SetSurface(5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_5" )));
+	m_MinuteNumberGui.SetSurface(6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_6" )));
+	m_MinuteNumberGui.SetSurface(7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_7" )));
+	m_MinuteNumberGui.SetSurface(8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_8" )));
+	m_MinuteNumberGui.SetSurface(9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_9" )));
 	m_MinuteNumberGui.SetPosition(34, 8);
 	m_MinuteNumberGui.SetNumGap(-5);
 
 	m_SecondNumberGui.Create(ND_CENTER);
-	m_SecondNumberGui.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_0" ));
-	m_SecondNumberGui.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_1" ));
-	m_SecondNumberGui.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_2" ));
-	m_SecondNumberGui.SetSurface(3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_3" ));
-	m_SecondNumberGui.SetSurface(4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_4" ));
-	m_SecondNumberGui.SetSurface(5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_5" ));
-	m_SecondNumberGui.SetSurface(6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_6" ));
-	m_SecondNumberGui.SetSurface(7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_7" ));
-	m_SecondNumberGui.SetSurface(8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_8" ));
-	m_SecondNumberGui.SetSurface(9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_9" ));	
+	m_SecondNumberGui.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_0" )));
+	m_SecondNumberGui.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_1" )));
+	m_SecondNumberGui.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_2" )));
+	m_SecondNumberGui.SetSurface(3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_3" )));
+	m_SecondNumberGui.SetSurface(4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_4" )));
+	m_SecondNumberGui.SetSurface(5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_5" )));
+	m_SecondNumberGui.SetSurface(6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_6" )));
+	m_SecondNumberGui.SetSurface(7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_7" )));
+	m_SecondNumberGui.SetSurface(8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_8" )));
+	m_SecondNumberGui.SetSurface(9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSecondNumber_9" )));	
 	m_SecondNumberGui.SetNumGap(-5);
 }
 

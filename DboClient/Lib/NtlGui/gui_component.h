@@ -2,6 +2,7 @@
 #define __GUI_COMPONENT_H__
 
 #include "position.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "rectangle.h"
 #include "inputdevice.h"
 #include "key.h"
@@ -54,7 +55,7 @@ public:
 	const std::string& GetID(VOID) const;
 
 	//: Returns the current component tool tip string
-	const std::wstring& GetToolTip(VOID) const;
+	const NtlWString& GetToolTip(VOID) const;
 
 	//: Returns the current component tool tip string
 	const std::string& GetDescription(VOID) const;
@@ -178,7 +179,7 @@ public:
 
 	//: Set the current component tool tip string
 	VOID SetToolTip( const std::string& strToolTip );
-	VOID SetToolTip( const std::wstring& wstrToolTip );
+	VOID SetToolTip( const NtlWString& wstrToolTip );
 	VOID DeleteToolTip(VOID);
 
 	VOID ShowToolTip( bool bShow );

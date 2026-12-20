@@ -471,7 +471,7 @@ void CCharacterStage::CreateDownLoadAvatar(sPC_SUMMARY *pCharInfo )
 	//CItemTable *pItemTbl = GetGameTableContainer()->GetItemTable();
 	
 	SERIAL_HANDLE hSerialId = pAvatarInfo->uiSerialId;
-	hSerialId = hSerialId++;
+	hSerialId++;		// was `hSerialId = hSerialId++` (MSVC increments, clang keeps the old value)
 	
 	//wcscpy_s(pAvatarInfo->sCharPf.awchName, NTL_MAX_SIZE_CHAR_NAME_UNICODE, characterInfo.awchName);
 	pAvatarInfo->sCharPf.sPcShape.byFace = byFace;

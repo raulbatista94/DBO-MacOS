@@ -19,8 +19,8 @@
       "sha256": "4cee1ca4aad395170f4c7a07824f3bdd41f28316c6e1e1090a1425b278ec0b4b",
       "extract_to": "third_party",
       "creates": "third_party/pugixml-1.16",
-      "platforms": ["linux"],
-      "used_by": "portable XML loader replacing MSXML/COM on Linux (NtlXMLLoader)",
+      "platforms": ["linux", "macos"],
+      "used_by": "portable XML loader replacing MSXML/COM on Linux and macOS (NtlXMLLoader)",
       "license": "MIT"
     }
   ]

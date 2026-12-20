@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "YardratWarehouseGui.h"
 
 // core
@@ -92,13 +93,13 @@ RwBool CYardratWarehouseGui::Create()
 	m_pstbTitle->SetText(GetDisplayStringManager()->GetString("DST_YARDRAT"));
 
 	m_pstbCurrentPage = (gui::CStaticBox*)GetComponent("stbCurrentPage");
-	m_pstbCurrentPage->SetText(L"1");
+	m_pstbCurrentPage->SetText(NTL_W("1"));
 
 	m_pstbPageSlash = (gui::CStaticBox*)GetComponent("stbPageSlash");
-	m_pstbPageSlash->SetText(L"/");
+	m_pstbPageSlash->SetText(NTL_W("/"));
 
 	m_pstbMaxPage = (gui::CStaticBox*)GetComponent("stbMaxPage");
-	m_pstbMaxPage->SetText(L"1");
+	m_pstbMaxPage->SetText(NTL_W("1"));
 
 	m_pbtnExit = (gui::CButton*)GetComponent("btnExit");
 	m_slotClickedBtnExit = m_pbtnExit->SigClicked().Connect(this, &CYardratWarehouseGui::OnClickedBtnExit);
@@ -113,7 +114,7 @@ RwBool CYardratWarehouseGui::Create()
 	m_slotClickedBtnNext = m_pbtnNext->SigClicked().Connect(this, &CYardratWarehouseGui::OnClickedBtnNext);
 
 	// add tabs
-	std::wstring wstrTabText = GetDisplayStringManager()->GetString("DST_YARDRAT_TAB_WAITING");
+	NtlWString wstrTabText = GetDisplayStringManager()->GetString("DST_YARDRAT_TAB_WAITING");
 	m_pTabButton->AddTab(wstrTabText);
 
 	wstrTabText = GetDisplayStringManager()->GetString("DST_YARDRAT_TAB_FUNCTIONAL");
@@ -126,7 +127,7 @@ RwBool CYardratWarehouseGui::Create()
 	//
 
 
-	m_FocusEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_FocusEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 
 
 	m_slotMove = m_pThis->SigMove().Connect(this, &CYardratWarehouseGui::OnMove);

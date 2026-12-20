@@ -7,7 +7,7 @@
 
 // shared
 #include "NtlResultCode.h"
-#include "NtlTimeQuest.h "
+#include "NtlTimeQuest.h"
 #include "NtlRankBattle.h"
 #include "NtlSharedType.h"
 

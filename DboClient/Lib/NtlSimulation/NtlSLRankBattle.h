@@ -13,6 +13,7 @@
 #define __NTL_RANK_BATTLE_H__
 
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "RankBattleTable.h"
 
 class CNtlSobActor;
@@ -33,7 +34,7 @@ public:
 		RwUInt32		hSerial;
 		RwUInt8			byState;
 		RwUInt8			byClass;
-		std::wstring	wstrName;
+		NtlWString	wstrName;
 	};
 
 	typedef std::map<RwUInt32,stRankBattleMember>				MAP_RBMEMBER;
@@ -90,11 +91,11 @@ public:
 	MAP_RBMEMBER*		GetRedTeamMap(VOID) { return IsRoomOwner() ? &m_mapEnemyTeam : &m_mapMyTeam; }		
 	MAP_RBMEMBER*		GetBlueTeamMap(VOID) { return IsRoomOwner() ? &m_mapMyTeam : &m_mapEnemyTeam; }
 
-	std::wstring		GetMyTeamName(VOID) { return m_MyTeamName; }
-	std::wstring		GetEnemyTeamName(VOID) { return m_EnemyTeamName; }
+	NtlWString		GetMyTeamName(VOID) { return m_MyTeamName; }
+	NtlWString		GetEnemyTeamName(VOID) { return m_EnemyTeamName; }
 
-	std::wstring		GetRedTeamName(VOID) { return IsRoomOwner() ? m_EnemyTeamName : m_MyTeamName; }
-	std::wstring		GetBlueTeamName(VOID) { return IsRoomOwner() ? m_MyTeamName : m_EnemyTeamName; }
+	NtlWString		GetRedTeamName(VOID) { return IsRoomOwner() ? m_EnemyTeamName : m_MyTeamName; }
+	NtlWString		GetBlueTeamName(VOID) { return IsRoomOwner() ? m_MyTeamName : m_EnemyTeamName; }
 
 	sRANKBATTLE_SCORE_INFO* GetRankBattleScore(VOID) { return &m_myRankScore; }
 	
@@ -102,8 +103,8 @@ protected:
 	MAP_RBMEMBER	m_mapMyTeam;
 	MAP_RBMEMBER	m_mapEnemyTeam;
 
-	std::wstring	m_MyTeamName;					// 개인전인 경우 캐릭터이름
-	std::wstring	m_EnemyTeamName;
+	NtlWString	m_MyTeamName;					// 개인전인 경우 캐릭터이름
+	NtlWString	m_EnemyTeamName;
 	
 	RwBool			m_bRoomOwner;					
 	RESULT			m_eResult;

@@ -4,7 +4,9 @@
 #include "NtlAsyncLog.h"
 #include <string>
 
+#ifdef _WIN32
 #include <ddraw.h>
+#endif
 
 float	g_fElapsedTime;
 
@@ -56,6 +58,17 @@ RwUInt32 NtlGetFileSize(const RwChar *pFileName)
 	return uiFileSize;
 }
 
+#ifdef __APPLE__
+#include <ftw.h>
+static int RemoveEntry(const char* path, const struct stat*, int, struct FTW*) { return remove(path); }
+RwBool DeleteFolder(const RwChar* pFolderName)
+{
+	std::string folder = pFolderName;
+	for (char& character : folder) if (character == '\\') character = '/';
+	nftw(folder.c_str(), RemoveEntry, 16, FTW_DEPTH | FTW_PHYS);		// like SHFileOperation FO_DELETE: no prompt, ignore errors
+	return TRUE;
+}
+#else
 RwBool DeleteFolder(const RwChar* pFolderName)
 {
 	SHFILEOPSTRUCT	FileOp = {0};
@@ -78,6 +91,7 @@ RwBool DeleteFolder(const RwChar* pFolderName)
 
 	return TRUE;
 }
+#endif // __APPLE__
 
 RwChar g_chLogPath[MAX_PATH]	= "dbolog.txt";
 
@@ -241,7 +255,7 @@ void NtlTraceFilePrint(RwChar *pLog)
 
 	FILE *fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	if(fopen_s(&fp, g_chTracePath, "a+") != 0)
 		return;
 #else
@@ -278,7 +292,7 @@ void NtlTraceFilePrintArgs(RwChar *fmt, ... )
 
 	FILE *fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	if(fopen_s(&fp, g_chTracePath, "a+") != 0)
 		return;
 #else
@@ -362,6 +376,20 @@ bool GetSystemMemorySize(unsigned __int64* pMemorySizeAvailPhys, unsigned __int6
 	return true;
 }
 
+#ifdef __APPLE__
+bool GetVideoMemorySize(DWORD* pMemorySizeAvail, DWORD* pMemorySizeTotal)
+{
+	// Apple Silicon has unified memory: the GPU can use a large share of the physical RAM. Report half of it.
+	MEMORYSTATUSEX status;
+	memset(&status, 0, sizeof(status));
+	status.dwLength = sizeof(status);
+	if (!GlobalMemoryStatusEx(&status))
+		return false;
+	*pMemorySizeTotal = (DWORD)std::min<ULONGLONG>(status.ullTotalPhys / 2, 0xFFFFFFFFull);
+	*pMemorySizeAvail = (DWORD)std::min<ULONGLONG>(status.ullAvailPhys / 2, 0xFFFFFFFFull);
+	return true;
+}
+#else
 bool GetVideoMemorySize(DWORD* pMemorySizeAvail, DWORD* pMemorySizeTotal)
 {
 	// Creating a DirectDraw object takes milliseconds and the debug display asks twice a second,
@@ -393,3 +421,4 @@ bool GetVideoMemorySize(DWORD* pMemorySizeAvail, DWORD* pMemorySizeTotal)
 	}
 	return true;		
 }
+#endif // __APPLE__

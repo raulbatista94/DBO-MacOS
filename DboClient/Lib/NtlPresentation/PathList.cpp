@@ -346,7 +346,7 @@ NtlFileAttrReadOnlyRelease((RwChar*)pFileName);
 
 FILE *fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 if(fopen_s(&fp, pFileName, "wb") != 0)
 return FALSE;
 #else

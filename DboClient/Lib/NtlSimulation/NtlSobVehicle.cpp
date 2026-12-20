@@ -16,6 +16,8 @@
 #include "NtlSLEvent.h"
 #include "NtlFSMVehicleActLayer.h"
 #include "NtlSLLogic.h"
+#include "NtlSLEventFunc.h"
+#include "NtlFSMDef.h"
 #include "NtlSobProxySystemEffect.h" // for delete
 
 
@@ -36,6 +38,9 @@ CNtlSobVehicle::CNtlSobVehicle( void )
 	m_fRideOnOffCurSpeed	= 0.f;
 	m_fTargetRideOnHeight	= 0.f;
 	m_fCurRideOnHeight		= 0.f;
+
+	m_bFlying				= FALSE;
+	m_fFlightTime			= 0.f;
 }
 
 CNtlSobVehicle::~CNtlSobVehicle( void )
@@ -85,6 +90,8 @@ void CNtlSobVehicle::Destroy(void)
 void CNtlSobVehicle::Update( RwReal fElapsed )
 {
 	CNtlSobActor::Update( fElapsed );
+
+	UpdateFlight( fElapsed );
 
 	UpdateRideOnHeight( fElapsed );
 
@@ -206,6 +213,82 @@ void CNtlSobVehicle::UpdateRideOnHeight( RwReal fElapsed )
 	}
 }
 
+RwBool CNtlSobVehicle::CanFly( void )
+{
+	CNtlSobVehicleAttr* pAttr = (CNtlSobVehicleAttr*)GetSobAttr();
+
+	return pAttr && pAttr->GetVehicleTable() && IsFlyingVehicle( pAttr->GetVehicleTable()->tblidx );
+}
+
+void CNtlSobVehicle::StartFlight( void )
+{
+	if ( m_bFlying )
+	{
+		return;
+	}
+
+	m_bFlying = TRUE;
+	m_fFlightTime = 0.f;
+
+	// the vehicle stops its own ground movement: from now on it follows the driver
+	CNtlSLEventGenerator::SobStateTransition( GetSerialID(), NTL_FSMSID_IDLE );
+}
+
+void CNtlSobVehicle::EndFlight( void )
+{
+	if ( !m_bFlying )
+	{
+		return;
+	}
+
+	m_bFlying = FALSE;
+
+	// back on the ground the vehicle hovers again: it rises (UpdateRideOnHeight) from where it landed
+	RwV3d vPos = GetPosition();
+	SWorldHeightStuff sHStuff;
+	Logic_GetWorldHeight( &vPos, sHStuff );
+	m_fCurRideOnHeight = ( vPos.y - sHStuff.fFinialHeight ) * 100.f;
+	m_fRideOnOffCurSpeed = 0.f;
+}
+
+void CNtlSobVehicle::UpdateFlight( RwReal fElapsed )
+{
+	CNtlSobActor* pDriver = (CNtlSobActor*)GetNtlSobManager()->GetSobObject( GetOwnerID() );
+
+	if ( NULL == pDriver || !CanFly() )
+	{
+		EndFlight();
+		return;
+	}
+
+	if ( !m_bFlying )
+	{
+		// a driver that is already flying (e.g. one that comes into view in the air)
+		if ( pDriver->IsAirMode() )
+		{
+			StartFlight();
+		}
+
+		return;
+	}
+
+	m_fFlightTime += fElapsed;
+
+	// the flight is over once the driver is back on the ground: the air states land it through falling
+	// (the first half second leaves time for the take-off to reach the driver's states)
+	RwUInt32 uiDriverState = Logic_GetActorStateId( pDriver );
+	RwBool bDriverInTheAir = pDriver->IsAirMode() ||
+							 uiDriverState == NTL_FSMSID_AIR_JUMP ||
+							 uiDriverState == NTL_FSMSID_AIR_ACCEL ||
+							 uiDriverState == NTL_FSMSID_JUMP ||
+							 uiDriverState == NTL_FSMSID_FALLING;
+
+	if ( m_fFlightTime > 0.5f && !bDriverInTheAir )
+	{
+		EndFlight();
+	}
+}
+
 void CNtlSobVehicle::UpdateAttachDriverAndVehicle( RwReal fElapsed )
 {
 	if ( !m_bAttachDriver )
@@ -221,6 +304,35 @@ void CNtlSobVehicle::UpdateAttachDriverAndVehicle( RwReal fElapsed )
 	}
 
 	CNtlPLCharacter* pPLBike = (CNtlPLCharacter*)GetSobProxy()->GetPLMainEntity();
+
+	if ( m_bFlying )
+	{
+		// the other way round: the vehicle is placed so that its seat is where the flying driver is
+		RwV3d vSeatOffset = { 0.f, 0.f, 0.f };
+
+		if ( pPLBike )
+		{
+			pPLBike->Update( fElapsed );
+
+			RwFrame* pFrame = pPLBike->GetBoneByName( "Bike_Dummy" );
+			if ( pFrame )
+			{
+				vSeatOffset = RwFrameGetLTM( pFrame )->pos - GetPosition();
+			}
+		}
+
+		RwV3d vDir = pDriver->GetDirection();
+		vDir.y = 0.f;
+		if ( RwV3dNormalize( &vDir, &vDir ) > 0.001f )
+		{
+			SetDirection( &vDir );
+		}
+
+		RwV3d vPos = pDriver->GetPosition() - vSeatOffset;
+		SetPosition( &vPos );
+		return;
+	}
+
 	if ( pPLBike )
 	{
 		pPLBike->Update( fElapsed );

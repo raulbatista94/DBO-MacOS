@@ -138,7 +138,7 @@ VOID COutputBox::AddText( INT number, COLORREF textcolor, INT nEffectMode, COLOR
 	CHAR temp[GUI_NUMBER_BUFFER_SIZE];
 	memset( temp, 0, GUI_NUMBER_BUFFER_SIZE );
 
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s( temp, GUI_NUMBER_BUFFER_SIZE, "%d", number );
 #else
 	sprintf( temp, "%d", number );
@@ -153,7 +153,7 @@ VOID COutputBox::Format( CHAR *format, ... )
 
 	va_list args;
 	va_start( args, format );
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -169,7 +169,7 @@ VOID COutputBox::Format( COLORREF textcolor, CHAR *format,  ... )
 
 	va_list args;
 	va_start( args, format );
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -185,7 +185,7 @@ VOID COutputBox::Format( COLORREF textcolor, INT nEffectMode, COLORREF effectcol
 
 	va_list args;
 	va_start( args, format );
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -195,13 +195,13 @@ VOID COutputBox::Format( COLORREF textcolor, INT nEffectMode, COLORREF effectcol
 	m_pImpl->AddText( text, textcolor, nEffectMode, effectcolor, nEffectValue );
 }
 
-VOID COutputBox::Format( WCHAR *format, ... )
+VOID COutputBox::Format( const WCHAR *format, ... )
 {
 	WCHAR text[GUI_TEXT_BUFFER_SIZE];
 
 	va_list args;
 	va_start( args, format );
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );
@@ -211,13 +211,13 @@ VOID COutputBox::Format( WCHAR *format, ... )
 	m_pImpl->AddText( text, m_pImpl->m_dwTextColor, m_pImpl->m_nTextEffectMode, m_pImpl->m_dwTextEffectColor, m_pImpl->m_nTextEffectValue );
 }
 
-VOID COutputBox::Format( COLORREF textcolor, WCHAR *format,  ... )
+VOID COutputBox::Format( COLORREF textcolor, const WCHAR *format,  ... )
 {
 	WCHAR text[GUI_TEXT_BUFFER_SIZE];
 
 	va_list args;
 	va_start( args, format );
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );
@@ -227,13 +227,13 @@ VOID COutputBox::Format( COLORREF textcolor, WCHAR *format,  ... )
 	m_pImpl->AddText( text, textcolor, m_pImpl->m_nTextEffectMode, m_pImpl->m_dwTextEffectColor, m_pImpl->m_nTextEffectValue );
 }
 
-VOID COutputBox::Format( COLORREF textcolor, INT nEffectMode, COLORREF effectcolor, INT nEffectValue, WCHAR* format, ... )
+VOID COutputBox::Format( COLORREF textcolor, INT nEffectMode, COLORREF effectcolor, INT nEffectValue, const WCHAR* format, ... )
 {
 	WCHAR text[GUI_TEXT_BUFFER_SIZE];
 
 	va_list args;
 	va_start( args, format );
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );

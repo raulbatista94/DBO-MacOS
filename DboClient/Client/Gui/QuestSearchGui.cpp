@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestSearchGui.h"
 
 // core
@@ -230,8 +231,8 @@ RwBool CQuestSearchGui::SetQuestInfo()
 	{
 		if( Logic_IsUIDevInfoVisible() )
 		{
-			WCHAR awcBuffer[256] = L"";
-			swprintf_s(awcBuffer, 256, L"Not exist map code of avatar x : %f,	y : %f", v3AvatarPos.x, v3AvatarPos.z);
+			WCHAR awcBuffer[256] = NTL_W("");
+			swprintf_s(awcBuffer, 256, NTL_W("Not exist map code of avatar x : %f,	y : %f"), v3AvatarPos.x, v3AvatarPos.z);
 			GetAlarmManager()->AlarmMessage(awcBuffer);
 		}		
 		return FALSE;
@@ -272,7 +273,7 @@ RwBool CQuestSearchGui::SetQuestInfo()
 			if( !pQUEST_TEXT_DATA_TBLDAT )
 			{
 				WCHAR awcBuffer[256];
-				swprintf_s(awcBuffer, 256, L"CQuestSearchGui::SetQuestInfo, Not exist Quest text data table of index : %u", pSGETQuestInfo->QuestInfoList[i].dwQuestTitle);
+				swprintf_s(awcBuffer, 256, NTL_W("CQuestSearchGui::SetQuestInfo, Not exist Quest text data table of index : %u"), pSGETQuestInfo->QuestInfoList[i].dwQuestTitle);
 				pQuestInfo->listQuestTitle.push_back(awcBuffer);
 			}
 			else

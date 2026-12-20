@@ -86,7 +86,7 @@ CGUIFileParser::CGUIFileParser(const std::string &filename)
 			{
 				// no-named component, create default name (button01 etc)
 				int nNextID = stlCompEnumerator[strComponentType]++;
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 				char buf[20];
 				sprintf_s(buf, 20, "%d", nNextID);
 #else
@@ -104,7 +104,7 @@ CGUIFileParser::CGUIFileParser(const std::string &filename)
 				// register component name
 				if(m_stlCompMap.find(token) != m_stlCompMap.end())
 				{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 					char buf[1024];
 					sprintf_s(buf, 1024, "Error ==>  gui component file에 동일한 이름 존재. [ %s ]",token.c_str());
 #else
@@ -123,7 +123,7 @@ CGUIFileParser::CGUIFileParser(const std::string &filename)
 		case PARSE_COMPONENT_NAME:
 			if (token != "{")
 			{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 				char buf[1024];
 				sprintf_s(buf, 1024, "Missing '{' following declaration of component '%s'", strComponentName.c_str());
 #else
@@ -230,7 +230,7 @@ CGUIFileParser::CGUIFileParser(const std::string &filename)
 				// a component option without a value is being declared
 				if (!stlCompStack.top().second.pComponentType->HasOption(strVariableName))
 				{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 					char buf[1024];
 					sprintf_s(buf, 1024, "Failed to add '%s' to component of type '%s'", strVariableName.c_str(), stlCompStack.top().second.type.c_str());
 #else
@@ -261,7 +261,7 @@ CGUIFileParser::CGUIFileParser(const std::string &filename)
 			{
 				if(token == "=")
 				{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 					char buf[1024];
 					sprintf_s(buf, 1024, "Error ==>  ; missing [ component name = %s , component variable = %s ]",strComponentName.c_str(),strVariableName.c_str());
 #else
@@ -295,7 +295,7 @@ CGUIFileParser::CGUIFileParser(const std::string &filename)
 						size_list--;
 						if (size_list > 0) variable_value_str.append(1, ' ');
 					}
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 					char buf[1024];
 					sprintf_s(buf, 1024, "Failed to add '%s = %s' to component of type '%s'", strVariableName.c_str(), 
 							variable_value_str.c_str(), stlCompStack.top().second.type.c_str());
@@ -408,7 +408,7 @@ std::string CGUIFileParser::EvaluateExpression(std::list<std::string> &expressio
 	std::string str;
 	char buf[20];
 	
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(buf, 20, "%.2f",result_val);
 #else
 	sprintf(buf, "%.2f",result_val);

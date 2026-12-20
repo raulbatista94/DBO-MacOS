@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_staticbox.h"
 #include "gui_staticbox_generic.h"
 #include "gui_renderer.h"
@@ -42,9 +43,9 @@ std::list<CSurface>* CStaticBox::GetSurface(VOID) const
 	return &m_pImpl->m_stlSurface;
 }
 
-std::wstring CStaticBox::GetText(VOID) const
+NtlWString CStaticBox::GetText(VOID) const
 {
-	std::wstring strText = m_pImpl->m_pBuffer->GetBuffer();
+	NtlWString strText = m_pImpl->m_pBuffer->GetBuffer();
 	return strText;
 }
 
@@ -88,7 +89,7 @@ VOID CStaticBox::SetText( int number )
 {
 	CHAR temp[GUI_NUMBER_BUFFER_SIZE];
 	memset( temp, 0, GUI_NUMBER_BUFFER_SIZE );
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s( temp, GUI_NUMBER_BUFFER_SIZE, "%d", number );
 #else
 	sprintf( temp, "%d", number );
@@ -101,7 +102,7 @@ VOID CStaticBox::SetText( unsigned int number )
 {
 	CHAR temp[GUI_NUMBER_BUFFER_SIZE];
 	memset( temp, 0, GUI_NUMBER_BUFFER_SIZE );
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s( temp, GUI_NUMBER_BUFFER_SIZE, "%u", number );
 #else
 	sprintf( temp, "%u", number );
@@ -125,7 +126,7 @@ VOID CStaticBox::AddText( int number )
 	CHAR temp[GUI_NUMBER_BUFFER_SIZE];
 	memset( temp, 0, GUI_NUMBER_BUFFER_SIZE );
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s( temp, GUI_NUMBER_BUFFER_SIZE, "%d", number );
 #else
 	sprintf( temp, "%d", number );
@@ -139,7 +140,7 @@ VOID CStaticBox::AddText( unsigned int number )
 	CHAR temp[GUI_NUMBER_BUFFER_SIZE];
 	memset( temp, 0, GUI_NUMBER_BUFFER_SIZE );
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s( temp, GUI_NUMBER_BUFFER_SIZE, "%u", number );
 #else
 	sprintf( temp,"%u",number );
@@ -154,7 +155,7 @@ VOID CStaticBox::Format( const CHAR* format, ... )
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s(text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -170,7 +171,7 @@ VOID CStaticBox::AddFormat( const CHAR* format, ... )
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -186,7 +187,7 @@ VOID CStaticBox::Format( const WCHAR* format, ... )
 
 	va_list args;
 	va_start( args, format ); 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );	
@@ -202,7 +203,7 @@ VOID CStaticBox::AddFormat( const WCHAR* format, ... )
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );

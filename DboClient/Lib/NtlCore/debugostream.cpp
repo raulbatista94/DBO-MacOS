@@ -60,6 +60,10 @@ namespace RWS
 
          OSReport("%s", message);
 
+#elif defined(__APPLE__)
+
+         fputs(message, stderr);
+
 #else
 #error "You need to put your platforms debug output function here."
 #endif

@@ -45,7 +45,7 @@ RwBool CNtlPLLensFlare::Create( const SPLEntityCreateParam * pParam /*= NULL */ 
 
 void CNtlPLLensFlare::Destroy( void ) 
 {
-	for each(RwTexture* pTex in m_vecTex)
+	for (RwTexture* pTex : m_vecTex)
 	{
 		GetNtlResourceManager()->UnLoadTexture(pTex);
 	}

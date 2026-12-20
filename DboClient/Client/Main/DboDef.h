@@ -14,6 +14,7 @@
 #define __DBO_DEF_H___
 
 #include "DboCompileOpt.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLDef.h"
 #include "DboTSCoreDefine.h"
 
@@ -71,8 +72,8 @@
 
 //-----------------------------------------------------------------------------
 // Message sender name
-#define SENDERNAME_SYSTEM	L"System"
-#define SENDERNAME_NOTICE	L"Notice"
+#define SENDERNAME_SYSTEM	NTL_W("System")
+#define SENDERNAME_NOTICE	NTL_W("Notice")
 
 
 //-----------------------------------------------------------------------------
@@ -463,7 +464,7 @@ struct sMsgBoxData
 struct sMINIMAPINFO
 {
 	RwInt32			iType;
-	std::wstring	wcsString;
+	NtlWString	wcsString;
 };
 
 typedef std::list<sMINIMAPINFO>					MINIMAPINFO_LIST;
@@ -472,8 +473,8 @@ typedef std::list<sMINIMAPINFO>::iterator		MINIMAPINFO_ITER;
 
 struct sQUEST_SEARCH_INFO
 {
-	std::wstring*	pwstrNPCName;
-	std::list<std::wstring>* pListQuestTitle;
+	NtlWString*	pwstrNPCName;
+	std::list<NtlWString>* pListQuestTitle;
 };
 
 typedef std::list<sQUEST_SEARCH_INFO>				QUEST_SEARCH_LIST;
@@ -502,7 +503,7 @@ struct sDetailTime
 	RwUInt8				byMinute;
 	RwUInt8				bySecond;
 
-	std::wstring		strDay;			///< 占쏙옙占쏙옙
+	NtlWString		strDay;			///< 占쏙옙占쏙옙
 
 	RwUInt8				byDay_of_Year;	///< 占쏙옙 占쏙옙占쏙옙 占쏙옙 占쏙옙째 占쏙옙占싸곤옙
 };

@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboTSCQAgency.h"
 #include "DboTSCQCtrl.h"
 #include "DboTSCQRecv.h"
@@ -1276,9 +1277,9 @@ void CDboTSCQAgency::SplitQuestMarkKey( const QM_KEY& Key, unsigned char& byQPro
 	uiUserData2	= Key.uiUserData2;
 }
 
-const wchar_t* CDboTSCQAgency::GetQuestText( NTL_TS_T_ID tID )
+const WCHAR* CDboTSCQAgency::GetQuestText( NTL_TS_T_ID tID )
 {
-	static std::wstring strQuestTitle;
+	static NtlWString strQuestTitle;
 
 	strQuestTitle.clear();
 
@@ -1420,7 +1421,7 @@ void CDboTSCQAgency::UG_Quest_Share( NTL_TS_T_ID tId )
 	API_GetSLPacketGenerator()->SendQuestShare( tId );
 
 	// MSG 출력
-	const wchar_t* pQuestText = GetQuestText( tId );
+	const WCHAR* pQuestText = GetQuestText( tId );
 	CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_TRY", FALSE, pQuestText );
 }
 
@@ -1432,7 +1433,7 @@ void CDboTSCQAgency::GU_Quest_Share_Nfy( WORD wResultCode, HOBJECT hActor, NTL_T
 		if ( FindProgressTrigger( tId ) )
 		{
 			// MSG 출력
-			const wchar_t* pQuestText = GetQuestText( tId );
+			const WCHAR* pQuestText = GetQuestText( tId );
 			CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_ALREADY_PROGRESS", FALSE, pQuestText );
 			return;
 		}
@@ -1448,7 +1449,7 @@ void CDboTSCQAgency::GU_Quest_Share_Nfy( WORD wResultCode, HOBJECT hActor, NTL_T
 		if ( !pTrig->IsRepeatQuest() && GetCompletedQInfo()->HasBeenClearQuest( tId ) )
 		{
 			// MSG 출력
-			const wchar_t* pQuestText = GetQuestText( tId );
+			const WCHAR* pQuestText = GetQuestText( tId );
 			CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_HAS_BEEN", FALSE, pQuestText );
 			return;
 		}
@@ -1474,7 +1475,7 @@ void CDboTSCQAgency::GU_Quest_Share_Nfy( WORD wResultCode, HOBJECT hActor, NTL_T
 				if ( pCtrl->IsCSComunication() )
 				{
 					// MSG 출력
-					const wchar_t* pQuestText = GetQuestText( it->first );
+					const WCHAR* pQuestText = GetQuestText( it->first );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_OTHER_QUEST_PROGRESS", FALSE, pQuestText );
 					return;
 				}
@@ -1484,7 +1485,7 @@ void CDboTSCQAgency::GU_Quest_Share_Nfy( WORD wResultCode, HOBJECT hActor, NTL_T
 				if ( pCtrl->IsClientWait() )
 				{
 					// MSG 출력
-					const wchar_t* pQuestText = GetQuestText( it->first );
+					const WCHAR* pQuestText = GetQuestText( it->first );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_OTHER_QUEST_PROGRESS", FALSE, pQuestText );
 					return;
 				}
@@ -1494,7 +1495,7 @@ void CDboTSCQAgency::GU_Quest_Share_Nfy( WORD wResultCode, HOBJECT hActor, NTL_T
 				if ( pCtrl->IsSvrComAfterClientWait() )
 				{
 					// MSG 출력
-					const wchar_t* pQuestText = GetQuestText( it->first );
+					const WCHAR* pQuestText = GetQuestText( it->first );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_OTHER_QUEST_PROGRESS", FALSE, pQuestText );
 					return;
 				}
@@ -1506,7 +1507,7 @@ void CDboTSCQAgency::GU_Quest_Share_Nfy( WORD wResultCode, HOBJECT hActor, NTL_T
 					 pCont->GetEntityType() != DBO_CONT_TYPE_ID_CONT_END )
 				{
 					// MSG 출력
-					const wchar_t* pQuestText = GetQuestText( it->first );
+					const WCHAR* pQuestText = GetQuestText( it->first );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_OTHER_QUEST_PROGRESS", FALSE, pQuestText );
 					return;
 				}

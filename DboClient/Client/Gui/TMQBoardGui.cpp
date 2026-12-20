@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "TMQBoardGui.h"
 
 // core
@@ -283,7 +284,7 @@ bool CTMQBoardGui::LoadTmqInfo(HOBJECT hNPCSerial)
 	pQUEST_TEXT_DATA_TBLDAT = reinterpret_cast<sQUEST_TEXT_DATA_TBLDAT*>(pQuestTextTable->FindData(pTIMEQUEST_TBLDAT->sTimeQuestDataset[m_byDifficulty].nameTblidx));
 	if (pQUEST_TEXT_DATA_TBLDAT)
 	{
-		std::wstring& wstrText = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
+		NtlWString wstrText = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
 		m_pstbQuestName->SetText(wstrText.c_str());
 	}
 

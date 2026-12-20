@@ -49,7 +49,7 @@ RwBool CNtlDumpTarget::CheckBuffer(RwInt32 iLen)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(char chData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%d", chData);
 #else
 	sprintf(chBuffer, "%d", chData);
@@ -68,7 +68,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(char chData)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(unsigned char byData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%d", byData);
 #else
 	sprintf(chBuffer, "%d", byData);
@@ -87,7 +87,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(unsigned char byData)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(short shData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%d", shData);
 #else
 	sprintf(chBuffer, "%d", shData);
@@ -106,7 +106,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(short shData)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(unsigned short wData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%d", wData);
 #else
 	sprintf(chBuffer, "%d", wData);
@@ -125,7 +125,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(unsigned short wData)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(int iData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%d", iData);
 #else
 	sprintf(chBuffer, "%d", iData);
@@ -144,7 +144,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(int iData)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(unsigned int uiData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%d", uiData);
 #else
 	sprintf(chBuffer, "%d", uiData);
@@ -163,7 +163,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(unsigned int uiData)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(long lData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%d", lData);
 #else
 	sprintf(chBuffer, "%d", lData);
@@ -182,7 +182,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(long lData)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(__int64 i64Data)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	_i64toa_s(i64Data, chBuffer, 128, 10);
 #else
 	_i64toa(i64Data, chBuffer, 128);
@@ -201,7 +201,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(__int64 i64Data)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(unsigned __int64 ui64Data)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	_ui64toa_s(ui64Data, chBuffer, 128, 10);
 #else
 	_ui64toa(ui64Data, chBuffer, 128);
@@ -220,7 +220,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(unsigned __int64 ui64Data)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(float fData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%f", fData);
 #else
 	sprintf(chBuffer, "%f", fData);
@@ -239,7 +239,7 @@ CNtlDumpTarget& CNtlDumpTarget::operator<<(float fData)
 CNtlDumpTarget& CNtlDumpTarget::operator<<(double dData)
 {
 	char chBuffer[128];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuffer, 128, "%f", dData);
 #else
 	sprintf(chBuffer, "%f", dData);
@@ -304,7 +304,7 @@ CNtlDumpTarget& CNtlDumpTarget::Format(const char* pData /*= NULL*/, ...)
 	va_list args;
 	va_start(args, pData);
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s(chBuffer, 1024, pData, args);
 #else
 	vsprintf(chBuffer, pData, args);

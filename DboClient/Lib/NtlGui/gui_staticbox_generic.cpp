@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_staticbox_generic.h"
 #include "gui_componentoption.h"
 #include "gui_texture.h"
@@ -193,7 +194,7 @@ INT CStaticBox_Generic::GetFitWidthToString(VOID)
 			WCHAR wCurentChar = (*m_pBuffer)[i];
 			WCHAR wNextChar	  = (*m_pBuffer)[i+1];
 
-			if( wCurentChar == L'\\' && wNextChar == L'n' )
+			if( wCurentChar == NTL_W('\\') && wNextChar == NTL_W('n') )
 			{
 				m_pBuffer->CPtoX( i + 2, FALSE, &nPrevXPos );
 				++i;
@@ -232,7 +233,7 @@ INT CStaticBox_Generic::GetFitHeightToString( VOID )
 			WCHAR wCurentChar = (*m_pBuffer)[i];
 			WCHAR wNextChar	  = (*m_pBuffer)[i+1];
 
-			if( wCurentChar == L'\\' && wNextChar == L'n' )
+			if( wCurentChar == NTL_W('\\') && wNextChar == NTL_W('n') )
 			{
 				m_pBuffer->CPtoX( i + 2, FALSE, &nPrevXPos );
 				++nLine;
@@ -412,7 +413,7 @@ VOID CStaticBox_Generic::AdjustRectToString(VOID)
 			WCHAR wCurentChar = (*m_pBuffer)[i];
 			WCHAR wNextChar	  = (*m_pBuffer)[i+1];
 
-			if( wCurentChar == L'\\' && wNextChar == L'n' )
+			if( wCurentChar == NTL_W('\\') && wNextChar == NTL_W('n') )
 			{
 				m_pBuffer->CPtoX( i + 2, FALSE, &nPrevXPos );
 				++nLine;
@@ -489,7 +490,7 @@ VOID CStaticBox_Generic::StringDetect(VOID)
 			wCurentChar	= (*m_pBuffer)[i];
 			wNextChar	= (*m_pBuffer)[i+1];
 
-			if( wCurentChar == L'\\' && wNextChar == L'n' )
+			if( wCurentChar == NTL_W('\\') && wNextChar == NTL_W('n') )
 				bLineFeed = TRUE;
 		}
 

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NetPySideView.h"
 
 // core
@@ -48,9 +49,9 @@ RwBool CNetPySideViewGui::Create()
 
     // 배경
     m_BackPanel.SetType(CWindowby3::WT_HORIZONTAL);    
-    m_BackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("NetPySideView.srf", "srfDialogBackUp"));
-    m_BackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("NetPySideView.srf", "srfDialogBackCenter"));
-    m_BackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("NetPySideView.srf", "srfDialogBackDown"));	    
+    m_BackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("NetPySideView.srf", "srfDialogBackUp")));
+    m_BackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("NetPySideView.srf", "srfDialogBackCenter")));
+    m_BackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("NetPySideView.srf", "srfDialogBackDown")));	    
 
     // sig	
     m_slotPaint			= m_pThis->SigPaint().Connect( this, &CNetPySideViewGui::OnPaint );
@@ -243,17 +244,17 @@ VOID CNetPySideViewGui::OnShowInfo()
         WCHAR wcRemainTime[128] = {0,};
         if(m_UpdateNetPyInfo.timeNextGainTime > 60) // 분단위
         {
-            swprintf_s(wcRemainTime, L"%d %s", m_UpdateNetPyInfo.timeNextGainTime / 60, GetDisplayStringManager()->GetString("DST_TIME_MINUTE"));
+            swprintf_s(wcRemainTime, NTL_W("%d %s"), m_UpdateNetPyInfo.timeNextGainTime / 60, GetDisplayStringManager()->GetString("DST_TIME_MINUTE"));
         }
         else // 초 단위
         {
-            swprintf_s(wcRemainTime, L"%d %s", m_UpdateNetPyInfo.timeNextGainTime, GetDisplayStringManager()->GetString("DST_TIME_SECOND"));
+            swprintf_s(wcRemainTime, NTL_W("%d %s"), m_UpdateNetPyInfo.timeNextGainTime, GetDisplayStringManager()->GetString("DST_TIME_SECOND"));
         }
         m_pstbRemainTimeData->SetText(wcRemainTime);
 
         // 획득 넷피
         WCHAR wcAccumNetPy[128] = {0,};
-        swprintf_s(wcAccumNetPy, L"%d %s", m_UpdateNetPyInfo.dwAccumlationNetPy, GetDisplayStringManager()->GetString("DST_NETPY_POINT"));
+        swprintf_s(wcAccumNetPy, NTL_W("%d %s"), m_UpdateNetPyInfo.dwAccumlationNetPy, GetDisplayStringManager()->GetString("DST_NETPY_POINT"));
         m_pstbGetData->SetText(wcAccumNetPy);
 
         m_pstbCurrentTitle->SetPosition(20, 90);
@@ -270,7 +271,7 @@ VOID CNetPySideViewGui::OnShowInfo()
 
     // 총 넷피
     WCHAR wcTotalNetPy[128] = {0,};
-    swprintf_s(wcTotalNetPy, L"%d %s", Logic_GetNetPy(), GetDisplayStringManager()->GetString("DST_NETPY_POINT"));
+    swprintf_s(wcTotalNetPy, NTL_W("%d %s"), Logic_GetNetPy(), GetDisplayStringManager()->GetString("DST_NETPY_POINT"));
     m_pstbCurrentData->SetText(wcTotalNetPy);
 }
 

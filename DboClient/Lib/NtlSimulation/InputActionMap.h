@@ -17,6 +17,7 @@
 #define __INPUT_ACTION_MAP_H__
 
 #include "NtlCallbackWidget.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "InputHandler.h"
 #include "ceventhandler.h"
 #include "NtlSLDef.h"
@@ -70,7 +71,7 @@ public:
 	RwUInt32		GetInputMode();						///< 占쏘떤 ACTION占쏙옙 INPUTMODE占쏙옙占쏙옙
 	void			SetInputMode( RwUInt32 nAction );	///< nAction에 입력 모드 지정
 
-	std::wstring	GetKeyName( RwUInt32 nAction );		///< 占쌓쇽옙占쏙옙 占쏙옙占쏙옙占쏙옙 占쌍댐옙 키占쏙옙 占싱몌옙
+	NtlWString	GetKeyName( RwUInt32 nAction );		///< 占쌓쇽옙占쏙옙 占쏙옙占쏙옙占쏙옙 占쌍댐옙 키占쏙옙 占싱몌옙
 	unsigned short	FindKey( RwUInt32 nAction );
 
 	void			InitDefaultActionMap();				///< 占쏙옙占쏙옙트 占쌓션몌옙占쏙옙占쏙옙 占쏙옙占쏙옙

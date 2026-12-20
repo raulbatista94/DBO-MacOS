@@ -30,7 +30,7 @@ CNtlFileSerializer::~CNtlFileSerializer()
 {
 }
 
-bool CNtlFileSerializer::SaveFile(char* pszFullPathFileName, bool bCrypt /* = FALSE */, char* szCryptPassword /* = NULL */)
+bool CNtlFileSerializer::SaveFile(char* pszFullPathFileName, bool bCrypt /* = FALSE */, const char* szCryptPassword /* = NULL */)
 {
 	if(!pszFullPathFileName)
 		return false;
@@ -90,7 +90,7 @@ bool CNtlFileSerializer::SaveFile(WCHAR* pwszFullPathFileName, bool bCrypt /* = 
 	return SaveFile(W2A(pwszFullPathFileName), bCrypt, W2A(szCryptPassword));
 }
 
-bool CNtlFileSerializer::LoadFile(char* pszFullPathFileName, bool bCrypt /* = FALSE */, char* szCryptPassword /* = NULL */)
+bool CNtlFileSerializer::LoadFile(char* pszFullPathFileName, bool bCrypt /* = FALSE */, const char* szCryptPassword /* = NULL */)
 {
 	if(!pszFullPathFileName)
 		return false;
@@ -146,7 +146,7 @@ bool CNtlFileSerializer::LoadFile(char* pszFullPathFileName, bool bCrypt /* = FA
 	return true;
 }
 
-bool CNtlFileSerializer::LoadFile(char* pszBuffer, int nSize, bool bCrypt /*= FALSE*/, char* szCryptPassword /*= NULL*/)
+bool CNtlFileSerializer::LoadFile(char* pszBuffer, int nSize, bool bCrypt /*= FALSE*/, const char* szCryptPassword /*= NULL*/)
 {
 	if ( NULL == pszBuffer )
 	{

@@ -139,10 +139,10 @@ VOID CGuildWarehouseGui::Init()
 	m_slotCloseButton = m_pExitButton->SigClicked().Connect(this, &CGuildWarehouseGui::ClickedCloseButton);
 
 	// 슬롯 포커스 이펙트
-	m_FocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect") );
+	m_FocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect")) );
 
 	// 슬롯 셀렉트 이펙트
-	m_SelectEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
+	m_SelectEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" )) );
 
 	SetupItems();
 
@@ -663,7 +663,7 @@ RwBool CGuildWarehouseAddonGui::Create()
 	m_pMoneyIconTexture = Logic_CreateTexture( MONEYICON_NAME );
 
 	// 제니 슬롯 Destination 이미지
-	m_srfZennySlotDestination.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "BasicBag.srf", "srfMoneyBtnWayFocus" ) );
+	m_srfZennySlotDestination.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "BasicBag.srf", "srfMoneyBtnWayFocus" )) );
 	m_srfZennySlotDestination.SetPositionfromParent(31, 32);
 
 	// sig

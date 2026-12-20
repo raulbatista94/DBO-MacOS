@@ -235,42 +235,42 @@ RwBool CTradeCart::Create()
 	m_pTotalSellMoney->Enable(false);
 
 	// 슬롯 포커스 이펙트
-	m_FocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_FocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 
 	// 사기 서페이스
-	m_BuyBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBuybar" ) );
+	m_BuyBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBuybar" )) );
 	m_BuyBar.SetPositionfromParent(16, 28);
 
 	// 팔기 서페이스
-	m_SellBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfSellbar" ) );
+	m_SellBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfSellbar" )) );
 	m_SellBar.SetPositionfromParent(133, 28);
 
 	// 받기 서페이스
-	m_GiveBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfGivebar" ) );
+	m_GiveBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfGivebar" )) );
 	m_GiveBar.SetPositionfromParent(16, 28);
 
 	// 주기 서페이스
-	m_TakeBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfTakebar" ) );
+	m_TakeBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfTakebar" )) );
 	m_TakeBar.SetPositionfromParent(133, 28);
 
 	// 왼쪽 잠김 서페이스
 	m_LeftLockSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_LeftLockSurface.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceUp" ) );
-	m_LeftLockSurface.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceCenter" ) );
-	m_LeftLockSurface.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceDown" ) );
+	m_LeftLockSurface.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceUp" )) );
+	m_LeftLockSurface.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceCenter" )) );
+	m_LeftLockSurface.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceDown" )) );
 	m_LeftLockSurface.SetSize(m_LeftLockSurface.GetWidth(), 415);
 	m_LeftLockSurface.SetPositionfromParent(10, 46);
 	
 	// 오른쪽 잠김 서페이스
 	m_RightLockSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_RightLockSurface.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceUp" ) );
-	m_RightLockSurface.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceCenter" ) );
-	m_RightLockSurface.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceDown" ) );
+	m_RightLockSurface.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceUp" )) );
+	m_RightLockSurface.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceCenter" )) );
+	m_RightLockSurface.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "LockSurfaceDown" )) );
 	m_RightLockSurface.SetSize(m_RightLockSurface.GetWidth(), 415);
 	m_RightLockSurface.SetPositionfromParent(108, 46);		
 
 	// 제니 슬롯 Destination 이미지
-	m_srfZennySlotDestination.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TradeCart.srf", "srfBtnZennyFoc" ) );
+	m_srfZennySlotDestination.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TradeCart.srf", "srfBtnZennyFoc" )) );
 	m_srfZennySlotDestination.SetPositionfromParent(111, 404);
 
 	// Sig

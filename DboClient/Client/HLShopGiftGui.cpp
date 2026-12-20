@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "HLShopGiftGui.h"
 
 // core
@@ -71,9 +72,9 @@ RwBool CHLShopGiftGui::Create()
 	m_pThis = (gui::CDialog*)GetComponent("dlgMain");
 
 	m_srfBackground.SetType(CWindowby3::WT_HORIZONTAL);
-	m_srfBackground.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSConfirm.srf", "srfConfirmBackTop"));
-	m_srfBackground.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSConfirm.srf", "srfConfirmBackMiddle"));
-	m_srfBackground.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSConfirm.srf", "srfConfirmBackBottom"));
+	m_srfBackground.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSConfirm.srf", "srfConfirmBackTop")));
+	m_srfBackground.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSConfirm.srf", "srfConfirmBackMiddle")));
+	m_srfBackground.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSConfirm.srf", "srfConfirmBackBottom")));
 	m_srfBackground.SetSize(334, 476);
 	m_srfBackground.SetPositionfromParent(0, 0);
 
@@ -83,7 +84,7 @@ RwBool CHLShopGiftGui::Create()
 	m_pdlgEachBuy = (gui::CDialog*)GetComponent("dlgEachBuy");
 
 	m_ppnlBlackSlot = (gui::CPanel*)GetComponent("pnlBlackSlot");
-	m_surBackSlot.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLS.srf", "srfBackSlot"));
+	m_surBackSlot.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLS.srf", "srfBackSlot")));
 	m_surBackSlot.SetSize(m_ppnlBlackSlot->GetWidth(), m_ppnlBlackSlot->GetHeight());
 	m_surBackSlot.SetPositionbyParent(m_ppnlBlackSlot->GetScreenRect().left, m_ppnlBlackSlot->GetScreenRect().top);
 
@@ -106,7 +107,7 @@ RwBool CHLShopGiftGui::Create()
 	m_ppnlRequireCashBack = (gui::CPanel*)GetComponent("pnlNeedCashback");
 
 	m_pstbRequireCash = (gui::CStaticBox*)GetComponent("stbNeedCash");
-	m_pstbRequireCash->SetText(L"0");
+	m_pstbRequireCash->SetText(NTL_W("0"));
 
 	m_ppnlCashMark0 = (gui::CPanel*)GetComponent("pnlCashMark0");
 	m_ppnlHaveCashBack = (gui::CPanel*)GetComponent("pnlHaveCashBack");
@@ -114,7 +115,7 @@ RwBool CHLShopGiftGui::Create()
 	m_pstbHaveCashTitle->SetText(GetDisplayStringManager()->GetString("DST_HLS_CONFIRM_HAVE_CASH"));
 
 	m_pstbHaveCash = (gui::CStaticBox*)GetComponent("stbHaveCash");
-	m_pstbHaveCash->SetText(L"0");
+	m_pstbHaveCash->SetText(NTL_W("0"));
 
 	m_ppnlCashMark1 = (gui::CPanel*)GetComponent("pnlCashMark1");
 

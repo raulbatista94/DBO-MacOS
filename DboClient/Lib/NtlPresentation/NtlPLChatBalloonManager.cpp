@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLChatBalloonManager.h"
 
 // Core
@@ -52,7 +53,7 @@ CSpectatorBalloonGui::CSpectatorBalloonGui( RwV3d& vPos, const WCHAR* pMessage, 
 	RwInt32 nLineCount = GetNtlPLBalloonManager()->GetTestText()->GetLineCount();
 	RwInt32 nWidth = GetNtlPLBalloonManager()->GetTestText()->GetFitWidthToString();
 
-	std::wstring strMessage = GetNtlPLBalloonManager()->GetTestText()->GetText();
+	NtlWString strMessage = GetNtlPLBalloonManager()->GetTestText()->GetText();
 	gui::RemoveCStyleLineFeed( strMessage );
 	gui::ChangeLineFeedToCStyle( strMessage );
 

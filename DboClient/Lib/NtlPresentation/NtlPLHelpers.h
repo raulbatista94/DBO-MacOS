@@ -14,6 +14,7 @@
 #define __NTL_PLHELPER_H__
 /*
 #include <windows.h>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include <rwcore.h>
 #include <rpworld.h>
 */
@@ -43,11 +44,11 @@ void Helper_StringSplit(const RwChar* szInput, RwChar* szOutput, size_t sizeOutP
 //////////////////////////////////////////////////////////////////////////
 
 /// RwV3d 구조체 내용을 L"x;y;z" 형태의 문자열로 변경한다. (by agebreak 2006.08.16)
-#define  Helper_V3D2StringU(buf, vPos)   swprintf_s(buf, L"%.2f;%.2f;%.2f", vPos.x, vPos.y, vPos.z);
+#define  Helper_V3D2StringU(buf, vPos)   swprintf_s(buf, NTL_W("%.2f;%.2f;%.2f"), vPos.x, vPos.y, vPos.z);
 RwV3d Helper_String2V3D(const RwChar* buf); // "x;y;z;"형태의 문자열을 RwV3d형태로 변환하여 반환한다.
 
 // RwV2d 구조체 내용을 L"x;y"형태의 문자열로 변경한다. (by agebreak 2006.08.16)
-#define  Helper_V2D2StringU(buf, vPos)   swprintf_s(buf, L"%.2f;%.2f", vPos.x, vPos.y);
+#define  Helper_V2D2StringU(buf, vPos)   swprintf_s(buf, NTL_W("%.2f;%.2f"), vPos.x, vPos.y);
 
 // "x;y"형태의 문자열을 RwV2d형태로 변환하여 반환한다.
 RwV2d Helper_String2V2D(const RwChar* buf);
@@ -55,7 +56,7 @@ RwV2d Helper_String2V2D(const WCHAR* buf);
 
 // "r;g;b;a;" 형태의 문자열을 RwRGBA형태로 변환하여 반환한다.
 RwRGBA Helper_String2RGBA(const RwChar* buf);
-#define Helper_RGBA2String(buf, rgba) swprintf_s(buf, L"%d;%d;%d;%d", rgba.red, rgba.green, rgba.blue, rgba.alpha);
+#define Helper_RGBA2String(buf, rgba) swprintf_s(buf, NTL_W("%d;%d;%d;%d"), rgba.red, rgba.green, rgba.blue, rgba.alpha);
 
 // RGB 정보를 Gray Color로 변환한다.
 RwUInt8 Helper_RGB2Gray(RwUInt8& _R, RwUInt8& _G, RwUInt8& _B);

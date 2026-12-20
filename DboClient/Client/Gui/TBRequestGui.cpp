@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // Core
 #include "CEventHandler.h"
@@ -150,16 +151,16 @@ RwBool CTBRequestGui::Create()
 
 	// 접수번호
 	m_numTicket.Create( ND_CENTER, NVD_CENTER, 0 );
-	m_numTicket.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_0" ) );
-	m_numTicket.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_1" ) );
-	m_numTicket.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_2" ) );
-	m_numTicket.SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_3" ) );
-	m_numTicket.SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_4" ) );
-	m_numTicket.SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_5" ) );
-	m_numTicket.SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_6" ) );
-	m_numTicket.SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_7" ) );
-	m_numTicket.SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_8" ) );
-	m_numTicket.SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_9" ) );	
+	m_numTicket.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_0" )) );
+	m_numTicket.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_1" )) );
+	m_numTicket.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_2" )) );
+	m_numTicket.SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_3" )) );
+	m_numTicket.SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_4" )) );
+	m_numTicket.SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_5" )) );
+	m_numTicket.SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_6" )) );
+	m_numTicket.SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_7" )) );
+	m_numTicket.SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_8" )) );
+	m_numTicket.SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_9" )) );	
 	
 	m_slotMove		= m_pThis->SigMove().Connect( this, &CTBRequestGui::OnMove );
 	m_slotPaint		= m_pThis->SigPaint().Connect( this, &CTBRequestGui::OnPaint );
@@ -467,7 +468,7 @@ void CTBRequestGui::UpdateJoinInfo()
 		if( pJoinInfo->byMatchType == BUDOKAI_MATCH_TYPE_INDIVIDIAUL )
 		{
 			WCHAR awcBuffer[256];
-			swprintf_s( awcBuffer, 256, L"%s %s",
+			swprintf_s( awcBuffer, 256, NTL_W("%s %s"),
 				GetDisplayStringManager()->GetString( "DST_BUDOKAI_NOTICE_SOLO" ),
 				GetDisplayStringManager()->GetString( "DST_BUDOKAI_TICKET_TITLE" ) );
 			m_pStbTitle->SetText( awcBuffer );
@@ -477,7 +478,7 @@ void CTBRequestGui::UpdateJoinInfo()
 		else if( pJoinInfo->byMatchType == BUDOKAI_MATCH_TYPE_TEAM )
 		{
 			WCHAR awcBuffer[256];
-			swprintf_s( awcBuffer, 256, L"%s %s",
+			swprintf_s( awcBuffer, 256, NTL_W("%s %s"),
 				GetDisplayStringManager()->GetString( "DST_BUDOKAI_NOTICE_PARTY" ),
 				GetDisplayStringManager()->GetString( "DST_BUDOKAI_TICKET_TITLE" ) );
 			m_pStbTitle->SetText( awcBuffer );
@@ -492,7 +493,7 @@ void CTBRequestGui::UpdateJoinInfo()
 		if( m_byRequestType == REQUEST_INDIVIDUAL )
 		{
 			WCHAR awcBuffer[256];
-			swprintf_s( awcBuffer, 256, L"%s %s",
+			swprintf_s( awcBuffer, 256, NTL_W("%s %s"),
 			GetDisplayStringManager()->GetString( "DST_BUDOKAI_NOTICE_SOLO" ),
 			GetDisplayStringManager()->GetString( "DST_BUDOKAI_REQUEST_TITLE" ) );
 			m_pStbTitle->SetText( awcBuffer );
@@ -500,7 +501,7 @@ void CTBRequestGui::UpdateJoinInfo()
 		else if( m_byRequestType == REQUEST_TEAM )
 		{
 			WCHAR awcBuffer[256];
-			swprintf_s( awcBuffer, 256, L"%s %s",
+			swprintf_s( awcBuffer, 256, NTL_W("%s %s"),
 				GetDisplayStringManager()->GetString( "DST_BUDOKAI_NOTICE_PARTY" ),
 				GetDisplayStringManager()->GetString( "DST_BUDOKAI_REQUEST_TITLE" ) );
 			m_pStbTitle->SetText( awcBuffer );
@@ -759,7 +760,7 @@ void CTBRequestGui::OnClickedBtnAccept( gui::CComponent* pComponent )
 			else
 			{
 				WCHAR awcBuffer[256];
-				swprintf_s( awcBuffer, 256, L"%s", m_pIpbTeamName->GetText() );
+				swprintf_s( awcBuffer, 256, NTL_W("%s"), m_pIpbTeamName->GetText() );
 				GetDboGlobal()->GetGamePacketGenerator()->SendBudokaiJoinTeamReq( awcBuffer );
 			}
 		}	

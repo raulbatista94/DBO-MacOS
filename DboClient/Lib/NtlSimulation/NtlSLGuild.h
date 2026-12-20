@@ -15,6 +15,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // Share
 #include "NtlGuild.h"
@@ -32,7 +33,7 @@ struct sGuildMember : public sCommunityMember
 	RwBool			bOnline;		///< 게임 접속 여부
 	RwUInt32        uiSerialID;     ///< 시리얼ID (핸들)
 	RwUInt32		uiReputation;	///< 평판 점수
-	std::wstring	wstrArea;		///< 현재 위치 이름
+	NtlWString	wstrArea;		///< 현재 위치 이름
 };
 
 struct sGuildNotice

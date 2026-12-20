@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlDebug.h"
 #include <atlbase.h>
 #include "comutil.h"
@@ -27,12 +28,12 @@ RwBool CNtlPLObjectXMLScript::SaveObjectScript(const char* strFileName, CNtlPLOb
 
     IXMLDOMProcessingInstruction* pPI    = NULL;        
 
-    m_pXMLDocument->createProcessingInstruction(L"xml", L"version=\"1.0\" encoding = \"UTF-8\"", &pPI);
+    m_pXMLDocument->createProcessingInstruction(NTL_W("xml"), NTL_W("version=\"1.0\" encoding = \"UTF-8\""), &pPI);
     if(!pPI)
         NTL_RETURN(FALSE);
     m_pXMLDocument->appendChild(pPI, NULL);
 
-    m_pXMLDocument->createElement(L"OBJECT_SCRIPT", &m_pElemRoot);
+    m_pXMLDocument->createElement(NTL_W("OBJECT_SCRIPT"), &m_pElemRoot);
     if(!m_pElemRoot)
         NTL_RETURN(FALSE);
 
@@ -50,7 +51,7 @@ RwBool CNtlPLObjectXMLScript::SaveObjectScript(const char* strFileName, CNtlPLOb
 	if(!SaveAnimTable(pProperty))
 		NTL_RETURN(FALSE);
     
-    SetIndent(L"indent.xsl");
+    SetIndent(NTL_W("indent.xsl"));
 
     HRESULT hr = m_pXMLDocument->save((_variant_t)strFileName);
     if(hr != S_OK)
@@ -111,13 +112,13 @@ RwBool CNtlPLObjectXMLScript::SaveHeader(CNtlPLObjectProperty* pProperty)
     IXMLDOMText*    pTextMeshFileName       = NULL;
 
 
-    m_pXMLDocument->createElement(L"HEADER", &pElemHeader);
-    m_pXMLDocument->createElement(L"VERSION", &pElemVersion);
-    m_pXMLDocument->createElement(L"NAME",  &pElemName);
-    m_pXMLDocument->createElement(L"MESH_PATH", &pElemMeshPath);
-    m_pXMLDocument->createElement(L"TEXTURE_PATH", &pElemTexturePath);
-    m_pXMLDocument->createElement(L"ANIM_PATH", &pElemAnimPath);
-    m_pXMLDocument->createElement(L"MESH_FILE_NAME", &pElemMeshFileName);
+    m_pXMLDocument->createElement(NTL_W("HEADER"), &pElemHeader);
+    m_pXMLDocument->createElement(NTL_W("VERSION"), &pElemVersion);
+    m_pXMLDocument->createElement(NTL_W("NAME"),  &pElemName);
+    m_pXMLDocument->createElement(NTL_W("MESH_PATH"), &pElemMeshPath);
+    m_pXMLDocument->createElement(NTL_W("TEXTURE_PATH"), &pElemTexturePath);
+    m_pXMLDocument->createElement(NTL_W("ANIM_PATH"), &pElemAnimPath);
+    m_pXMLDocument->createElement(NTL_W("MESH_FILE_NAME"), &pElemMeshFileName);
 
 
     m_pXMLDocument->createTextNode(OBJECT_XML_SCRIPT_VER, &pTextVersion);
@@ -169,52 +170,52 @@ RwBool CNtlPLObjectXMLScript::SaveBody( CNtlPLObjectProperty* pProperty )
     IXMLDOMElement* pElemObjSound           = NULL;
     IXMLDOMElement* pElemFlag               = NULL;
 
-    m_pXMLDocument->createElement(L"BODY", &pElemBody);
-    m_pXMLDocument->createElement(L"SHADOW", &pElemShadow);    
-    m_pXMLDocument->createElement(L"BBOX", &pElemBBox);
-    m_pXMLDocument->createElement(L"UVANIM", &pElemUVAnim);
-    m_pXMLDocument->createElement(L"UVANIMSPEED", &pElemUVAnimSpeed);    
-    m_pXMLDocument->createElement(L"CULLDIST", &pElemCullingDistance);
-    m_pXMLDocument->createElement(L"ANIM", &pElemAnimFile);
-    m_pXMLDocument->createElement(L"PATH_COLLISION", &pElemCollision);    
-    m_pXMLDocument->createElement(L"COLLISON_MESH", &pElemCollisonMeshName);
-    m_pXMLDocument->createElement(L"OBJECT_TYPE", &pElemObjectType);   
-    m_pXMLDocument->createElement(L"APPLY_PVS", &pElemApplyPVS);
-    m_pXMLDocument->createElement(L"SOUND", &pElemObjSound);
-    m_pXMLDocument->createElement(L"FLAG", &pElemFlag);
+    m_pXMLDocument->createElement(NTL_W("BODY"), &pElemBody);
+    m_pXMLDocument->createElement(NTL_W("SHADOW"), &pElemShadow);    
+    m_pXMLDocument->createElement(NTL_W("BBOX"), &pElemBBox);
+    m_pXMLDocument->createElement(NTL_W("UVANIM"), &pElemUVAnim);
+    m_pXMLDocument->createElement(NTL_W("UVANIMSPEED"), &pElemUVAnimSpeed);    
+    m_pXMLDocument->createElement(NTL_W("CULLDIST"), &pElemCullingDistance);
+    m_pXMLDocument->createElement(NTL_W("ANIM"), &pElemAnimFile);
+    m_pXMLDocument->createElement(NTL_W("PATH_COLLISION"), &pElemCollision);    
+    m_pXMLDocument->createElement(NTL_W("COLLISON_MESH"), &pElemCollisonMeshName);
+    m_pXMLDocument->createElement(NTL_W("OBJECT_TYPE"), &pElemObjectType);   
+    m_pXMLDocument->createElement(NTL_W("APPLY_PVS"), &pElemApplyPVS);
+    m_pXMLDocument->createElement(NTL_W("SOUND"), &pElemObjSound);
+    m_pXMLDocument->createElement(NTL_W("FLAG"), &pElemFlag);
 
     WCHAR buf[64] = {0,};
 
-    swprintf_s(buf, L"%d", pProperty->GetEnableShadow());
+    swprintf_s(buf, NTL_W("%d"), pProperty->GetEnableShadow());
     pElemShadow->put_text(buf);
 
     Helper_V3D2StringU(buf, pProperty->GetBBox()->inf);    
-    pElemBBox->setAttribute(L"MIN", (_variant_t)buf);
+    pElemBBox->setAttribute(NTL_W("MIN"), (_variant_t)buf);
     Helper_V3D2StringU(buf, pProperty->GetBBox()->sup);
-    pElemBBox->setAttribute(L"MAX", (_variant_t)buf);
+    pElemBBox->setAttribute(NTL_W("MAX"), (_variant_t)buf);
 
     pElemUVAnim->put_text(A2W(pProperty->m_strUVAnimFileName.c_str()));
 
-    swprintf_s(buf, L"%.2f", pProperty->GetUVAnimSpeed());
+    swprintf_s(buf, NTL_W("%.2f"), pProperty->GetUVAnimSpeed());
     pElemUVAnimSpeed->put_text(buf);    
 
-    swprintf_s(buf, L"%.2f", pProperty->GetCullingDistance());    
+    swprintf_s(buf, NTL_W("%.2f"), pProperty->GetCullingDistance());    
     pElemCullingDistance->put_text(buf);
 
     pElemAnimFile->put_text(A2W(pProperty->m_strAnimFileName.c_str()));
 
-    swprintf_s(buf, L"%d", pProperty->GetCollision());
+    swprintf_s(buf, NTL_W("%d"), pProperty->GetCollision());
     pElemCollision->put_text(buf);    
 
     pElemCollisonMeshName->put_text(A2W(pProperty->m_strCollisionMeshName.c_str()));
 
-    swprintf_s(buf, L"%d", pProperty->GetObjectType());
+    swprintf_s(buf, NTL_W("%d"), pProperty->GetObjectType());
     pElemObjectType->put_text(buf);
 
-    swprintf_s(buf, L"%d", pProperty->GetApplyPVS());
+    swprintf_s(buf, NTL_W("%d"), pProperty->GetApplyPVS());
     pElemApplyPVS->put_text(buf);
 
-    swprintf_s(buf, L"%d", pProperty->GetFlag());
+    swprintf_s(buf, NTL_W("%d"), pProperty->GetFlag());
     pElemFlag->put_text(buf);
 
     // 사운드 설정
@@ -358,7 +359,7 @@ RwBool CNtlPLObjectXMLScript::SaveLinkEffect( CNtlPLObjectProperty* pProperty )
 
     IXMLDOMElement* pElemLinkEffect;
 
-    m_pXMLDocument->createElement(L"LINK_EFFECT", &pElemLinkEffect);
+    m_pXMLDocument->createElement(NTL_W("LINK_EFFECT"), &pElemLinkEffect);
 
     for(UINT i = 0; i < pProperty->m_vLinkEffect.size(); ++i)
     {
@@ -370,16 +371,16 @@ RwBool CNtlPLObjectXMLScript::SaveLinkEffect( CNtlPLObjectProperty* pProperty )
 
         WCHAR buf[64] = {0,};
 
-        m_pXMLDocument->createElement(L"EFFECT", &pElemEffect);
+        m_pXMLDocument->createElement(NTL_W("EFFECT"), &pElemEffect);
 
-       pElemEffect->setAttribute(L"NAME", (_variant_t)A2W(pLinkEffect->chEffectName));
-        pElemEffect->setAttribute(L"BONE", (_variant_t)A2W(pLinkEffect->chBoneName));
+       pElemEffect->setAttribute(NTL_W("NAME"), (_variant_t)A2W(pLinkEffect->chEffectName));
+        pElemEffect->setAttribute(NTL_W("BONE"), (_variant_t)A2W(pLinkEffect->chBoneName));
 
-        swprintf_s(buf, L"%d", pLinkEffect->bAttachBone);
-        pElemEffect->setAttribute(L"ATTACH_BONE", (_variant_t)buf);
+        swprintf_s(buf, NTL_W("%d"), pLinkEffect->bAttachBone);
+        pElemEffect->setAttribute(NTL_W("ATTACH_BONE"), (_variant_t)buf);
 
-        swprintf_s(buf, L"%.2f;%.2f;%.2f", pLinkEffect->vOffsetPos.x, pLinkEffect->vOffsetPos.y, pLinkEffect->vOffsetPos.z);
-        pElemEffect->setAttribute(L"OFFSET_POS", (_variant_t)buf);
+        swprintf_s(buf, NTL_W("%.2f;%.2f;%.2f"), pLinkEffect->vOffsetPos.x, pLinkEffect->vOffsetPos.y, pLinkEffect->vOffsetPos.z);
+        pElemEffect->setAttribute(NTL_W("OFFSET_POS"), (_variant_t)buf);
 
         pElemLinkEffect->appendChild(pElemEffect, NULL);
     }
@@ -449,7 +450,7 @@ RwBool CNtlPLObjectXMLScript::SaveAnimTable( CNtlPLObjectProperty* pProperty )
 
 	IXMLDOMElement* pElemAnimTable;
 
-	m_pXMLDocument->createElement(L"ANIM_TABLE", &pElemAnimTable);
+	m_pXMLDocument->createElement(NTL_W("ANIM_TABLE"), &pElemAnimTable);
 
 	TYPE_ANIM_MAP* pMapAnim = pProperty->GetAnimTable()->GetTypeAnimMap();
 	TYPE_ANIM_MAP_ITER it;
@@ -462,11 +463,11 @@ RwBool CNtlPLObjectXMLScript::SaveAnimTable( CNtlPLObjectProperty* pProperty )
 
 			IXMLDOMElement* pElemAnimData = NULL;
 
-			m_pXMLDocument->createElement(L"ANIM_DATA", &pElemAnimData);
+			m_pXMLDocument->createElement(NTL_W("ANIM_DATA"), &pElemAnimData);
 
 			WCHAR buf[256] = {0,};             
 
-			pElemAnimData->setAttribute(L"KEY", (_variant_t)L"");                			
+			pElemAnimData->setAttribute(NTL_W("KEY"), (_variant_t)NTL_W(""));                			
 
             m_XMLScriptHelper.SaveAnimData(pElemAnimData, pAnimData);			
 
@@ -478,13 +479,13 @@ RwBool CNtlPLObjectXMLScript::SaveAnimTable( CNtlPLObjectProperty* pProperty )
 
 				IXMLDOMElement* pElemEvent = NULL;
 
-				m_pXMLDocument->createElement(L"ANIM_EVENT", &pElemEvent);                
+				m_pXMLDocument->createElement(NTL_W("ANIM_EVENT"), &pElemEvent);                
 
-				swprintf(buf, L"%d", pAnimData->vecAnimEvent[i]->eEventID);
-				pElemEvent->setAttribute(L"ID", (_variant_t)buf);                
+				swprintf(buf, NTL_W("%d"), pAnimData->vecAnimEvent[i]->eEventID);
+				pElemEvent->setAttribute(NTL_W("ID"), (_variant_t)buf);                
 
-				swprintf(buf, L"%.2f", pAnimData->vecAnimEvent[i]->fTime);
-				pElemEvent->setAttribute(L"TIME", (_variant_t)buf);                
+				swprintf(buf, NTL_W("%.2f"), pAnimData->vecAnimEvent[i]->fTime);
+				pElemEvent->setAttribute(NTL_W("TIME"), (_variant_t)buf);                
 
                 switch(pAnimData->vecAnimEvent[i]->eEventID)
                 {
@@ -540,7 +541,7 @@ RwBool CNtlPLObjectXMLScript::LoadAnimTable( CNtlPLObjectProperty* pProperty )
 
 				// 이벤트
 				IXMLDOMNodeList* pEventList = NULL;
-				pAnimData->selectNodes(L"ANIM_EVENT", &pEventList);
+				pAnimData->selectNodes(NTL_W("ANIM_EVENT"), &pEventList);
 				if(pEventList)
 				{
 					long eventCount = 0;

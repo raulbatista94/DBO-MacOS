@@ -65,7 +65,7 @@ bool CSurfaceManager_Generic::AddPage(const std::string& str)
 			nLen--;
 		}
 		char buffer [256];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		strcpy_s(buffer, 256, &temp[nLen+1]);
 #else
 		strcpy(buffer,&temp[nLen+1]);
@@ -98,7 +98,7 @@ VOID CSurfaceManager_Generic::RemovePage(const std::string& str)
 	if(nIndex != -1)
 	{
 		char buffer [256];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		strcpy_s(buffer, 256, str.data() + nIndex+1);
 #else
 		strcpy(buffer, str.data() + nIndex+1);
@@ -134,7 +134,7 @@ CSurfacePage* CSurfaceManager_Generic::GetPage(const std::string& str)
 			nLen--;
 		}
 		char buffer [256];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		strcpy_s(buffer, 256, &temp[nLen+1]);
 #else
 		strcpy(buffer,&temp[nLen+1]);

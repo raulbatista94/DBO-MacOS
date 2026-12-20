@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_htmlbox.h"
 #include "gui_htmlbox_generic.h"
 
@@ -71,7 +72,7 @@ VOID CHtmlBox::SetHtmlFromFile( const WCHAR* pFileName )
 VOID CHtmlBox::SetHtmlFromMemory(const CHAR *pMemory, INT nSize)
 {
 	// Multibyte 문자열을 Unicode 로 변환하여 Unicode용 함수를 호출한다.
-	WCHAR awcBuffer[1024] = L" ";
+	WCHAR awcBuffer[1024] = NTL_W(" ");
 	::MultiByteToWideChar( GetACP(), 0, pMemory, -1, awcBuffer, 1024 );
 	m_pImpl->SetHtmlFromMemory( awcBuffer, (INT)wcslen(awcBuffer) );
 }

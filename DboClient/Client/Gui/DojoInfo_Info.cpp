@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DojoInfo_Info.h"
 
 
@@ -70,16 +71,16 @@ RwBool CDojoInfo_Info::Create(CNtlPLGui* pParent)
 	m_pNoticeOutput				= (gui::COutputBox*)pParent->GetComponent( "outputNotice" );
 
 
-	m_srfDojoInfoBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" ) );
+	m_srfDojoInfoBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" )) );
 	m_srfDojoInfoBar.SetPositionfromParent(10, 63);
 
-	m_srfNotifyBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" ) );
+	m_srfNotifyBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" )) );
 	m_srfNotifyBar.SetPositionfromParent(10, 300);
 
 	m_NoticeBackground.SetType(CWindowby3::WT_VERTICAL);
-	m_NoticeBackground.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfGuildNoticeLeft" ) );
-	m_NoticeBackground.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfGuildNoticeCenter" ) );
-	m_NoticeBackground.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfGuildNoticeRight" ) );
+	m_NoticeBackground.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfGuildNoticeLeft" )) );
+	m_NoticeBackground.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfGuildNoticeCenter" )) );
+	m_NoticeBackground.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfGuildNoticeRight" )) );
 	m_NoticeBackground.SetSize(290, 140);
 	m_NoticeBackground.SetPositionfromParent(15, 318);
 
@@ -185,19 +186,19 @@ VOID CDojoInfo_Info::SetDojoInfo(sDBO_DOJO_NPC_INFO* pDBO_DOJO_NPC_INFO)
 
 	// 지역 이름 얻어오기
 	CTextTable* pTextTable = API_GetTableContainer()->GetTextAllTable()->GetTextTbl(CTextAllTable::MAP_NAME);
-	std::wstring wstrRegionName = pTextTable->GetText(pDOJO_TBLDAT->mapName);
+	NtlWString wstrRegionName = pTextTable->GetText(pDOJO_TBLDAT->mapName);
 
 	if( wcslen(pDBO_DOJO_NPC_INFO->wszName) == 0 )
 	{
-		std::wstring wstrDojoName = wstrRegionName;
-		wstrDojoName += L" ";
+		NtlWString wstrDojoName = wstrRegionName;
+		wstrDojoName += NTL_W(" ");
 		wstrDojoName += GetDisplayStringManager()->GetString("DST_DOJO");
 		m_pDojoName->SetText( wstrDojoName.c_str() );
 	}
 	else
 	{
-		std::wstring wstrDojoName = pDBO_DOJO_NPC_INFO->wszName;
-		wstrDojoName += L" ";
+		NtlWString wstrDojoName = pDBO_DOJO_NPC_INFO->wszName;
+		wstrDojoName += NTL_W(" ");
 		wstrDojoName += GetDisplayStringManager()->GetString("DST_DOJO");
 		m_pDojoName->SetText( wstrDojoName.c_str() );
 	}
@@ -236,10 +237,10 @@ VOID CDojoInfo_Info::SetDojoInfo(sDBO_DOJO_NPC_INFO* pDBO_DOJO_NPC_INFO)
 		}
 	}
 	
-	m_pDojoLevel				->Format(L"%d / %d", pDBO_DOJO_NPC_INFO->byLevel, DBO_MAX_LEVEL_DOJO_IN_WORLD);
+	m_pDojoLevel				->Format(NTL_W("%d / %d"), pDBO_DOJO_NPC_INFO->byLevel, DBO_MAX_LEVEL_DOJO_IN_WORLD);
 	m_pDojoAreaName				->SetText( wstrRegionName.c_str() );
 	m_pGuildName				->SetText( pDBO_DOJO_NPC_INFO->wszName );
-	m_pGuildPoint				->Format(L"%d / %d", pDBO_DOJO_NPC_INFO->dwGuildReputation, pDBO_DOJO_NPC_INFO->dwMaxGuildPointEver);
+	m_pGuildPoint				->Format(NTL_W("%d / %d"), pDBO_DOJO_NPC_INFO->dwGuildReputation, pDBO_DOJO_NPC_INFO->dwMaxGuildPointEver);
 	m_pTenkaichiPlayer			->SetText( pDBO_DOJO_NPC_INFO->wszSeedCharName );
 
 	if( wcslen(pDBO_DOJO_NPC_INFO->wchNotice) > 0 )
@@ -384,7 +385,7 @@ VOID CDojoInfo_Info::HandleEvents( RWS::CMsg &msg )
 			}
 		case DOJO_EVENT_CHANGE_LEVEL:
 			{
-				m_pDojoLevel->Format(L"%d / %d", *(RwUInt8*)pEvent->pExData + 1, DBO_MAX_LEVEL_DOJO_IN_WORLD);
+				m_pDojoLevel->Format(NTL_W("%d / %d"), *(RwUInt8*)pEvent->pExData + 1, DBO_MAX_LEVEL_DOJO_IN_WORLD);
 				break;
 			}
 		case DOJO_EVENT_CHANGE_TENKAI_SEED_PLAYER:
@@ -447,7 +448,7 @@ VOID CDojoInfo_Info::HandleEvents( RWS::CMsg &msg )
 
 
 			m_pGuildName	->SetText( pGuild->GetGuildName() );
-			m_pGuildPoint	->Format(L"%d / %d", pGuild->GetReputation(), pGuild->GetReputationEver());
+			m_pGuildPoint	->Format(NTL_W("%d / %d"), pGuild->GetReputation(), pGuild->GetReputationEver());
 		}
 	}	
 	else if( msg.Id == g_EventPostDialog )

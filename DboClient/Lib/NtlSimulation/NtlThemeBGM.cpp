@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlThemeBGM.h"
 
 // shared
@@ -96,11 +97,11 @@ VOID CNtlThemeBGM::Update(RwReal fElapsed)
 	if( INVALID_WORLD_TYPE == m_eCurWorldType )
 		return;
 
-	if( false == GetNtlSLGlobal()->GetSobAvatar() )
+	if( NULL == GetNtlSLGlobal()->GetSobAvatar() )
 		return;
 
 
-	RwV3d& v3AvatarPos = GetNtlSLGlobal()->GetSobAvatar()->GetPosition();
+	RwV3d v3AvatarPos = GetNtlSLGlobal()->GetSobAvatar()->GetPosition();
 	MAP_THEME_BGM_SUBJECT::iterator it_Theme_BMG_subject = m_mapSubjectBGMObejct.begin();
 
 	for( ; it_Theme_BMG_subject != m_mapSubjectBGMObejct.end() ; ++it_Theme_BMG_subject )
@@ -268,7 +269,7 @@ VOID CNtlThemeBGM::LoadScript()
 		IXMLDOMNodeList* pChildNodeList = NULL;
 
 		// 월드 타입
-		pNode->selectNodes(L"world", &pChildNodeList);
+		pNode->selectNodes(NTL_W("world"), &pChildNodeList);
 		if(pChildNodeList)
 		{
 			long listLenNode = 0;
@@ -301,7 +302,7 @@ VOID CNtlThemeBGM::LoadScript()
 		}
 
 		// 테이블 타입과 인덱스
-		pNode->selectNodes(L"table", &pChildNodeList);
+		pNode->selectNodes(NTL_W("table"), &pChildNodeList);
 		if(pChildNodeList)
 		{
 			long listLenNode = 0;
@@ -357,7 +358,7 @@ VOID CNtlThemeBGM::LoadScript()
 		}
 
 		// 사운드
-		pNode->selectNodes(L"sound", &pChildNodeList);
+		pNode->selectNodes(NTL_W("sound"), &pChildNodeList);
 		if(pChildNodeList)
 		{
 			long listLenNode = 0;
@@ -390,7 +391,7 @@ VOID CNtlThemeBGM::LoadScript()
 		}
 
 		// 범위
-		pNode->selectNodes(L"range", &pChildNodeList);
+		pNode->selectNodes(NTL_W("range"), &pChildNodeList);
 		if(pChildNodeList)
 		{
 			long listLenNode = 0;
@@ -423,7 +424,7 @@ VOID CNtlThemeBGM::LoadScript()
 		}
 
 		// 반복여부
-		pNode->selectNodes(L"loop", &pChildNodeList);
+		pNode->selectNodes(NTL_W("loop"), &pChildNodeList);
 		if(pChildNodeList)
 		{
 			long listLenNode = 0;

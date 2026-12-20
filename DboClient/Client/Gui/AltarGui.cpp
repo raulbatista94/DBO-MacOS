@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "AltarGui.h"
 
 #include "NtlDebug.h"
@@ -116,7 +117,7 @@ RwBool CAltarGui::Create()
 
 	// [주문]
 	WCHAR buf[32] = {0,};
-	swprintf_s(buf, L"[%s]", GetDisplayStringManager()->GetString("DST_DBC_KEYWORD"));
+	swprintf_s(buf, NTL_W("[%s]"), GetDisplayStringManager()->GetString("DST_DBC_KEYWORD"));
 	m_pStaticKeyword->SetText(buf);
 
 	LinkMsg(g_EventDBCCheck_Res);
@@ -542,7 +543,7 @@ VOID CAltarGui::SetDragonBallSlot( RwInt32 nSlotIdx, EDragonBallType eDragonBall
 		sDRAGONBALL_TBLDAT* pData =  (sDRAGONBALL_TBLDAT*)API_GetTableContainer()->GetDragonBallTable()->GetDBTbldat((BYTE)m_pWorldConceptDBC->GetDBKind());
 		if(pData)
 		{
-			std::wstring strSummonChat = API_GetTableContainer()->GetTextAllTable()->GetDragonTbl()->GetText(pData->defaultSummonChat);
+			NtlWString strSummonChat = API_GetTableContainer()->GetTextAllTable()->GetDragonTbl()->GetText(pData->defaultSummonChat);
 			m_pInKeyword->SetText(strSummonChat.c_str());
 		}
 	}
@@ -606,7 +607,7 @@ VOID CAltarGui::SpawnDragon()
 	m_bSpawnDragon = TRUE;
 
 	//일반 채팅으로 메시지 전송	
-	std::wstring strFilterText = GetChattingFilter()->Filtering( m_pInKeyword->GetText() );
+	NtlWString strFilterText = GetChattingFilter()->Filtering( m_pInKeyword->GetText() );
     GetDboGlobal()->GetChatPacketGenerator()->SendChatMsgShout( strFilterText.c_str() );
     
 	// -> World Concept에서 처리

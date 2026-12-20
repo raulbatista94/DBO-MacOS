@@ -259,11 +259,11 @@ RwBool CItemDiceGui::Create(RwUInt8 byFunctionFlag)
 	m_pResultNum->CreateFontStd(DEFAULT_FONT, 300, DEFAULT_FONT_ATTR);
 
 	// 아이템 슬롯 배경
-	m_srfItemSlot.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dice.srf", "srfItemSlot" ) );
+	m_srfItemSlot.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dice.srf", "srfItemSlot" )) );
 	m_srfItemSlot.SetPositionfromParent(228, 18);
 
 	// 주사위 굴리기 시간 제한 배경
-	m_srfTimeGaugeBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dice.srf", "srfTimeGaugeBack" ) );
+	m_srfTimeGaugeBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dice.srf", "srfTimeGaugeBack" )) );
 	m_srfTimeGaugeBack.SetPositionfromParent(21, 73);
 
 	m_slot.Create(m_pThis, DIALOG_DICE_MANAGER, REGULAR_SLOT_ITEM_TABLE);

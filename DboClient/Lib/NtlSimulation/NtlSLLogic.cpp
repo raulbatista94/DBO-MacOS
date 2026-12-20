@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLLogic.h"
 
 #include "psapi.h"
@@ -3038,7 +3039,7 @@ CNtlSobActor* Logic_GetAutoTarget(CNtlSobActor* pActor)
 
             pPrevTargetActor = pTargetActor;
             
-            for each(STargetInfo* pTargetInfo in vecTargetList)
+            for (STargetInfo* pTargetInfo : vecTargetList)
             {
                 NTL_DELETE(pTargetInfo);
             }
@@ -6177,7 +6178,7 @@ void Logic_SetHeadNameColor(CNtlSob* pSob)
 					pMonsterProxy->SetNameColor(pMonsterAttr->GetName(), monsterNameColor,
 						NULL, NTL_GUILD_NAME_COLOR, NULL, NTL_TITLE_NAME_COLOR);
 				}
-				else pMonsterProxy->SetNameColor(L"???", monsterNameColor, NULL, NTL_GUILD_NAME_COLOR, NULL, NTL_TITLE_NAME_COLOR);
+				else pMonsterProxy->SetNameColor(NTL_W("???"), monsterNameColor, NULL, NTL_GUILD_NAME_COLOR, NULL, NTL_TITLE_NAME_COLOR);
 			}
 		}
 		break;
@@ -6209,7 +6210,7 @@ void Logic_SetHeadNameColor(CNtlSob* pSob)
 			if( pTriggerObjectAttr->GetName() )
 				pTriggerObjectAttrProxy->SetNameColor(pTriggerObjectAttr->GetName(), NTL_OBJ_NAME_COLOR);
 			else
-				pTriggerObjectAttrProxy->SetNameColor(L"", NTL_OBJ_NAME_COLOR);
+				pTriggerObjectAttrProxy->SetNameColor(NTL_W(""), NTL_OBJ_NAME_COLOR);
 		}
 		break;
 	case SLCLASS_DYNAMIC_OBJECT:
@@ -6221,7 +6222,7 @@ void Logic_SetHeadNameColor(CNtlSob* pSob)
 			if( pDynamicObjectAttr->GetName() )
 				pDynamicObjectAttrProxy->SetNameColor(pDynamicObjectAttr->GetName(), NTL_OBJ_NAME_COLOR);
 			else
-				pDynamicObjectAttrProxy->SetNameColor(L"", NTL_OBJ_NAME_COLOR);
+				pDynamicObjectAttrProxy->SetNameColor(NTL_W(""), NTL_OBJ_NAME_COLOR);
 		}
 		break;
 	case SLCLASS_VEHICLE:
@@ -6647,6 +6648,36 @@ RwBool Logic_IsVehicleDriver( CNtlSobActor* pSobObj )
 	}
 
 	return TRUE;
+}
+
+CNtlSobVehicle* Logic_GetFlyingVehicle( CNtlSobActor* pDriver )
+{
+	if ( !Logic_IsVehicleDriver( pDriver ) )
+	{
+		return NULL;
+	}
+
+	CNtlSob* pVehicleObj = GetNtlSobManager()->GetSobObject( pDriver->GetVehicleID() );
+	if ( NULL == pVehicleObj || pVehicleObj->GetClassID() != SLCLASS_VEHICLE )
+	{
+		return NULL;
+	}
+
+	CNtlSobVehicle* pVehicle = reinterpret_cast<CNtlSobVehicle*>( pVehicleObj );
+
+	return pVehicle->CanFly() ? pVehicle : NULL;
+}
+
+RwBool Logic_IsDrivingOnGround( CNtlSobActor* pDriver )
+{
+	if ( !Logic_IsVehicleDriver( pDriver ) )
+	{
+		return FALSE;
+	}
+
+	CNtlSobVehicle* pFlyingVehicle = Logic_GetFlyingVehicle( pDriver );
+
+	return NULL == pFlyingVehicle || !pFlyingVehicle->IsFlying();
 }
 
 RwBool Logic_IsVehicleDriver( SERIAL_HANDLE hHandle ) 

@@ -64,7 +64,7 @@ void CNtlCharsetPrint::Format(CHARSET_HANDLE h, char *format, ...)
 	va_list args;
 	va_start(args, format);
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s(text, 1024, format, args);
 #else
 	vsprintf(text, format, args);

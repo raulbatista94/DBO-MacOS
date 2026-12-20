@@ -80,13 +80,13 @@ RwBool CSlotGui::Create(gui::CComponent *pParent, RwUInt32 uiOwnerDialog, DWORD 
 	// 사용금지 이미지
 	if( BIT_FLAG_TEST(m_dwSlotStyle, SDS_LOCK) )
 	{
-		m_srfLock.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect") );
+		m_srfLock.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")) );
 	}
 
 	// 현재 조건이 맞지 않아 사용할 수 없다는 이미지 사용
 	if( BIT_FLAG_TEST(m_dwSlotStyle, SDS_DISABLE) )
 	{
-		m_srfDisable.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotRed" ) );
+		m_srfDisable.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotRed" )) );
 	}
 
 	return TRUE;

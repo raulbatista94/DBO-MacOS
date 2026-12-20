@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // shared
 #include "NtlItem.h"
@@ -122,8 +123,8 @@ RwBool CBagBaseGui::Create(VOID)
 {
 	NTL_FUNCTION( "CBagBaseGui::Create" );
 
-	m_surFocusSlot.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
-	m_surPickedUp.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
+	m_surFocusSlot.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
+	m_surPickedUp.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" )) );
 	m_surFocusSlot.Show( FALSE );
 		
 	if( m_nNumSlot <= 0 )
@@ -773,10 +774,10 @@ VOID CBagBaseGui::FritzEffect( eFRITZEFFECT eFritzState, RwInt32 nSlotIdx )
 		m_psurFritzSlot[nSlotIdx].Show( FALSE );
 		return;
 	case FRITZ_HALF:
-		m_psurFritzSlot[nSlotIdx].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfHalfFritzSlotEffect" ) );
+		m_psurFritzSlot[nSlotIdx].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfHalfFritzSlotEffect" )) );
 		break;
 	case FRITZ_ABSOLUTE:
-		m_psurFritzSlot[nSlotIdx].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfFritzSlotEffect" ) );
+		m_psurFritzSlot[nSlotIdx].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfFritzSlotEffect" )) );
 		break;
 	}
 
@@ -1549,8 +1550,8 @@ RwBool CBasicBagGui::Create(VOID)
 	m_pMoneyIconTexture = Logic_CreateTexture( MONEYICON_NAME );
 
 	// ToolTIp
-	m_pbtnZenny->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_ZENNY_BTN" ) ) );
-	m_pbtnDiscard->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_DISCARD_BTN" ) ) );
+	m_pbtnZenny->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_ZENNY_BTN" ) ) );
+	m_pbtnDiscard->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_DISCARD_BTN" ) ) );
 	m_pbtnPopupMenu->SetToolTip(GetDisplayStringManager()->GetString("DST_POPUPMENU_BUTTON_TOOLTIP"));
 
 	m_nNumSlot = 16;
@@ -3094,15 +3095,15 @@ VOID CBagSlotGui::SetSlotRectHardCode(VOID)
 		m_surIcon[i].SetRect( rtScreen.left + m_rtIcon[i].left, rtScreen.top + m_rtIcon[i].top,
 							  rtScreen.left + m_rtIcon[i].right, rtScreen.top + m_rtIcon[i].bottom );
 
-		m_surSlot[i].SetSurface( pSurfaceManager->GetSurface( "GameCommon.srf", "srfIconSlotBack" ) );
+		m_surSlot[i].SetSurface( NtlAsLvalue(pSurfaceManager->GetSurface( "GameCommon.srf", "srfIconSlotBack" )) );
 		m_surSlot[i].SetRect( rtScreen.left + m_rtIcon[i].left, rtScreen.top + m_rtIcon[i].top,
 							  rtScreen.left + m_rtIcon[i].right + 2, rtScreen.top + m_rtIcon[i].bottom + 4 );
 
-		m_surFocusSlot[i].SetSurface( pSurfaceManager->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+		m_surFocusSlot[i].SetSurface( NtlAsLvalue(pSurfaceManager->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 		m_surFocusSlot[i].SetRect( rtScreen.left + m_rtIcon[i].left, rtScreen.top + m_rtIcon[i].top,
 							   rtScreen.left + m_rtIcon[i].right, rtScreen.top + m_rtIcon[i].bottom );
 
-		m_surDisableSlot[i].SetSurface( pSurfaceManager->GetSurface( "GameCommon.srf", "srfSlotDisableEffect" ) );
+		m_surDisableSlot[i].SetSurface( NtlAsLvalue(pSurfaceManager->GetSurface( "GameCommon.srf", "srfSlotDisableEffect" )) );
 		m_surDisableSlot[i].SetRect( rtScreen.left + m_rtIcon[i].left, rtScreen.top + m_rtIcon[i].top,
 							   rtScreen.left + m_rtIcon[i].right, rtScreen.top + m_rtIcon[i].bottom );
 
@@ -3303,7 +3304,7 @@ RwBool CBagSlotGui::UpdateData(VOID)
 
 				if( m_apstbStackNum[i] )
 				{
-					m_apstbStackNum[i]->Format( L"%d/%d", pBag->GetValidChildNum(), pBag->GetChildNum() );
+					m_apstbStackNum[i]->Format( NTL_W("%d/%d"), pBag->GetValidChildNum(), pBag->GetChildNum() );
 				}
 				else
 				{
@@ -3409,7 +3410,7 @@ RwBool CBagSlotGui::CreateStackNumber( RwInt32 nSlotIdx, RwInt32 nSlotCount, RwI
 
 	m_apstbStackNum[nSlotIdx]->CreateFontStd( DBOGUI_STACKNUM_FONT, DBOGUI_STACKNUM_FONTHEIGHT, DBOGUI_STACKNUM_FONTATTR );
 	m_apstbStackNum[nSlotIdx]->SetEffectMode( TE_OUTLINE );
-	m_apstbStackNum[nSlotIdx]->Format( L"%d/%d", nItemCount, nSlotCount );
+	m_apstbStackNum[nSlotIdx]->Format( NTL_W("%d/%d"), nItemCount, nSlotCount );
 	m_apstbStackNum[nSlotIdx]->Enable( false );
 
 	NTL_RETURN( TRUE );
@@ -3454,10 +3455,10 @@ VOID CBagSlotGui::FritzEffect( eFRITZEFFECT eFritzState, RwInt32 nSlotIdx )
 		m_surFritzSlot[nSlotIdx].Show( FALSE );
 		return;
 	case FRITZ_HALF:
-		m_surFritzSlot[nSlotIdx].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfHalfFritzSlotEffect" ) );
+		m_surFritzSlot[nSlotIdx].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfHalfFritzSlotEffect" )) );
 		break;
 	case FRITZ_ABSOLUTE:
-		m_surFritzSlot[nSlotIdx].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfFritzSlotEffect" ) );
+		m_surFritzSlot[nSlotIdx].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfFritzSlotEffect" )) );
 		break;
 	}
 

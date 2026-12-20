@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DwcChallengeGui.h"
 
 // core
@@ -109,9 +110,9 @@ RwBool CDwcChallengeGui::Create(VOID)
 
 	m_pstbDwcPointName = (gui::CStaticBox*)GetComponent("stbDwcPointName");
 	m_pstbDwcPointName->SetText(GetDisplayStringManager()->GetString("DST_DWC_CARDCOUNT"));
-	m_pstbDwcPointName->SetToolTip(std::wstring(GetDisplayStringManager()->GetString("DST_DWC_CLEAR_CARD_TOOLTIP")));
+	m_pstbDwcPointName->SetToolTip(NtlWString(GetDisplayStringManager()->GetString("DST_DWC_CLEAR_CARD_TOOLTIP")));
 	m_pstbDwcPoint = (gui::CStaticBox*)GetComponent("stbDwcPoint");
-	m_pstbDwcPoint->SetToolTip(std::wstring(GetDisplayStringManager()->GetString("DST_DWC_CLEAR_CARD_TOOLTIP")));
+	m_pstbDwcPoint->SetToolTip(NtlWString(GetDisplayStringManager()->GetString("DST_DWC_CLEAR_CARD_TOOLTIP")));
 
 	m_ppnlCardList = (gui::CPanel*)GetComponent("pnlCardList");
 	m_iListTop = m_ppnlCardList->GetPosition().top;
@@ -128,8 +129,8 @@ RwBool CDwcChallengeGui::Create(VOID)
 	AddComboListSurface(m_pcbbScenario, "srfScenarioCombo");
 	m_pcbbScenario->AddItem(GetDisplayStringManager()->GetString("DST_DWC_SCENARIO_LIST"), INVALID_TBLIDX);
 	m_pcbbScenario->SelectItem(0);
-	m_pcbbScenario->SetToolTip(std::wstring(GetDisplayStringManager()->GetString("DST_DWC_SCENARIO_TOOLTIP")));
-	m_pcbbScenario->GetButton()->SetToolTip(std::wstring(GetDisplayStringManager()->GetString("DST_DWC_SCENARIO_TOOLTIP")));
+	m_pcbbScenario->SetToolTip(NtlWString(GetDisplayStringManager()->GetString("DST_DWC_SCENARIO_TOOLTIP")));
+	m_pcbbScenario->GetButton()->SetToolTip(NtlWString(GetDisplayStringManager()->GetString("DST_DWC_SCENARIO_TOOLTIP")));
 	m_slotSelectScenario = m_pcbbScenario->SigSelected().Connect(this, &CDwcChallengeGui::OnSelectScenario);
 
 	m_pcbbGrade = (gui::CComboBox*)GetComponent("cbbDwcGrade");
@@ -141,8 +142,8 @@ RwBool CDwcChallengeGui::Create(VOID)
 	m_pcbbGrade->AddItem(GetDisplayStringManager()->GetString("DST_DWC_CARD_GRADE_04"), DWC_REWARD_GRADE_RARE);
 	m_pcbbGrade->AddItem(GetDisplayStringManager()->GetString("DST_DWC_CARD_GRADE_05"), DWC_REWARD_GRADE_LEGENDARY);
 	m_pcbbGrade->SelectItem(0);
-	m_pcbbGrade->SetToolTip(std::wstring(GetDisplayStringManager()->GetString("DST_DWC_GRADE_TOOLTIP")));
-	m_pcbbGrade->GetButton()->SetToolTip(std::wstring(GetDisplayStringManager()->GetString("DST_DWC_GRADE_TOOLTIP")));
+	m_pcbbGrade->SetToolTip(NtlWString(GetDisplayStringManager()->GetString("DST_DWC_GRADE_TOOLTIP")));
+	m_pcbbGrade->GetButton()->SetToolTip(NtlWString(GetDisplayStringManager()->GetString("DST_DWC_GRADE_TOOLTIP")));
 	m_slotSelectGrade = m_pcbbGrade->SigSelected().Connect(this, &CDwcChallengeGui::OnSelectFilter);
 
 	m_pcbbState = (gui::CComboBox*)GetComponent("cbbDwcState");
@@ -153,8 +154,8 @@ RwBool CDwcChallengeGui::Create(VOID)
 	m_pcbbState->AddItem(GetDisplayStringManager()->GetString("DST_DWC_STATE_PLAY"), CARD_STATE_PLAY);
 	m_pcbbState->AddItem(GetDisplayStringManager()->GetString("DST_DWC_STATE_CLEAR"), CARD_STATE_CLEAR);
 	m_pcbbState->SelectItem(0);
-	m_pcbbState->SetToolTip(std::wstring(GetDisplayStringManager()->GetString("DST_DWC_STATE_TOOLTIP")));
-	m_pcbbState->GetButton()->SetToolTip(std::wstring(GetDisplayStringManager()->GetString("DST_DWC_STATE_TOOLTIP")));
+	m_pcbbState->SetToolTip(NtlWString(GetDisplayStringManager()->GetString("DST_DWC_STATE_TOOLTIP")));
+	m_pcbbState->GetButton()->SetToolTip(NtlWString(GetDisplayStringManager()->GetString("DST_DWC_STATE_TOOLTIP")));
 	m_slotSelectState = m_pcbbState->SigSelected().Connect(this, &CDwcChallengeGui::OnSelectFilter);
 
 	m_slotMouseWheel = GetNtlGuiManager()->GetGuiManager()->SigCaptureWheelMove().Connect(this, &CDwcChallengeGui::OnMouseWheel);
@@ -377,7 +378,7 @@ VOID CDwcChallengeGui::RefreshScenarioList(VOID)
 			continue;
 
 		// tw: an open scenario gets DST_DWC_SCENARIO_CLEAR, a closed one DST_DWC_SCENARIO_LOCK
-		std::wstring wstrName = pTextTable ? pTextTable->GetText(pDwcTbldat->tblNameIndex) : L"";
+		NtlWString wstrName = pTextTable ? pTextTable->GetText(pDwcTbldat->tblNameIndex) : NTL_W("");
 		wstrName += GetDisplayStringManager()->GetString(Logic_IsDwcEnterable(pDwcTbldat) ? "DST_DWC_SCENARIO_CLEAR" : "DST_DWC_SCENARIO_LOCK");
 
 		INT nIndex = m_pcbbScenario->AddItem(wstrName.c_str(), pDwcTbldat->tblidx);
@@ -452,7 +453,7 @@ VOID CDwcChallengeGui::SetCardState(sCARD* pCard, RwUInt8 byState)
 			RwInt32 iClear = pCard->wClearCount;
 
 			WCHAR awcProgress[32];
-			swprintf_s(awcProgress, 32, L"%03d / %03d", iClear, iRequire);
+			swprintf_s(awcProgress, 32, NTL_W("%03d / %03d"), iClear, iRequire);
 			pCard->pstbProgress->SetText(awcProgress);
 
 			// the gauge surface is cut to the clear rate, a panel does not scale its surfaces
@@ -582,7 +583,7 @@ VOID CDwcChallengeGui::LayoutCards(VOID)
 		pCard->ppnlStamp->SetPosition(iX + dDWC_CARD_STAMP_OFFSET_X, iY + dDWC_CARD_NUMBER_HEIGHT);
 
 		++iShown;
-		pCard->pstbNumber->Format(L"No.%03d", iShown);
+		pCard->pstbNumber->Format(NTL_W("No.%03d"), iShown);
 		pCard->uiNumber = iShown;
 	}
 
@@ -609,7 +610,7 @@ VOID CDwcChallengeGui::LayoutCards(VOID)
 	// tw: the selected scenario, the cards shown and the cards won of all
 	m_pstbDwcTitle->SetText(m_pcbbScenario->GetSelectedItemText().c_str());
 	m_pstbText->SetText(iShown);
-	m_pstbDwcPoint->Format(L" %d / %d", iObtained, (RwInt32)m_vecCard.size());
+	m_pstbDwcPoint->Format(NTL_W(" %d / %d"), iObtained, (RwInt32)m_vecCard.size());
 }
 
 VOID CDwcChallengeGui::Refresh(VOID)
@@ -671,9 +672,9 @@ VOID CDwcChallengeGui::OnMouseEnterCard(gui::CComponent* pComponent)
 		static const char* s_apcGradeName[MAX_DWC_REWARD_GRADE_COUNT] = { "DST_DWC_CARD_GRADE_01", "DST_DWC_CARD_GRADE_02", "DST_DWC_CARD_GRADE_03", "DST_DWC_CARD_GRADE_04", "DST_DWC_CARD_GRADE_05" };
 		static const char* s_apcStateName[NUM_CARD_STATE] = { "DST_DWC_STATE_LOCK", "DST_DWC_STATE_OPEN", "DST_DWC_STATE_PLAY", "DST_DWC_STATE_CLEAR" };
 
-		m_wstrTooltip += L"\n";
+		m_wstrTooltip += NTL_W("\n");
 		m_wstrTooltip += GetDisplayStringManager()->GetString(s_apcGradeName[pCard->byGrade]);
-		m_wstrTooltip += L" / ";
+		m_wstrTooltip += NTL_W(" / ");
 		m_wstrTooltip += GetDisplayStringManager()->GetString(s_apcStateName[pCard->byState]);
 
 		CRectangle rtScreen = pCard->pbtnCard->GetScreenRect();

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "GMQuickSlotGui.h"
 
 // core
@@ -356,11 +357,11 @@ VOID CGMQuickSlotGui::OnClicked_CharShowHide( gui::CComponent* pComponent )
 	{
 		if( Logic_IsCondition(pActor, CHARCOND_FLAG_TRANSPARENT) )
 		{
-			GetDboGlobal()->GetGamePacketGenerator()->SendServerCommand(L"@hide 0");
+			GetDboGlobal()->GetGamePacketGenerator()->SendServerCommand(NTL_W("@hide 0"));
 		}
 		else
 		{
-			GetDboGlobal()->GetGamePacketGenerator()->SendServerCommand(L"@hide 1");			
+			GetDboGlobal()->GetGamePacketGenerator()->SendServerCommand(NTL_W("@hide 1"));			
 		}
 	}
 

@@ -245,7 +245,7 @@ namespace RWS
          }
       }
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	  sprintf_s (profiledatabuffer, PROFILE_BUFFER_SIZE + 1, "RwsChildData %d %d %f %s %s %d %f %s %d %d %f", 
                id, fps, totaltime, pParent, pFunction, Calls, time, pTempFileName, LineNumber, HasChild, childTime); 
 #else
@@ -292,7 +292,7 @@ namespace RWS
 
       RwUInt32 nMessageSize = (rwstrlen (ProfileData) + 1) * sizeof (char);
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
       sprintf_s (profiledatabuffer, PROFILE_BUFFER_SIZE + 1, "RwsNewChild"); 
 #else
 	  sprintf (profiledatabuffer, "RwsNewChild"); 

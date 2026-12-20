@@ -1,5 +1,6 @@
 // peessi : SCViewer로 빌드할때는 밑의 precomp include를 주석처리하고, SCVIEWER_MODE 정의를 활성화 한다.
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 //#define SCVIEWER_MODE
 
 #include "SkillCustomizeParser.h"
@@ -56,10 +57,10 @@ CSkillCustomizeLineItem::CSkillCustomizeLineItem( gui::CComponent* pParent, RwUI
 		// Begin Down, End Up으로 고정.
 		RwInt32 nXPos = rtBegin.left + ( rtEnd.right - rtBegin.left ) /  2 - UPGRADELINE_WIDTH / 2;
 		rtLine.SetRectWH( nXPos, rtBegin.bottom, UPGRADELINE_WIDTH, rtEnd.top - rtBegin.bottom - UPGRADELINE_HEIGHT );
-		SetLineSurface( GetLineSurface( UPGRADELINE_BAR ), GetLineSurface( UPGRADELINE_BAR_ACTIVE ), rtLine );
+		SetLineSurface( NtlAsLvalue(GetLineSurface( UPGRADELINE_BAR )), NtlAsLvalue(GetLineSurface( UPGRADELINE_BAR_ACTIVE )), rtLine );
 
 		rtArrow.SetRectWH( nXPos, rtEnd.top - UPGRADELINE_HEIGHT, UPGRADELINE_WIDTH, UPGRADELINE_HEIGHT );
-		SetLineSurface( GetLineSurface( UPGRADELINE_ARROW ), GetLineSurface( UPGRADELINE_ARROW_ACTIVE ), rtArrow );				
+		SetLineSurface( NtlAsLvalue(GetLineSurface( UPGRADELINE_ARROW )), NtlAsLvalue(GetLineSurface( UPGRADELINE_ARROW_ACTIVE )), rtArrow );				
 	}
 	else 
 	{
@@ -214,7 +215,7 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 					if( pDestPath->nX != pCurrentPath->nX )
 					{
 						rtLine.SetRect( pDestPath->nX, pCurrentPath->nY, pCurrentPath->nX, pCurrentPath->nY + byLineSize );
-						SetLineSurface( GetLineSurface( OPTIONLINE_HORIZONTAL ), GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE )), rtLine );
 					}
 
 					bEnd = TRUE;					
@@ -224,18 +225,18 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 					if( pCurrentPath->nX > pDestPath->nX + byLineSize )
 					{
 						rtLine.SetRect( pDestPath->nX + byLineSize, pCurrentPath->nY, pCurrentPath->nX, pCurrentPath->nY + byLineSize );
-						SetLineSurface( GetLineSurface( OPTIONLINE_HORIZONTAL ), GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE )), rtLine );
 					}
 
 					rtLine.SetRectWH( pDestPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
 					if( pDestPath->nY - pCurrentPath->nY > 0 )
 					{// Dest가 더 밑에 있다.
-						SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTDOWN ), GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE )), rtLine );
 						pCurrentPath->SetLinePath( LINE_POS_DOWN, pDestPath->nX, pCurrentPath->nY + byLineSize );
 					}
 					else
 					{// Dest가 더 위에 있다.
-						SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTUP ), GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE )), rtLine );
 						pCurrentPath->SetLinePath( LINE_POS_UP, pDestPath->nX, pCurrentPath->nY );
 					}
 				}
@@ -252,15 +253,15 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				if( pDestPath->nX + byLineSize < pCurrentPath->nX )
 				{
 					rtLine.SetRect( pDestPath->nX + byLineSize, pCurrentPath->nY, pCurrentPath->nX, pCurrentPath->nY + byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_HORIZONTAL ), GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE )), rtLine );
 					rtLine.SetRectWH( pDestPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTDOWN ), GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_DOWN, pDestPath->nX, pCurrentPath->nY + byLineSize );
 				}
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX - byLineSize, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTDOWN ), GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_DOWN, pCurrentPath->nX - byLineSize, pCurrentPath->nY + byLineSize );
 				}
 			}
@@ -276,15 +277,15 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				if( pDestPath->nX + byLineSize < pCurrentPath->nX )
 				{
 					rtLine.SetRect( pDestPath->nX + byLineSize, pCurrentPath->nY, pCurrentPath->nX, pCurrentPath->nY + byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_HORIZONTAL ), GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE )), rtLine );
 					rtLine.SetRectWH( pDestPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTUP ), GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_UP, pDestPath->nX, pCurrentPath->nY );
 				}				
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX - byLineSize, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTUP ), GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_UP, pCurrentPath->nX - byLineSize, pCurrentPath->nY );
 				}
 			}
@@ -312,7 +313,7 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 					if( pDestPath->nX != pCurrentPath->nX )
 					{
 						rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, pDestPath->nX, pCurrentPath->nY + byLineSize );
-						SetLineSurface( GetLineSurface( OPTIONLINE_HORIZONTAL ), GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE )), rtLine );
 					}
 
 					bEnd = TRUE;
@@ -322,18 +323,18 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 					if( pDestPath->nX > pCurrentPath->nX + byLineSize )
 					{
 						rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, pDestPath->nX - byLineSize, pCurrentPath->nY + byLineSize );
-						SetLineSurface( GetLineSurface( OPTIONLINE_HORIZONTAL ), GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE )), rtLine );
 					}					
 
 					rtLine.SetRectWH( pDestPath->nX - byLineSize, pCurrentPath->nY, byLineSize, byLineSize );
 					if( pDestPath->nY - pCurrentPath->nY > 0 )
 					{// Dest가 더 밑에 있다.
-						SetLineSurface( GetLineSurface( OPTIONLINE_LEFTDOWN ), GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE )), rtLine );
 						pCurrentPath->SetLinePath( LINE_POS_DOWN, pDestPath->nX - byLineSize, pCurrentPath->nY + byLineSize );
 					}
 					else
 					{// Dest가 더 위에 있다.
-						SetLineSurface( GetLineSurface( OPTIONLINE_LEFTUP ), GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE )), rtLine );
 						pCurrentPath->SetLinePath( LINE_POS_UP, pDestPath->nX - byLineSize, pCurrentPath->nY );
 					}
 				}
@@ -350,15 +351,15 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				if( pCurrentPath->nX + byLineSize < pDestPath->nX )
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, pDestPath->nX, pCurrentPath->nY + byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_HORIZONTAL ), GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE )), rtLine );
 					rtLine.SetRectWH( pDestPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_LEFTDOWN ), GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_DOWN, pDestPath->nX, pCurrentPath->nY + byLineSize );
 				}				
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_LEFTDOWN ), GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_DOWN, pCurrentPath->nX, pCurrentPath->nY + byLineSize );
 				}
 			}
@@ -374,15 +375,15 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				if( pCurrentPath->nX + byLineSize < pDestPath->nX )
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, pDestPath->nX, pCurrentPath->nY + byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_HORIZONTAL ), GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_HORIZONTAL_ACTIVE )), rtLine );
 					rtLine.SetRectWH( pDestPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_LEFTUP ), GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_UP, pDestPath->nX, pCurrentPath->nY );
 				}				
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_LEFTUP ), GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_UP, pCurrentPath->nX, pCurrentPath->nY );
 				}
 			}
@@ -410,7 +411,7 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 					if( pDestPath->nY != pCurrentPath->nY )
 					{
 						rtLine.SetRect( pCurrentPath->nX, pDestPath->nY, pCurrentPath->nX + byLineSize, pCurrentPath->nY );
-						SetLineSurface( GetLineSurface( OPTIONLINE_VERTICAL ), GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE )), rtLine );
 					}
 
 					bEnd = TRUE;
@@ -420,18 +421,18 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 					if( pCurrentPath->nY > pDestPath->nX + byLineSize )
 					{
 						rtLine.SetRect( pCurrentPath->nX, pDestPath->nY + byLineSize, pCurrentPath->nX + byLineSize, pCurrentPath->nY );
-						SetLineSurface( GetLineSurface( OPTIONLINE_VERTICAL ), GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE )), rtLine );
 					}
 
 					rtLine.SetRectWH( pCurrentPath->nX, pDestPath->nY, byLineSize, byLineSize );
 					if( pDestPath->nX - pCurrentPath->nX > 0 )
 					{// Dest가 더 오른쪽에 있다.
-						SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTDOWN ), GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE )), rtLine );
 						pCurrentPath->SetLinePath( LINE_POS_RIGHT, pCurrentPath->nX + byLineSize, pDestPath->nY );
 					}
 					else
 					{// Dest가 더 왼쪽에 있다.
-						SetLineSurface( GetLineSurface( OPTIONLINE_LEFTDOWN ), GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE )), rtLine );
 						pCurrentPath->SetLinePath( LINE_POS_LEFT, pCurrentPath->nX, pDestPath->nY );
 					}
 				}
@@ -448,15 +449,15 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				if( pDestPath->nY < pCurrentPath->nY - byLineSize )
 				{
 					rtLine.SetRect( pCurrentPath->nX, pDestPath->nY + byLineSize, pCurrentPath->nX + byLineSize, pCurrentPath->nY );
-					SetLineSurface( GetLineSurface( OPTIONLINE_VERTICAL ), GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE )), rtLine );
 					rtLine.SetRectWH( pCurrentPath->nX, pDestPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTDOWN ), GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_RIGHT, pCurrentPath->nX + byLineSize, pDestPath->nY );
 				}				
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY - byLineSize, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTDOWN ), GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTDOWN_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_RIGHT, pCurrentPath->nX + byLineSize, pCurrentPath->nY - byLineSize );
 				}
 			}
@@ -472,15 +473,15 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				if( pDestPath->nY < pCurrentPath->nY - byLineSize )
 				{
 					rtLine.SetRect( pCurrentPath->nX, pDestPath->nY + byLineSize, pCurrentPath->nX + byLineSize, pCurrentPath->nY );
-					SetLineSurface( GetLineSurface( OPTIONLINE_VERTICAL ), GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE )), rtLine );
 					rtLine.SetRectWH( pCurrentPath->nX, pDestPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_LEFTDOWN ), GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_LEFT, pCurrentPath->nX, pDestPath->nY );
 				}				
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY - byLineSize, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_LEFTDOWN ), GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTDOWN_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_RIGHT, pCurrentPath->nX, pCurrentPath->nY - byLineSize );
 				}
 			}
@@ -508,7 +509,7 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 					if( pDestPath->nY != pCurrentPath->nY )
 					{
 						rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, pCurrentPath->nX + byLineSize, pDestPath->nY );
-						SetLineSurface( GetLineSurface( OPTIONLINE_VERTICAL ), GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE )), rtLine );
 					}
 
 					bEnd = TRUE;
@@ -516,17 +517,17 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, pCurrentPath->nX + byLineSize, pDestPath->nY - byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_VERTICAL ), GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE )), rtLine );
 
 					rtLine.SetRectWH( pCurrentPath->nX, pDestPath->nY - byLineSize, byLineSize, byLineSize );
 					if( pDestPath->nX - pCurrentPath->nX > 0 )
 					{// Dest가 더 오른쪽에 있다.
-						SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTUP ), GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE )), rtLine );
 						pCurrentPath->SetLinePath( LINE_POS_RIGHT, pCurrentPath->nX + byLineSize, pDestPath->nY - byLineSize );
 					}
 					else
 					{// Dest가 더 왼쪽에 있다.
-						SetLineSurface( GetLineSurface( OPTIONLINE_LEFTUP ), GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE ), rtLine );
+						SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE )), rtLine );
 						pCurrentPath->SetLinePath( LINE_POS_LEFT, pCurrentPath->nX, pDestPath->nY - byLineSize );
 					}
 				}
@@ -544,15 +545,15 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				if( pDestPath->nY > pCurrentPath->nY )
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, pCurrentPath->nX + byLineSize, pDestPath->nY );
-					SetLineSurface( GetLineSurface( OPTIONLINE_VERTICAL ), GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE )), rtLine );
 					rtLine.SetRectWH( pCurrentPath->nX, pDestPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTUP ), GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_RIGHT, pCurrentPath->nX + byLineSize, pDestPath->nY );
 				}				
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_RIGHTUP ), GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_RIGHTUP_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_RIGHT, pCurrentPath->nX + byLineSize, pCurrentPath->nY );
 				}
 			}
@@ -568,15 +569,15 @@ RwBool CSkillCustomizeLineItem::CalcLinePath( stLINE_PATH* pCurrentPath, stLINE_
 				if( pDestPath->nY > pCurrentPath->nY )
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, pCurrentPath->nX + byLineSize, pDestPath->nY );
-					SetLineSurface( GetLineSurface( OPTIONLINE_VERTICAL ), GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL )), NtlAsLvalue(GetLineSurface( OPTIONLINE_VERTICAL_ACTIVE )), rtLine );
 					rtLine.SetRectWH( pCurrentPath->nX, pDestPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_LEFTUP ), GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_LEFT, pCurrentPath->nX, pDestPath->nY );
 				}				
 				else
 				{
 					rtLine.SetRect( pCurrentPath->nX, pCurrentPath->nY, byLineSize, byLineSize );
-					SetLineSurface( GetLineSurface( OPTIONLINE_LEFTUP ), GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE ), rtLine );
+					SetLineSurface( NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP )), NtlAsLvalue(GetLineSurface( OPTIONLINE_LEFTUP_ACTIVE )), rtLine );
 					pCurrentPath->SetLinePath( LINE_POS_LEFT, pCurrentPath->nX, pCurrentPath->nY );
 				}
 			}
@@ -713,7 +714,7 @@ CSkillCustomizeSkillItem::CSkillCustomizeSkillItem( gui::CComponent* pParent, Rw
 	}
 
 #ifdef SCVIEWER_MODE
-	std::wstring wstrName;
+	NtlWString wstrName;
 
 	switch( bySkillType )
 	{
@@ -965,7 +966,7 @@ VOID CSkillCustomizeSkillItem::SetSkillData( sTBLDAT* pData )
 	if( m_bMastery && m_pstbMasteryName && GetSkillType() == SKILL )
 	{	
 		sSKILL_TBLDAT* pSkillData = reinterpret_cast<sSKILL_TBLDAT*>( pData );
-		std::wstring wstrMasteryName;
+		NtlWString wstrMasteryName;
 		CSkillCustomizeParser::m_pTextTable->GetSkillTbl()->GetText( pSkillData->Skill_Name, &wstrMasteryName );
 		m_pstbMasteryName->SetText( wstrMasteryName.c_str() );
 	}

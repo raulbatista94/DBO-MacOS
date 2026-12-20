@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ChannelChangeGui.h"
 
 // core
@@ -109,9 +110,9 @@ RwBool CChannelChangeGui::Create()
 	m_pCancelButton->SetText(GetDisplayStringManager()->GetString("DST_LOBBY_CANCLE2"));
 	m_slotCancelButton = m_pCancelButton->SigClicked().Connect( this, &CChannelChangeGui::OnClickCancleButton );
 
-	m_srfFocusBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfFocusBar" ));
-	m_srfSelectBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfSelectBar" ));
-	m_srfDownBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfDownBar" ));
+	m_srfFocusBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfFocusBar" )));
+	m_srfSelectBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfSelectBar" )));
+	m_srfDownBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfDownBar" )));
 
 	
 	CreateChannels();
@@ -158,7 +159,7 @@ VOID CChannelChangeGui::CreateChannels()
 	RwInt32		iButtonY		= dCHANNEL_SLOT_START_Y;
 	RwInt32		iTextY			= dCHANNEL_TEXT_START_Y;
 	RwInt32		iGaugeY			= dCHANNEL_GAUGE_START_Y;
-	WCHAR		awcBuffer[64]	= L"";
+	WCHAR		awcBuffer[64]	= NTL_W("");
 	CRectangle	rect;
 
 	SERVER_HANDLE	hServer	= GetLobbyManager()->GetSelectedServerHandle();
@@ -192,7 +193,7 @@ VOID CChannelChangeGui::CreateChannels()
 		rect.SetRectWH(dCHANNEL_TEXT__CHANNEL_NUM_X, iTextY + dCHANNEL_TEXT__CHANNEL_NUM_ADJUST_Y, 70, 25);
 		pChannelGui->pChannelNum = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER );	
 		pChannelGui->pChannelNum->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
-		swprintf_s(awcBuffer, 64, L"%s %d", GetDisplayStringManager()->GetString("DST_LOBBY_CHANNEL"), i + 1); 
+		swprintf_s(awcBuffer, 64, NTL_W("%s %d"), GetDisplayStringManager()->GetString("DST_LOBBY_CHANNEL"), i + 1); 
 		pChannelGui->pChannelNum->SetTextColor(RGB(255, 192, 0));
 		pChannelGui->pChannelNum->SetText(awcBuffer);
 		pChannelGui->pChannelNum->Enable(false);
@@ -205,10 +206,10 @@ VOID CChannelChangeGui::CreateChannels()
 		pChannelGui->pChannelState->Enable(false);
 
 		// dragonball scramble channel mark
-		pChannelGui->srfEventIcon.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfDBSSmallIcon" ));
+		pChannelGui->srfEventIcon.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfDBSSmallIcon" )));
 
 		// Channel usage gauge background
-		pChannelGui->srfGaugeBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfGaugeBack" ));
+		pChannelGui->srfGaugeBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ChannelChange.srf", "srfGaugeBack" )));
 
 		iButtonY	+= dCHANNEL_HEIGHT_BUTTON_GAP;
 		iTextY		+= dCHANNEL_HEIGHT_GAP;
@@ -260,7 +261,7 @@ VOID CChannelChangeGui::SetServerName()
 		return;
 	}
 
-	m_pServerlName->Format(L"%s  %s %d", pLobby->GetServerName(),
+	m_pServerlName->Format(NTL_W("%s  %s %d"), pLobby->GetServerName(),
 										 GetDisplayStringManager()->GetString("DST_LOBBY_CHANNEL"),
 										 pLobby->GetSelectedChannelIndex() + 1);
 }

@@ -628,7 +628,7 @@ BOOL CFlash_Generic::ParseFlashFont( const CHAR* pFilename )
 				}
 				else if( token == ";" )
 				{
-					GetFlasherManager()->SetFontMapData( strMapName, strFontName, std::string( "normal" ) );
+					GetFlasherManager()->SetFontMapData( strMapName, strFontName, NtlAsLvalue(std::string( "normal" )) );
 					eState = PARSE_STATE_NONE;
 				}
 				else

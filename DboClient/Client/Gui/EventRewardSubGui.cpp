@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "EventRewardSubGui.h"
 
 // core
@@ -218,19 +219,19 @@ VOID CEventRewardSubGui::SetReward(TBLIDX eventTblidx, CHARACTERID charId, const
 		m_pstbAccount->Show(false);
 		m_pdlgReceiverTitle->Show(true);
 		m_pdlgReceiver->Show(true);
-		m_pstbReceiver->SetText(pwcName ? pwcName : L"");
+		m_pstbReceiver->SetText(pwcName ? pwcName : NTL_W(""));
 	}
 
 	CTextAllTable* pTextAllTable = API_GetTableContainer()->GetTextAllTable();
 
-	std::wstring wstrDesc;
+	NtlWString wstrDesc;
 	pTextAllTable->GetETCTbl()->GetText(dEVENTREWARD_TEXT_DESC(eventTblidx), &wstrDesc);
 	m_pstbDesc->SetText(wstrDesc.c_str());
 
 	sITEM_TBLDAT* pItemTbldat = static_cast<sITEM_TBLDAT*>(API_GetTableContainer()->GetItemTable()->FindData(pEventTbldat->aIndex));
 	if (pItemTbldat)
 	{
-		std::wstring wstrItem;
+		NtlWString wstrItem;
 		pTextAllTable->GetItemTbl()->GetText(pItemTbldat->Name, &wstrItem);
 		m_pstbItemName->SetText(wstrItem.c_str());
 
@@ -242,7 +243,7 @@ VOID CEventRewardSubGui::SetReward(TBLIDX eventTblidx, CHARACTERID charId, const
 
 VOID CEventRewardSubGui::ClearReward(VOID)
 {
-	m_pstbItemName->SetText(L"");
+	m_pstbItemName->SetText(NTL_W(""));
 	m_ItemSlot.Clear();
 	m_pbtnGetReward->ClickEnable(FALSE);
 

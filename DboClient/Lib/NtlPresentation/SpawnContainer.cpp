@@ -112,7 +112,7 @@ CSpawn* CSpawnContainer::InsertSpawnLoad(CSpawn* _pSpawn, CNtlWorldFieldManager*
 
 CSpawn* CSpawnContainer::InsertSpawnInst(CSpawn* _pSpawn, CNtlWorldFieldManager* pFMgr)
 {
-	RwInt32					FieldIdx	= pFMgr->GetFieldIdx(_pSpawn->GetNtlPLEntity()->GetPosition());
+	RwInt32					FieldIdx	= pFMgr->GetFieldIdx(NtlAsLvalue(_pSpawn->GetNtlPLEntity()->GetPosition()));
 	SPAWN_INST_NODE_ITER	The			= FindSpawnInst(FieldIdx);
 	CSpawn*					Ret			= NULL;
 
@@ -132,7 +132,7 @@ CSpawn* CSpawnContainer::InsertSpawnInst(CSpawn* _pSpawn, CNtlWorldFieldManager*
 
 CSpawn* CSpawnContainer::InsertSpawnInst(CNtlPLEntity* pNtlPLEntity, CNtlWorldFieldManager* pFMgr, eSPAWN_TYPE eSpawnType)
 {
-	RwInt32					FieldIdx	= pFMgr->GetFieldIdx(pNtlPLEntity->GetPosition());
+	RwInt32					FieldIdx	= pFMgr->GetFieldIdx(NtlAsLvalue(pNtlPLEntity->GetPosition()));
 	SPAWN_INST_NODE_ITER	The			= FindSpawnInst(FieldIdx);
 	CSpawn*					Ret			= NULL;
 
@@ -176,7 +176,7 @@ VOID CSpawnContainer::DeleteSpawnInst(RwV3d& _Pos, CNtlWorldFieldManager* pFMgr)
 
 VOID CSpawnContainer::DeleteSpawnInst(CSpawn* pSpawn, CNtlWorldFieldManager* pFMgr)
 {
-	RwInt32					FieldIdx	= pFMgr->GetFieldIdx(pSpawn->GetNtlPLEntity()->GetPosition());
+	RwInt32					FieldIdx	= pFMgr->GetFieldIdx(NtlAsLvalue(pSpawn->GetNtlPLEntity()->GetPosition()));
 	SPAWN_INST_NODE_ITER	The			= FindSpawnInst(FieldIdx);
 
 	The->second->Delete(pSpawn);
@@ -214,7 +214,7 @@ VOID CSpawnContainer::DestroySpawnEntity(RwInt32 FieldIdx)
 
 CSpawn* CSpawnContainer::GetSpawn(CNtlPLEntity* _pNtlPLEntity, CNtlWorldFieldManager* pFMgr)
 {
-	RwInt32 FieldIdx = pFMgr->GetFieldIdx(_pNtlPLEntity->GetPosition());
+	RwInt32 FieldIdx = pFMgr->GetFieldIdx(NtlAsLvalue(_pNtlPLEntity->GetPosition()));
 	if(FieldIdx == -1)
 	{
 		return NULL;
@@ -231,7 +231,7 @@ CSpawn* CSpawnContainer::GetSpawn(CNtlPLEntity* _pNtlPLEntity, CNtlWorldFieldMan
 
 VOID CSpawnContainer::MoveSpawn(RwV3d& Pos, CSpawn* pSpawn, CNtlWorldFieldManager* pFMgr, eSPAWN_TYPE _CurSpawnType)
 {
-	RwInt32 CurFieldIdx = pFMgr->GetFieldIdx(pSpawn->GetNtlPLEntity()->GetPosition());
+	RwInt32 CurFieldIdx = pFMgr->GetFieldIdx(NtlAsLvalue(pSpawn->GetNtlPLEntity()->GetPosition()));
 	RwInt32 NewFieldIdx = pFMgr->GetFieldIdx(Pos);
 
 	if(CurFieldIdx == NewFieldIdx)

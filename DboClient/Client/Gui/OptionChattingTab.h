@@ -14,6 +14,7 @@
 #pragma once
 
 #include "GuiLineTree.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // Option Chatting List의 Size
 #define dOPTIONCHATTING_LIST_X			0
@@ -88,7 +89,7 @@ enum eCHATOPTIONID
 class COptionChattingCategoryNode : public CGuiLineTreeNode
 {
 public:
-	COptionChattingCategoryNode(CGuiLineTree* pMgr, std::wstring strTitle, RwInt32 nID);
+	COptionChattingCategoryNode(CGuiLineTree* pMgr, NtlWString strTitle, RwInt32 nID);
 	virtual ~COptionChattingCategoryNode();
 
 	virtual void ShowProc();				///< CGuiLineTreeNode에서의 Override
@@ -112,7 +113,7 @@ protected:
 class CCheckBoxNode : public CGuiLineTreeNode
 {
 public:
-	CCheckBoxNode(CGuiLineTree* pMgr, RwInt32 nID, std::wstring strTitle, std::wstring strToolTip);
+	CCheckBoxNode(CGuiLineTree* pMgr, RwInt32 nID, NtlWString strTitle, NtlWString strToolTip);
 	virtual ~CCheckBoxNode();
 
 	virtual void ShowProc();
@@ -137,7 +138,7 @@ protected:
 class CSliderNode : public CGuiLineTreeNode
 {
 public:
-	CSliderNode(CGuiLineTree* pMgr, RwInt32 nID, std::wstring strTitle, std::wstring strToolTip);
+	CSliderNode(CGuiLineTree* pMgr, RwInt32 nID, NtlWString strTitle, NtlWString strToolTip);
 	virtual ~CSliderNode();
 
 	void OnChangeSlider(RwInt32 nValue);

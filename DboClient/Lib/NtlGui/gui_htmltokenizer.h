@@ -2,6 +2,7 @@
 #define __GUI_HTMLTOCKENIZER_H__
 
 #include "gui_define.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // Pack 버전용 함수
 typedef void (*CallHtmlTokenPack)(const RwChar* pFileName, void **pData, int *iSize );
@@ -31,11 +32,11 @@ public:
 
 	public:
 
-		CToken(int tokentype, std::wstring t, int o, int l) : tokentype(tokentype), token(t), offset(o), line(l) 
+		CToken(int tokentype, NtlWString t, int o, int l) : tokentype(tokentype), token(t), offset(o), line(l) 
 		{ 
 		}
 
-		std::wstring token;
+		NtlWString token;
 		int tokentype;
 		int offset;
 		int line;
@@ -43,12 +44,12 @@ public:
 
 
 	CHtmlTokenizer(const std::string &filename, bool bUsePack = true);
-	CHtmlTokenizer(const wchar_t *pMemory, int nSize);
+	CHtmlTokenizer(const WCHAR *pMemory, int nSize);
 	~CHtmlTokenizer();
 
 	bool IsSuccess(void);
 	bool IsEmpty(void);
-	std::wstring GetNextToken(void);
+	NtlWString GetNextToken(void);
 	int GetTokenType(void);
 	int GetOffset(void);
 	int GetLine(void);
@@ -59,9 +60,9 @@ private:
 	void ToLower(void);
 	void Tokenize(void);
 	bool IsEnd(int cur_pos);
-	bool IsSpace(wchar_t c);
-	bool IsTagStart(wchar_t c);
-	bool IsTagEnd(wchar_t c);
+	bool IsSpace(WCHAR c);
+	bool IsTagStart(WCHAR c);
+	bool IsTagEnd(WCHAR c);
 
 private:
 
@@ -72,7 +73,7 @@ private:
 	int			m_nLine;
 
 	bool		m_bSuccess;
-	wchar_t		*m_pData;
+	WCHAR		*m_pData;
 	int			m_nTotalSize;
 	std::string m_strFileName;
 };

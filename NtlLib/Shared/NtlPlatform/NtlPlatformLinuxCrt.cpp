@@ -242,9 +242,15 @@ BOOL GetFileAttributesExA( LPCSTR path, GET_FILEEX_INFO_LEVELS level, LPVOID inf
 	}
 	WIN32_FILE_ATTRIBUTE_DATA* d = (WIN32_FILE_ATTRIBUTE_DATA*)info;
 	d->dwFileAttributes = attrs | ( S_ISLNK( st.st_mode ) ? FILE_ATTRIBUTE_REPARSE_POINT : 0 );
+#ifdef __APPLE__
+	ToFileTime( st.st_ctimespec, d->ftCreationTime );
+	ToFileTime( st.st_atimespec, d->ftLastAccessTime );
+	ToFileTime( st.st_mtimespec, d->ftLastWriteTime );
+#else
 	ToFileTime( st.st_ctim, d->ftCreationTime );
 	ToFileTime( st.st_atim, d->ftLastAccessTime );
 	ToFileTime( st.st_mtim, d->ftLastWriteTime );
+#endif
 	unsigned long long size = S_ISDIR( st.st_mode ) ? 0 : (unsigned long long)st.st_size;
 	d->nFileSizeHigh = (DWORD)( size >> 32 );
 	d->nFileSizeLow = (DWORD)( size & 0xFFFFFFFFULL );
@@ -307,7 +313,11 @@ DWORD FormatMessageA( DWORD flags, LPCVOID source, DWORD messageId, DWORD, LPSTR
 	else
 	{
 		char tmp[256];
+#ifdef __APPLE__
+		const char* msg = strerror_r( (int)messageId, tmp, sizeof( tmp ) ) == 0 ? tmp : NULL;	// XSI variant returns the status
+#else
 		const char* msg = strerror_r( (int)messageId, tmp, sizeof( tmp ) );	// GNU variant returns the string
+#endif
 		text = msg ? msg : "unknown error";
 		text += "\r\n";
 	}
@@ -480,12 +490,17 @@ HRESULT CoCreateGuid( GUID* pGuid )
 	if ( !pGuid ) return E_INVALIDARG;
 	unsigned char b[16];
 	size_t got = 0;
+#ifdef __APPLE__
+	arc4random_buf( b, sizeof( b ) );
+	got = sizeof( b );
+#else
 	while ( got < sizeof( b ) )
 	{
 		ssize_t n = getrandom( b + got, sizeof( b ) - got, 0 );
 		if ( n < 0 ) { if ( errno == EINTR ) continue; return E_FAIL; }
 		got += (size_t)n;
 	}
+#endif
 	memcpy( pGuid, b, sizeof( b ) );
 	pGuid->Data3 = (WORD)( ( pGuid->Data3 & 0x0FFF ) | 0x4000 );	// version 4 (in the field, like UuidCreate)
 	pGuid->Data4[0] = (BYTE)( ( pGuid->Data4[0] & 0x3F ) | 0x80 );	// RFC 4122 variant

@@ -54,29 +54,29 @@ RwBool CTimeNotifyGui::Create()
 
 	// 분
 	m_MinuteNumber[DISPLAY_TYPE_NORMAL].Create(ND_LEFT, NVD_TOP, 0, dNCFLAG_NONE, 2);
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_0" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_1" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_2" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_3" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_4" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_5" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_6" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_7" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_8" ));
-	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_9" ));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_0" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_1" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_2" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_3" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_4" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_5" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_6" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_7" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_8" )));
+	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetSurface(9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_9" )));
 	m_MinuteNumber[DISPLAY_TYPE_NORMAL].SetNumGap(-5);
 
 	m_MinuteNumber[DISPLAY_TYPE_WARNING].Create(ND_LEFT, NVD_TOP, 0, dNCFLAG_NONE, 2);
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_0" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_1" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_2" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_3" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_4" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_5" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_6" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_7" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_8" ));
-	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_9" ));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_0" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_1" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_2" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_3" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_4" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_5" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_6" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_7" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_8" )));
+	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetSurface(9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_9" )));
 	m_MinuteNumber[DISPLAY_TYPE_WARNING].SetNumGap(-5);
 
 	// 처음에 이미지들이 배치되지 않은 상태로 화면에 그려지는 경우가 있어서 임의의 숫자로 초기화 해준다
@@ -85,29 +85,29 @@ RwBool CTimeNotifyGui::Create()
 
 	// 초
 	m_SecondNumber[DISPLAY_TYPE_NORMAL].Create(ND_RIGHT, NVD_TOP, 0, dNCFLAG_NONE, 2);
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_0" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_1" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_2" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_3" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_4" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_5" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_6" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_7" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_8" ));
-	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_9" ));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_0" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_1" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_2" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_3" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_4" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_5" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_6" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_7" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_8" )));
+	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetSurface(9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_9" )));
 	m_SecondNumber[DISPLAY_TYPE_NORMAL].SetNumGap(-5);
 
 	m_SecondNumber[DISPLAY_TYPE_WARNING].Create(ND_RIGHT, NVD_TOP, 0, dNCFLAG_NONE, 2);
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_0" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_1" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_2" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_3" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_4" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_5" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_6" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_7" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_8" ));
-	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_9" ));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_0" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_1" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_2" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_3" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_4" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_5" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_6" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_7" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_8" )));
+	m_SecondNumber[DISPLAY_TYPE_WARNING].SetSurface(9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_9" )));
 	m_SecondNumber[DISPLAY_TYPE_WARNING].SetNumGap(-5);
 
 	// 처음에 이미지들이 배치되지 않은 상태로 화면에 그려지는 경우가 있어서 임의의 숫자로 초기화 해준다
@@ -115,9 +115,9 @@ RwBool CTimeNotifyGui::Create()
 	m_SecondNumber[DISPLAY_TYPE_WARNING].SetNumber(0);
 
 	// 콜론
-	m_srfColon[DISPLAY_TYPE_NORMAL].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_colon" ) );
+	m_srfColon[DISPLAY_TYPE_NORMAL].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimit_colon" )) );
 
-	m_srfColon[DISPLAY_TYPE_WARNING].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_colon" ) );
+	m_srfColon[DISPLAY_TYPE_WARNING].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTimeLimitWarning_colon" )) );
 
 	// default
 	m_TimeInfo.byType			= TIME_TYPE_INVALID;

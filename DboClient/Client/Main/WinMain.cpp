@@ -8,6 +8,7 @@
 
 char g_szAutoLoginID[256] = {0};
 char g_szAutoLoginPass[256] = {0};
+char g_szServerOverride[256] = {0};		// --server=<host>[:<port>], see CDboGlobal::LoadConfigOptions
 
 // abort() runs neither atexit nor the exception filters: write the queued dbolog lines before the process ends.
 static void FlushLogOnAbort(int)
@@ -60,6 +61,10 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 
 	signal(SIGABRT, FlushLogOnAbort);
 
+#ifdef __APPLE__
+	NtlLogFilePrint((RwChar*)"OpenDBO client starting");
+#endif
+
 	NtlClientNetSetPrintFlag( 0 );
 
 	{
@@ -90,6 +95,14 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 			char* end = strchr(idPos, ' ');
 			if (end) { strncpy_s(g_szAutoLoginID, idPos, end - idPos); }
 			else { strcpy_s(g_szAutoLoginID, idPos); }
+		}
+		char* serverPos = strstr(lpCmdLine, "--server=");
+		if (serverPos)
+		{
+			serverPos += 9;
+			char* end = strchr(serverPos, ' ');
+			if (end) { strncpy_s(g_szServerOverride, serverPos, end - serverPos); }
+			else { strcpy_s(g_szServerOverride, serverPos); }
 		}
 		char* passPos = strstr(lpCmdLine, "--pass=");
 		if (passPos)
@@ -131,5 +144,4 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 
 	return 1;
 }
-
 

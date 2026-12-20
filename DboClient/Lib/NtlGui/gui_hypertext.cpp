@@ -263,7 +263,7 @@ CColorNode*	CHyperTextBuilder::BuildColor(const char* color,const char* bkcolor)
 	BYTE byRed,byGreen,byBlue;
 
 	char *token, *next_token;
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	token = strtok_s((char*)color, m_Seps, &next_token);
 	byRed = atoi(token);
 	token = strtok_s(NULL, m_Seps, &next_token);
@@ -367,7 +367,7 @@ CLinkNode* CHyperTextBuilder::BuildLink(const char* link)
 
 	char *token, *next_token;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	token = strtok_s((char*)link, m_Seps, &next_token);
 	l->GetString() = token;
 	token = strtok_s(NULL, m_Seps, &next_token);
@@ -394,7 +394,7 @@ bool CHyperTextBuilder::Build(const char* filename)
 {
 	FILE* fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	if(fopen_s(&fp, filename, "rt") != 0)
 		return false;
 #else

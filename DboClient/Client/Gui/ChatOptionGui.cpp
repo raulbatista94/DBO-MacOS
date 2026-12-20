@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ChatOptionGui.h"
 
 // core
@@ -137,7 +138,7 @@ RwBool CChatOptionGui::Create(CChatGui* pChatGui)
 	m_pCommand								= (gui::CStaticBox*)GetComponent("stbCommandExplain");
 	m_pCommandButton						= (gui::CButton*)GetComponent("btnCommand");
 
-	m_pstbCommandShortcutExplain->SetText(L"/?");
+	m_pstbCommandShortcutExplain->SetText(NTL_W("/?"));
 
 	m_pCommand->SetText( GetDisplayStringManager()->GetString("DST_CHAT_SHORT_CUT_COMMAND") );
 	m_pCommandButton->SetToolTip( GetDisplayStringManager()->GetString("DST_CHAT_SHORT_CUT_COMMAND") );

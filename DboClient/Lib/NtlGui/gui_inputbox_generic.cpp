@@ -1,11 +1,13 @@
 ﻿#include "gui_precomp.h"
 #include "gui_inputbox_generic.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_componentoption.h"
 #include "gui_texture.h"
 #include "gui_texturemanager.h"
 #include "gui_font.h"
 #include "gui_fontmanager.h"
 #include "gui_renderer.h"
+#include "gui_scale.h"
 #include "position.h"
 #include <ctype.h>
 
@@ -319,9 +321,9 @@ SCaretMoveInfo CInputBoxLineInfo::SetString(CUniBuffer *pString, CUniBuffer *pCo
 
 			if(i > 0)
 			{
-				if((*pString)[i-1] == L'\\')
+				if((*pString)[i-1] == NTL_W('\\'))
 				{
-					if(i < nLen && (*pString)[i] == L'n')
+					if(i < nLen && (*pString)[i] == NTL_W('n'))
 					{
 						rtArea.SetRect(nLeft, nTop, m_rtClientArea.GetWidth(), nTop + nTextHeight + nLineInterval);
 					
@@ -375,7 +377,7 @@ SCaretMoveInfo CInputBoxLineInfo::SetString(CUniBuffer *pString, CUniBuffer *pCo
 
 	if(nCaret != nLen)
 	{
-		if( !( nCaret + 2 <= nLen && (*pString)[nCaret] == L'\\' && (*pString)[nCaret+1] == L'n') )
+		if( !( nCaret + 2 <= nLen && (*pString)[nCaret] == NTL_W('\\') && (*pString)[nCaret+1] == NTL_W('n')) )
 		{
 			nSize = pString->GetItemSize(nCaret + 1);
 
@@ -451,7 +453,7 @@ SCaretMoveInfo CInputBoxLineInfo::SetString(CUniBuffer *pString, CUniBuffer *pCo
 			{
 				int nIdx = i-1;
 
-				if( (*pString)[nIdx] == L'\\' && (*pString)[nIdx+1] == L'n')
+				if( (*pString)[nIdx] == NTL_W('\\') && (*pString)[nIdx+1] == NTL_W('n'))
 				{
 					rtArea.SetRect(nLeft, nTop, m_rtClientArea.GetWidth(), nTop + nTextHeight + nLineInterval);
 				
@@ -1050,7 +1052,7 @@ VOID CInputBox_Generic::SetText(const WCHAR *text)
 	{
 		int nSize = m_Buffer.GetTextSize();
 		for(int i = 0; i < nSize; i++)
-			m_PwBuffer.InsertChar(i, L'*');
+			m_PwBuffer.InsertChar(i, NTL_W('*'));
 	}
 
     m_nFirstVisible = 0;
@@ -1772,6 +1774,15 @@ VOID CInputBox_Generic::RenderCaret(VOID)
 {
 	g_GuiRenderer.RenderQueue(&m_CompSurface.m_SnapShot, m_SelSurface.m_pTexture);
 
+#if defined(__APPLE__)
+	// the macOS input method opens its candidate window next to the caret of the focused box
+	if(m_pInputBox->HasFocus())
+	{
+		const RECT caret = GuiToPixelRect(m_CaretSurface.m_SnapShot.rtRect);
+		NtlMacSetTextInputArea(m_hWindow, caret.left, caret.top, caret.right - caret.left, caret.bottom - caret.top);
+	}
+#endif
+
 	if(m_bShowCaret && m_bCaretMode)
 	{
 		CRectangle rect = m_pInputBox->GetScreenRect();
@@ -2209,13 +2220,13 @@ VOID CInputBox_Generic::GetReadingWindowOrientation( DWORD dwId )
         WCHAR wszRegPath[GUI_MAX_PATH];
         HKEY hKey;
         DWORD dwVer = dwId & 0xFFFF0000;
-        StringCchCopy( wszRegPath, GUI_MAX_PATH, L"software\\microsoft\\windows\\currentversion\\" );
-        StringCchCat( wszRegPath, GUI_MAX_PATH, ( dwVer >= MAKEIMEVERSION( 5, 1 ) ) ? L"MSTCIPH" : L"TINTLGNT" );
+        StringCchCopy( wszRegPath, GUI_MAX_PATH, NTL_W("software\\microsoft\\windows\\currentversion\\") );
+        StringCchCat( wszRegPath, GUI_MAX_PATH, ( dwVer >= MAKEIMEVERSION( 5, 1 ) ) ? NTL_W("MSTCIPH") : NTL_W("TINTLGNT") );
         LONG lRc = RegOpenKeyExW( HKEY_CURRENT_USER, wszRegPath, 0, KEY_READ, &hKey );
         if (lRc == ERROR_SUCCESS)
         {
             DWORD dwSize = sizeof(DWORD), dwMapping, dwType;
-            lRc = RegQueryValueExW( hKey, L"Keyboard Mapping", NULL, &dwType, (PBYTE)&dwMapping, &dwSize );
+            lRc = RegQueryValueExW( hKey, NTL_W("Keyboard Mapping"), NULL, &dwType, (PBYTE)&dwMapping, &dwSize );
             if (lRc == ERROR_SUCCESS)
             {
                 if ( ( dwVer <= MAKEIMEVERSION( 5, 0 ) && 
@@ -2285,7 +2296,7 @@ VOID CInputBox_Generic::SendCompString(HWND hWnd)
 VOID CInputBox_Generic::ResetCompositionString(VOID)
 {
     m_nCompCaret = 0;
-    m_CompString.SetText( L"" );
+    m_CompString.SetText( NTL_W("") );
     ZeroMemory( m_abCompStringAttr, sizeof(m_abCompStringAttr) );
 }
 
@@ -2584,7 +2595,7 @@ VOID CInputBox_Generic::CopyToClipboard(VOID)
                 int nLast = __max( m_nCaret, m_nSelStart );
                 if( nLast - nFirst > 0 )
                     CopyMemory( pwszText, m_Buffer.GetBuffer() + nFirst, (nLast - nFirst) * sizeof(WCHAR) );
-                pwszText[nLast - nFirst] = L'\0';  // Terminate it
+                pwszText[nLast - nFirst] = NTL_W('\0');  // Terminate it
                 GlobalUnlock( hBlock );
             }
             SetClipboardData( CF_UNICODETEXT, hBlock );
@@ -2622,7 +2633,7 @@ VOID CInputBox_Generic::PasteFromClipboard(VOID)
 						if(IsPasswordMode())
 						{
 							for(int i = 0; i < nLen; i++)
-								m_PwBuffer.InsertChar(m_nCaret+i, L'*');
+								m_PwBuffer.InsertChar(m_nCaret+i, NTL_W('*'));
 						}
 
 				        PlaceCaret( m_nCaret + nLen );
@@ -2636,7 +2647,7 @@ VOID CInputBox_Generic::PasteFromClipboard(VOID)
 						if(IsPasswordMode())
 						{
 							for(int i = 0; i < nLen; i++)
-								m_PwBuffer.InsertChar(m_nCaret+i, L'*');
+								m_PwBuffer.InsertChar(m_nCaret+i, NTL_W('*'));
 						}
 
 				        PlaceCaret( m_nCaret + nLen );
@@ -2695,7 +2706,7 @@ LRESULT CInputBox_Generic::OnStaticMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPA
                             break;
 
                         Locale.m_hKL = phKL[i];
-                        WCHAR wszDesc[128] = L"";
+                        WCHAR wszDesc[128] = NTL_W("");
                         switch( PRIMARYLANGID( LOWORD( phKL[i] ) ) )
                         {
                             // Simplified Chinese
@@ -2712,7 +2723,7 @@ LRESULT CInputBox_Generic::OnStaticMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPA
                                         GetLocaleInfoW( MAKELCID( LOWORD( phKL[i] ), SORT_DEFAULT ), LOCALE_SABBREVLANGNAME, wszDesc, 128 );
                                         Locale.m_wszLangAbb[0] = wszDesc[0];
                                         Locale.m_wszLangAbb[1] = towlower( wszDesc[1] );
-                                        Locale.m_wszLangAbb[2] = L'\0';
+                                        Locale.m_wszLangAbb[2] = NTL_W('\0');
                                         break;
                                 }
                                 break;
@@ -2730,7 +2741,7 @@ LRESULT CInputBox_Generic::OnStaticMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPA
                                 GetLocaleInfoW( MAKELCID( LOWORD( phKL[i] ), SORT_DEFAULT ), LOCALE_SABBREVLANGNAME, wszDesc, 128 );
                                 Locale.m_wszLangAbb[0] = wszDesc[0];
                                 Locale.m_wszLangAbb[1] = towlower( wszDesc[1] );
-                                Locale.m_wszLangAbb[2] = L'\0';
+                                Locale.m_wszLangAbb[2] = NTL_W('\0');
                                 break;
                         }
 
@@ -2821,7 +2832,7 @@ bool CInputBox_Generic::OnMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lPara
 								// Move the caret, then delete the char.
 								
 								if(m_bMultiLine && m_nCaret >= 2 && 
-									m_Buffer[m_nCaret-2] == L'\\' && m_Buffer[m_nCaret-1] == L'n')
+									m_Buffer[m_nCaret-2] == NTL_W('\\') && m_Buffer[m_nCaret-1] == NTL_W('n'))
 								{
 									PlaceCaret( m_nCaret - 1 );
 									m_Buffer.RemoveChar( m_nCaret );
@@ -2902,7 +2913,7 @@ bool CInputBox_Generic::OnMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lPara
 					{
 						if( m_Buffer.GetTextSize() + 2 < m_nMaxLength)
 						{
-							m_Buffer.InsertString(m_nCaret, L"\\n");
+							m_Buffer.InsertString(m_nCaret, NTL_W("\\n"));
 							PlaceCaret( m_nCaret + 2 );
 
 	//						m_PwBuffer.InsertChar(m_nCaret, L'n');
@@ -2966,7 +2977,7 @@ bool CInputBox_Generic::OnMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lPara
 
 							m_Buffer[m_nCaret] = (WCHAR)wParam;
 							if(IsPasswordMode())
-								m_PwBuffer[m_nCaret] = L'*';
+								m_PwBuffer[m_nCaret] = NTL_W('*');
 
 							PlaceCaret( m_nCaret + 1 );
 							m_nSelStart = m_nCaret;
@@ -2985,7 +2996,7 @@ bool CInputBox_Generic::OnMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM lPara
 								if(m_Buffer.InsertChar( m_nCaret, (WCHAR)wParam ))
 								{
 									if(IsPasswordMode())
-										m_PwBuffer.InsertChar(m_nCaret, L'*');
+										m_PwBuffer.InsertChar(m_nCaret, NTL_W('*'));
 
 									PlaceCaret( m_nCaret + 1 );
 									m_nSelStart = m_nCaret;
@@ -3032,6 +3043,35 @@ LRESULT CInputBox_Generic::OnIMEMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM
 
 	switch( uMsg )
 	{
+#if defined(__APPLE__)
+		case WM_IME_COMPOSITION:
+		{
+			WCHAR composition[MAX_COMPSTRING_SIZE];
+			LONG bytes = NtlMacGetCompositionString(hWnd, GCS_COMPSTR, composition, sizeof(composition) - sizeof(WCHAR));
+			if( bytes >= 0 )
+			{
+				int length = bytes / sizeof(WCHAR);
+				if( length && composition[length - 1] >= 0xD800 && composition[length - 1] <= 0xDBFF )
+					--length;
+				composition[length] = 0;
+				if( IsPasswordMode() )
+					for( int index = 0; index < length; ++index ) composition[index] = NTL_W('*');
+				m_CompString.SetText(IsReadOnly() ? NTL_W("") : composition);
+				LONG caret = NtlMacGetCompositionString(hWnd, GCS_CURSORPOS, NULL, 0);
+				m_nCompCaret = IsReadOnly() || caret < 0 ? 0 : (caret > length ? length : caret);
+				ResetCaretBlink();
+				TextOut();
+			}
+			return TRUE;
+		}
+		case WM_IME_ENDCOMPOSITION:
+			ResetCompositionString();
+			m_bHideCaret = false;
+			m_bShowReadingWindow = false;
+			ResetCaretBlink();
+			TextOut();
+			return TRUE;
+#else
 		case WM_IME_COMPOSITION:
 			{
 				LONG lRet;  // Returned count in CHARACTERS
@@ -3189,6 +3229,7 @@ LRESULT CInputBox_Generic::OnIMEMsgProc(HWND hWnd,UINT uMsg,WPARAM wParam,LPARAM
 				m_bShowReadingWindow = false;
 			}
             break;
+#endif
         case WM_IME_NOTIFY:
             switch( wParam )
             {		
@@ -3752,7 +3793,7 @@ VOID CInputBox_Generic::OnKeyDown(CComponent *pComp, CInputDevice *pDevice, cons
 				{
 					// Deleting one character
 					if(m_bMultiLine && m_nCaret <= m_Buffer.GetTextSize() - 2 && 
-						m_Buffer[m_nCaret] == L'\\' && m_Buffer[m_nCaret+1] == L'n')
+						m_Buffer[m_nCaret] == NTL_W('\\') && m_Buffer[m_nCaret+1] == NTL_W('n'))
 					{
 						m_Buffer.RemoveChar( m_nCaret );
 						m_Buffer.RemoveChar( m_nCaret );
@@ -3790,7 +3831,7 @@ VOID CInputBox_Generic::OnKeyDown(CComponent *pComp, CInputDevice *pDevice, cons
 				if( m_nCaret > 0 )
 				{
 					if(m_bMultiLine && m_nCaret >= 2 && 
-						m_Buffer[m_nCaret-2] == L'\\' && m_Buffer[m_nCaret-1] == L'n')
+						m_Buffer[m_nCaret-2] == NTL_W('\\') && m_Buffer[m_nCaret-1] == NTL_W('n'))
 						PlaceCaret( m_nCaret - 2 );
 					else
 						PlaceCaret( m_nCaret - 1 );
@@ -3821,7 +3862,7 @@ VOID CInputBox_Generic::OnKeyDown(CComponent *pComp, CInputDevice *pDevice, cons
             else
 			{
 				if( m_bMultiLine && m_nCaret + 2 <= m_Buffer.GetTextSize() && 
-					m_Buffer[m_nCaret] == L'\\' && m_Buffer[m_nCaret+1] == L'n')
+					m_Buffer[m_nCaret] == NTL_W('\\') && m_Buffer[m_nCaret+1] == NTL_W('n'))
 				{
 					PlaceCaret( m_nCaret + 2 );
 				}
@@ -3962,6 +4003,13 @@ VOID CInputBox_Generic::OnGotFocus(VOID)
 
 VOID CInputBox_Generic::OnLostFocus(VOID)
 {
+#if defined(__APPLE__)
+	NtlMacCancelComposition(m_hWindow);
+	ResetCompositionString();
+	m_bHideCaret = false;
+	m_bShowReadingWindow = false;
+	TextOut();
+#endif
 	m_bSaveImeState = FALSE;
 
 	if( m_ImeState == IMEUI_STATE_ON )

@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlOtherParam.h"
 
 
@@ -203,7 +204,7 @@ VOID CNtlOtherParam::HandleEvents(RWS::CMsg &pMsg)
 				{
 					// Release 占쏙옙占쏙옙占쏙옙占쏙옙 占쏙옙占쏙옙占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙占싹깍옙 占쏙옙占쏙옙
 					char acBuffer[256] = "";
-					WCHAR awcBuffer[256] = L"";
+					WCHAR awcBuffer[256] = NTL_W("");
 					sprintf_s(acBuffer, 256, "preparation NPC table of index : %d", nextQuest.Tblidx);
 					NtlLogFilePrint(acBuffer);			
 					MultiByteToWideChar(GetACP(), 0, acBuffer, -1, awcBuffer, 256);
@@ -227,7 +228,7 @@ VOID CNtlOtherParam::HandleEvents(RWS::CMsg &pMsg)
 				{
 					// Release 占쏙옙占쏙옙占쏙옙占쏙옙 占쏙옙占쏙옙占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙占싹깍옙 占쏙옙占쏙옙
 					char acBuffer[128] = "";
-					WCHAR awcBuffer[256] = L"";
+					WCHAR awcBuffer[256] = NTL_W("");
 					sprintf_s(acBuffer, 128, "preparation Object table of index : %d", nextQuest.Tblidx);
 					NtlLogFilePrint(acBuffer);
 					MultiByteToWideChar(GetACP(), 0, acBuffer, -1, awcBuffer, 256);
@@ -251,7 +252,7 @@ VOID CNtlOtherParam::HandleEvents(RWS::CMsg &pMsg)
 				{
 					// Release 占쏙옙占쏙옙占쏙옙占쏙옙 占쏙옙占쏙옙占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙占싹깍옙 占쏙옙占쏙옙
 					char acBuffer[128] = "";
-					WCHAR awcBuffer[256] = L"";
+					WCHAR awcBuffer[256] = NTL_W("");
 					sprintf_s(acBuffer, 128, "preparation quest text table of index : %d", nextQuest.Tblidx);
 					NtlLogFilePrint(acBuffer);
 					MultiByteToWideChar(GetACP(), 0, acBuffer, -1, awcBuffer, 256);

@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_tabbutton_generic.h"
 
 #include "gui_tabbutton_item.h"
@@ -115,7 +116,7 @@ VOID CTabButton_Generic::ChangeTabText( INT nIndex, std::string& strText )
 	m_vecTabItem[nIndex]->SetText( strText.c_str() );	
 }
 
-VOID CTabButton_Generic::ChangeTabText( INT nIndex, std::wstring& wstrText )
+VOID CTabButton_Generic::ChangeTabText( INT nIndex, NtlWString& wstrText )
 {
 	if( !AvailableIndexRange( nIndex ) )
 		return;
@@ -134,7 +135,7 @@ INT	CTabButton_Generic::AddTab( std::string& strTabText )
 	return nIndex;
 }
 
-INT CTabButton_Generic::AddTab( std::wstring& wstrTabText )
+INT CTabButton_Generic::AddTab( NtlWString& wstrTabText )
 {
 	INT nIndex = GetTabCount();
 	

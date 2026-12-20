@@ -435,7 +435,7 @@ void SMoveSyncStuff::Clear()
 {
     NTL_DELETE(m_pMoveSyncCurr);    
 
-    for each(SNtlEventSobMoveSync* pEvent in m_MoveSyncQ)
+    for (SNtlEventSobMoveSync* pEvent : m_MoveSyncQ)
     {
         NTL_DELETE(pEvent);
     }

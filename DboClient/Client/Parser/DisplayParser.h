@@ -15,12 +15,13 @@
 #define __DISPLAY_PARSER__
 
 #include "NtlTokenOption.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 class CDisplayParser
 {
 public:
 
-	typedef std::map<std::string, std::wstring> MapDataOption;
+	typedef std::map<std::string, NtlWString> MapDataOption;
 
 private:
 

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "TeleportProposalManager.h"
 
 // Core
@@ -68,7 +69,7 @@ RwBool CTeleportProposalManager::Create()
 */
 VOID CTeleportProposalManager::Destroy()
 {
-	for each( std::pair< BYTE, STeleportProposal* > proposal in m_mapTeleportProposal )
+	for (std::pair< BYTE, STeleportProposal* > proposal : m_mapTeleportProposal)
 	{
 		STeleportProposal* pProposal = (proposal.second);
 		NTL_DELETE( pProposal );
@@ -111,7 +112,7 @@ void CTeleportProposalManager::Update( RwReal fElapsed )
 	{
 		m_fElapsedTime -= 1.0f;
 
-		for each( std::pair< BYTE, STeleportProposal* > proposal in m_mapTeleportProposal )
+		for (std::pair< BYTE, STeleportProposal* > proposal : m_mapTeleportProposal)
 		{
 			STeleportProposal* pProposal = (proposal.second);
 
@@ -218,7 +219,7 @@ void CTeleportProposalManager::HandleMsgBoxResult( RWS::CMsg& msg )
 
 	if (pResult->strID == "DST_TELEPORT_COMMON_CONFIRM_MSG")
 	{
-		if (_wcsicmp(pResult->pData->pwcText, L"DST_TELEPORT_COMMON_CONFIRM_YES_BTN") == 0)
+		if (_wcsicmp(pResult->pData->pwcText, NTL_W("DST_TELEPORT_COMMON_CONFIRM_YES_BTN")) == 0)
 		{
 			GetDboGlobal()->GetGamePacketGenerator()->SendTeleportConfirmReq(true, pResult->pData->byIndex);
 		}
@@ -231,7 +232,7 @@ void CTeleportProposalManager::HandleMsgBoxResult( RWS::CMsg& msg )
 	}
 	else if (pResult->strID == "DST_TELEPORT_FINAL_CONFIRM_MSG")
 	{
-		if (_wcsicmp(pResult->pData->pwcText, L"DST_TELEPORT_FINAL_CONFIRM_YES_BTN") == 0)
+		if (_wcsicmp(pResult->pData->pwcText, NTL_W("DST_TELEPORT_FINAL_CONFIRM_YES_BTN")) == 0)
 		{
 			GetDboGlobal()->GetGamePacketGenerator()->SendTeleportConfirmReq(false, pResult->pData->byIndex);
 		}
@@ -283,7 +284,7 @@ void CTeleportProposalManager::SendTeleportProposal( STeleportProposal* pProposa
 		{
 			WCHAR awcBuffer[128];
 
-			swprintf_s(awcBuffer, 128, L"%s %s",
+			swprintf_s(awcBuffer, 128, NTL_W("%s %s"),
 				GetDisplayStringManager()->GetString("DST_MOVE_POSITION"),
 				GetDisplayStringManager()->GetString("DST_TELEPORT_TYPE_RANKBATTLE"));
 
@@ -352,7 +353,7 @@ void CTeleportProposalManager::SendTeleportProposal( STeleportProposal* pProposa
 
 			// make string '본선 ?? 강 경기장'
 			WCHAR awcBuffer1[32];
-			swprintf_s( awcBuffer1, 32, L"%s %s", 
+			swprintf_s( awcBuffer1, 32, NTL_W("%s %s"), 
 				GetDisplayStringManager()->GetString( "DST_BUDOKAI_REQUEST_MAJOR" ),
 				GetDisplayStringManager()->GetString( nStringID ) );
 
@@ -429,7 +430,7 @@ void CTeleportProposalManager::SendTeleportProposal( STeleportProposal* pProposa
 		default:
 		{
 			WCHAR awcBuffer[64];
-			swprintf_s(awcBuffer, 64, L"MOVE TO TYPE: %d",
+			swprintf_s(awcBuffer, 64, NTL_W("MOVE TO TYPE: %d"),
 				(int)pProposal->dataNotify.byTeleportType);
 
 			sMsgBoxData data;

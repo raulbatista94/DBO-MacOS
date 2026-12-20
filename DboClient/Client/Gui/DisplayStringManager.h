@@ -14,6 +14,7 @@
 #define __DISPLAY_STRING_MANAGER_H__
 
 #include "DisplayParser.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 struct string_comparer
 {
@@ -37,10 +38,10 @@ public:
 
 private:
 
-	std::map<std::string, std::wstring, string_comparer> m_mapClientString;
-	std::map<std::string, std::wstring, string_comparer> m_mapServerString;
+	std::map<std::string, NtlWString, string_comparer> m_mapClientString;
+	std::map<std::string, NtlWString, string_comparer> m_mapServerString;
 
-	void AddString(RwUInt32 eType, const std::string& wKey, const std::wstring& wstr);
+	void AddString(RwUInt32 eType, const std::string& wKey, const NtlWString& wstr);
 
 public:
 

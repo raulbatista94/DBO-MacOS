@@ -12,6 +12,7 @@
 
 // Core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // Shared
 #include "NtlItem.h"
@@ -54,7 +55,7 @@ public:
 	struct ShopItem
 	{
 		SERIAL_HANDLE	hItem;
-		std::wstring	wstrItemName;
+		NtlWString	wstrItemName;
 		RwUInt32		uiPrice;
 		sITEM_TBLDAT*	pITEM_DATA;
 	};

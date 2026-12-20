@@ -9,6 +9,7 @@
 #define __NTL_PL_CHAT_BALLOON_MANAGER_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ceventhandler.h"
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -82,7 +83,7 @@ protected:
 	RwUInt8				m_byBalloonType;
 	RwBool				m_bStandardSize;
 
-	std::wstring		m_wstrString;	// 원본 메세지 저장.
+	NtlWString		m_wstrString;	// 원본 메세지 저장.
 	RwReal				m_fFadeInTime;
 };
 

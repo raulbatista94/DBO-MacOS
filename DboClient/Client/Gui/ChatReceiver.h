@@ -11,6 +11,7 @@
 #pragma once
 
 #include <string>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "ceventhandler.h"
@@ -27,7 +28,7 @@ struct SAttackStuff;
 
 struct sChatLog
 {
-	std::wstring		wstrString;
+	NtlWString		wstrString;
 	RwUInt8				byChatType;
 };
 
@@ -64,7 +65,7 @@ private:
 
 	void			BattleNotification(RWS::CMsg& msg);
 	void			BattleNotificationTarget(CNtlSobActor* pActor, SAttackStuff* pAttStuff);
-	std::wstring	GetSkillName(RwUInt32 uiSkillTblidx);
+	NtlWString	GetSkillName(RwUInt32 uiSkillTblidx);
 
 protected:
 	CChatGui*			m_pChatGui;

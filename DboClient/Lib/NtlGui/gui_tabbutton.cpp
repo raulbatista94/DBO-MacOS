@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_tabbutton_generic.h"
 #include "gui_tabbutton.h"
 #include "mouse.h"
@@ -145,7 +146,7 @@ INT CTabButton::AddTab( std::string& strTabText, BOOL bRedraw /* = TRUE  */ )
 	return nRet;
 }
 
-INT CTabButton::AddTab( std::wstring& wstrTabText, BOOL bRedraw /* = TRUE  */ )
+INT CTabButton::AddTab( NtlWString& wstrTabText, BOOL bRedraw /* = TRUE  */ )
 {
 	INT nRet = m_pImpl->AddTab( wstrTabText );
 
@@ -188,7 +189,7 @@ VOID CTabButton::ChangeTabText( INT nIndex, std::string& strText )
 	m_pImpl->ChangeTabText( nIndex, strText );
 }
 
-VOID CTabButton::ChangeTabText( INT nIndex, std::wstring& wstrText )
+VOID CTabButton::ChangeTabText( INT nIndex, NtlWString& wstrText )
 {
 	m_pImpl->ChangeTabText( nIndex, wstrText );
 }

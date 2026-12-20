@@ -27,11 +27,11 @@ public:
 	virtual ~CNtlFileSerializer();
 
 public:
-	bool SaveFile(char* pszFullPathFileName, bool bCrypt = FALSE, char* szCryptPassword = NULL);
+	bool SaveFile(char* pszFullPathFileName, bool bCrypt = FALSE, const char* szCryptPassword = NULL);
 	bool SaveFile(WCHAR* pwszFullPathFileName, bool bCrypt = FALSE, const WCHAR* szCryptPassword = NULL);
 
-	bool LoadFile(char* pszFullPathFileName, bool bCrypt = FALSE, char* szCryptPassword = NULL);
-	bool LoadFile(char* pszBuffer, int nSize, bool bCrypt = FALSE, char* szCryptPassword = NULL);
+	bool LoadFile(char* pszFullPathFileName, bool bCrypt = FALSE, const char* szCryptPassword = NULL);
+	bool LoadFile(char* pszBuffer, int nSize, bool bCrypt = FALSE, const char* szCryptPassword = NULL);
 
 	bool LoadFile(WCHAR* pwszFullPathFileName, bool bCrypt = FALSE, const WCHAR* szCryptPassword = NULL);
 };

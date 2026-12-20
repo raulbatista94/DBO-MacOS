@@ -47,7 +47,7 @@ CBudokaiTournamentEntry::CBudokaiTournamentEntry( gui::CComponent* pParent, RwUI
 	m_ppnlMark = NTL_NEW gui::CPanel( rtMark, pParent, pSurfaceManager, pSurfaceManager->GetSurface( "BudokaiTournament.srf", buf ) );
 	CRectangle rtScreen = m_ppnlMark->GetScreenRect();
 
-	m_surFocus.SetSurface( pSurfaceManager->GetSurface( "BudokaiTournament.srf", "srfEntryMarkFocus" ) );
+	m_surFocus.SetSurface( NtlAsLvalue(pSurfaceManager->GetSurface( "BudokaiTournament.srf", "srfEntryMarkFocus" )) );
 	m_surFocus.SetRect( rtScreen );
 	m_surFocus.Show( FALSE );
 

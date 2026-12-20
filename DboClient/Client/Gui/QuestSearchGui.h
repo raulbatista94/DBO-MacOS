@@ -13,6 +13,7 @@
 
 // presentation
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // dbo
 #include "SurfaceGui.h"
@@ -22,8 +23,8 @@ class CQuestSearchGui : public CNtlPLGui
 public:
 	struct sQuestInfo
 	{
-		std::wstring		wstrNPCName;
-		std::list<std::wstring> listQuestTitle;
+		NtlWString		wstrNPCName;
+		std::list<NtlWString> listQuestTitle;
 		RwReal				fXPos, fZPos;
 		gui::CFlash*		pFlash;
 	};

@@ -163,26 +163,26 @@ RwBool CItemSwapCartGui::Create()
 	m_pTotalSellMoney->Enable(false);
 
 	// Slot focus effect
-	m_FocusEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_FocusEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 
 	// Sell surface
-	m_SellBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "srfSellbar"));
+	m_SellBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "srfSellbar")));
 	m_SellBar.SetPositionfromParent(16, 28);
 
 
 	// left-locked surface /// is required?
 	m_LeftLockSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_LeftLockSurface.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceUp"));
-	m_LeftLockSurface.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceCenter"));
-	m_LeftLockSurface.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceDown"));
+	m_LeftLockSurface.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceUp")));
+	m_LeftLockSurface.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceCenter")));
+	m_LeftLockSurface.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceDown")));
 	m_LeftLockSurface.SetSize(m_LeftLockSurface.GetWidth(), 415);
 	m_LeftLockSurface.SetPositionfromParent(10, 46);
 
 	// Right-locked surface /// is required?
 	m_RightLockSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_RightLockSurface.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceUp"));
-	m_RightLockSurface.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceCenter"));
-	m_RightLockSurface.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceDown"));
+	m_RightLockSurface.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceUp")));
+	m_RightLockSurface.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceCenter")));
+	m_RightLockSurface.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwapCart.srf", "LockSurfaceDown")));
 	m_RightLockSurface.SetSize(m_RightLockSurface.GetWidth(), 415);
 	m_RightLockSurface.SetPositionfromParent(108, 46);
 

@@ -48,6 +48,9 @@ All required third party tools are in [our 3rd party repository](https://github.
 
 ## Getting started
 
+For an Apple Silicon Mac, see [Build the native macOS app](docs/MACOS-NATIVE-PORT.md#build-and-run).
+The app runs without Wine; Scaleform Flash support is optional and requires a separately supplied SDK.
+
 ### Compiling the client
 
 <details>

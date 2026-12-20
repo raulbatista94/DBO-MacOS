@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ChatBalloonManager.h"
 
 // Core
@@ -191,7 +192,7 @@ CChatBalloonGui::CChatBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, c
 
 	gui::CSurfaceManager* pSurfaceManager = GetNtlGuiManager()->GetSurfaceManager();
 
-	m_pGuiBalloon = NTL_NEW gui::CBalloon( CRectangle( 0, 0, 200, 80 ), NULL, pSurfaceManager, FALSE );
+	m_pGuiBalloon = NTL_NEW gui::CBalloon( NtlAsLvalue(CRectangle( 0, 0, 200, 80 )), NULL, pSurfaceManager, FALSE );
 
 	CRectangle rect;
 	rect.SetRectWH( BALLOON_COMMON_CORNERSIZE, BALLOON_NAMEBAR_YOFFSET, BALLOON_NAMEBAR_WIDTH, BALLOON_NAMEBAR_HEIGHT );
@@ -209,16 +210,16 @@ CChatBalloonGui::CChatBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, c
 	m_pGuiBalloon->SetMinSize( m_pName->GetWidth() + 20, 20 );
 	m_pGuiBalloon->Enable( false );
 
-	m_pGuiBalloon->AddSurfaces( pSurfaceManager->GetSurface( "Balloon.srf", "ChatCenter"), 
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatLTC"),
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatRTC"),
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatLBC"),
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatRBC"),
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatLL"),
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatTL"),
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatRL"),
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatBL"),
-		pSurfaceManager->GetSurface( "Balloon.srf", "ChatTail") );
+	m_pGuiBalloon->AddSurfaces( NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatCenter")), 
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatLTC")),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatRTC")),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatLBC")),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatRBC")),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatLL")),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatTL")),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatRL")),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatBL")),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "ChatTail")) );
 
 	m_pGuiBalloon->SetBalloonColor( byRed, byGreen, byBlue );
 	m_pGuiBalloon->SetText( pMessage );	
@@ -341,7 +342,7 @@ CNPCBalloonGui::CNPCBalloonGui(CNtlSob* pOwnerObject, CPos& posOffsetDelta, cons
 	RwInt32 nLineCount = GetBalloonManager()->GetTestText()->GetLineCount() + 1;
 	RwInt32 nWidth = GetBalloonManager()->GetTestText()->GetFitWidthToString();
 
-	std::wstring strMessage = GetBalloonManager()->GetTestText()->GetText();
+	NtlWString strMessage = GetBalloonManager()->GetTestText()->GetText();
 	gui::RemoveCStyleLineFeed( strMessage );
 	gui::ChangeLineFeedToCStyle( strMessage );
 
@@ -393,7 +394,7 @@ VOID CNPCBalloonGui::SetMessage( const WCHAR* pMessage, RwBool bTimeProc )
 	RwInt32 nLineCount = GetBalloonManager()->GetTestText()->GetLineCount() + 1;
 	RwInt32 nWidth = GetBalloonManager()->GetTestText()->GetFitWidthToString();
 
-	std::wstring strMessage = GetBalloonManager()->GetTestText()->GetText();
+	NtlWString strMessage = GetBalloonManager()->GetTestText()->GetText();
 	gui::RemoveCStyleLineFeed( strMessage );
 	gui::ChangeLineFeedToCStyle( strMessage );
 
@@ -544,7 +545,7 @@ VOID CNPCBalloonGui::FadeEffect(VOID)
 	}	
 }
 
-std::wstring CNPCBalloonGui::GetText(VOID)
+NtlWString CNPCBalloonGui::GetText(VOID)
 {
 	return  m_wstrString;
 }
@@ -719,15 +720,15 @@ VOID CPrivateShopBalloonGui::SetBackground(RwBool bReady )
 
 	if( bReady )
 	{
-		m_wbBackground.SetSurface( 0, pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopReadyLeft" ) );
-		m_wbBackground.SetSurface( 1, pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopReadyCenter" ) );
-		m_wbBackground.SetSurface( 2, pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopReadyRight" ) );
+		m_wbBackground.SetSurface( 0, NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopReadyLeft" )) );
+		m_wbBackground.SetSurface( 1, NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopReadyCenter" )) );
+		m_wbBackground.SetSurface( 2, NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopReadyRight" )) );
 	}
 	else
 	{
-		m_wbBackground.SetSurface( 0, pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopSaleLeft" ) );
-		m_wbBackground.SetSurface( 1, pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopSaleCenter" ) );
-		m_wbBackground.SetSurface( 2, pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopSaleRight" ) );
+		m_wbBackground.SetSurface( 0, NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopSaleLeft" )) );
+		m_wbBackground.SetSurface( 1, NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopSaleCenter" )) );
+		m_wbBackground.SetSurface( 2, NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "srfPrivateShopSaleRight" )) );
 	}
 	ResizeBackground();
 }
@@ -761,12 +762,12 @@ void CPrivateShopBalloonGui::ResizeBackground()
 // 2. PC 반경 60m.
 // 3. NPC 머리위 표시.
 
-CQuestBalloonGui::CQuestBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, std::wstring& wstrHtmlData, RwUInt32 uiID, RwBool bTimeProc )
+CQuestBalloonGui::CQuestBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, NtlWString& wstrHtmlData, RwUInt32 uiID, RwBool bTimeProc )
 : CBalloonGui( pOwnerObject, BALLOON_NPC_DISPTIME, posOffsetDelta, TYPE_QUEST ), m_uiID( uiID ), m_bTimeProc( bTimeProc )
 {
 	gui::CSurfaceManager* pSurfaceManager = GetNtlGuiManager()->GetSurfaceManager();
 
-	m_pBalloon = NTL_NEW gui::CBalloon( CRectangle( 0, 0, 229, 80 ), NULL, pSurfaceManager, FALSE );
+	m_pBalloon = NTL_NEW gui::CBalloon( NtlAsLvalue(CRectangle( 0, 0, 229, 80 )), NULL, pSurfaceManager, FALSE );
 
 	CRectangle rect;
 	rect.SetRectWH( BALLOON_QUEST_IMAGESIZE + BALLOON_QUEST_MARK_OFFSET, BALLOON_NAMEBAR_YOFFSET, BALLOON_NAMEBAR_WIDTH, BALLOON_NAMEBAR_HEIGHT );
@@ -787,16 +788,16 @@ CQuestBalloonGui::CQuestBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta,
 	m_pBalloon->SetMinSize( m_pName->GetWidth() + 20, 20 );
 	m_pBalloon->Enable( false );
 
-	m_pBalloon->AddSurfaces( pSurfaceManager->GetSurface( "Balloon.srf", "QuestCenter" ), 
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestLTC" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestRTC" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestLBC" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestRBC" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestLL" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestTL" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestRL" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestBL" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "QuestTail" ) );
+	m_pBalloon->AddSurfaces( NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestCenter" )), 
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestLTC" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestRTC" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestLBC" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestRBC" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestLL" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestTL" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestRL" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestBL" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "QuestTail" )) );
 
 	m_pBalloon->SetText( gui::GetHtmlFromMemoryString( wstrHtmlData.c_str(), wstrHtmlData.size() ).c_str() );	
 	m_posOffset.SetPos( BALLOON_QUEST_OFFSET_X, BALLOON_COMMON_OFFSET_Y );
@@ -823,7 +824,7 @@ CQuestBalloonGui::~CQuestBalloonGui(VOID)
 	NTL_DELETE( m_pBalloon );
 }
 
-VOID CQuestBalloonGui::SetMessage( std::wstring& wstrHtmlData, RwBool bTimeProc, RwUInt32 uiID )
+VOID CQuestBalloonGui::SetMessage( NtlWString& wstrHtmlData, RwBool bTimeProc, RwUInt32 uiID )
 {
 	m_uiID = uiID;
 	m_bTimeProc = bTimeProc;
@@ -924,12 +925,12 @@ VOID CQuestBalloonGui::FadeEffect(VOID)
 // 2. PC 반경 10m.
 // 3. NPC 머리위 표시.
 
-CMarkBalloonGui::CMarkBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, std::wstring& wstrHtmlData )
+CMarkBalloonGui::CMarkBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, NtlWString& wstrHtmlData )
 : CBalloonGui( pOwnerObject, 0.0f, posOffsetDelta, TYPE_NPC_MARK )
 {
 	gui::CSurfaceManager* pSurfaceManager = GetNtlGuiManager()->GetSurfaceManager();
 
-	m_pBalloon = NTL_NEW gui::CBalloon( CRectangle( 0, 0, 229, 80 ), NULL, pSurfaceManager, FALSE );
+	m_pBalloon = NTL_NEW gui::CBalloon( NtlAsLvalue(CRectangle( 0, 0, 229, 80 )), NULL, pSurfaceManager, FALSE );
 
 	CRectangle rect;
 	rect.SetRectWH( BALLOON_QUEST_IMAGESIZE + BALLOON_QUEST_MARK_OFFSET, BALLOON_NAMEBAR_YOFFSET, BALLOON_NAMEBAR_WIDTH, BALLOON_NAMEBAR_HEIGHT );
@@ -950,16 +951,16 @@ CMarkBalloonGui::CMarkBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, s
 	m_pBalloon->SetMinSize( m_pName->GetWidth() + 20, 20 );
 	m_pBalloon->Enable( false );
 
-	m_pBalloon->AddSurfaces( pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkCenter" ), 
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkLTC" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkRTC" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkLBC" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkRBC" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkLL" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkTL" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkRL" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkBL" ),
-		pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkTail" ) );
+	m_pBalloon->AddSurfaces( NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkCenter" )), 
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkLTC" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkRTC" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkLBC" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkRBC" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkLL" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkTL" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkRL" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkBL" )),
+		NtlAsLvalue(pSurfaceManager->GetSurface( "Balloon.srf", "NPCMarkTail" )) );
 
 	m_pBalloon->SetText( gui::GetHtmlFromMemoryString( wstrHtmlData.c_str(), wstrHtmlData.size() ).c_str() );	
 	m_posOffset.SetPos( BALLOON_QUEST_OFFSET_X, BALLOON_COMMON_OFFSET_Y );
@@ -987,7 +988,7 @@ CMarkBalloonGui::~CMarkBalloonGui(VOID)
 	NTL_DELETE( m_pBalloon );
 }
 
-VOID CMarkBalloonGui::SetMessage( std::wstring& wstrHtmlData )
+VOID CMarkBalloonGui::SetMessage( NtlWString& wstrHtmlData )
 {
 	m_pBalloon->SetText( gui::GetHtmlFromMemoryString( wstrHtmlData.c_str(), wstrHtmlData.size() ).c_str() );
 	SetState( FADE_IN );
@@ -1088,7 +1089,7 @@ CDiceBalloonGui::CDiceBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, R
 
 	CRectangle rect;
 
-	gui::CSurface& srfPanelSurface = pSurfaceManager->GetSurface( "Balloon.srf", "srfDiceBalloon" );
+	gui::CSurface srfPanelSurface = pSurfaceManager->GetSurface( "Balloon.srf", "srfDiceBalloon" );
 	rect.SetRect( srfPanelSurface.m_SnapShot.rtRect.left, 
 		srfPanelSurface.m_SnapShot.rtRect.top,
 		srfPanelSurface.m_SnapShot.rtRect.right,				  
@@ -1097,16 +1098,16 @@ CDiceBalloonGui::CDiceBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, R
 	m_pPanel->Enable( false );
 
 	m_NumberGui.Create(ND_CENTER);
-	m_NumberGui.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_0" ));
-	m_NumberGui.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_1" ));
-	m_NumberGui.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_2" ));
-	m_NumberGui.SetSurface(3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_3" ));
-	m_NumberGui.SetSurface(4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_4" ));
-	m_NumberGui.SetSurface(5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_5" ));
-	m_NumberGui.SetSurface(6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_6" ));
-	m_NumberGui.SetSurface(7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_7" ));
-	m_NumberGui.SetSurface(8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_8" ));
-	m_NumberGui.SetSurface(9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_9" ));
+	m_NumberGui.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_0" )));
+	m_NumberGui.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_1" )));
+	m_NumberGui.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_2" )));
+	m_NumberGui.SetSurface(3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_3" )));
+	m_NumberGui.SetSurface(4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_4" )));
+	m_NumberGui.SetSurface(5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_5" )));
+	m_NumberGui.SetSurface(6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_6" )));
+	m_NumberGui.SetSurface(7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_7" )));
+	m_NumberGui.SetSurface(8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_8" )));
+	m_NumberGui.SetSurface(9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfDice_9" )));
 	m_NumberGui.SetNumber(uiNumber);
 
 	m_posOffset.SetPos( BALLOON_DICE_OFFSET_X, BALLOON_DICE_OFFSET_Y );	
@@ -1791,7 +1792,7 @@ VOID CBalloonManager::AddPrivateShopBalloon( CNtlSob* pSobObject, const WCHAR* p
 			}
 			else if( ePriority == CBalloonGui::UPPER_LAYER )
 			{
-				pBalloon->SetOffsetDelta( CPos( 0, BALLOON_PRIVATESHOP_OFFSET_Y + BALLOON_SUB_PRIVATESHOP_HEIGHT ) );				
+				pBalloon->SetOffsetDelta( NtlAsLvalue(CPos( 0, BALLOON_PRIVATESHOP_OFFSET_Y + BALLOON_SUB_PRIVATESHOP_HEIGHT )) );				
 			}							
 		}
 
@@ -1811,7 +1812,7 @@ VOID CBalloonManager::AddPrivateShopBalloon( CNtlSob* pSobObject, const WCHAR* p
 	}
 }
 
-VOID CBalloonManager::AddQuestBalloon( CNtlSob* pSobObject, std::wstring& wstrHtmlData, RwUInt32 uiID, RwBool bTimeProc /* = TRUE  */ )
+VOID CBalloonManager::AddQuestBalloon( CNtlSob* pSobObject, NtlWString& wstrHtmlData, RwUInt32 uiID, RwBool bTimeProc /* = TRUE  */ )
 {
 	if( !pSobObject->IsVisible() )
 		return;
@@ -1874,7 +1875,7 @@ VOID CBalloonManager::AddQuestBalloon( CNtlSob* pSobObject, std::wstring& wstrHt
 	}
 }
 
-VOID CBalloonManager::AddMarkBalloon( CNtlSob* pSobObject, std::wstring& wstrHtmlData )
+VOID CBalloonManager::AddMarkBalloon( CNtlSob* pSobObject, NtlWString& wstrHtmlData )
 {
 	if( !pSobObject->IsVisible() )
 		return;
@@ -2034,7 +2035,7 @@ VOID CBalloonManager::AddBattleGauge( CNtlSob* pSobObject, const WCHAR* pName, R
 			}
 			else if( ePriority == CBalloonGui::UPPER_LAYER )
 			{
-				pBalloon->SetOffsetDelta( CPos( 0, BALLOON_PRIVATESHOP_OFFSET_Y + BALLOON_SUB_BATTLEGAUGE_HEIGHT ) );				
+				pBalloon->SetOffsetDelta( NtlAsLvalue(CPos( 0, BALLOON_PRIVATESHOP_OFFSET_Y + BALLOON_SUB_BATTLEGAUGE_HEIGHT )) );				
 			}				
 		}
 
@@ -2167,7 +2168,7 @@ VOID CBalloonManager::RemoveBalloonData( CBalloonGui* pGui, RwBool bDeleteFromTy
 		if( eBalloonType & CBalloonGui::SECOND_TYPE_LAYER )
 		{
 			if( (*objit).second->GetType() & CBalloonGui::FIRST_TYPE_LAYER )
-				(*objit).second->SetOffsetDelta( CPos( 0, 0 ) );
+				(*objit).second->SetOffsetDelta( NtlAsLvalue(CPos( 0, 0 )) );
 		}
 
 		if( (*objit).second == pGui )
@@ -2318,8 +2319,8 @@ VOID CBalloonManager::HandleEvents( RWS::CMsg& msg )
 			if( !pQuestTextData && pQuestInfo->dwQuestStartDialog != INVALID_TBLIDX ) 
 			{
 				WCHAR buf[128];
-				swprintf_s( buf, 128, L"%u QuestText is not present", pQuestInfo->dwQuestStartDialog );
-				AddMarkBalloon( pObject, std::wstring( buf ) );
+				swprintf_s( buf, 128, NTL_W("%u QuestText is not present"), pQuestInfo->dwQuestStartDialog );
+				AddMarkBalloon( pObject, NtlAsLvalue(NtlWString( buf )) );
 				return;
 			}
 
@@ -2383,7 +2384,7 @@ VOID CBalloonManager::HandleEvents( RWS::CMsg& msg )
 					else if( pDialog->uiTextTblIdx != INVALID_TBLIDX && Logic_IsUIDevInfoVisible() )
 					{		
 						WCHAR wBuf[256];
-						swprintf_s( wBuf, 256, L"%u SpeechTableIndex Error", pDialog->uiTextTblIdx );
+						swprintf_s( wBuf, 256, NTL_W("%u SpeechTableIndex Error"), pDialog->uiTextTblIdx );
 						AddNPCBalloon( pObject, wBuf, BALLOON_NPC_DISPTIME, TRUE, TRUE, 1 );
 					}
 				}
@@ -2459,7 +2460,7 @@ VOID CBalloonManager::HandleEvents( RWS::CMsg& msg )
 		if( !pQuestTextData && pData->uiMessage ) 
 		{
 			WCHAR buf[128];
-			swprintf_s( buf, 128, L"%u QuestText is not present", pData->uiMessage );
+			swprintf_s( buf, 128, NTL_W("%u QuestText is not present"), pData->uiMessage );
 			AddAvatarBalloon( buf );
 			return;
 		}

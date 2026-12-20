@@ -17,6 +17,7 @@
 
 // shared
 #include "NtlClientNet.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPacketAU.h"
 #include "NtlPacketCU.h"
 #include "NtlPacketGU.h"
@@ -49,7 +50,7 @@
 
 
 #define dPACKET_MEESAGE_LENGTH	1024
-static WCHAR awcPacketMessageBuffer[dPACKET_MEESAGE_LENGTH] = L"";
+static WCHAR awcPacketMessageBuffer[dPACKET_MEESAGE_LENGTH] = NTL_W("");
 
 /// 서버에서 사용하는 Vector 객체를 클라이언트의 벡터 객체로 변환하는 매크로 함수
 //#define SVector2RwV3d(rwV3d, svector) rwV3d.x = svector.x; rwV3d.y = svector.y; rwV3d.z = svector.z; // disable by daneos

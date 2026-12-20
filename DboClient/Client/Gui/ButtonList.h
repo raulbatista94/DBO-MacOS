@@ -1,4 +1,5 @@
 #pragma once
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // 버튼리스트의 플래그들
 #define BL_MULTI_SELECT       0x00000001                    ///< 토글버튼을 이용한 멀티 선택 가능
@@ -9,7 +10,7 @@ class CButtonList
 public:
 	struct SItem
 	{
-		std::wstring	strText;
+		NtlWString	strText;
 		_TData			TData;
 	};
 
@@ -70,7 +71,7 @@ public:
 	void	OnButtonItemClicked(gui::CComponent* pComponent);
     void    OnButtonToggled(gui::CComponent* pComponent, bool bToggle);
 
-	void	AddItem(const std::wstring& strText, const _TData& tData);
+	void	AddItem(const NtlWString& strText, const _TData& tData);
 	void	ClearItem();
 	SItem	GetItem(RwInt32 iValue)	{ return *m_vecItem.at(iValue); }
 
@@ -237,7 +238,7 @@ void CButtonList<_TClass, _TData>::OnButtonToggled(gui::CComponent* pComponent, 
 }
 
 template<typename _TClass, typename _TData>
-void CButtonList<_TClass, _TData>::AddItem(const std::wstring& strText, const _TData& tData)
+void CButtonList<_TClass, _TData>::AddItem(const NtlWString& strText, const _TData& tData)
 {
 	SItem* pItem	= NTL_NEW SItem;
 	pItem->strText	= strText;

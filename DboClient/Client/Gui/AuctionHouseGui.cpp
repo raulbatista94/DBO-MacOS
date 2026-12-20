@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "AuctionHouseGui.h"
 
 // core
@@ -80,21 +81,21 @@ RwBool CAuctionHouseGui::Create()
 	CRectangle rect;
 
 	m_stfTop.SetType(CWindowby3::WT_VERTICAL);
-	m_stfTop.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogTL"));
-	m_stfTop.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogTM"));
-	m_stfTop.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogTR"));
+	m_stfTop.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogTL")));
+	m_stfTop.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogTM")));
+	m_stfTop.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogTR")));
 	m_stfTop.SetSize(m_stfTop.GetWidth(), m_stfTop.GetHeight());
 	m_stfTop.SetPositionfromParent(0, 0);
 	m_stfMid.SetType(CWindowby3::WT_VERTICAL);
-	m_stfMid.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogML"));
-	m_stfMid.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogMM"));
-	m_stfMid.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogMR"));
+	m_stfMid.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogML")));
+	m_stfMid.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogMM")));
+	m_stfMid.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogMR")));
 	m_stfMid.SetSize(m_stfMid.GetWidth(), m_stfMid.GetHeight());
 	m_stfMid.SetPositionfromParent(0, 60);
 	m_stfBot.SetType(CWindowby3::WT_VERTICAL);
-	m_stfBot.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogBL"));
-	m_stfBot.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogBM"));
-	m_stfBot.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogBR"));
+	m_stfBot.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogBL")));
+	m_stfBot.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogBM")));
+	m_stfBot.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfDialogBR")));
 	m_stfBot.SetSize(m_stfBot.GetWidth(), m_stfBot.GetHeight());
 	m_stfBot.SetPositionfromParent(0, 630);
 
@@ -223,15 +224,15 @@ RwBool CAuctionHouseGui::Create()
 		m_pItems[i] = new CAuctionHouseGui::sITEM;
 
 		m_pItems[i]->m_srfline.SetPositionfromParent(55, 200 + nExtra);
-		m_pItems[i]->m_srfline.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfline"));
+		m_pItems[i]->m_srfline.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfline")));
 
 	//	m_pItems[i]->m_srfItemIcon.SetRect(13, 200 + nExtra, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 		m_pItems[i]->m_srfItemIcon.SetPositionfromParent(13, 200 + nExtra);
-		m_pItems[i]->m_srfItemIcon.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfItemIcon"));
+		m_pItems[i]->m_srfItemIcon.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfItemIcon")));
 
 		// zeni icon
 		m_pItems[i]->m_srfZenny.SetPositionfromParent(548, 200 + nExtra + 14);
-		m_pItems[i]->m_srfZenny.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfZenny"));
+		m_pItems[i]->m_srfZenny.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfZenny")));
 
 		rect.SetRect(55, 200 + nExtra, 742, 200 + nExtra + 40);
 		m_pItems[i]->m_pBtnBuy = NTL_NEW gui::CButton(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager());
@@ -247,7 +248,7 @@ RwBool CAuctionHouseGui::Create()
 		m_pItems[i]->m_pstbItemName = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 		m_pItems[i]->m_pstbItemName->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_pItems[i]->m_pstbItemName->SetTextStyle(COMP_TEXT_CENTER);
-		m_pItems[i]->m_pstbItemName->SetText(L"-");
+		m_pItems[i]->m_pstbItemName->SetText(NTL_W("-"));
 		m_pItems[i]->m_pstbItemName->Enable(false);
 
 		// item rank
@@ -255,7 +256,7 @@ RwBool CAuctionHouseGui::Create()
 		m_pItems[i]->m_pstbItemRank = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 		m_pItems[i]->m_pstbItemRank->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_pItems[i]->m_pstbItemRank->SetTextStyle(COMP_TEXT_CENTER);
-		m_pItems[i]->m_pstbItemRank->SetText(L"-");
+		m_pItems[i]->m_pstbItemRank->SetText(NTL_W("-"));
 		m_pItems[i]->m_pstbItemRank->Enable(false);
 
 		// required level
@@ -263,7 +264,7 @@ RwBool CAuctionHouseGui::Create()
 		m_pItems[i]->m_pstbRequiredLevel = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 		m_pItems[i]->m_pstbRequiredLevel->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_pItems[i]->m_pstbRequiredLevel->SetTextStyle(COMP_TEXT_CENTER);
-		m_pItems[i]->m_pstbRequiredLevel->SetText(L"-");
+		m_pItems[i]->m_pstbRequiredLevel->SetText(NTL_W("-"));
 		m_pItems[i]->m_pstbRequiredLevel->Enable(false);
 
 		// item price
@@ -271,7 +272,7 @@ RwBool CAuctionHouseGui::Create()
 		m_pItems[i]->m_pstbItemPrice = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 		m_pItems[i]->m_pstbItemPrice->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_pItems[i]->m_pstbItemPrice->SetTextStyle(COMP_TEXT_CENTER);
-		m_pItems[i]->m_pstbItemPrice->SetText(L"-");
+		m_pItems[i]->m_pstbItemPrice->SetText(NTL_W("-"));
 		m_pItems[i]->m_pstbItemPrice->Enable(false);
 
 		// time remaining
@@ -279,7 +280,7 @@ RwBool CAuctionHouseGui::Create()
 		m_pItems[i]->m_pstbTimeRemaining = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 		m_pItems[i]->m_pstbTimeRemaining->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_pItems[i]->m_pstbTimeRemaining->SetTextStyle(COMP_TEXT_CENTER);
-		m_pItems[i]->m_pstbTimeRemaining->SetText(L"-");
+		m_pItems[i]->m_pstbTimeRemaining->SetText(NTL_W("-"));
 		m_pItems[i]->m_pstbTimeRemaining->Enable(false);
 
 		// seller
@@ -287,7 +288,7 @@ RwBool CAuctionHouseGui::Create()
 		m_pItems[i]->m_pstbItemSeller = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 		m_pItems[i]->m_pstbItemSeller->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		m_pItems[i]->m_pstbItemSeller->SetTextStyle(COMP_TEXT_CENTER);
-		m_pItems[i]->m_pstbItemSeller->SetText(L"-");
+		m_pItems[i]->m_pstbItemSeller->SetText(NTL_W("-"));
 		m_pItems[i]->m_pstbItemSeller->Enable(false);
 
 		// cancel button (only visible in sell page)
@@ -303,7 +304,7 @@ RwBool CAuctionHouseGui::Create()
 	}
 
 	m_srfLastline.SetPositionfromParent(13, 595);
-	m_srfLastline.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfLastline"));
+	m_srfLastline.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfLastline")));
 
 
 	// Init buy page
@@ -328,7 +329,7 @@ RwBool CAuctionHouseGui::Create()
 	m_cbbPage->AddSurfaceButtonFocus(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfcbbButtonFocus"));
 	m_cbbPage->AddSurfaceButtonDisabled(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfcbbButtonDisable"));
 	m_cbbPage->AddStaticBoxSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticBig"));
-	m_cbbPage->AddListBoxMaskSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticColorBig"));
+	m_cbbPage->AddListBoxMaskSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticColorBig")));
 	m_cbbPage->AddLIstBoxSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfComboBoxBig"));
 	m_cbbPage->AddItem(GetDisplayStringManager()->GetString("DST_MARKET_BUYTEXT"), eAUCTION_TAB_TYPE_BUY);
 	m_cbbPage->AddItem(GetDisplayStringManager()->GetString("DST_MARKET_SELLTEXT"), eAUCTION_TAB_TYPE_SELL);
@@ -774,7 +775,7 @@ void CAuctionHouseGui::HandleEvents(RWS::CMsg & msg)
 		// after adding the item, we will reload the list
 		CNtlSobAvatar* pAvatar = GetNtlSLGlobal()->GetSobAvatar();
 
-		if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), L"", m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, m_uiPage, m_bySortType, eAUCTION_TAB_TYPE_SELL))
+		if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), NTL_W(""), m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, m_uiPage, m_bySortType, eAUCTION_TAB_TYPE_SELL))
 		{
 			DisableAllButtons();
 			DeleteItems(); // delete all current listed items
@@ -794,7 +795,7 @@ void CAuctionHouseGui::HandleEvents(RWS::CMsg & msg)
 		if (m_uiPage > 1 && m_mapItemData.size() == 1)
 			uiPage -= 1;
 
-		if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), L"", m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, uiPage, m_bySortType, eAUCTION_TAB_TYPE_SELL))
+		if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), NTL_W(""), m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, uiPage, m_bySortType, eAUCTION_TAB_TYPE_SELL))
 		{
 			m_uiPage = uiPage;
 			DisableAllButtons();
@@ -1188,7 +1189,7 @@ void CAuctionHouseGui::OnSelectPage(INT nSelectIndex)
 
 	BYTE bySortType = (nSelectIndex == eAUCTION_TAB_TYPE_BUY) ? eAUCTION_SORT_TYPE_RANK_ASC : eAUCTION_SORT_TYPE_TIMELEFT_DESC;
 
-	if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), L"", m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, m_uiPage, bySortType, (BYTE)nSelectIndex))
+	if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), NTL_W(""), m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, m_uiPage, bySortType, (BYTE)nSelectIndex))
 	{
 		m_bySortType = bySortType;
 		DisableAllButtons();
@@ -1235,7 +1236,7 @@ void CAuctionHouseGui::OnClicked_BuyRefresh(gui::CComponent * pComponent)
 
 	CNtlSobAvatar* pAvatar = GetNtlSLGlobal()->GetSobAvatar();
 
-	if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), L"", m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, m_uiPage, eAUCTION_SORT_TYPE_NONE, eAUCTION_TAB_TYPE_BUY))
+	if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), NTL_W(""), m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, m_uiPage, eAUCTION_SORT_TYPE_NONE, eAUCTION_TAB_TYPE_BUY))
 	{
 		m_bySortType = eAUCTION_SORT_TYPE_NONE;
 		DisableAllButtons();
@@ -1255,7 +1256,7 @@ void CAuctionHouseGui::OnClicked_SellRefresh(gui::CComponent * pComponent)
 
 	ClearSellItem();
 
-	if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), L"", m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, 1, eAUCTION_SORT_TYPE_TIMELEFT_DESC, eAUCTION_TAB_TYPE_SELL))
+	if (GetDboGlobal()->GetGamePacketGenerator()->SendAuctionHouseListReq(pAvatar->GetCharID(), NTL_W(""), m_byClassType, m_byTabType, m_byItemType, m_byMinLevel, m_byMaxLevel, m_byRank, 1, eAUCTION_SORT_TYPE_TIMELEFT_DESC, eAUCTION_TAB_TYPE_SELL))
 	{
 		m_uiPage = 1;
 		m_bySortType = eAUCTION_SORT_TYPE_TIMELEFT_DESC;
@@ -1976,57 +1977,57 @@ void CAuctionHouseGui::InitBuyPage()
 	m_pPageDialog[eAUCTION_TAB_TYPE_BUY] = NTL_NEW gui::CDialog(CRectangle(10, 49, 762, 165), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 
 	m_srfBackgroundLT[eAUCTION_TAB_TYPE_BUY].SetPositionfromParent(0 + 10, 83 + 49);
-	m_srfBackgroundLT[eAUCTION_TAB_TYPE_BUY].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundLT"));
+	m_srfBackgroundLT[eAUCTION_TAB_TYPE_BUY].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundLT")));
 
 	m_srfBackgroundRT[eAUCTION_TAB_TYPE_BUY].SetPositionfromParent(757 + 10, 83 + 49);
-	m_srfBackgroundRT[eAUCTION_TAB_TYPE_BUY].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundRT"));
+	m_srfBackgroundRT[eAUCTION_TAB_TYPE_BUY].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundRT")));
 
 	m_srfBackgroundLM[eAUCTION_TAB_TYPE_BUY].SetPositionfromParent(0 + 10, 95 + 49);
-	m_srfBackgroundLM[eAUCTION_TAB_TYPE_BUY].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundLM"));
+	m_srfBackgroundLM[eAUCTION_TAB_TYPE_BUY].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundLM")));
 
 	m_srfBackgroundMM[eAUCTION_TAB_TYPE_BUY].SetPositionfromParent(10 + 10, 95 + 49);
-	m_srfBackgroundMM[eAUCTION_TAB_TYPE_BUY].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundMM"));
+	m_srfBackgroundMM[eAUCTION_TAB_TYPE_BUY].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundMM")));
 
 	m_srfBackgroundRM[eAUCTION_TAB_TYPE_BUY].SetPositionfromParent(757 + 10, 95 + 49);
-	m_srfBackgroundRM[eAUCTION_TAB_TYPE_BUY].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundRM"));
+	m_srfBackgroundRM[eAUCTION_TAB_TYPE_BUY].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundRM")));
 
 	m_srfBackgroundLB[eAUCTION_TAB_TYPE_BUY].SetPositionfromParent(0 + 10, 544 + 49);
-	m_srfBackgroundLB[eAUCTION_TAB_TYPE_BUY].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundLB"));
+	m_srfBackgroundLB[eAUCTION_TAB_TYPE_BUY].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundLB")));
 
 	m_srfBackgroundMB[eAUCTION_TAB_TYPE_BUY].SetPositionfromParent(10 + 10, 544 + 49);
-	m_srfBackgroundMB[eAUCTION_TAB_TYPE_BUY].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundMB"));
+	m_srfBackgroundMB[eAUCTION_TAB_TYPE_BUY].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundMB")));
 
 	m_srfBackgroundRB[eAUCTION_TAB_TYPE_BUY].SetPositionfromParent(757 + 10, 544 + 49);
-	m_srfBackgroundRB[eAUCTION_TAB_TYPE_BUY].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundRB"));
+	m_srfBackgroundRB[eAUCTION_TAB_TYPE_BUY].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfBackgroundRB")));
 	
 	CRectangle rect;
 
 	rect.SetRect(10, 60, 762, 86);
 	m_ptabType = NTL_NEW gui::CTabButton(rect, m_pPageDialog[eAUCTION_TAB_TYPE_BUY], GetNtlGuiManager()->GetSurfaceManager());
 	m_ptabType->SetTabSurface(
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryLeftUp"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryMidUp"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryRightUp"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryLeftDown"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryMidDown"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryRightDown"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryLeftFoc"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryMidFoc"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryRightFoc"),
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryLine")
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryLeftUp")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryMidUp")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryRightUp")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryLeftDown")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryMidDown")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryRightDown")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryLeftFoc")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryMidFoc")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryRightFoc")),
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfCategoryLine"))
 	);
 
 	m_ptabType->SetUnselTabWidth(82);
 
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_ALLCATEGORY")));
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_WEAPON")));
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_SUBWEAPON")));
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_ARMOR")));
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_ACCESSORY")));
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_SCOUTER")));
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_RESORATIVE")));
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_RECIPE")));
-	m_ptabType->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_MARKET_ETC")));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_ALLCATEGORY"))));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_WEAPON"))));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_SUBWEAPON"))));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_ARMOR"))));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_ACCESSORY"))));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_SCOUTER"))));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_RESORATIVE"))));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_RECIPE"))));
+	m_ptabType->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MARKET_ETC"))));
 
 	m_slotSelectTab = m_ptabType->SigSelectChanged().Connect(this, &CAuctionHouseGui::OnSelectedTab);
 	m_ptabType->SelectTab(0);
@@ -2096,7 +2097,7 @@ void CAuctionHouseGui::InitBuyPage()
 	m_slotClickedBtnGloveItemType8 = m_pBtnItemType8->SigClicked().Connect(this, &CAuctionHouseGui::OnClicked_ItemType8);
 
 	// search item name surface
-	m_srfItemNameInput.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticBigName"));
+	m_srfItemNameInput.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticBigName")));
 	m_srfItemNameInput.SetPositionfromParent(41, 3 + 49);
 
 	//search item name title
@@ -2114,7 +2115,7 @@ void CAuctionHouseGui::InitBuyPage()
 	m_pItemNameInput->SetWidth(200);
 	m_pItemNameInput->Enable(true);
 	m_pItemNameInput->SetReadOnly(FALSE);
-	m_pItemNameInput->SetText(L"");
+	m_pItemNameInput->SetText(NTL_W(""));
 	m_slotItemNameInputGotFocus = m_pItemNameInput->SigGotFocus().Connect(this, &CAuctionHouseGui::OnItemNameInput_GotFocus);
 	m_slotItemNameInputLostFocus = m_pItemNameInput->SigLostFocus().Connect(this, &CAuctionHouseGui::OnItemNameInput_LostFocus);
 
@@ -2132,7 +2133,7 @@ void CAuctionHouseGui::InitBuyPage()
 	m_pbtnMinLevel->AddSurfaceDisabled(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticShot"));
 	m_pbtnMinLevel->AddSurfaceDown(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticShot"));
 	m_pbtnMinLevel->AddSurfaceFocus(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticShot"));
-	m_pbtnMinLevel->SetText(L"");
+	m_pbtnMinLevel->SetText(NTL_W(""));
 	m_slotClickedBtnMinLevel = m_pbtnMinLevel->SigClicked().Connect(this, &CAuctionHouseGui::OnClicked_MinLevel);
 
 
@@ -2149,7 +2150,7 @@ void CAuctionHouseGui::InitBuyPage()
 	m_pbtnMaxLevel->AddSurfaceDisabled(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticShot"));
 	m_pbtnMaxLevel->AddSurfaceDown(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticShot"));
 	m_pbtnMaxLevel->AddSurfaceFocus(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticShot"));
-	m_pbtnMaxLevel->SetText(L"");
+	m_pbtnMaxLevel->SetText(NTL_W(""));
 	m_slotClickedBtnMaxLevel = m_pbtnMaxLevel->SigClicked().Connect(this, &CAuctionHouseGui::OnClicked_MaxLevel);
 
 
@@ -2208,7 +2209,7 @@ void CAuctionHouseGui::InitBuyPage()
 	m_pcbbItemRank->AddSurfaceButtonFocus(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfcbbButtonFocus"));
 	m_pcbbItemRank->AddSurfaceButtonDisabled(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfcbbButtonDisable"));
 	m_pcbbItemRank->AddStaticBoxSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMidStd"));
-	m_pcbbItemRank->AddListBoxMaskSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMid"));
+	m_pcbbItemRank->AddListBoxMaskSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMid")));
 	m_pcbbItemRank->AddLIstBoxSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfComboBoxShort"));
 	m_pcbbItemRank->AddItem(GetDisplayStringManager()->GetString("DST_MARKET_ALLTYPE"), INVALID_BYTE);
 	m_pcbbItemRank->AddItem(GetDisplayStringManager()->GetString("DST_MARKET_NORMALTYPE"), ITEM_RANK_NORMAL);
@@ -2234,7 +2235,7 @@ void CAuctionHouseGui::InitBuyPage()
 	m_pcbbItemClass->AddSurfaceButtonFocus(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfcbbButtonFocus"));
 	m_pcbbItemClass->AddSurfaceButtonDisabled(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfcbbButtonDisable"));
 	m_pcbbItemClass->AddStaticBoxSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMidStd"));
-	m_pcbbItemClass->AddListBoxMaskSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMid"));
+	m_pcbbItemClass->AddListBoxMaskSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMid")));
 	m_pcbbItemClass->AddLIstBoxSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfComboBoxlong"));
 	m_pcbbItemClass->AddItem(GetDisplayStringManager()->GetString("DST_MARKET_ALLCLASS"), INVALID_BYTE);
 	m_pcbbItemClass->AddItem(GetDisplayStringManager()->GetString("DST_HUMAN_FIGHTER"), PC_CLASS_HUMAN_FIGHTER);
@@ -2266,31 +2267,31 @@ void CAuctionHouseGui::InitSellPage()
 	m_pPageDialog[eAUCTION_TAB_TYPE_SELL] = NTL_NEW gui::CDialog(CRectangle(10, 60, 777, 156), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 
 	m_srfBackgroundLT[eAUCTION_TAB_TYPE_SELL].SetPositionfromParent(1 + 10, 1 + 60);
-	m_srfBackgroundLT[eAUCTION_TAB_TYPE_SELL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundLT"));
+	m_srfBackgroundLT[eAUCTION_TAB_TYPE_SELL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundLT")));
 
 	m_srfBackgroundMT.SetPositionfromParent(10 + 10, 1 + 60);
-	m_srfBackgroundMT.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundMT"));
+	m_srfBackgroundMT.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundMT")));
 
 	m_srfBackgroundRT[eAUCTION_TAB_TYPE_SELL].SetPositionfromParent(755 + 10, 1 + 60);
-	m_srfBackgroundRT[eAUCTION_TAB_TYPE_SELL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundRT"));
+	m_srfBackgroundRT[eAUCTION_TAB_TYPE_SELL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundRT")));
 
 	m_srfBackgroundLM[eAUCTION_TAB_TYPE_SELL].SetPositionfromParent(1 + 10, 13 + 60);
-	m_srfBackgroundLM[eAUCTION_TAB_TYPE_SELL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundLM"));
+	m_srfBackgroundLM[eAUCTION_TAB_TYPE_SELL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundLM")));
 
 	m_srfBackgroundMM[eAUCTION_TAB_TYPE_SELL].SetPositionfromParent(1 + 10, 13 + 60);
-	m_srfBackgroundMM[eAUCTION_TAB_TYPE_SELL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundMM"));
+	m_srfBackgroundMM[eAUCTION_TAB_TYPE_SELL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundMM")));
 
 	m_srfBackgroundRM[eAUCTION_TAB_TYPE_SELL].SetPositionfromParent(755 + 10, 13 + 60);
-	m_srfBackgroundRM[eAUCTION_TAB_TYPE_SELL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundRM"));
+	m_srfBackgroundRM[eAUCTION_TAB_TYPE_SELL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundRM")));
 
 	m_srfBackgroundLB[eAUCTION_TAB_TYPE_SELL].SetPositionfromParent(1 + 10, 83 + 60);
-	m_srfBackgroundLB[eAUCTION_TAB_TYPE_SELL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundLB"));
+	m_srfBackgroundLB[eAUCTION_TAB_TYPE_SELL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundLB")));
 
 	m_srfBackgroundMB[eAUCTION_TAB_TYPE_SELL].SetPositionfromParent(10 + 10, 83 + 60);
-	m_srfBackgroundMB[eAUCTION_TAB_TYPE_SELL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundMB"));
+	m_srfBackgroundMB[eAUCTION_TAB_TYPE_SELL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundMB")));
 
 	m_srfBackgroundRB[eAUCTION_TAB_TYPE_SELL].SetPositionfromParent(755 + 10, 83 + 60);
-	m_srfBackgroundRB[eAUCTION_TAB_TYPE_SELL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundRB"));
+	m_srfBackgroundRB[eAUCTION_TAB_TYPE_SELL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellBackgroundRB")));
 
 	CRectangle rect;
 
@@ -2356,11 +2357,11 @@ void CAuctionHouseGui::InitSellPage()
 
 
 	m_srfSellline.SetPositionfromParent(53 + 10, 34 + 60);
-	m_srfSellline.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellline"));
+	m_srfSellline.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfSellline")));
 
 	m_srfItemIcon.SetRectWH(13 + 10, 44 + 60, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 	m_srfItemIcon.SetPositionfromParent(13 + 10, 44 + 60);
-	m_srfItemIcon.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfItemIcon"));
+	m_srfItemIcon.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfItemIcon")));
 
 	
 	rect.SetRect(56, 49, 216, 69);
@@ -2406,7 +2407,7 @@ void CAuctionHouseGui::InitSellPage()
 	m_cbbLastingTime->AddSurfaceButtonFocus(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfcbbButtonFocus"));
 	m_cbbLastingTime->AddSurfaceButtonDisabled(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfcbbButtonDisable"));
 	m_cbbLastingTime->AddStaticBoxSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMidStd"));
-	m_cbbLastingTime->AddListBoxMaskSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMid"));
+	m_cbbLastingTime->AddListBoxMaskSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfStaticMidMid")));
 	m_cbbLastingTime->AddLIstBoxSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Market.srf", "srfComboBoxShortEmpty"));
 	m_cbbLastingTime->AddItem(GetDisplayStringManager()->GetString("DST_MARKET_ENDTIME"), eAUCTION_ITEM_SALE_DURATION_ONE_DAY);
 	m_cbbLastingTime->SelectItem(0);
@@ -2652,12 +2653,12 @@ void CAuctionHouseGui::LoadItemTypeButtons()
 			m_pBtnItemType2->SetText(GetDisplayStringManager()->GetString("DST_STAFF"));
 			m_pBtnItemType2->Enable(true);
 
-			m_pBtnItemType3->SetText(L"");
-			m_pBtnItemType4->SetText(L"");
-			m_pBtnItemType5->SetText(L"");
-			m_pBtnItemType6->SetText(L"");
-			m_pBtnItemType7->SetText(L"");
-			m_pBtnItemType8->SetText(L"");
+			m_pBtnItemType3->SetText(NTL_W(""));
+			m_pBtnItemType4->SetText(NTL_W(""));
+			m_pBtnItemType5->SetText(NTL_W(""));
+			m_pBtnItemType6->SetText(NTL_W(""));
+			m_pBtnItemType7->SetText(NTL_W(""));
+			m_pBtnItemType8->SetText(NTL_W(""));
 
 			m_mapItemType[ITEM_TYPE_GLOVE] = GetDisplayStringManager()->GetString("DST_MARKET_GROVE_KNUCKLE");
 			m_mapItemType[ITEM_TYPE_STAFF] = GetDisplayStringManager()->GetString("DST_STAFF");
@@ -2734,11 +2735,11 @@ void CAuctionHouseGui::LoadItemTypeButtons()
 			m_pBtnItemType2->Enable(true);
 			m_pBtnItemType3->SetText(GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_RING"));
 			m_pBtnItemType3->Enable(true);
-			m_pBtnItemType4->SetText(L"");
-			m_pBtnItemType5->SetText(L"");
-			m_pBtnItemType6->SetText(L"");
-			m_pBtnItemType7->SetText(L"");
-			m_pBtnItemType8->SetText(L"");
+			m_pBtnItemType4->SetText(NTL_W(""));
+			m_pBtnItemType5->SetText(NTL_W(""));
+			m_pBtnItemType6->SetText(NTL_W(""));
+			m_pBtnItemType7->SetText(NTL_W(""));
+			m_pBtnItemType8->SetText(NTL_W(""));
 
 			m_mapItemType[ITEM_TYPE_NECKLACE] = GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_NECKLACE");
 			m_mapItemType[ITEM_TYPE_EARRING] = GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_EARRING");
@@ -2751,12 +2752,12 @@ void CAuctionHouseGui::LoadItemTypeButtons()
 			m_pBtnItemType1->Enable(true);
 			m_pBtnItemType2->SetText(GetDisplayStringManager()->GetString("DST_MARKET_SCOUTER_PART"));
 			m_pBtnItemType2->Enable(true);
-			m_pBtnItemType3->SetText(L"");
-			m_pBtnItemType4->SetText(L"");
-			m_pBtnItemType5->SetText(L"");
-			m_pBtnItemType6->SetText(L"");
-			m_pBtnItemType7->SetText(L"");
-			m_pBtnItemType8->SetText(L"");
+			m_pBtnItemType3->SetText(NTL_W(""));
+			m_pBtnItemType4->SetText(NTL_W(""));
+			m_pBtnItemType5->SetText(NTL_W(""));
+			m_pBtnItemType6->SetText(NTL_W(""));
+			m_pBtnItemType7->SetText(NTL_W(""));
+			m_pBtnItemType8->SetText(NTL_W(""));
 
 			m_mapItemType[ITEM_TYPE_SCOUTER] = GetDisplayStringManager()->GetString("DST_MARKET_SCOUTER");
 			m_mapItemType[ITEM_TYPE_SCOUTER_PART] = GetDisplayStringManager()->GetString("DST_MARKET_SCOUTER_PART");
@@ -2770,11 +2771,11 @@ void CAuctionHouseGui::LoadItemTypeButtons()
 			m_pBtnItemType2->Enable(true);
 			m_pBtnItemType3->SetText(GetDisplayStringManager()->GetString("DST_MARKET_NEW_FOOD"));
 			m_pBtnItemType3->Enable(true);
-			m_pBtnItemType4->SetText(L"");
-			m_pBtnItemType5->SetText(L"");
-			m_pBtnItemType6->SetText(L"");
-			m_pBtnItemType7->SetText(L"");
-			m_pBtnItemType8->SetText(L"");
+			m_pBtnItemType4->SetText(NTL_W(""));
+			m_pBtnItemType5->SetText(NTL_W(""));
+			m_pBtnItemType6->SetText(NTL_W(""));
+			m_pBtnItemType7->SetText(NTL_W(""));
+			m_pBtnItemType8->SetText(NTL_W(""));
 
 			m_mapItemType[ITEM_TYPE_RECOVER] = GetDisplayStringManager()->GetString("DST_MARKET_RESORATIVE_ITEM");
 			m_mapItemType[ITEM_TYPE_FOOD] = GetDisplayStringManager()->GetString("DST_MARKET_FOOD");
@@ -2787,12 +2788,12 @@ void CAuctionHouseGui::LoadItemTypeButtons()
 			m_pBtnItemType1->Enable(true);
 			m_pBtnItemType2->SetText(GetDisplayStringManager()->GetString("DST_MARKET_RECIPE_ITEM"));
 			m_pBtnItemType2->Enable(true);
-			m_pBtnItemType3->SetText(L"");
-			m_pBtnItemType4->SetText(L"");
-			m_pBtnItemType5->SetText(L"");
-			m_pBtnItemType6->SetText(L"");
-			m_pBtnItemType7->SetText(L"");
-			m_pBtnItemType8->SetText(L"");
+			m_pBtnItemType3->SetText(NTL_W(""));
+			m_pBtnItemType4->SetText(NTL_W(""));
+			m_pBtnItemType5->SetText(NTL_W(""));
+			m_pBtnItemType6->SetText(NTL_W(""));
+			m_pBtnItemType7->SetText(NTL_W(""));
+			m_pBtnItemType8->SetText(NTL_W(""));
 
 			m_mapItemType[ITEM_TYPE_JUNK] = GetDisplayStringManager()->GetString("DST_MARKET_STUFF");
 			m_mapItemType[ITEM_TYPE_RECIPE] = GetDisplayStringManager()->GetString("DST_MARKET_RECIPE_ITEM");
@@ -2968,7 +2969,7 @@ void CAuctionHouseGui::InitSearch()
 	InitOrder();
 
 	// search
-	m_pItemNameInput->SetText(L"");
+	m_pItemNameInput->SetText(NTL_W(""));
 	m_pstbItemNameInput->Show(true);
 
 	m_ptabType->SelectTab(0);
@@ -3077,16 +3078,16 @@ void CAuctionHouseGui::ClearItemList()
 	{
 		m_pItems[i]->m_ItemSlot.Clear();
 
-		m_pItems[i]->m_pstbItemName->SetText(L"-");
+		m_pItems[i]->m_pstbItemName->SetText(NTL_W("-"));
 		m_pItems[i]->m_pstbItemName->SetTextColor(RGB(255,255,255));
 
-		m_pItems[i]->m_pstbItemRank->SetText(L"-");
+		m_pItems[i]->m_pstbItemRank->SetText(NTL_W("-"));
 		m_pItems[i]->m_pstbItemRank->SetTextColor(RGB(255, 255, 255));
 
-		m_pItems[i]->m_pstbRequiredLevel->SetText(L"-");
-		m_pItems[i]->m_pstbItemPrice->SetText(L"-");
-		m_pItems[i]->m_pstbTimeRemaining->SetText(L"-");
-		m_pItems[i]->m_pstbItemSeller->SetText(L"-");
+		m_pItems[i]->m_pstbRequiredLevel->SetText(NTL_W("-"));
+		m_pItems[i]->m_pstbItemPrice->SetText(NTL_W("-"));
+		m_pItems[i]->m_pstbTimeRemaining->SetText(NTL_W("-"));
+		m_pItems[i]->m_pstbItemSeller->SetText(NTL_W("-"));
 	}
 }
 

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "GMPopupGui.h"
 
 // core
@@ -28,8 +29,8 @@
 #define dCAMERA_LOC_COUNT			3
 #define dCAMERA_MOVE_COUNT			4
 
-#define dPORTAL_LOCATION_WORLD			L"World"
-#define dPORTAL_LOCATION_HELIPORT		L"Budokai gate"
+#define dPORTAL_LOCATION_WORLD			NTL_W("World")
+#define dPORTAL_LOCATION_HELIPORT		NTL_W("Budokai gate")
 
 
 CGMPopupGui::CGMPopupGui(const RwChar* pName)
@@ -187,7 +188,7 @@ VOID CGMPopupGui::SetMenu_Portal()
 {
 #define dADDITIONAL_LOCATION			3
 
-	WCHAR awcBuffer[dADDITIONAL_LOCATION][32] = {L"Budokai Team", L"Budokai Individual", L"Leave Budokai"};
+	WCHAR awcBuffer[dADDITIONAL_LOCATION][32] = {NTL_W("Budokai Team"), NTL_W("Budokai Individual"), NTL_W("Leave Budokai")};
 	RwBool bTenkaichibudokai = FALSE;
 	sWORLD_INFO* pWORLD_INFO = Logic_GetActiveWorldInfo();
 	RwUInt32 uiCount = 0;
@@ -235,13 +236,13 @@ VOID CGMPopupGui::SetMenu_Portal()
 
 VOID CGMPopupGui::SetMenu_CameraLoc()
 {
-	WCHAR awcBuffer[32] = L"";
+	WCHAR awcBuffer[32] = NTL_W("");
 
 	for( RwUInt8 i = 0 ; i < dCAMERA_LOC_COUNT ; ++i )
 	{
 		sPopButton* pPopButton = NTL_NEW sPopButton;
 		
-		swprintf_s(awcBuffer, 32, L"Camera Loc %d", i);
+		swprintf_s(awcBuffer, 32, NTL_W("Camera Loc %d"), i);
 
 		pPopButton->pButton			= AddButton(pPopButton, awcBuffer);
 		pPopButton->uiCount			= i;
@@ -259,13 +260,13 @@ VOID CGMPopupGui::SetMenu_CameraLoc()
 
 VOID CGMPopupGui::SetMenu_CameraMove()
 {
-	WCHAR awcBuffer[32] = L"";
+	WCHAR awcBuffer[32] = NTL_W("");
 
 	for( RwUInt8 i = 0 ; i < dCAMERA_MOVE_COUNT ; ++i )
 	{
 		sPopButton* pPopButton = NTL_NEW sPopButton;
 
-		swprintf_s(awcBuffer, 32, L"Camera move %d", i);
+		swprintf_s(awcBuffer, 32, NTL_W("Camera move %d"), i);
 
 		pPopButton->pButton			= AddButton(pPopButton, awcBuffer);
 		pPopButton->uiCount			= i;
@@ -326,7 +327,7 @@ VOID CGMPopupGui::SetMenu_PlayerInfo()
 
 VOID CGMPopupGui::SetMenu_BudokaiTeam()
 {
-	WCHAR awcBuffer[32] = L"";
+	WCHAR awcBuffer[32] = NTL_W("");
 
 	for( RwUInt8 i = 0 ; i < m_BudokaiButtonInfo.byStateCount ; ++i )
 	{
@@ -334,17 +335,17 @@ VOID CGMPopupGui::SetMenu_BudokaiTeam()
 		{
 		case BUDOKAI_GM_MATCH_PROGRESS_STATE_READY:
 			{
-				swprintf_s(awcBuffer, 32, L"(Ready)Team %d", i);
+				swprintf_s(awcBuffer, 32, NTL_W("(Ready)Team %d"), i);
 				break;
 			}
 		case BUDOKAI_GM_MATCH_PROGRESS_STATE_RUN:
 			{
-				swprintf_s(awcBuffer, 32, L"(Run)Team %d", i);
+				swprintf_s(awcBuffer, 32, NTL_W("(Run)Team %d"), i);
 				break;
 			}
 		case BUDOKAI_GM_MATCH_PROGRESS_STATE_FINISHED:
 			{
-				swprintf_s(awcBuffer, 32, L"(Finish)Team %d", i);
+				swprintf_s(awcBuffer, 32, NTL_W("(Finish)Team %d"), i);
 				break;
 			}
 		default:
@@ -375,7 +376,7 @@ VOID CGMPopupGui::SetMenu_BudokaiTeam()
 
 VOID CGMPopupGui::SetMenu_BudokaiIndividual()
 {
-	WCHAR awcBuffer[32] = L"";
+	WCHAR awcBuffer[32] = NTL_W("");
 
 	for( RwUInt8 i = 0 ; i < m_BudokaiButtonInfo.byStateCount ; ++i )
 	{
@@ -383,17 +384,17 @@ VOID CGMPopupGui::SetMenu_BudokaiIndividual()
 		{
 		case BUDOKAI_GM_MATCH_PROGRESS_STATE_READY:
 			{
-				swprintf_s(awcBuffer, 32, L"(Ready)Indiv %d", i);
+				swprintf_s(awcBuffer, 32, NTL_W("(Ready)Indiv %d"), i);
 				break;
 			}
 		case BUDOKAI_GM_MATCH_PROGRESS_STATE_RUN:
 			{
-				swprintf_s(awcBuffer, 32, L"(Run)Indiv %d", i);
+				swprintf_s(awcBuffer, 32, NTL_W("(Run)Indiv %d"), i);
 				break;
 			}
 		case BUDOKAI_GM_MATCH_PROGRESS_STATE_FINISHED:
 			{
-				swprintf_s(awcBuffer, 32, L"(Finish)Indiv %d", i);
+				swprintf_s(awcBuffer, 32, NTL_W("(Finish)Indiv %d"), i);
 				break;
 			}
 		default:
@@ -405,7 +406,7 @@ VOID CGMPopupGui::SetMenu_BudokaiIndividual()
 
 		sPopButton* pPopButton = NTL_NEW sPopButton;
 
-		swprintf_s(awcBuffer, 32, L"Individual %d", i);
+		swprintf_s(awcBuffer, 32, NTL_W("Individual %d"), i);
 
 		pPopButton->pButton			= AddButton(pPopButton, awcBuffer);
 		pPopButton->uiCount			= i;
@@ -443,7 +444,7 @@ VOID CGMPopupGui::OnClicked_Buttons( gui::CComponent* pComponent )
 				{
 					if( pPopButton->uiCount == 0 )
 					{
-						std::wstring wstrText = pPopButton->pButton->GetTextComponent()->GetText();
+						NtlWString wstrText = pPopButton->pButton->GetTextComponent()->GetText();
 
 						if( wcscmp(wstrText.c_str(), dPORTAL_LOCATION_HELIPORT) == 0 )
 						{

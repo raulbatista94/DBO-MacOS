@@ -15,6 +15,7 @@
 
 #ifndef __GUI_TABBUTTON_H__
 #define __GUI_TABBUTTON_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 START_GUI
 
@@ -60,7 +61,7 @@ public:
 	VOID	SetOrient( BOOL bLeft, BOOL bRedraw = TRUE );
 		
 	INT		AddTab( std::string& strTabText, BOOL bRedraw = TRUE );
-	INT		AddTab( std::wstring& wstrTabText, BOOL bRedraw = TRUE );
+	INT		AddTab( NtlWString& wstrTabText, BOOL bRedraw = TRUE );
 	VOID	ClearTab(VOID);
 
 	VOID	SetClickSound( const CHAR* szClickSoundFilename );
@@ -71,7 +72,7 @@ public:
 	
 	VOID	EnableTab( INT nIndex, BOOL bEnable = TRUE );
 	VOID	ChangeTabText( INT nIndex, std::string& strText );
-	VOID	ChangeTabText( INT nIndex, std::wstring& wstrText );
+	VOID	ChangeTabText( INT nIndex, NtlWString& wstrText );
 		
 //! Signals:
 	CSignal_v1<INT>& SigSelected(VOID);

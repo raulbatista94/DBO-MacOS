@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestInventoryGui.h"
 
 // core
@@ -75,9 +76,9 @@ RwBool CQuestInventoryGui::Create( CQuestListGui* pQuestListGui )
 	m_pPrevInvenBtn = (gui::CButton*)pQuestListGui->GetComponent( "btnPrevInven" );
 	m_pInvenInfo = (gui::CStaticBox*)pQuestListGui->GetComponent( "stbInvenInfo" );
 
-	m_pNextInvenBtn->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_QUEST_NEXT_INVENTORY" ) ) );
-	m_pPrevInvenBtn->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_QUEST_PREV_INVENTORY" ) ) );
-	m_pbtnDiscard->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_DISCARD_BTN" ) ) );
+	m_pNextInvenBtn->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_QUEST_NEXT_INVENTORY" ) ) );
+	m_pPrevInvenBtn->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_QUEST_PREV_INVENTORY" ) ) );
+	m_pbtnDiscard->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_DISCARD_BTN" ) ) );
 	
 	m_slotMouseDown		= m_pBack->SigMouseDown().Connect( this, &CQuestInventoryGui::OnMouseDown );
 	m_slotMouseUp		= m_pBack->SigMouseUp().Connect( this, &CQuestInventoryGui::OnMouseUp );
@@ -270,15 +271,15 @@ VOID CQuestInventoryGui::SetSlotRectHardCode(VOID)
 
 		for( RwInt32 j = 0 ; j < QUESTINVENTORY_MAXROW ; ++j )
 		{
-			m_surDisable[i][j].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotDisableEffect" ) );		
+			m_surDisable[i][j].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotDisableEffect" )) );		
 			m_surDisable[i][j].SetRectWH( m_rtSlot[i].left, m_rtSlot[i].top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE );
 			m_surDisable[i][j].Show( FALSE );
 		}
 	}
 
-	m_surFocusSlot.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_surFocusSlot.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_surFocusSlot.SetRectWH( 0, 0, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE );
-	m_surPickedUp.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
+	m_surPickedUp.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" )) );
 }
 
 VOID CQuestInventoryGui::ClickEffect( RwBool bPush, RwInt32 nSlotIdx /* = -1  */)

@@ -28,7 +28,7 @@ CNtlPLCharMeshRenderPipe::CNtlPLCharMeshRenderPipe(void)
 
 CNtlPLCharMeshRenderPipe::~CNtlPLCharMeshRenderPipe(void)
 {
-	for each(std::pair<D3DCOLOR, RwTexture*> pair in m_mapTinyColorTex)
+	for (std::pair<D3DCOLOR, RwTexture*> pair : m_mapTinyColorTex)
 	{
 		if(pair.second)
 		{

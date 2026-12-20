@@ -20,6 +20,7 @@
 
 // include
 #include "stdafx.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include <string>
 #include <map>
 #include <vector>
@@ -185,7 +186,7 @@ int	CFilterWord<T>::_FindText(const T* pText, const int& nSize, int& nPos, TSTRI
 template <typename T>
 CFilterWord<T>* CFilterWord<T>::FindFilter(const T& Text)
 {
-	FILTERMAP::iterator it = m_mapFilter.find(Text);
+	typename FILTERMAP::iterator it = m_mapFilter.find(Text);
 	if (it == m_mapFilter.end())
 	{
 		return NULL;
@@ -198,7 +199,7 @@ template <typename T>
 int CFilterWord<T>::GetNumFilter()
 {
 	int iNum = 0;
-	for (FILTERMAP::iterator it = m_mapFilter.begin(); it != m_mapFilter.end(); ++it)
+	for (typename FILTERMAP::iterator it = m_mapFilter.begin(); it != m_mapFilter.end(); ++it)
 	{
 		CFilterWord<T>* pFilter = it->second;
 		iNum += pFilter->GetNumFilter();
@@ -218,7 +219,7 @@ int CFilterWord<T>::GetNumFilter()
 class CFilterManager
 {
 public:
-	typedef CFilterWord<wchar_t> CWFILTERWORD;
+	typedef CFilterWord<WCHAR> CWFILTERWORD;
 
 public:
 	// 초기화 & 해제
@@ -228,19 +229,19 @@ public:
 	// 테이블 로드
 	void Create( void );
 
-	void AddFilter( int nIndex, wchar_t* pText, int nLink );		///< 필터링 단어를 등록
+	void AddFilter( int nIndex, WCHAR* pText, int nLink );		///< 필터링 단어를 등록
 
-	std::wstring Filtering( std::wstring& pText );					///< 필터링 (wstring)
+	NtlWString Filtering( NtlWString& pText );					///< 필터링 (wstring)
 	std::string Filtering( std::string& pText );					///< 필터링 (string)
-	std::wstring Filtering( const wchar_t* pText );						///< 필터링 (wchar_t*)
+	NtlWString Filtering( const WCHAR* pText );						///< 필터링 (wchar_t*)
 
 	/*std::wstring FilterName( */
 
 	RwBool IsAnyInvalidText( const WCHAR* pText );
 
-	RwBool IsSlang( std::wstring& pText );							///< 욕설인지 체크(wstring), 욕설이라면 TRUE 리턴
+	RwBool IsSlang( NtlWString& pText );							///< 욕설인지 체크(wstring), 욕설이라면 TRUE 리턴
 	RwBool IsSlang( std::string& pText );							///< 욕설인지 체크(string)
-	RwBool IsSlang( const wchar_t* pText );
+	RwBool IsSlang( const WCHAR* pText );
 
 	// 싱글톤의 인스턴스
 	static CFilterManager* GetInstance(void)
@@ -252,7 +253,7 @@ public:
 
 protected:
 	CWFILTERWORD*			m_pFilterWord;
-	std::wstring			m_defaultReplace;
+	NtlWString			m_defaultReplace;
 	RwBool					m_bIsEmpty;
 
 	// 생성자 & 소멸자

@@ -265,7 +265,7 @@ VOID CSpawn::CreateEntity(CNtlWorldFieldManager* pMgr)
 
 	if(m_pSpawnParty)
 	{
-		SetPartyColor(m_pSpawnParty->GetColor());
+		SetPartyColor(NtlAsLvalue(m_pSpawnParty->GetColor()));
 	}
 }
 

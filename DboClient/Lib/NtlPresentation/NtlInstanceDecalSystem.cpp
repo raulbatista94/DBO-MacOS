@@ -294,7 +294,7 @@ void CNtlInstanceDecalSystem::SetWorldMatrix(const RwMatrix& matWorld)
 
 	if(m_pDecalSystem)
 	{
-		m_pDecalSystem->SetMatrix((RwMatrix)m_matRender);
+		m_pDecalSystem->SetMatrix(NtlAsLvalue((RwMatrix)m_matRender));
 	}
 	
 	m_bUpdateVertex	= TRUE;

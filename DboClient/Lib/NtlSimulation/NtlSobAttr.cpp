@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSobAttr.h"
 
 //core
@@ -16,7 +17,7 @@ CNtlSobLifeAttr::CNtlSobLifeAttr()
 	m_iMaxRp	= 1;
 	m_fRadius	= 0.0f;
 
-	m_wstrName	= L"NONE";
+	m_wstrName	= NTL_W("NONE");
 	m_NameColor	= RGB(255, 255, 255);
 	m_NickNameColor = RGB(255, 255, 255);
 

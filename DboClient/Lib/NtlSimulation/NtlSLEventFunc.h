@@ -15,6 +15,7 @@
 #define __NTL_SLEVENT_GENERATOR_H__
 
 #include "NtlPacketGU.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLEvent.h"
 #include "NtlSLServerDeclear.h"
 #include "NtlBehaviorData.h"
@@ -566,7 +567,7 @@ public:
 								   unsigned int uiQTblIdx,
 								   float fDisplayTime );
 	static void BroadMsgNfy_TSEnd( void );
-	static void BroadMsgNfy_Emergency( std::wstring& wstrSpeech );
+	static void BroadMsgNfy_Emergency( NtlWString& wstrSpeech );
 	static void BroadMsgNfy_MiniNarration( RwUInt32 uiMiniNarrationTblIdx );
 
 	//--- DragonBall Collection 占쏙옙占쏙옙
@@ -927,7 +928,7 @@ public:
 	static void TMQCleintState(EWorldPlayConcept eWorldConcept, RwUInt32 uiState);
 
 	// UI
-	static void ShowToolTip(RwBool bShow, RwInt32 nX, RwInt32 nY, const std::wstring& wstrText);    //< UI�� ������ ǥ���Ѵ�. ��ǥ�� 0���� ������ ���콺 Ŀ�� ��ġ�� ǥ���Ѵ�.
+	static void ShowToolTip(RwBool bShow, RwInt32 nX, RwInt32 nY, const NtlWString& wstrText);    //< UI�� ������ ǥ���Ѵ�. ��ǥ�� 0���� ������ ���콺 Ŀ�� ��ġ�� ǥ���Ѵ�.
 	static void UIConfigReload();
 
 	// Portal System

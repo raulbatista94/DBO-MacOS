@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "CautionSideIconGui.h"
 
 // Core
@@ -150,7 +151,7 @@ void CCautionSideIconGui::OnSideIconReceive( void* pData )
 	else
 	{
 		WCHAR awcBuffer[32];
-		swprintf_s( awcBuffer, 32, L"%d", m_nSize );
+		swprintf_s( awcBuffer, 32, NTL_W("%d"), m_nSize );
 		m_pIconButton->SetText( awcBuffer );
 
 		Show(true);
@@ -223,9 +224,9 @@ RwBool CCautionSideViewGui::Create()
 	m_pBtnClose = (gui::CButton*)GetComponent( "btnClose" );
 
 	m_winBackPanel.SetType(CWindowby3::WT_HORIZONTAL);
-	m_winBackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CautionSideView.srf", "srfDialogBackUp"));
-	m_winBackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CautionSideView.srf", "srfDialogBackCenter"));
-	m_winBackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CautionSideView.srf", "srfDialogBackDown"));
+	m_winBackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CautionSideView.srf", "srfDialogBackUp")));
+	m_winBackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CautionSideView.srf", "srfDialogBackCenter")));
+	m_winBackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CautionSideView.srf", "srfDialogBackDown")));
 	m_winBackPanel.SetSize(250, 160);
 	m_winBackPanel.SetPositionfromParent(0, 0);
 

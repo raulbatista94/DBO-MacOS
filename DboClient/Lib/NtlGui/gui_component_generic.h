@@ -2,6 +2,7 @@
 #define __GUI_COMPONENT_GENERIC_H__
 
 #include "rectangle.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "position.h"
 #include "inputdevice.h"
 #include "key.h"
@@ -29,7 +30,7 @@ public:
 	std::string m_strPage;
 	std::string m_strID;
 	std::string m_strDescription;
-	std::wstring m_wstrToolTip;
+	NtlWString m_wstrToolTip;
 	CComponent *m_pOwner;
 	CComponent *m_pParent;
 
@@ -97,7 +98,7 @@ public:
 
 	CTimerHandle m_hTimer;
 
-	VOID SetToolTip( const std::wstring& wstrToolTip );
+	VOID SetToolTip( const NtlWString& wstrToolTip );
 	VOID ShowToolTip(VOID);
 	VOID HideToolTip(VOID);
 	VOID CheckToolTipHide(VOID);

@@ -1,5 +1,6 @@
 #ifndef __GUI_TABBUTTON_GENERIC_H__
 #define __GUI_TABBUTTON_GENERIC_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 START_GUI
 
@@ -25,10 +26,10 @@ public:
 	VOID	SelectTab( INT nIndex, BOOL bDoCallBack );	
 	VOID	EnableTab( INT nIndex, BOOL bEnable );
 	VOID	ChangeTabText( INT nIndex, std::string& strText );
-	VOID	ChangeTabText( INT nIndex, std::wstring& wstrText );
+	VOID	ChangeTabText( INT nIndex, NtlWString& wstrText );
 
 	INT		AddTab( std::string& strTabText );
-	INT		AddTab( std::wstring& wstrTabText );
+	INT		AddTab( NtlWString& wstrTabText );
 	VOID	ClearTab(VOID);
 
 	VOID	CalcTabRect(VOID);							// 각 Component의 크기를 조절.

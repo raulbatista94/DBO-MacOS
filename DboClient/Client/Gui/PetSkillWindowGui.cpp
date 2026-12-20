@@ -89,7 +89,7 @@ RwBool CPetSkillWindowGui::Create()
     m_slotMouseDialogLeave = m_pThis->SigMouseLeave().Connect(this, &CPetSkillWindowGui::OnMouseDialogLeave);
     
     // Surface 설정
-    m_surFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+    m_surFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
     for(RwInt32 i = 0; i < SUMMON_PET_MAX_SKILL; ++i)
     {
         m_CoolTimeEffect[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect" ));

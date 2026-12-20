@@ -9,6 +9,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboPacketHandler.h"
 
 // simulation
@@ -387,7 +388,7 @@ void PacketHandler_TUBudokai_Notice_Nfy(void* pPacket)
 		WCHAR awcBuffer[BUDOKAI_MAX_NOTICE_LENGTH+1];
 		
 		::CopyMemory( awcBuffer, pNotify->sGmNotice.wszNotice, sizeof(WCHAR) * pNotify->sGmNotice.byNoticeLength );
-		awcBuffer[pNotify->sGmNotice.byNoticeLength/sizeof(WCHAR)] = L'\0';
+		awcBuffer[pNotify->sGmNotice.byNoticeLength/sizeof(WCHAR)] = NTL_W('\0');
 
 		CDboEventGenerator::NotifyMessage( SDboEventNotify::NPC, awcBuffer );
 	}

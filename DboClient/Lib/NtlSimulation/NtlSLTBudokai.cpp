@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLTBudokai.h"
 
 #include "NtlBudokai.h"
@@ -374,7 +375,7 @@ void CNtlTBudokai::HandleEvents(RWS::CMsg& msg)
 			m_sJoinInfo.sIndividualInfo.bDojoRecommender = B2b(pResult->bDojoRecommender);	// 도장 추천자
 
 			SAvatarInfo* pAvatarInfo = GetNtlSLGlobal()->GetAvatarInfo();
-			swprintf_s( m_sJoinInfo.sIndividualInfo.wszCharName, NTL_MAX_SIZE_CHAR_NAME + 1, L"%s", pAvatarInfo->sCharPf.awchName );
+			swprintf_s( m_sJoinInfo.sIndividualInfo.wszCharName, NTL_MAX_SIZE_CHAR_NAME + 1, NTL_W("%s"), pAvatarInfo->sCharPf.awchName );
 		}
 	}	
 	else if( msg.Id == g_EventBudokaiLeaveIndividualRes )
@@ -390,7 +391,7 @@ void CNtlTBudokai::HandleEvents(RWS::CMsg& msg)
 			m_sJoinInfo.sIndividualInfo.wJoinId = INVALID_WORD;			// 접수 번호 없음
 
 			SAvatarInfo* pAvatarInfo = GetNtlSLGlobal()->GetAvatarInfo();
-			swprintf_s( m_sJoinInfo.sIndividualInfo.wszCharName, NTL_MAX_SIZE_CHAR_NAME + 1, L"%s", pAvatarInfo->sCharPf.awchName );
+			swprintf_s( m_sJoinInfo.sIndividualInfo.wszCharName, NTL_MAX_SIZE_CHAR_NAME + 1, NTL_W("%s"), pAvatarInfo->sCharPf.awchName );
 		}
 	}	
 	else if( msg.Id == g_EventBudokaiJoinTeamInfoRes )
@@ -411,7 +412,7 @@ void CNtlTBudokai::HandleEvents(RWS::CMsg& msg)
 			m_sJoinInfo.sTeamInfo.wJoinId = pResult->wJoinId;			// 참가번호
 
 			// 팀 이름과 멤버들의 정보
-			swprintf_s( m_sJoinInfo.sTeamInfo.wszTeamName, NTL_MAX_LENGTH_BUDOKAI_TEAM_NAME_IN_UNICODE + 1, L"%s", pResult->wszTeamName );
+			swprintf_s( m_sJoinInfo.sTeamInfo.wszTeamName, NTL_MAX_LENGTH_BUDOKAI_TEAM_NAME_IN_UNICODE + 1, NTL_W("%s"), pResult->wszTeamName );
 			::CopyMemory( m_sJoinInfo.sTeamInfo.aMemberInfo, pResult->aTeamInfo, sizeof( sBUDOKAI_TEAM_POINT_INFO ) * pResult->byMemberCount );
 		}
 	}			
@@ -426,7 +427,7 @@ void CNtlTBudokai::HandleEvents(RWS::CMsg& msg)
 		m_sJoinInfo.sTeamInfo.wJoinId = pNotify->wJoinId;				// 참가번호
 
 		// 팀 이름과 멤버들의 정보
-		swprintf_s( m_sJoinInfo.sTeamInfo.wszTeamName, NTL_MAX_LENGTH_BUDOKAI_TEAM_NAME_IN_UNICODE + 1, L"%s", pNotify->wszTeamName );
+		swprintf_s( m_sJoinInfo.sTeamInfo.wszTeamName, NTL_MAX_LENGTH_BUDOKAI_TEAM_NAME_IN_UNICODE + 1, NTL_W("%s"), pNotify->wszTeamName );
 		::CopyMemory( m_sJoinInfo.sTeamInfo.aMemberInfo, pNotify->aTeamInfo, sizeof( sBUDOKAI_TEAM_POINT_INFO ) * pNotify->byMemberCount );
 	}			
 	else if( msg.Id == g_EventBudokaiLeaveTeamRes )

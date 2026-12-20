@@ -1,6 +1,8 @@
 #ifndef __PRECOMP_NTLPLATFORM_H__
 #define __PRECOMP_NTLPLATFORM_H__
 
+#include "../../../NtlLib/Shared/NtlPlatform/NtlLvalue.h"
+
 // window
 #include <winsock2.h>
 #include <windows.h>

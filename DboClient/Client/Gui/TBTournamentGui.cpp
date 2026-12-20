@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "TBTournamentGui.h"
 
 // core
@@ -147,7 +148,7 @@ VOID CTBTournamentFightInfo::ShowNameToInfoWnd( RwUInt8 byTeamPos )
 			if( pData->bDojoRecommender )
 			{
 				WCHAR buf[GUI_TEXT_BUFFER_SIZE];
-				swprintf_s( buf, GUI_TEXT_BUFFER_SIZE, L"%s\\n%s", GetDisplayStringManager()->GetString( "DST_BUDOKAI_TEAMINFO_DOJO_RECOMMAND" ), pData->wszTeamName );
+				swprintf_s( buf, GUI_TEXT_BUFFER_SIZE, NTL_W("%s\\n%s"), GetDisplayStringManager()->GetString( "DST_BUDOKAI_TEAMINFO_DOJO_RECOMMAND" ), pData->wszTeamName );
 				GetInfoWndManager()->ShowInfoWindow( TRUE, CInfoWndManager::INFOWND_JUST_WTEXT, CMouse::GetX(), CMouse::GetY(), (VOID*)buf, DIALOG_BUDOKAI_TOURNAMENT );	
 			}
 			else

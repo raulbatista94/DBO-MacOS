@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DBCRewardGUI.h"
 
 #include "NtlSLEvent.h"
@@ -200,7 +201,7 @@ VOID CDBCRewardGUI::Update( RwReal fElapsed )
 	RwInt32 nMinute = (RwInt32)(uiRemainTime / (60 * 1000));
 	RwInt32 nSecond = (RwInt32)((uiRemainTime - nMinute * 60 * 1000) / 1000);
 	
-	swprintf_s(m_pBuf, L"%s %02d:%02d", GetDisplayStringManager()->GetString("DST_DBC_TIME_LIMIT"), nMinute, nSecond);
+	swprintf_s(m_pBuf, NTL_W("%s %02d:%02d"), GetDisplayStringManager()->GetString("DST_DBC_TIME_LIMIT"), nMinute, nSecond);
 	m_pSttTime->SetText(m_pBuf);
 
 	if(!m_bDisplayHurryUp && uiRemainTime <= TIME_HURRYUP)
@@ -393,7 +394,7 @@ VOID CDBCRewardGUI::OnPaint()
 
 gui::CButton* CDBCRewardGUI::OnCreateItem() 
 {
-	gui::CButton* pButton = NTL_NEW gui::CButton(CRectangle(0, 0, REWARD_ITEM_WIDTH, REWARD_ITEM_HEIGHT), L"", NULL,
+	gui::CButton* pButton = NTL_NEW gui::CButton(NtlAsLvalue(CRectangle(0, 0, REWARD_ITEM_WIDTH, REWARD_ITEM_HEIGHT)), NTL_W(""), NULL,
 												 GetNtlGuiManager()->GetSurfaceManager());
 
 	pButton->AddSurfaceFocus(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DBCReward.srf", "srfDBCRewardDlgListFoc"));
@@ -456,14 +457,14 @@ void CDBCRewardGUI::ShowList(SRewardItem* pItem, RwInt32 nPos)
 	m_ButtonList.ClearItem();
 
 	//  용신의 코멘트 표시 (말풍선)
-	std::wstring strComment = L"";
+	NtlWString strComment = NTL_W("");
 	if(pItem->pData && m_pDBRewardTextTable->GetText(pItem->pData->rewardCategoryDialog, &strComment))
 	{
 		CDBCDragonDialogGUI::GetInstance()->SetText(strComment);
 	}	
 
 	// 항목 표시
-	for each(SRewardItem* pItemChild in pItem->itemChild)
+	for (SRewardItem* pItemChild : pItem->itemChild)
 	{
 		// 보상이 스킬인 경우에는 자신의 클래스에 해당하는 스킬만 보상 리스트에 표시한다.
 		if(pItemChild->pData->byRewardType == DRAGONBALL_REWARD_TYPE_SKILL)
@@ -477,7 +478,7 @@ void CDBCRewardGUI::ShowList(SRewardItem* pItem, RwInt32 nPos)
 			}			
 		}
 		
-		std::wstring strText = m_pDBRewardTextTable->GetText(pItemChild->pData->rewardCategoryName);
+		NtlWString strText = m_pDBRewardTextTable->GetText(pItemChild->pData->rewardCategoryName);
 		m_ButtonList.AddItem(strText, pItemChild);
 	}
 
@@ -577,7 +578,7 @@ void CDBCRewardGUI::ShowItemInfo( SRewardItem* pItem )
 	if(!pItem || !pItem->pData)
 		return;
 
-    std::wstring strRewardName = m_pDBRewardTextTable->GetText(pItem->pData->rewardName);
+    NtlWString strRewardName = m_pDBRewardTextTable->GetText(pItem->pData->rewardName);
 	if(m_sufItem.GetTexture())
 	{
 		Logic_DeleteTexture(m_sufItem.GetTexture());
@@ -680,7 +681,7 @@ VOID CDBCRewardGUI::OnScrollBarChanged( RwInt32 iValue )
 void CDBCRewardGUI::UnLockDragonBall() 
 {
 	ListSobItem* pListDB = m_pWorldConceptDBC->GetDBList();
-	for each(CNtlSobItem* pItem in *pListDB)
+	for (CNtlSobItem* pItem : *pListDB)
 	{
 		CDboEventGenerator::DialogEvent( DIALOGEVENT_END_UPGRADE_ITEM_IN_BAG, PLACE_ITEMUPGRADE, PLACE_BAG, pItem->GetParentItemSlotIdx(), pItem->GetItemSlotIdx() );
 	}

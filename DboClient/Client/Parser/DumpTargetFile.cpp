@@ -25,7 +25,7 @@ void CDumpTargetFile::Dump(void)
 
 	FILE *fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	if(fopen_s(&fp, m_pcFileName, "a+") != 0)
 		return;
 #else

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestMessageGui.h"
 
 // core
@@ -255,7 +256,7 @@ VOID CQuestMessageGui::HandleEvents( RWS::CMsg& msg )
 		sQUEST_TEXT_DATA_TBLDAT* pQUEST_TEXT_DATA_TBLDAT = reinterpret_cast<sQUEST_TEXT_DATA_TBLDAT*>( pQuestTextTable->FindData( pTIMEQUEST_DATASET->nameTblidx ) );
 		if( pQUEST_TEXT_DATA_TBLDAT )
 		{
-			std::wstring& wstrText = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
+			NtlWString wstrText = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
 			m_pstbQuestTitle->SetText( wstrText.c_str() );
 		}
 		else
@@ -310,8 +311,8 @@ VOID CQuestMessageGui::HandleEvents( RWS::CMsg& msg )
 		{
 			if( pData->pQuestInfo->uiVisitDiag != INVALID_TBLIDX && Logic_IsUIDevInfoVisible() )
 			{
-				WCHAR awcBuffer[64] = L"";
-				swprintf_s(awcBuffer, 64, L"Not exist quest text table of index : %u", pData->pQuestInfo->uiVisitDiag);
+				WCHAR awcBuffer[64] = NTL_W("");
+				swprintf_s(awcBuffer, 64, NTL_W("Not exist quest text table of index : %u"), pData->pQuestInfo->uiVisitDiag);
 				m_phbxMessage->SetHtmlFromMemory(awcBuffer, 64);
 			}
 		}
@@ -367,7 +368,7 @@ VOID CQuestMessageGui::HandleEvents( RWS::CMsg& msg )
 
 VOID CQuestMessageGui::SetPageInfo(VOID)
 {
-	m_pstbPage->Format( L"%d / %d", m_phbxMessage->GetCurrentPage() + 1, m_phbxMessage->GetIntervalPageNums() );
+	m_pstbPage->Format( NTL_W("%d / %d"), m_phbxMessage->GetCurrentPage() + 1, m_phbxMessage->GetIntervalPageNums() );
 
 	if( m_phbxMessage->GetCurrentPage() == 0 )
 		m_MessageButton[PREV].Enable( FALSE );

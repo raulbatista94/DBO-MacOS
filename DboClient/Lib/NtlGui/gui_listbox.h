@@ -13,6 +13,7 @@
 #define __GUI_LISTBOX_H__
 
 #include "gui_define.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_component.h"
 #include "gui_listbox_item.h"
 #include "gui_surface.h"
@@ -50,17 +51,17 @@ public:
 
 	//: Returns all selected items.
 	std::vector<CListBox_Item*> GetSelectedItems(VOID) const;
-	std::vector<std::wstring>  GetSelectedItemsText(VOID) const;
+	std::vector<NtlWString>  GetSelectedItemsText(VOID) const;
 	std::vector<INT>		   GetSelectedItemsIndex(VOID) const;
 
 	//: Returns selected item. return first selection if MultiSelection is enable;
 	CListBox_Item* GetSelectedItem(VOID) const;
-	std::wstring  GetSelectedItemText(VOID) const;
+	NtlWString  GetSelectedItemText(VOID) const;
 	INT			  GetSelectedItemIndex(VOID) const;
 
 	//: Returns Item at position index.
 	CListBox_Item* GetItem( INT nIndex ) const;
-	std::wstring  GetItemText( INT nIndex ) const;
+	NtlWString  GetItemText( INT nIndex ) const;
 	
 	//: Returns true if item index is selected. Returns false if it is not selected or if there is an error.
 	bool IsSelected( INT nIndex ) const;

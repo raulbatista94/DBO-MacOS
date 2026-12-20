@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ScrambleStatusGui.h"
 
 
@@ -110,16 +111,16 @@ RwBool CScrambleStatusGui::Create()
 	m_pMyTeamEmblem			= NTL_NEW CRwTextureGui;
 	m_pMyTeamEmblem			->SetSize(dEMBLEM_SIZE, dEMBLEM_SIZE);
 
-	m_srfEnemyTeam_Background	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfEnemyTeamBackground" ));
-	m_srfMyTeam_Background		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfMyTeamBackground" ));
-	m_srfStatus_Background		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfStatusBackground" ));
+	m_srfEnemyTeam_Background	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfEnemyTeamBackground" )));
+	m_srfMyTeam_Background		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfMyTeamBackground" )));
+	m_srfStatus_Background		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfStatusBackground" )));
 	m_srfStatus_Background		.SetPositionfromParent(6, 127);
 
-	m_srfEnemyTeam_GauseBack	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfEnemyTeamPointGauseBack" ));
-	m_srfEnemyTeam_NoEmblem		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfNoEmblem" ));
+	m_srfEnemyTeam_GauseBack	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfEnemyTeamPointGauseBack" )));
+	m_srfEnemyTeam_NoEmblem		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfNoEmblem" )));
 	
-	m_srfMyTeam_GauseBack		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfMyTeamPointGauseBack" ));
-	m_srfMyTeam_NoEmblem		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfNoEmblem" ));
+	m_srfMyTeam_GauseBack		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfMyTeamPointGauseBack" )));
+	m_srfMyTeam_NoEmblem		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ScrambleStatus.srf", "srfNoEmblem" )));
 
 
 
@@ -132,7 +133,7 @@ RwBool CScrambleStatusGui::Create()
 
 	m_pDialogName			->SetText( GetDisplayStringManager()->GetString("DST_DOJO_SCRAMBLE_TITLE") );
 
-	std::wstring wstr;
+	NtlWString wstr;
 
 	wstr = GetDisplayStringManager()->GetString("DST_DOJO_SCRAMBLE_GUILD_MEMBER_COUNT");
 	m_pEnemyTeam_PeoplePanel	->SetToolTip(wstr);
@@ -289,7 +290,7 @@ VOID CScrambleStatusGui::Update(RwReal fElapsed)
 		if( 99 < uiMinute )
 			uiMinute = 99;
 
-		m_pTimer->Format(L"%02d:%02d", uiMinute, uiSecond);
+		m_pTimer->Format(NTL_W("%02d:%02d"), uiMinute, uiSecond);
 	}	
 }
 
@@ -505,7 +506,7 @@ VOID CScrambleStatusGui::InitSealState()
 
 	
 	RwUInt8			byIndex = 0;
-	std::wstring	wstrSealName;
+	NtlWString	wstrSealName;
 	MAP_SCRAMBLE_SEAL::iterator it_SrambleSeal = pSCRAMBLE_INFO->mapScrambleSeal.begin();
 	for( ; it_SrambleSeal != pSCRAMBLE_INFO->mapScrambleSeal.end() ; ++it_SrambleSeal )
 	{
@@ -849,7 +850,7 @@ VOID CScrambleStatusGui::HandleEvents( RWS::CMsg &msg )
 					// 우리 유파 정보
 					m_pMyTeam_PeopleCount	->Format("%d / %d", pDOJO_SCRAMBLE_POINT->byAttCount, DBO_DOJO_SCRAMBLE_MAX_MEMBER);
 					m_pMyTeam_SealCount		->SetText(pDOJO_SCRAMBLE_POINT->byAttSealCount);
-					swprintf_s(awcBuffer, 64, L"%d", pDOJO_SCRAMBLE_POINT->dwAttCharge);
+					swprintf_s(awcBuffer, 64, NTL_W("%d"), pDOJO_SCRAMBLE_POINT->dwAttCharge);
 					m_pMyTeam_PointGause->SetToolTip(awcBuffer);
 					m_pMyTeam_PointGause->SetPos(pDOJO_SCRAMBLE_POINT->dwAttCharge);
 					m_pMyTeam_Point->SetText((RwUInt32)pDOJO_SCRAMBLE_POINT->dwAttPoint);
@@ -857,7 +858,7 @@ VOID CScrambleStatusGui::HandleEvents( RWS::CMsg &msg )
 					// 상대 유파 정보
 					m_pEnemyTeam_PeopleCount->Format("%d / %d", pDOJO_SCRAMBLE_POINT->byDefCount, DBO_DOJO_SCRAMBLE_MAX_MEMBER);
 					m_pEnemyTeam_SealCount	->SetText(pDOJO_SCRAMBLE_POINT->byDefSealCount);
-					swprintf_s(awcBuffer, 64, L"%d", pDOJO_SCRAMBLE_POINT->dwDefCharge);
+					swprintf_s(awcBuffer, 64, NTL_W("%d"), pDOJO_SCRAMBLE_POINT->dwDefCharge);
 					m_pEnemyTeam_PointGause->SetToolTip(awcBuffer);
 					m_pEnemyTeam_PointGause->SetPos(pDOJO_SCRAMBLE_POINT->dwDefCharge);
 					m_pEnemyTeam_Point->SetText((RwUInt32)pDOJO_SCRAMBLE_POINT->dwDefPoint);
@@ -867,7 +868,7 @@ VOID CScrambleStatusGui::HandleEvents( RWS::CMsg &msg )
 					// 상대 유파 정보
 					m_pEnemyTeam_PeopleCount	->Format("%d / %d", pDOJO_SCRAMBLE_POINT->byAttCount, DBO_DOJO_SCRAMBLE_MAX_MEMBER);
 					m_pEnemyTeam_SealCount		->SetText(pDOJO_SCRAMBLE_POINT->byAttSealCount);
-					swprintf_s(awcBuffer, 64, L"%d", pDOJO_SCRAMBLE_POINT->dwAttCharge);
+					swprintf_s(awcBuffer, 64, NTL_W("%d"), pDOJO_SCRAMBLE_POINT->dwAttCharge);
 					m_pEnemyTeam_PointGause->SetToolTip(awcBuffer);
 					m_pEnemyTeam_PointGause->SetPos(pDOJO_SCRAMBLE_POINT->dwAttCharge);
 					m_pEnemyTeam_Point->SetText((RwUInt32)pDOJO_SCRAMBLE_POINT->dwAttPoint);
@@ -875,7 +876,7 @@ VOID CScrambleStatusGui::HandleEvents( RWS::CMsg &msg )
 					// 우리 유파 정보
 					m_pMyTeam_PeopleCount->Format("%d / %d", pDOJO_SCRAMBLE_POINT->byDefCount, DBO_DOJO_SCRAMBLE_MAX_MEMBER);
 					m_pMyTeam_SealCount	->SetText(pDOJO_SCRAMBLE_POINT->byDefSealCount);
-					swprintf_s(awcBuffer, 64, L"%d", pDOJO_SCRAMBLE_POINT->dwDefCharge);
+					swprintf_s(awcBuffer, 64, NTL_W("%d"), pDOJO_SCRAMBLE_POINT->dwDefCharge);
 					m_pMyTeam_PointGause->SetToolTip(awcBuffer);
 					m_pMyTeam_PointGause->SetPos(pDOJO_SCRAMBLE_POINT->dwDefCharge);
 					m_pMyTeam_Point->SetText((RwUInt32)pDOJO_SCRAMBLE_POINT->dwDefPoint);

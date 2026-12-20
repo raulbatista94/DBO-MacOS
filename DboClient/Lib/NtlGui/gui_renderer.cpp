@@ -3,6 +3,7 @@
 #include "gui_texture.h"
 #include "gui_surface.h"
 #include "gui_define.h"
+#include "gui_scale.h"
 #include "NtlProfiler.h"
 
 
@@ -162,6 +163,7 @@ VOID CGuiRenderer::RenderBuffer(const PlaneSnapShot *pSnapShot, CTexture *pTextu
 		RwD3D9SetTexture(NULL, 0);
 	}
 
+	ScaleGuiVertices(m_2dVertices, 4);
 	RwIm2DRenderPrimitiveMacro(rwPRIMTYPETRISTRIP, m_2dVertices, 4);
 
 	NTL_EPROFILE()
@@ -211,11 +213,13 @@ VOID CGuiRenderer::RenderBuffer( const TriSnapShot* pSnapShot, CTexture* pTextur
 		RwD3D9SetTexture(NULL, 0);
 	}
 
+	ScaleGuiVertices(m_2dVertices, 3);
 	if( pClippingRect )
 	{
 		LPDIRECT3DDEVICE9 pD3DDev = static_cast<LPDIRECT3DDEVICE9>( RwD3D9GetCurrentD3DDevice() );
 		pD3DDev->SetRenderState( D3DRS_SCISSORTESTENABLE, TRUE );
-		pD3DDev->SetScissorRect( pClippingRect );
+		const RECT clip = GuiToPixelRect(*pClippingRect);
+		pD3DDev->SetScissorRect(&clip);
 		RwIm2DRenderPrimitiveMacro(rwPRIMTYPETRILIST, m_2dVertices, 3);
 		pD3DDev->SetRenderState( D3DRS_SCISSORTESTENABLE, FALSE );
 	}

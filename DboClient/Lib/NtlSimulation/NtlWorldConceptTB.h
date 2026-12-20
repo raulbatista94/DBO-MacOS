@@ -1,6 +1,7 @@
 #pragma once
 
 #include "NtlWorldConceptController.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlMatch.h"
 #include "NtlBudokai.h"
 #include "RankBattleTable.h"
@@ -37,8 +38,8 @@ struct stTBudokaiMember
 	RwUInt16		wLoseCount;
 	RwUInt16		wDrawCount;
 	RwUInt8			byIndex;		///< 천하제일 무도회의 멤버 Index
-	std::wstring	wstrGuildName;
-	std::wstring	wstrName;		
+	NtlWString	wstrGuildName;
+	NtlWString	wstrName;		
 	stTBudokaiTeam*	pTeam;
 };
 
@@ -55,7 +56,7 @@ struct stTBudokaiTeam
 
 	RwUInt16						wTeamType;
 	RwUInt8							byTeamScore;
-	std::wstring					wstrTeamName;
+	NtlWString					wstrTeamName;
 	VEC_TBTEAMMEMBER				vecpMember;
 };
 

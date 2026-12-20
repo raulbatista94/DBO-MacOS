@@ -472,7 +472,7 @@ RwBool CNtlPLEquipItem::RenderToTexture()
 
 void CNtlPLEquipItem::SetDefItemAlpha(RwUInt8 byValue)
 {
-	for each(CNtlPLItem* pItem in m_listItem)
+	for (CNtlPLItem* pItem : m_listItem)
 	{
 		if(pItem)
 			pItem->SetAlpha(byValue);            
@@ -493,7 +493,7 @@ void CNtlPLEquipItem::SetDefItemWeightAlpha(RwReal fWeightValue)
 	//	++stMapIT;
 	//}
 
-	for each(CNtlPLItem* pItem in m_listItem)
+	for (CNtlPLItem* pItem : m_listItem)
 	{
 		if(pItem)
 			pItem->SetWeightAlpha(fWeightValue);
@@ -544,7 +544,7 @@ void CNtlPLEquipItem::SetDefItemVisible( RwBool bVisible )
 	//	++stMapIT;
 	//}
 
-	for each(CNtlPLItem* pItem in m_listItem)
+	for (CNtlPLItem* pItem : m_listItem)
 	{
 		if(pItem)
 		{
@@ -561,7 +561,7 @@ void CNtlPLEquipItem::SetChangeFaceEnable( RwBool bEnable )
 
 void CNtlPLEquipItem::SetCullFlags(RwUInt32 uiFlag, RwBool bCulled)
 {
-	for each(CNtlPLItem* pItem in m_listItem)
+	for (CNtlPLItem* pItem : m_listItem)
 	{
 		if(pItem)
 		{
@@ -572,7 +572,7 @@ void CNtlPLEquipItem::SetCullFlags(RwUInt32 uiFlag, RwBool bCulled)
 
 void CNtlPLEquipItem::SetCullFlags(RwUInt32 uiFlag)
 {
-	for each(CNtlPLItem* pItem in m_listItem)
+	for (CNtlPLItem* pItem : m_listItem)
 	{
 		if(pItem)
 		{

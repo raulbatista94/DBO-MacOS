@@ -25,6 +25,8 @@
 
 #include <iostream>
 #include <stdlib.h>
+#include <chrono>
+#include <thread>
 
 
 #if defined(_WIN32)
@@ -322,6 +324,14 @@ void CNtlServerApp::WaitCommandInput()
 		std::cout << "Cmd > ";
 		std::cin >> str;
 
+		// stdin closed (Docker, systemd, a redirected console): stop prompting, which would otherwise
+		// spin here printing "Cmd > " forever, and keep running until the server is told to stop.
+		if (!std::cin)
+		{
+			while (IsRunnable())
+				std::this_thread::sleep_for(std::chrono::seconds(1));
+			break;
+		}
 
 	} while (OnCommandInput(str));
 

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "MsgBoxManager.h"
 
 // Shared
@@ -585,7 +586,7 @@ VOID CMsgBoxManager::HandleEvents( RWS::CMsg &msg )
 		{
 			if (pMsgBoxResult->eResult == MBR_OK)
 			{
-				if (_wcsicmp(pMsgBoxResult->pData->pwcText, L"DST_REGEN_MB_MAINWORLD_MOVE_TO_POPOSTONE_BTN") == 0)
+				if (_wcsicmp(pMsgBoxResult->pData->pwcText, NTL_W("DST_REGEN_MB_MAINWORLD_MOVE_TO_POPOSTONE_BTN")) == 0)
 				{
 					GetDboGlobal()->GetGamePacketGenerator()->SendCharRevivalReq(DBO_REVIVAL_REQUEST_TYPE_TELEPORT_SOMEWHERE);
 				}
@@ -763,7 +764,7 @@ VOID CMsgBoxManager::HandleEvents( RWS::CMsg &msg )
 		{
 			if (pMsgBoxResult->eResult == MBR_OK)
 			{
-				if (pMsgBoxResult->pData->pwcText && wcscmp(pMsgBoxResult->pData->pwcText, L"DST_COMMERCIAL_MB_UPDATE_TERM_LIMETED_ITEM_BTN") == 0)
+				if (pMsgBoxResult->pData->pwcText && wcscmp(pMsgBoxResult->pData->pwcText, NTL_W("DST_COMMERCIAL_MB_UPDATE_TERM_LIMETED_ITEM_BTN")) == 0)
 				{
 					CDboEventGenerator::EnableItemIcon(TRUE, pMsgBoxResult->pData->sItemInfo.ePlace, pMsgBoxResult->pData->sItemInfo.nSlotIdx, pMsgBoxResult->pData->sItemInfo.nPlaceIdx);
 

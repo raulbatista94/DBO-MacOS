@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "MascotStatusBarGui.h"
 
 // Core
@@ -113,7 +114,7 @@ void CMascotStatusBarGui::SetMascotID(BYTE index)
 	m_pgbSP->SetPos(pData->dwCurVP);
 	m_pgbSP->SetToolTip(GetDisplayStringManager()->GetString("DST_MASCOTEX_VP_REGEN")); // VP regenerates 1 point every 10 seconds
 	m_sttNickName->SetText(Logic_GetMascotName(pData->tblidx));
-	m_sttSP->Format(L"%u / %u", pData->dwCurVP, pData->dwMaxVP);
+	m_sttSP->Format(NTL_W("%u / %u"), pData->dwCurVP, pData->dwMaxVP);
 
 	// mascots without an item row use the icon named after their model
 	const RwChar* pcIconName = Logic_GetMascotIconName(pData->tblidx);

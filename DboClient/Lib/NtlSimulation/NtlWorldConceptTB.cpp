@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlWorldConceptTB.h"
 
 // shared
@@ -168,12 +169,12 @@ void CNtlWorldConceptTB::ChangeTBState( RwUInt8 eTBState, RwBool bEnterState )
 	
 #ifdef BUDOKAI_TIME_DEBUG
 	WCHAR buf[256];
-	WCHAR* szType[MAX_MATCHWORLD_TYPE] = { L"MINOR", L"MAJOR", L"FINAL" };
-	WCHAR* szState[MAX_MATCHWORLD_TYPE][MAX_BUDOKAI_FINALMATCH_STATE] = { L"NONE", L"WAIT_MINORMATCH", L"WAIT", L"DIRECTION", L"MATCH_READY", L"STAGE_READY", L"STAGE_RUN", L"STAGE_FINISH", L"MATCH_FINISH", L"END", L"ERROR",
-																		  L"NONE", L"WAIT", L"DIRECTION", L"MATCH_READY", L"STAGE_READY", L"STAGE_RUN", L"STAGE_FINISH", L"MATCH_FINISH", L"END", L"ERROR", L"ERROR",
-																		  L"NONE", L"WAIT", L"DIRECTION", L"MATCH_READY", L"STAGE_READY", L"STAGE_RUN", L"STAGE_FINISH", L"MATCH_FINISH", L"FINAL_DIRECTION", L"AWARDING", L"END" };
+	WCHAR* szType[MAX_MATCHWORLD_TYPE] = { NTL_W("MINOR"), NTL_W("MAJOR"), NTL_W("FINAL") };
+	WCHAR* szState[MAX_MATCHWORLD_TYPE][MAX_BUDOKAI_FINALMATCH_STATE] = { NTL_W("NONE"), NTL_W("WAIT_MINORMATCH"), NTL_W("WAIT"), NTL_W("DIRECTION"), NTL_W("MATCH_READY"), NTL_W("STAGE_READY"), NTL_W("STAGE_RUN"), NTL_W("STAGE_FINISH"), NTL_W("MATCH_FINISH"), NTL_W("END"), NTL_W("ERROR"),
+																		  NTL_W("NONE"), NTL_W("WAIT"), NTL_W("DIRECTION"), NTL_W("MATCH_READY"), NTL_W("STAGE_READY"), NTL_W("STAGE_RUN"), NTL_W("STAGE_FINISH"), NTL_W("MATCH_FINISH"), NTL_W("END"), NTL_W("ERROR"), NTL_W("ERROR"),
+																		  NTL_W("NONE"), NTL_W("WAIT"), NTL_W("DIRECTION"), NTL_W("MATCH_READY"), NTL_W("STAGE_READY"), NTL_W("STAGE_RUN"), NTL_W("STAGE_FINISH"), NTL_W("MATCH_FINISH"), NTL_W("FINAL_DIRECTION"), NTL_W("AWARDING"), NTL_W("END") };
 	
-	swprintf_s( buf, 256, L"((MatchStateUpdate)) Type = %s, State = %s,(%d)", szType[m_eMatchType], szState[m_eMatchType][eTBState], eTBState );
+	swprintf_s( buf, 256, NTL_W("((MatchStateUpdate)) Type = %s, State = %s,(%d)"), szType[m_eMatchType], szState[m_eMatchType][eTBState], eTBState );
 	CNtlSLEventGenerator::SysMsg( buf, SNtlEventSysStringMsg::ACTION_NOTIFY | SNtlEventSysStringMsg::TYPE_CHAT_NOTICE );
 #endif	
 }

@@ -88,19 +88,19 @@ RwBool CTMQRewardGui::Create()
 
 
 
-	m_srfEXPText.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPText" ) );
+	m_srfEXPText.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPText" )) );
 
 	m_ExpNumberGui.Create(ND_CENTER);
-	m_ExpNumberGui.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum0" ));
-	m_ExpNumberGui.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum1" ));
-	m_ExpNumberGui.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum2" ));
-	m_ExpNumberGui.SetSurface(3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum3" ));
-	m_ExpNumberGui.SetSurface(4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum4" ));
-	m_ExpNumberGui.SetSurface(5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum5" ));
-	m_ExpNumberGui.SetSurface(6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum6" ));
-	m_ExpNumberGui.SetSurface(7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum7" ));
-	m_ExpNumberGui.SetSurface(8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum8" ));
-	m_ExpNumberGui.SetSurface(9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum9" ));
+	m_ExpNumberGui.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum0" )));
+	m_ExpNumberGui.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum1" )));
+	m_ExpNumberGui.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum2" )));
+	m_ExpNumberGui.SetSurface(3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum3" )));
+	m_ExpNumberGui.SetSurface(4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum4" )));
+	m_ExpNumberGui.SetSurface(5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum5" )));
+	m_ExpNumberGui.SetSurface(6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum6" )));
+	m_ExpNumberGui.SetSurface(7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum7" )));
+	m_ExpNumberGui.SetSurface(8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum8" )));
+	m_ExpNumberGui.SetSurface(9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum9" )));
 	m_ExpNumberGui.SetNumGap(5);
 
 	Init();

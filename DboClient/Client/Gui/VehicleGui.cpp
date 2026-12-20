@@ -67,15 +67,15 @@ RwBool CVehicleGui::Create()
 
 
 	// Slot focus effect
-	m_srfFocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_srfFocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_srfFocusEffect.SetPositionfromParent(41, 4);
 
 	// Slot Select Effect
-	m_srfSelectEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_srfSelectEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_srfSelectEffect.SetPositionfromParent(41, 4);	
 
 	// Fuel Gauge Background
-	m_srfFuelGaugeBack.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Vehicle.srf", "srfFuelGaugeBack" ) );
+	m_srfFuelGaugeBack.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Vehicle.srf", "srfFuelGaugeBack" )) );
 	m_srfFuelGaugeBack.SetPositionfromParent(23, 47);	
 	
 	GetNtlGuiManager()->AddUpdateFunc( this );	

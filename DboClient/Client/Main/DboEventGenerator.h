@@ -15,6 +15,7 @@
 
 // shared
 #include "NtlBattle.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // dbo
 #include "DboEvent.h"
@@ -71,7 +72,7 @@ public:
 	static void PickedUpHide(RwInt32 nSrcPlace);
 	
 	static void ShopEvent(RwInt32 iType, RwUInt32 uiSerial, unsigned long ulPrice = 0,
-							wchar_t* pcName = NULL, int iPlace = 0, int iPosition= 0 ,
+							WCHAR* pcName = NULL, int iPlace = 0, int iPosition= 0 ,
 							int iOverlapCount = 0, RwUInt32 needItemCount = 0);
 
 	static void DialogEvent(RwInt32 iType, RwInt32 iSrcPlace = 0, RwInt32 iDestPlace = 0,
@@ -243,11 +244,11 @@ public:
 	static void LoadingEvent(RwUInt8 byMessage);
 
 	static void NetPyShopEvent(RwUInt8 byType, RwUInt32 uiSerial, unsigned long ulPrice = 0,
-		wchar_t* pcName = NULL, int iPlace = 0, int iPosition= 0 ,
+		WCHAR* pcName = NULL, int iPlace = 0, int iPosition= 0 ,
 		int iOverlapCount = 0);
 
 	static void GiftShopEvent(RwUInt8 byType, RwUInt32 uiSerial, unsigned long ulPrice = 0,
-		wchar_t* pcName = NULL, int iPlace = 0, int iPosition= 0 ,
+		WCHAR* pcName = NULL, int iPlace = 0, int iPosition= 0 ,
 		int iOverlapCount = 0);
 
 	// Dynamic Field (World Boss event)
@@ -281,7 +282,7 @@ public:
 	static void HLShopSelectCategory(int iCategory);
 
 	// hls slot machine
-	static void HLShopWaguEventInfo(TBLIDX* pData, std::wstring Name, TBLIDX Index);
+	static void HLShopWaguEventInfo(TBLIDX* pData, NtlWString Name, TBLIDX Index);
 	static void WaguMachinesInfo(SDboEventWaguMachineInfo pData);
 	static void WaguMachinesExcute(BYTE Count, TBLIDX MachineIndex, BYTE Type, BYTE NeedCoin);
 	static void WaguExcuteRes();

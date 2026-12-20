@@ -63,9 +63,9 @@ RwBool CCommunityGui::Create()
 
 	// 백라인
 	m_BackLineSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackLineSurface.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineTop" ) );
-	m_BackLineSurface.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineCenter" ) );
-	m_BackLineSurface.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineBottom" ) );
+	m_BackLineSurface.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineTop" )) );
+	m_BackLineSurface.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineCenter" )) );
+	m_BackLineSurface.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineBottom" )) );
 	m_BackLineSurface.SetSize(303, 414);
 	m_BackLineSurface.SetPositionfromParent(9, 50);
 

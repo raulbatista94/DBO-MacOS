@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_htmlbox_item.h"
 #include "gui_fontmanager.h"
 #include "gui_renderer.h"
@@ -68,7 +69,7 @@ CHtml_Item* CHtml_NewLineItem::ItemDisposition(CRectangle& rect, CRectangle rtCl
 		char chBuffer[128];
 		::WideCharToMultiByte( GetACP(), 0, m_wstrFontName.c_str(), -1, chBuffer, 128, NULL, NULL  );
 		CGuiFont *pFont = g_FontMgr.CreateGuiFont( chBuffer, m_nFontSize, m_nFontAttr);
-		CPos size = pFont->GetTextWSize(L"PrevFont", 8);
+		CPos size = pFont->GetTextWSize(NTL_W("PrevFont"), 8);
 		SetSize(size.x, size.y);
 
 		if(bFixedTopBottom)
@@ -437,13 +438,13 @@ VOID CHtml_LinkItem::SetLink( INT nLinkType, INT nLinkIndex )
 	m_nLinkIndex = nLinkIndex;
 }
 
-VOID CHtml_LinkItem::SetLink( INT nLinkType, std::wstring& wstrFileName )
+VOID CHtml_LinkItem::SetLink( INT nLinkType, NtlWString& wstrFileName )
 {
 	m_nLinkType = nLinkType;
 	m_wstrFileName = wstrFileName;
 }
 
-VOID CHtml_LinkItem::SetLink( INT nLinkType, INT nLinkIndex, std::wstring& wstrFileName )
+VOID CHtml_LinkItem::SetLink( INT nLinkType, INT nLinkIndex, NtlWString& wstrFileName )
 {
 	m_nLinkType = nLinkType;
 	m_nLinkIndex = nLinkIndex;
@@ -460,7 +461,7 @@ INT CHtml_LinkItem::GetLinkIndex()
 	return m_nLinkIndex;
 }
 
-std::wstring& CHtml_LinkItem::GetLinkFilename()
+NtlWString& CHtml_LinkItem::GetLinkFilename()
 {
 	return m_wstrFileName;
 }

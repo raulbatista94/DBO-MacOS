@@ -5,8 +5,43 @@
 #include "gui_inputbox_generic.h"
 #include "gui_flash_generic.h"
 #include "gui_particle_doc.h"
+#include "gui_scale.h"
+
+#ifdef __APPLE__
+#include <algorithm>
+#include <cstdlib>
+
+float NtlMacWindowPixelDensity(HWND window);
+
+namespace
+{
+	float guiScale = 1.0f;
+}
+#endif
 
 START_GUI
+
+#ifdef __APPLE__
+float GetGuiScale() { return guiScale; }
+
+SIZE SetGuiLayoutSize(HWND window, int width, int height)
+{
+	float requested = NtlMacWindowPixelDensity(window);
+	if (const char* setting = std::getenv("OPENDBO_UI_SCALE"))
+	{
+		char* end = nullptr;
+		const float value = std::strtof(setting, &end);
+		if (end != setting && !*end && value >= 1.0f && value <= 3.0f)
+			requested = value;
+	}
+
+	// Legacy dialogs are authored for a 1024x768 canvas. At small resolutions
+	// back off the scale rather than making those dialogs inaccessible.
+	const float maxScale = std::min(width / 1024.0f, height / 768.0f);
+	guiScale = std::max(1.0f, std::min(requested, maxScale));
+	return {static_cast<LONG>(std::ceil(width / guiScale)), static_cast<LONG>(std::ceil(height / guiScale))};
+}
+#endif
 
 CGUIManager* CSetupGUI::m_pGuiManager = NULL;
 

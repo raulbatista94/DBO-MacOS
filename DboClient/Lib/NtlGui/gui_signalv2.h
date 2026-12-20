@@ -25,7 +25,7 @@ public:
 	//: Signal V2 Destructor
 	~CSignal_v2()
 	{
-		for (std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end(); slot_it++)
+		for (typename std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end(); slot_it++)
 		{
 			Slot slot = *slot_it;
 			slot->ReleaseSignalRef();
@@ -43,10 +43,10 @@ public:
 	//: Call
 	VOID Call(PARAM1 param1, PARAM2 param2)
 	{
-		std::list<std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator> RemoveSlots;
+		std::list<typename std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator> RemoveSlots;
 
 		// call slots connected to signal:
-		for (std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end(); slot_it++)
+		for (typename std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end(); slot_it++)
 		{
 			Slot slot = *slot_it;
 
@@ -62,7 +62,7 @@ public:
 		}
 
 		// remove all slots no longer connected to any CL_Slot.
-		std::list<std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator>::iterator RemoveIt;
+		typename std::list<typename std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator>::iterator RemoveIt;
 		for (RemoveIt = RemoveSlots.begin(); RemoveIt != RemoveSlots.end(); RemoveIt++)
 		{
 			Slot slot = **RemoveIt;
@@ -107,7 +107,7 @@ public:
 	//: Disconnect
 	VOID Disconnect(CSlot &disconnectslot)
 	{
-		for (std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end();)
+		for (typename std::list<CSlot_v2<PARAM1, PARAM2>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end();)
 		{
 			Slot slot = *slot_it;
 			if (disconnectslot.m_pImpl == slot)

@@ -1,9 +1,10 @@
 #ifndef __GUI_HTML_DOC_H__
 #define __GUI_HTML_DOC_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 //#include "gui_htmlbox_item.h"
 
-typedef VOID (*UserTagFunc)(const WCHAR *pTag, UINT uId, std::wstring& str);
+typedef VOID (*UserTagFunc)(const WCHAR *pTag, UINT uId, NtlWString& str);
 
 // Kell's Comment<2007-10-31>: Html_Doc 관련된 부분은 파일 이름을 빼고 모든 부분을 Wide Character 형으로 변경
 
@@ -17,27 +18,27 @@ class CHtml_Item;
 #define HTML_META_TAG_FLAG_FONT_BOLD		0x00000008
 #define HTML_META_TAG_FLAG_FONT_UNDERLINE	0x00000010
 
-#define HTML_META_KEY_DEFAULT				L"default"
-#define HTML_META_KEY_NPC					L"npc"
-#define HTML_META_KEY_MOB					L"mob"
-#define HTML_META_KEY_USER					L"user"
-#define HTML_META_KEY_OBJECT				L"object"
-#define HTML_META_KEY_CLASS					L"class"
-#define HTML_META_KEY_RACE					L"race"
-#define HTML_META_KEY_PLACE					L"place"
-#define HTML_META_KEY_ITEM					L"item"
-#define HTML_META_KEY_QUESTITEM				L"questitem"
-#define HTML_META_KEY_SKILL					L"skill"
-#define HTML_META_KEY_LINK					L"link"
-#define HTML_META_KEY_ETC					L"etc"
+#define HTML_META_KEY_DEFAULT				NTL_W("default")
+#define HTML_META_KEY_NPC					NTL_W("npc")
+#define HTML_META_KEY_MOB					NTL_W("mob")
+#define HTML_META_KEY_USER					NTL_W("user")
+#define HTML_META_KEY_OBJECT				NTL_W("object")
+#define HTML_META_KEY_CLASS					NTL_W("class")
+#define HTML_META_KEY_RACE					NTL_W("race")
+#define HTML_META_KEY_PLACE					NTL_W("place")
+#define HTML_META_KEY_ITEM					NTL_W("item")
+#define HTML_META_KEY_QUESTITEM				NTL_W("questitem")
+#define HTML_META_KEY_SKILL					NTL_W("skill")
+#define HTML_META_KEY_LINK					NTL_W("link")
+#define HTML_META_KEY_ETC					NTL_W("etc")
 
 class CHtmlMetaTagItem
 {
 public:
-	std::wstring	m_wstrTagKey;		// MetaTag 의 KeyName
+	NtlWString	m_wstrTagKey;		// MetaTag 의 KeyName
 
 	INT				m_nFlags;			// MetaTag의 Flags
-	std::wstring	m_wstrFontName;		// Font
+	NtlWString	m_wstrFontName;		// Font
 	COLORREF		m_FontColor;		// Color
 	INT				m_nFontSize;		// Size
 	INT				m_nFontAttr;		// Attribute
@@ -67,7 +68,7 @@ public:
 	INT					GetTagId(void) const;
 
 	VOID				AddItem(CHtmlMetaTagItem *pItem);
-	CHtmlMetaTagItem*	FindItem(const wchar_t *pKey);		// List에 있는 MetaTagItem 을 pKey로 찾는다.
+	CHtmlMetaTagItem*	FindItem(const WCHAR *pKey);		// List에 있는 MetaTagItem 을 pKey로 찾는다.
 };	
 
 //////////////////////////////////////////////////////////////////////////
@@ -79,7 +80,7 @@ private:
 	MapMetaTag			m_mapMetaTag;
 
 	typedef VOID (CHtmlMetaTagContainter::*ParsingCall)(WCHAR*, const WCHAR*, INT);
-	typedef std::unordered_map<std::wstring, ParsingCall> HMapTagToken;
+	typedef std::unordered_map<NtlWString, ParsingCall> HMapTagToken;
 	HMapTagToken		m_hmapTag;						// hash-map Token
 
 	CHtmlMetaTag		*m_pCurrMetaTag;
@@ -134,7 +135,7 @@ class CHtmlDoc
 public:
 	// 현재의 font 속성.
 	INT				m_nMetaTagId;
-	std::wstring	m_wstrFontName;		// font name
+	NtlWString	m_wstrFontName;		// font name
 	INT				m_nFontSize;		// font size
 	INT				m_nFontAttr;		// font attribute
 	float			m_fFontRatio;		// font ratio
@@ -147,7 +148,7 @@ public:
 
 	// Link 속성
 	BYTE			m_byLinkType;		// Link Type
-	std::wstring	m_wstrLinkFileName;	// Link될 File name
+	NtlWString	m_wstrLinkFileName;	// Link될 File name
 	INT				m_nLinkIndex;		// Link될 Index
 
 	// Doc 을 가지고 있는 Gui Component의 포인터
@@ -158,7 +159,7 @@ public:
 
 	// tag token parsing handler
 	typedef VOID (CHtmlDoc::*ParsingCall)(WCHAR*, const WCHAR*, INT);
-	typedef std::unordered_map<std::wstring, ParsingCall> HMapTagToken;
+	typedef std::unordered_map<NtlWString, ParsingCall> HMapTagToken;
 	HMapTagToken m_hmapTag;
 
 	static UserTagFunc m_fnUserTag;

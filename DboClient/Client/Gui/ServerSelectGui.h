@@ -12,6 +12,7 @@
 #pragma once
 
 #include <list>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "ceventhandler.h"
@@ -40,7 +41,7 @@ public:
 		gui::CStaticBox*	pState;
 
 		SERVER_HANDLE		hServer;
-		wchar_t				awcServerName[NTL_MAX_SIZE_SERVER_FARM_NAME_UNICODE + 1];	///< 서버 이름
+		WCHAR				awcServerName[NTL_MAX_SIZE_SERVER_FARM_NAME_UNICODE + 1];	///< 서버 이름
 		RwUInt8				byCharacterCount;			///< 소유한 캐릭터
 		RwUInt32			uiUserRate;					///< 유저 접속 비율
 	};

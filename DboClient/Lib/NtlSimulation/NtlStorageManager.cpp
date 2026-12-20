@@ -10,6 +10,7 @@
 //
 
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlStorageManager.h"
 
 // Group
@@ -122,7 +123,7 @@ bool CNtlStorageManager::Create()
 
 void CNtlStorageManager::Destroy()
 {
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 	{
 		if( pair.second )
 		{
@@ -151,7 +152,7 @@ bool CNtlStorageManager::Load( eNTL_STORAGE_GROUP_TYPE eType, const char* filena
 		{
 			FILE* fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			if(fopen_s(&fp, filename, "rt") != 0)
 				return false;
 #else
@@ -190,7 +191,7 @@ bool CNtlStorageManager::Load( eNTL_STORAGE_GROUP_TYPE eType, const char* filena
 		{
 			FILE* fp = NULL;
 		
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			if(fopen_s(&fp, filename, "rb") != 0)
 				return false;
 #else
@@ -252,7 +253,7 @@ bool CNtlStorageManager::Save( eNTL_STORAGE_GROUP_TYPE eType, const char* filena
 
 			FILE* fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			if(fopen_s(&fp, filename, "wt") != 0)
 				return false;
 #else
@@ -271,7 +272,7 @@ bool CNtlStorageManager::Save( eNTL_STORAGE_GROUP_TYPE eType, const char* filena
 
 			FILE* fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			if(fopen_s(&fp, filename, "wb") != 0)
 				return false;
 #else
@@ -320,7 +321,7 @@ CNtlStorageGroup* CNtlStorageManager::GetStorageGroup(eNTL_STORAGE_GROUP_TYPE eT
 
 CNtlStorageUnit* CNtlStorageManager::GetStorageUnit( eNTL_STORAGE_TYPE eType )
 {
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 	{
 		if( pair.second )
 		{
@@ -339,7 +340,7 @@ int CNtlStorageManager::GetIntData( unsigned int uiKey )
 {
 	int nData = 0;
 
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 	{
 		if( pair.second )
 		{
@@ -357,7 +358,7 @@ std::string CNtlStorageManager::GetStringData( unsigned int uiKey )
 {
 	std::string strData;
 
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 	{
 		if( pair.second )
 		{
@@ -375,7 +376,7 @@ bool CNtlStorageManager::GetBoolData( unsigned int uiKey )
 {
 	bool bData = false;
 
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 	{
 		if( pair.second )
 		{
@@ -393,7 +394,7 @@ float CNtlStorageManager::GetFloatData( unsigned int uiKey )
 {
 	float fData = 0.0f;
 
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 	{
 		if( pair.second )
 		{
@@ -411,7 +412,7 @@ bool CNtlStorageManager::SetData( unsigned int uiKey, std::string strData )
 {
 	// 받은 Key의 Type을 찾는다.
 	eNTL_STORAGE_TYPE eType = GetNtlStorageMTContainer()->GetStorageType( uiKey );
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 	{
 		if( pair.second )
 		{
@@ -450,7 +451,7 @@ bool CNtlStorageManager::SetData( unsigned int uiKey, bool bData )
 	return SetData( uiKey, strData );
 }
 
-bool CNtlStorageManager::SetData( unsigned int uiKey, std::wstring wstrData )
+bool CNtlStorageManager::SetData( unsigned int uiKey, NtlWString wstrData )
 {
 	char chBuffer[128];
 	::WideCharToMultiByte( GetACP(), 0, wstrData.c_str(), -1, chBuffer, 128, NULL, NULL );
@@ -464,7 +465,7 @@ bool CNtlStorageManager::SetData( unsigned int uiKey, const char* acData )
 	return SetData( uiKey, strData );
 }
 
-bool CNtlStorageManager::SetData( unsigned int uiKey, const wchar_t* awcData )
+bool CNtlStorageManager::SetData( unsigned int uiKey, const WCHAR* awcData )
 {
 	char chBuffer[128];
 	::WideCharToMultiByte( GetACP(), 0, awcData, -1, chBuffer, 128, NULL, NULL );
@@ -474,7 +475,7 @@ bool CNtlStorageManager::SetData( unsigned int uiKey, const wchar_t* awcData )
 
 bool CNtlStorageManager::SetCommonApplyFunc( NtlStorageUnitApplyFunc func )
 {
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 		pair.second->SetUnitApplyFunc( func );
 
 	return true;
@@ -482,7 +483,7 @@ bool CNtlStorageManager::SetCommonApplyFunc( NtlStorageUnitApplyFunc func )
 
 bool CNtlStorageManager::ApplyStorageType( eNTL_STORAGE_TYPE eType, unsigned int uiFlags )
 {
-	for each( std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair in m_mapStorageGroup )
+	for (std::pair<eNTL_STORAGE_GROUP_TYPE, CNtlStorageGroup*> pair : m_mapStorageGroup)
 	{
 		if( pair.second )
 		{

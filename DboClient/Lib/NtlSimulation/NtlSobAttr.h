@@ -15,6 +15,7 @@
 #define __NTL_SOB_ATTR_H__
 
 #include "NtlSLDef.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ceventhandler.h"
 #include "NtlSLServerDeclear.h"
 
@@ -111,9 +112,9 @@ private:
 	RwReal			m_fRadius;
 	
 	std::string		m_strModelName;
-	std::wstring	m_wstrName;
+	NtlWString	m_wstrName;
 	COLORREF		m_NameColor;
-	std::wstring	m_wstrNickName;
+	NtlWString	m_wstrNickName;
 	COLORREF		m_NickNameColor;
 
 	RwBool			m_bNameCreate;

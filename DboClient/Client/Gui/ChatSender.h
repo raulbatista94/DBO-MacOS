@@ -12,6 +12,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // dbo
 #include "ChatDefine.h"
@@ -52,19 +53,19 @@ public:
 
 protected:
 	VOID		Process_Send(const WCHAR* pwcText);
-	eChatType	Process_Parsing(std::wstring& wstrOutputText, const WCHAR* pInputText, RwUInt8& bySendWorkType);
+	eChatType	Process_Parsing(NtlWString& wstrOutputText, const WCHAR* pInputText, RwUInt8& bySendWorkType);
 
 public:
 
-	RwBool		HaveShortCut(std::wstring& wstrOutput, std::wstring& wstrOriginal,
+	RwBool		HaveShortCut(NtlWString& wstrOutput, NtlWString& wstrOriginal,
 								std::string strShortcutStringIndex, std::string strLocalShortcutStringIndex);
 
 protected:
 
-	SERIAL_HANDLE GetSocialActionHandle(std::wstring& wstrOriginal);
+	SERIAL_HANDLE GetSocialActionHandle(NtlWString& wstrOriginal);
 
 protected:
 	CChatGui*			m_pChatGui;
-	std::wstring		m_wstrLastUserName;				// 최근 귓속말을 받은 유저네임.
+	NtlWString		m_wstrLastUserName;				// 최근 귓속말을 받은 유저네임.
 	MAP_SOCIAL_ACTION	m_mapSocialAction;
 };

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DwcStatusGui.h"
 
 // core
@@ -249,7 +250,7 @@ VOID CDwcStatusGui::RefreshObjectives(VOID)
 		// tw: the full text is in the tooltip, a long one does not fit the row
 		if (pTextTable)
 		{
-			const std::wstring& wstrText = pTextTable->GetText(it->textTblidx);
+			const NtlWString& wstrText = pTextTable->GetText(it->textTblidx);
 			sObjective.pstbText->SetText(wstrText.c_str());
 			sObjective.pstbText->SetToolTip(wstrText);
 		}
@@ -257,9 +258,9 @@ VOID CDwcStatusGui::RefreshObjectives(VOID)
 		// tw: only the mob kill count shows the "%d/%d"
 		if (it->byType == SERVERSCRIPT_EVENTSTATUS_MOBKILL_COUNT && it->wMaxCount > 0)
 		{
-			swprintf_s(awcCount, 32, L"%d/%d", it->wCount, it->wMaxCount);
+			swprintf_s(awcCount, 32, NTL_W("%d/%d"), it->wCount, it->wMaxCount);
 			sObjective.pstbCount->SetText(awcCount);
-			sObjective.pstbCount->SetToolTip(std::wstring(awcCount));
+			sObjective.pstbCount->SetToolTip(NtlWString(awcCount));
 		}
 
 		m_vecObjective.push_back(sObjective);

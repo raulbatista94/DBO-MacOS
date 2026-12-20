@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "PlayerTitleGui.h"
 
 // core
@@ -88,12 +89,12 @@ RwBool CPlayerTitleGui::Create()
 		TITLE_LIST_MARGIN, TITLE_LIST_MAX_VISIBLE);
 
 
-	m_srfEffectBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "TitleEffectHeadLine"));
+	m_srfEffectBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "TitleEffectHeadLine")));
 	m_srfEffectBar.SetPositionfromParent(10, 346);
 
-	m_EffectBackSurface.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "srfEffectInfoPanelLeft"));
-	m_EffectBackSurface.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "srfEffectInfoPanelCenter"));
-	m_EffectBackSurface.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "srfEffectInfoPanelRight"));
+	m_EffectBackSurface.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "srfEffectInfoPanelLeft")));
+	m_EffectBackSurface.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "srfEffectInfoPanelCenter")));
+	m_EffectBackSurface.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "srfEffectInfoPanelRight")));
 	m_EffectBackSurface.SetSize(290, 90);
 	m_EffectBackSurface.SetPositionfromParent(16, 365);
 
@@ -233,7 +234,7 @@ VOID CPlayerTitleGui::OnTitleScrollChanged(RwInt32 nNewOffset)
 
 gui::CButton * CPlayerTitleGui::OnCreateItem()
 {
-	gui::CButton* pButton = NTL_NEW gui::CButton(CRectangle(0, 0, TITLE_ITEM_WITH, TITLE_ITEM_HEIGHT), L"", NULL,
+	gui::CButton* pButton = NTL_NEW gui::CButton(NtlAsLvalue(CRectangle(0, 0, TITLE_ITEM_WITH, TITLE_ITEM_HEIGHT)), NTL_W(""), NULL,
 		GetNtlGuiManager()->GetSurfaceManager());
 
 	pButton->AddSurfaceDown(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\playertitle.srf", "srfTitleListFoc"));

@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSobEventObjectProxy.h"
 
 // shared
@@ -66,7 +67,7 @@ void CNtlSobEventObjectProxy::HandleEvents( RWS::CMsg &pMsg )
         if(m_pPLObject->GetMilepostID())
         {
             // 클라이언트 레이어의 UI쪽으로 메시지를 쏴서 툴팁 표시        
-            std::wstring& wstrString = API_GetTableContainer()->GetTextAllTable()->GetMilePostTable()->GetText(m_pPLObject->GetMilepostID());
+            NtlWString& wstrString = API_GetTableContainer()->GetTextAllTable()->GetMilePostTable()->GetText(m_pPLObject->GetMilepostID());
             CNtlSLEventGenerator::ShowToolTip(TRUE, 0, 0, wstrString.c_str());
         }
 	}
@@ -77,7 +78,7 @@ void CNtlSobEventObjectProxy::HandleEvents( RWS::CMsg &pMsg )
         if(m_pPLObject->GetMilepostID())
         {
             // 클라이언트 레이어의 UI쪽으로 메시지를 쏴서 툴팁 제거
-            CNtlSLEventGenerator::ShowToolTip(FALSE, 0, 0, L"");
+            CNtlSLEventGenerator::ShowToolTip(FALSE, 0, 0, NTL_W(""));
         }        
 	}		
 }

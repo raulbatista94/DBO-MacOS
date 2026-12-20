@@ -1657,6 +1657,15 @@ bool	IsSealItem(BYTE byRestrictState);
 bool	IsSealing(BYTE byRestrictType, BYTE byRestrictState, BYTE byEquipType);
 bool	CanChangeOption(BYTE byEquip_Type, BYTE byItemRank, BYTE byRestrictState, BYTE byNeed_Min_Level);
 
+// change option kits (ITEM_TYPE_CHANGE_OPTION_KIT) on which the player picks the option to change; the others
+// (Equipment Box) re-roll every option
+const TBLIDX	ITEM_TBLIDX_SPECIAL_EQUIPMENT_BOX			= 11120093;	// the picked option gets a random value
+const TBLIDX	ITEM_TBLIDX_GOLDEN_SPECIAL_EQUIPMENT_BOX	= 11120261;	// the picked option gets the item's whole option worth
+inline bool		IsSelectOptionKit(TBLIDX kitTblidx)
+{
+	return kitTblidx == ITEM_TBLIDX_SPECIAL_EQUIPMENT_BOX || kitTblidx == ITEM_TBLIDX_GOLDEN_SPECIAL_EQUIPMENT_BOX;
+}
+
 bool	GetInsertBeadByDurationType(BYTE byItem_Type);
 
 BYTE	GetDefaultRestrictState(BYTE byRestrictType, BYTE byItemType, bool bActivate);	//used when creating new item

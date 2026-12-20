@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "StringLocalConverter_Korean.h"
 
 // core
@@ -26,66 +27,66 @@ void CStringLocalConverter_Korean::LocalStringCovert(WCHAR* pwcOutput, const WCH
 
 	while( iCount < iTextLength )
 	{
-		if( wcscmp( L"잃", &(pwcText[iCount]) ) == 0 )
+		if( wcscmp( NTL_W("잃"), &(pwcText[iCount]) ) == 0 )
 		{
 			int iThirdSound = GetKoreanThirdSound( &(pwcText[iCount - 1]) );
 
 			if( iThirdSound == 0 )	// 받침이 없다
-				memcpy(pwcOutput + iCount, L"가", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("가"), sizeof(WCHAR));
 			else
-				memcpy(pwcOutput + iCount, L"이", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("이"), sizeof(WCHAR));
 
 			++iCount;
 			continue;
 		}
-		else if( wcscmp( L"읋", &(pwcText[iCount]) ) == 0 )
+		else if( wcscmp( NTL_W("읋"), &(pwcText[iCount]) ) == 0 )
 		{
 			int iThirdSound = GetKoreanThirdSound( &(pwcText[iCount - 1]) );
 
 			if( iThirdSound == 0 )	// 받침이 없다
-				memcpy(pwcOutput + iCount, L"를", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("를"), sizeof(WCHAR));
 			else
-				memcpy(pwcOutput + iCount, L"을", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("을"), sizeof(WCHAR));
 
 			++iCount;
 			continue;
 		}
-		else if( wcscmp( L"읂", &(pwcText[iCount]) ) == 0 )
+		else if( wcscmp( NTL_W("읂"), &(pwcText[iCount]) ) == 0 )
 		{
 			int iThirdSound = GetKoreanThirdSound( &(pwcText[iCount - 1]) );
 
 			if( iThirdSound == 0 )	// 받침이 없다
-				memcpy(pwcOutput + iCount, L"는", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("는"), sizeof(WCHAR));
 			else
-				memcpy(pwcOutput + iCount, L"은", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("은"), sizeof(WCHAR));
 
 			++iCount;
 			continue;
 		}
-		else if( wcscmp( L"왆", &(pwcText[iCount]) ) == 0 )
+		else if( wcscmp( NTL_W("왆"), &(pwcText[iCount]) ) == 0 )
 		{
 			int iThirdSound = GetKoreanThirdSound( &(pwcText[iCount - 1]) );
 
 			if( iThirdSound == 0 )	// 받침이 없다
-				memcpy(pwcOutput + iCount, L"와", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("와"), sizeof(WCHAR));
 			else
-				memcpy(pwcOutput + iCount, L"과", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("과"), sizeof(WCHAR));
 
 			++iCount;
 			continue;
 		}
-		else if( wcscmp( L"롫", &(pwcText[iCount]) ) == 0 )
+		else if( wcscmp( NTL_W("롫"), &(pwcText[iCount]) ) == 0 )
 		{
 			int iThirdSound = GetKoreanThirdSound( &(pwcText[iCount - 1]) );
 
 			if( iThirdSound == 0 && iThirdSound == 8 )	// 받침이 없거나 'ㄹ' 이다
 			{
-				memcpy(pwcOutput + iCount, L"로", sizeof(WCHAR));
+				memcpy(pwcOutput + iCount, NTL_W("로"), sizeof(WCHAR));
 				++iCount;
 			}
 			else
 			{
-				memcpy(pwcOutput + iCount, L"으로", sizeof(WCHAR) * 2);
+				memcpy(pwcOutput + iCount, NTL_W("으로"), sizeof(WCHAR) * 2);
 				iCount += 2;
 			}
 

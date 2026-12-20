@@ -9,6 +9,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboPacketHandler.h"
 
 //framework
@@ -674,7 +675,7 @@ void PacketHandler_CSCharRenameRes(void *pPacket)
 												   GetLobbyManager()->GetReservedRename());
 
 	pLobby->Rename(pResult->charId, GetLobbyManager()->GetReservedRename());
-	GetLobbyManager()->SetReservedRename(L"");
+	GetLobbyManager()->SetReservedRename(NTL_W(""));
 
 	CDboEventGenerator::LobbyEvent(LMT_RENAME_CHARACTER, 0.f, pResult->charId);
 }

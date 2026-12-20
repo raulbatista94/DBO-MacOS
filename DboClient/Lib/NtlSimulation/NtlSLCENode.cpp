@@ -471,14 +471,14 @@ RwBool CNtlSLCENodeReferee::Save( CNtlSerializer& s )
 
 	s.In(&m_NarrationInfo.ePlayType, sizeof(m_NarrationInfo.ePlayType));
 	s<<m_NarrationInfo.vecNarrationID.size();
-	for each(RwUInt32 uiNarrationIndex in m_NarrationInfo.vecNarrationID)
+	for (RwUInt32 uiNarrationIndex : m_NarrationInfo.vecNarrationID)
 	{
 		s.In(&uiNarrationIndex, sizeof(uiNarrationIndex));
 	}
 
 	s.In(&m_MoveInfo.eAnimPlayType, sizeof(m_MoveInfo.eAnimPlayType));
 	s<<m_MoveInfo.vecAnimID.size();
-	for each(RwUInt32 uiAnimID in m_MoveInfo.vecAnimID)
+	for (RwUInt32 uiAnimID : m_MoveInfo.vecAnimID)
 	{
 		s.In(&uiAnimID, sizeof(uiAnimID));
 	}
@@ -581,7 +581,7 @@ RwInt32 CNtlSLCENodeReferee::GetCurAnimId()
 
 RwBool CNtlSLCENodeReferee::IsExistAnimId(RwUInt32 uiAnimID)
 {
-	for each( RwUInt32 uiID in m_MoveInfo.vecAnimID )
+	for (RwUInt32 uiID : m_MoveInfo.vecAnimID)
 	{
 		if( uiID == uiAnimID )
 			return TRUE;

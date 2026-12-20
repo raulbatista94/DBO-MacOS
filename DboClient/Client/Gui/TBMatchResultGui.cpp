@@ -126,7 +126,7 @@ RwBool CTBMatchResultGui::Create( eMATCHWORLD_TYPE eMatchType )
 	m_rtRewardItem[BLUE][0].SetRectWH( MATCHREWARD_BLUE_ICON_X, MATCHREWARD_ICON_Y, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE );
 	m_rtRewardItem[RED][0].SetRectWH( MATCHREWARD_RED_ICON_X, MATCHREWARD_ICON_Y, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE );
 
-	m_surFocusSlot.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_surFocusSlot.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_surFocusSlot.Show( FALSE );
 
 	for( RwInt32 i = 0 ; i < TEAM_COUNT ; ++i )
@@ -135,7 +135,7 @@ RwBool CTBMatchResultGui::Create( eMATCHWORLD_TYPE eMatchType )
 		{
 			m_surIcon[i][j].SetRect( m_rtRewardItem[i][j] );		
 			m_surIcon[i][j].Show( FALSE );
-			m_surIconBack[i][j].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "BudokaiResult.srf", "srfSlotBack" ) );
+			m_surIconBack[i][j].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "BudokaiResult.srf", "srfSlotBack" )) );
 			m_surIconBack[i][j].SetPosition( m_rtRewardItem[i][j].left, m_rtRewardItem[i][j].top );
 			m_surIconBack[i][j].Show( FALSE );
 		}
@@ -159,41 +159,41 @@ RwBool CTBMatchResultGui::Create( eMATCHWORLD_TYPE eMatchType )
 			m_numBonus[i].SetParentPos( MATCHBONUS_RED_NUMBER_X, MATCHBONUS_NUMBER_Y );						
 		}
 		
-		m_numResult[i].SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_0" ) );
-		m_numResult[i].SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_1" ) );
-		m_numResult[i].SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_2" ) );
-		m_numResult[i].SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_3" ) );
-		m_numResult[i].SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_4" ) );
-		m_numResult[i].SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_5" ) );
-		m_numResult[i].SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_6" ) );
-		m_numResult[i].SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_7" ) );
-		m_numResult[i].SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_8" ) );
-		m_numResult[i].SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_9" ) );
+		m_numResult[i].SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_0" )) );
+		m_numResult[i].SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_1" )) );
+		m_numResult[i].SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_2" )) );
+		m_numResult[i].SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_3" )) );
+		m_numResult[i].SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_4" )) );
+		m_numResult[i].SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_5" )) );
+		m_numResult[i].SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_6" )) );
+		m_numResult[i].SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_7" )) );
+		m_numResult[i].SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_8" )) );
+		m_numResult[i].SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN6_9" )) );
 		m_numResult[i].SetPosition( rtScreen.left, rtScreen.top );
 
-		m_numScore[i].SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_0" ) );
-		m_numScore[i].SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_1" ) );
-		m_numScore[i].SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_2" ) );
-		m_numScore[i].SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_3" ) );
-		m_numScore[i].SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_4" ) );
-		m_numScore[i].SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_5" ) );
-		m_numScore[i].SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_6" ) );
-		m_numScore[i].SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_7" ) );
-		m_numScore[i].SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_8" ) );
-		m_numScore[i].SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_9" ) );
+		m_numScore[i].SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_0" )) );
+		m_numScore[i].SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_1" )) );
+		m_numScore[i].SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_2" )) );
+		m_numScore[i].SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_3" )) );
+		m_numScore[i].SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_4" )) );
+		m_numScore[i].SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_5" )) );
+		m_numScore[i].SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_6" )) );
+		m_numScore[i].SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_7" )) );
+		m_numScore[i].SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_8" )) );
+		m_numScore[i].SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_9" )) );
 		m_numScore[i].SetPosition( rtScreen.left, rtScreen.top );
 
-		m_numBonus[i].SetSurface( NC_PLUS, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_Plus" ) );
-		m_numBonus[i].SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_0" ) );
-		m_numBonus[i].SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_1" ) );
-		m_numBonus[i].SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_2" ) );
-		m_numBonus[i].SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_3" ) );
-		m_numBonus[i].SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_4" ) );
-		m_numBonus[i].SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_5" ) );
-		m_numBonus[i].SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_6" ) );
-		m_numBonus[i].SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_7" ) );
-		m_numBonus[i].SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_8" ) );
-		m_numBonus[i].SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_9" ) );
+		m_numBonus[i].SetSurface( NC_PLUS, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_Plus" )) );
+		m_numBonus[i].SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_0" )) );
+		m_numBonus[i].SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_1" )) );
+		m_numBonus[i].SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_2" )) );
+		m_numBonus[i].SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_3" )) );
+		m_numBonus[i].SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_4" )) );
+		m_numBonus[i].SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_5" )) );
+		m_numBonus[i].SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_6" )) );
+		m_numBonus[i].SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_7" )) );
+		m_numBonus[i].SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_8" )) );
+		m_numBonus[i].SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber2.srf", "srfN5_9" )) );
 		m_numBonus[i].SetPosition( rtScreen.left, rtScreen.top );
 
 		if( i == BLUE )

@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlDefaultItemData.h"
 #include "NtlDebug.h"
 #include "NtlLogic.h"
@@ -624,7 +625,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 		if(pItemPropertyNode)
 		{
 			IXMLDOMNodeList* pCharTypeNodeList = NULL;
-			pItemPropertyNode->selectNodes(L"CHARACTER_TYPE", &pCharTypeNodeList);
+			pItemPropertyNode->selectNodes(NTL_W("CHARACTER_TYPE"), &pCharTypeNodeList);
 			if(pCharTypeNodeList == NULL)
 			{
 				
@@ -681,7 +682,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 						long typeCount = 0;
 						long dataCount = 0;
 						
-						pCharTypeNode->selectNodes(L"FACE_MESH", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("FACE_MESH"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -689,7 +690,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -717,7 +718,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							}
 						}
 
-						pCharTypeNode->selectNodes(L"FACE_BASE_TEXTURE", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("FACE_BASE_TEXTURE"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -725,7 +726,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -760,7 +761,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							}
 						}
 					
-						pCharTypeNode->selectNodes(L"FACE_MULTI_TEXTURE", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("FACE_MULTI_TEXTURE"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -768,7 +769,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -803,7 +804,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							}
 						}
 
-                        pCharTypeNode->selectNodes(L"FACE_MULTI_TEXTURE_SUPER_SAIYAN", &pType_NodeList);
+                        pCharTypeNode->selectNodes(NTL_W("FACE_MULTI_TEXTURE_SUPER_SAIYAN"), &pType_NodeList);
                         if(pType_NodeList)
                         {
                             pType_NodeList->get_length(&typeCount);
@@ -811,7 +812,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
                             {
                                 IXMLDOMNode* pTypeNode = NULL;
                                 pType_NodeList->get_item(n, &pTypeNode);
-                                pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+                                pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
                                 if(pData_NodeList)
                                 {
                                     pData_NodeList->get_length(&dataCount);
@@ -846,7 +847,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
                             }
                         }
 
-						pCharTypeNode->selectNodes(L"FACE_ANI_MULTI_TEXTURE", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("FACE_ANI_MULTI_TEXTURE"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -854,7 +855,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -889,7 +890,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							}
 						}
 						
-						pCharTypeNode->selectNodes(L"HEAD_MESH", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("HEAD_MESH"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -897,7 +898,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -924,7 +925,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							}
 						}
 
-                        pCharTypeNode->selectNodes(L"HEAD_MESH_SUPER_SAIYAN", &pType_NodeList);
+                        pCharTypeNode->selectNodes(NTL_W("HEAD_MESH_SUPER_SAIYAN"), &pType_NodeList);
                         if(pType_NodeList)
                         {
                             pType_NodeList->get_length(&typeCount);
@@ -932,7 +933,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
                             {
                                 IXMLDOMNode* pTypeNode = NULL;
                                 pType_NodeList->get_item(n, &pTypeNode);
-                                pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+                                pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
                                 if(pData_NodeList)
                                 {
                                     pData_NodeList->get_length(&dataCount);
@@ -959,7 +960,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
                             }
                         }
 
-						pCharTypeNode->selectNodes(L"HEAD_BASE_TEXTURE", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("HEAD_BASE_TEXTURE"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -967,7 +968,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -1003,7 +1004,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 						}
 
 
-						pCharTypeNode->selectNodes(L"BODY_MESH", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("BODY_MESH"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -1011,7 +1012,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -1067,7 +1068,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							}
 						}
 
-						pCharTypeNode->selectNodes(L"SKIN_COLOR", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("SKIN_COLOR"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -1075,7 +1076,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -1115,7 +1116,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							}
 						}
 
-						pCharTypeNode->selectNodes(L"HEAD_COLOR", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("HEAD_COLOR"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -1123,7 +1124,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);
@@ -1163,7 +1164,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							}
 						}
 
-						pCharTypeNode->selectNodes(L"SCOUTER_TRANSFORM", &pType_NodeList);
+						pCharTypeNode->selectNodes(NTL_W("SCOUTER_TRANSFORM"), &pType_NodeList);
 						if(pType_NodeList)
 						{
 							pType_NodeList->get_length(&typeCount);
@@ -1171,7 +1172,7 @@ RwBool CNtlDefaultItemTable::LoadXmlData(CNtlXMLDoc *pDoc)
 							{
 								IXMLDOMNode* pTypeNode = NULL;
 								pType_NodeList->get_item(n, &pTypeNode);
-								pTypeNode->selectNodes(L"DATA", &pData_NodeList);
+								pTypeNode->selectNodes(NTL_W("DATA"), &pData_NodeList);
 								if(pData_NodeList)
 								{
 									pData_NodeList->get_length(&dataCount);

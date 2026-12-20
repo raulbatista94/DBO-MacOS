@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "HoiPoiMixCraftGui.h"
 
 // Debug
@@ -308,7 +309,7 @@ VOID CHoiPoiMixCraftGui::SetRecipe(TBLIDX idxRecipeTbl)
 	if (NULL == pTextTblDat)
 	{
 		WCHAR awcErrBuffer[32];
-		swprintf_s(awcErrBuffer, 32, L"(ITEM_T_TBL)%d", pRecipeTblDat->dwName);
+		swprintf_s(awcErrBuffer, 32, NTL_W("(ITEM_T_TBL)%d"), pRecipeTblDat->dwName);
 		m_pstbTitleCreate->SetText(awcErrBuffer);
 	}
 	else
@@ -344,7 +345,7 @@ VOID CHoiPoiMixCraftGui::SetRecipe(TBLIDX idxRecipeTbl)
 	}
 
 
-	m_pStbZenny->SetText(L"0");
+	m_pStbZenny->SetText(NTL_W("0"));
 
 	// Material check
 	MaterialCheck();
@@ -700,7 +701,7 @@ void CHoiPoiMixCraftGui::MaterialCheck()
 			CNtlSobItemAttr* pItemAttr = reinterpret_cast<CNtlSobItemAttr*>(pItem->GetSobAttr());
 
 			BYTE byCount = pItemAttr->GetStackNum();
-			m_apStbStackMaterial[i]->Format(L"%u/%u", byCount, pRecipeTblDat->asMaterial[i].byMaterialCount);
+			m_apStbStackMaterial[i]->Format(NTL_W("%u/%u"), byCount, pRecipeTblDat->asMaterial[i].byMaterialCount);
 
 			if (byCount >= pRecipeTblDat->asMaterial[i].byMaterialCount)
 				m_SlotMaterial[i].ShowDisable(FALSE);
@@ -712,7 +713,7 @@ void CHoiPoiMixCraftGui::MaterialCheck()
 		}
 		else
 		{
-			m_apStbStackMaterial[i]->Format(L"0/%u", pRecipeTblDat->asMaterial[i].byMaterialCount);
+			m_apStbStackMaterial[i]->Format(NTL_W("0/%u"), pRecipeTblDat->asMaterial[i].byMaterialCount);
 			m_SlotMaterial[i].ShowDisable(TRUE);
 
 			m_recipeMat[i].byPlace = INVALID_BYTE;
@@ -755,7 +756,7 @@ VOID CHoiPoiMixCraftGui::SetOutputLog(const WCHAR* pLog, COLORREF color)
 	m_uiOpbLogCount++;
 
 	WCHAR awcBuffer[128];
-	swprintf_s(awcBuffer, 128, L"%u: %s", m_uiOpbLogCount, pLog);
+	swprintf_s(awcBuffer, 128, NTL_W("%u: %s"), m_uiOpbLogCount, pLog);
 	m_pOpbLog->AddText(awcBuffer, color);
 }
 
@@ -778,7 +779,7 @@ VOID CHoiPoiMixCraftGui::OnMouseMove(RwInt32 nKey, RwInt32 nXPos, RwInt32 nYPos)
 		else
 		{
 			WCHAR awcBuffer[128];
-			swprintf_s(awcBuffer, 128, L"Invalid recipe table idx %d", m_idxEnableRecipe);
+			swprintf_s(awcBuffer, 128, NTL_W("Invalid recipe table idx %d"), m_idxEnableRecipe);
 			GetInfoWndManager()->ShowInfoWindow(TRUE, CInfoWndManager::INFOWND_JUST_WTEXT,
 				rect.left + m_SlotRecipe.GetX_fromParent(), rect.top + m_SlotRecipe.GetY_fromParent(),
 				(VOID*)awcBuffer,
@@ -979,7 +980,7 @@ bool CHoiPoiMixCraftGui::UpdateMaterial(TBLIDX tblidx, HOBJECT hItem, BYTE byPla
 				return false;
 			}
 
-			m_apStbStackMaterial[i]->Format(L"%u/%u", byStackCount, pRecipeTblDat->asMaterial[i].byMaterialCount);
+			m_apStbStackMaterial[i]->Format(NTL_W("%u/%u"), byStackCount, pRecipeTblDat->asMaterial[i].byMaterialCount);
 
 			if (byStackCount >= pRecipeTblDat->asMaterial[i].byMaterialCount)
 				m_SlotMaterial[i].ShowDisable(FALSE);
@@ -993,7 +994,7 @@ bool CHoiPoiMixCraftGui::UpdateMaterial(TBLIDX tblidx, HOBJECT hItem, BYTE byPla
 					CDboEventGenerator::DialogEvent(DIALOGEVENT_END_TRADING_ITEM_IN_BAG, PLACE_SUB_HOIPOIMIXCREATE, PLACE_BAG,
 						Logic_ConvertContainerTypeToBagIdx(m_recipeMat[i].byPlace), m_recipeMat[i].byPos, m_recipeMat[i].hItem);
 
-					m_pStbZenny->SetText(L"0");
+					m_pStbZenny->SetText(NTL_W("0"));
 				}
 			}
 			else

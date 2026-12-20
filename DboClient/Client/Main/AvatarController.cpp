@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "AvatarController.h"
 
 // shared
@@ -15,6 +16,7 @@
 
 // gui
 #include "gui_renderer.h"
+#include "gui_scale.h"
 
 // presentation
 #include "NtlPLSceneManager.h"
@@ -353,7 +355,7 @@ void CAvatarController::HandleEvents(RWS::CMsg &pMsg)
     }
 	else if(pMsg.Id == g_EventSCS )
 	{
-		GetAlarmManager()->AlarmMessage( L"It is an auto care system !!" ,CAlarmManager::ALARM_ACTION_NOTIFY);	
+		GetAlarmManager()->AlarmMessage( NTL_W("It is an auto care system !!") ,CAlarmManager::ALARM_ACTION_NOTIFY);	
 	}
 }
 
@@ -396,10 +398,10 @@ RwReal CAvatarController::CalcAvatarStraightRotate(RwUInt32 uiMoveFlags)
 }
 
 
-void CAvatarController::CalcCameraRotateSensitivity(int iPosX, int iPosY, int iMouseDeltaX, int iMouseDeltaY)
+void CAvatarController::CalcCameraRotateSensitivity(RwReal mouseDeltaX, RwReal mouseDeltaY)
 {
-	RwReal fDeltaYaw = ((RwReal)iMouseDeltaX * NTL_MOUSE_YAW_SENSITIVITY);
-	RwReal fDeltaPitch = ((RwReal)iMouseDeltaY * NTL_MOUSE_PITCH_SENSITIVITY);
+	RwReal fDeltaYaw = mouseDeltaX * NTL_MOUSE_YAW_SENSITIVITY;
+	RwReal fDeltaPitch = mouseDeltaY * NTL_MOUSE_PITCH_SENSITIVITY;
 	
 	GetNtlGameCameraManager()->AddYaw(fDeltaYaw);
 	GetNtlGameCameraManager()->AddPitch(-fDeltaPitch);
@@ -635,7 +637,11 @@ void CAvatarController::MouseUpLBtnHandler(const SMouseData *pData)
 	if (pSobAvatar == NULL)
 		return;
 
+#ifdef __APPLE__
+	GetNtlGameCameraManager()->UserCameraControlEnable(m_bRButtonDownFlag && m_bRButtonMoveFlag);
+#else
 	GetNtlGameCameraManager()->UserCameraControlEnable(FALSE); // disable rotate camera
+#endif
 	
 	if (m_bMouseAutoRun)
 		return;
@@ -646,7 +652,8 @@ void CAvatarController::MouseUpLBtnHandler(const SMouseData *pData)
 		return;
 
 	// mouse click 
-	if(pData->uiDownDeltaTime <= 300 && m_iDeltaLButtonMouseX < 20 && m_iDeltaLButtonMouseY < 20)
+	const float clickThreshold = 20.0f * gui::GetGuiScale();
+	if(pData->uiDownDeltaTime <= 300 && m_iDeltaLButtonMouseX < clickThreshold && m_iDeltaLButtonMouseY < clickThreshold)
 	{
 		if (Logic_IsDirectMode(pSobAvatar))
 			return;
@@ -745,7 +752,11 @@ void CAvatarController::MouseUpRBtnHandler(const SMouseData *pData)// release ri
 	m_bRButtonMoveFlag = FALSE;
 	m_bChangeHeadingFlag = FALSE; // stop change heading
 	m_fChangeHeadingDeltaTime = 0.0f;
+#ifdef __APPLE__
+	GetNtlGameCameraManager()->UserCameraControlEnable(m_bLButtonDownFlag && m_bLButtonMoveFlag);
+#else
 	GetNtlGameCameraManager()->UserCameraControlEnable(FALSE); // disable rotate camera
+#endif
 
 	if (m_eRotFlag != CAMERA_ROTATE_FLAG_NONE)
 		return;
@@ -753,7 +764,8 @@ void CAvatarController::MouseUpRBtnHandler(const SMouseData *pData)// release ri
 	if (m_bLButtonDownFlag)
 		return;
 
-	if(pData->uiDownDeltaTime <= 300 && m_iDeltaRButtonMouseX < 10 && m_iDeltaRButtonMouseY < 10)
+	const float clickThreshold = 10.0f * gui::GetGuiScale();
+	if(pData->uiDownDeltaTime <= 300 && m_iDeltaRButtonMouseX < clickThreshold && m_iDeltaRButtonMouseY < clickThreshold)
 	{
 		if(!GetNtlWorldConcept()->IsEnableAction(E_ACTION_PICK_WORLD) && !GetNtlWorldConcept()->IsEnableAction(E_ACTION_PICK_OBJECT))
 			return;
@@ -787,16 +799,23 @@ void CAvatarController::MouseUpRBtnHandler(const SMouseData *pData)// release ri
 void CAvatarController::MouseMoveLBtnHandler(int iPosX, int iPosY)
 {
 	if(!GetNtlWorldConcept()->IsEnableAction(E_ACTION_CAMERA_CONTROL))
+	{
+#ifdef __APPLE__
+		m_iOldLButtonMouseX = iPosX;
+		m_iOldLButtonMouseY = iPosY;
+#endif
 		return;
+	}
 
 	if (!m_bLButtonMoveFlag) // check if we start using left mouse movement
 	{
+		m_bLButtonMoveFlag = TRUE;
+		GetNtlGameCameraManager()->UserCameraControlEnable(TRUE);
+#ifndef __APPLE__
 		m_iOldLButtonMouseX = iPosX;
 		m_iOldLButtonMouseY = iPosY;
-
-		m_bLButtonMoveFlag = TRUE;
-		GetNtlGameCameraManager()->UserCameraControlEnable(TRUE); // enable rotate camera
 		return;
+#endif
 	}
 	
 	int iDeltaX = m_iOldLButtonMouseX - iPosX;
@@ -805,7 +824,7 @@ void CAvatarController::MouseMoveLBtnHandler(int iPosX, int iPosY)
 	m_iDeltaLButtonMouseX += abs(iDeltaX);
 	m_iDeltaLButtonMouseY += abs(iDeltaY);
 
-	CalcCameraRotateSensitivity(iPosX, iPosY, iDeltaX, iDeltaY);
+	CalcCameraRotateSensitivity(gui::PixelDeltaToGui(iDeltaX), gui::PixelDeltaToGui(iDeltaY));
 
 	m_iOldLButtonMouseX = iPosX;
 	m_iOldLButtonMouseY = iPosY;
@@ -819,12 +838,13 @@ void CAvatarController::MouseMoveRBtnHandler(int iPosX, int iPosY)
 
 	if (!m_bRButtonMoveFlag)
 	{
+		m_bRButtonMoveFlag = TRUE;
+		GetNtlGameCameraManager()->UserCameraControlEnable(TRUE);
+#ifndef __APPLE__
 		m_iOldRButtonMouseX = iPosX;
 		m_iOldRButtonMouseY = iPosY;
-
-		m_bRButtonMoveFlag = TRUE;
-		GetNtlGameCameraManager()->UserCameraControlEnable(TRUE); // enable rotate camera
 		return;
+#endif
 	}
 
 	RwBool bActiveWorldConcept = GetNtlWorldConcept()->IsEnableAction(E_ACTION_CHANGE_HEADING);
@@ -873,6 +893,8 @@ void CAvatarController::MouseMoveRBtnHandler(int iPosX, int iPosY)
 	m_iDeltaRButtonMouseX += abs(iDeltaX);
 	m_iDeltaRButtonMouseY += abs(iDeltaY);
 
+	const RwReal mouseDeltaX = gui::PixelDeltaToGui(iDeltaX);
+	const RwReal mouseDeltaY = gui::PixelDeltaToGui(iDeltaY);
 	if(bChangeHeadingEnable && (iDeltaX != 0 || iDeltaY != 0)) // vertical only movement must still change the flight pitch
 	{
 		if(!m_bChangeHeadingFlag)
@@ -894,20 +916,21 @@ void CAvatarController::MouseMoveRBtnHandler(int iPosX, int iPosY)
 				fPitch = max(-NTL_MAX_HEADING_ANGLE_X, min(NTL_MAX_HEADING_ANGLE_X, fPitch));
 				pSobAvatar->SetAngleX(fPitch);
 
-				m_fChangeHeadingDeltaAngleX += (float)iDeltaY * NTL_MOUSE_PITCH_SENSITIVITY;
+				m_fChangeHeadingDeltaAngleX += mouseDeltaY * NTL_MOUSE_PITCH_SENSITIVITY;
 			}
 
 			RwV3d vDir = pSobAvatar->GetDirection();
 			API_GetSLPacketGenerator()->SendChangeHeading(vDir);
 		}
 
-		m_fChangeHeadingDeltaAngleY += (float)iDeltaX * NTL_MOUSE_YAW_SENSITIVITY;
+		m_fChangeHeadingDeltaAngleY += mouseDeltaX * NTL_MOUSE_YAW_SENSITIVITY;
 
 		RwBool bSuccess = true;
-		CNtlSLEventGenerator::InputChagneHeading(false, (float)iDeltaX * NTL_MOUSE_YAW_SENSITIVITY, pSobAvatar->IsAirMode() == TRUE, (float)iDeltaY * NTL_MOUSE_PITCH_SENSITIVITY, bSuccess);
+		CNtlSLEventGenerator::InputChagneHeading(false, mouseDeltaX * NTL_MOUSE_YAW_SENSITIVITY,
+			pSobAvatar->IsAirMode() == TRUE, mouseDeltaY * NTL_MOUSE_PITCH_SENSITIVITY, bSuccess);
 	}
 
-	CalcCameraRotateSensitivity(iPosX, iPosY, iDeltaX, iDeltaY);
+	CalcCameraRotateSensitivity(mouseDeltaX, mouseDeltaY);
 
 	m_iOldRButtonMouseX = iPosX;
 	m_iOldRButtonMouseY = iPosY;
@@ -921,6 +944,14 @@ int CAvatarController::MouseMoveHandler(uintptr_t uiMouseData)
 	if (m_bRButtonDownFlag)
 	{
 		MouseMoveRBtnHandler(pData->iPosX, pData->iPosY);
+#ifdef __APPLE__
+		// If the left button outlives the right, resume from this position.
+		if (m_bLButtonDownFlag)
+		{
+			m_iOldLButtonMouseX = pData->iPosX;
+			m_iOldLButtonMouseY = pData->iPosY;
+		}
+#endif
 	}
 	else if (m_bLButtonDownFlag)
 	{
@@ -1204,6 +1235,9 @@ int	CAvatarController::MouseDownHandler(uintptr_t uiMouseData)
 		if (pData->chBtnType == MOUSE_RBTN) // right button
 		{
 			m_bRButtonDownFlag = true;
+#ifdef __APPLE__
+			m_bRButtonMoveFlag = FALSE;
+#endif
 			m_iOldRButtonMouseX = pData->iPosX;
 			m_iOldRButtonMouseY = pData->iPosY;
 			m_iDeltaRButtonMouseX = 0;
@@ -1212,6 +1246,9 @@ int	CAvatarController::MouseDownHandler(uintptr_t uiMouseData)
 		else if(pData->chBtnType == MOUSE_LBTN) // left button
 		{
 			m_bLButtonDownFlag = true;
+#ifdef __APPLE__
+			m_bLButtonMoveFlag = FALSE;
+#endif
 			m_iOldLButtonMouseX = pData->iPosX;
 			m_iOldLButtonMouseY = pData->iPosY;
 			m_iDeltaLButtonMouseX = 0;
@@ -1258,7 +1295,7 @@ int	CAvatarController::MouseDownHandler(uintptr_t uiMouseData)
 			m_bRButtonDownFlag = true;
 			m_bRButtonMoveFlag = FALSE;
 
-			if (Logic_IsDirectMode(pAvatar) == FALSE && Logic_IsVehicleDriver(pAvatar) == FALSE)
+			if (Logic_IsDirectMode(pAvatar) == FALSE && Logic_IsDrivingOnGround(pAvatar) == FALSE)
 			{
 				RwUInt32 actorStateID = Logic_GetActorStateId(pAvatar);
 				if (actorStateID != NTL_FSMSID_DASH && actorStateID != NTL_FSMSID_AIR_JUMP && actorStateID != NTL_FSMSID_AIR_ACCEL)
@@ -1611,7 +1648,7 @@ void CAvatarController::UpdateChangeHeading(RwReal fElapsed)
 
 		if(m_fChangeHeadingUpdateTime >= NTL_HEADING_DELTA_TIME)
 		{
-			if ( !Logic_IsVehicleDriver(pSobAvatar) )
+			if ( !Logic_IsDrivingOnGround(pSobAvatar) )
 			{
 				RwV3d vDir = pSobAvatar->GetDirection();
 				API_GetSLPacketGenerator()->SendChangeHeading(vDir);
@@ -1681,7 +1718,8 @@ void CAvatarController::UpdatePickFocus(RwReal fElapsed)
 		m_sPickInfo.bCharacterExclusion = false;
 
 		CNtlSob* pSobObj = NULL;
-		RwBool bWorldPick = GetSceneManager()->PickWorld(CMouse::m_nX, CMouse::m_nY, m_sPickInfo, PICK_TERRAIN_LIMIT, PICK_OBJECT_LIMIT);
+		RwBool bWorldPick = GetSceneManager()->PickWorld(gui::GuiToPixel(CMouse::m_nX), gui::GuiToPixel(CMouse::m_nY),
+			m_sPickInfo, PICK_TERRAIN_LIMIT, PICK_OBJECT_LIMIT);
 
 		if( bWorldPick )
 		{
@@ -1784,7 +1822,7 @@ int CAvatarController::ActionMapKeyboardMove(uintptr_t uiMoveFlags)
 			{
 				if (m_uiCurMoveFlags != uiMoveFlags) //we dont want to keep sending "change heading" every time but only when it actually changes
 				{
-					if (!Logic_IsVehicleDriver(pSobAvatar))
+					if (!Logic_IsDrivingOnGround(pSobAvatar))
 					{
 						RwV3d vDir = pSobAvatar->GetDirection();
 						API_GetSLPacketGenerator()->SendChangeHeading(vDir);
@@ -1856,7 +1894,7 @@ int CAvatarController::ActionMapKeyboardMove(uintptr_t uiMoveFlags)
 		RwBool bAvatarAngleChange = FALSE;
 		RwReal fAngleY = 0.0f;
 
-		if (Logic_IsVehicleDriver(pSobAvatar))
+		if (Logic_IsDrivingOnGround(pSobAvatar))
 		{
 			if (uiMoveFlags == NTL_MOVE_L)
 			{
@@ -1888,7 +1926,7 @@ int CAvatarController::ActionMapKeyboardMove(uintptr_t uiMoveFlags)
 		{
 			if (uiOldMoveFlags == uiMoveFlags)
 			{
-				if (!Logic_IsVehicleDriver(pSobAvatar))
+				if (!Logic_IsDrivingOnGround(pSobAvatar))
 				{
 					RwV3d vDir = pSobAvatar->GetDirection();
 					API_GetSLPacketGenerator()->SendChangeHeading(vDir);
@@ -2056,14 +2094,32 @@ int CAvatarController::ActionJump(uintptr_t uiMoveFlags)
 
 	if (Logic_IsVehicleDriver(pAvatar))
 	{
-		if (uiMoveFlags != NTL_MOVE_UNKNOWN) // if we release space
-		{
-			API_GetSLPacketGenerator()->SendVehicleStuntNfy();
+		CNtlSobVehicle* pFlyingVehicle = Logic_GetFlyingVehicle(pAvatar);
 
-			CNtlSLEventGenerator::SobVehicleStunt(pAvatar->GetSerialID());
+		if (pFlyingVehicle == NULL)
+		{
+			if (uiMoveFlags != NTL_MOVE_UNKNOWN) // if we release space
+			{
+				API_GetSLPacketGenerator()->SendVehicleStuntNfy();
+
+				CNtlSLEventGenerator::SobVehicleStunt(pAvatar->GetSerialID());
+			}
+
+			return TRUE;
 		}
 
-		return TRUE;
+		// a flying vehicle (IsFlyingVehicle) takes off with the jump key and climbs while it is held; the
+		// release goes on below, like the release of an air jump on foot
+		if (uiMoveFlags != NTL_MOVE_UNKNOWN)
+		{
+			if (!pFlyingVehicle->IsFlying() && Logic_IsVehicleAirPossible())
+			{
+				m_uiCurMoveFlags = NTL_MOVE_HEIGHT_UP;
+				CNtlSLEventGenerator::ActionMapAirJump(m_uiCurMoveFlags);
+			}
+
+			return TRUE;
+		}
 	}
 
 	m_bAutoRunKeyboardChangeHeading = FALSE;

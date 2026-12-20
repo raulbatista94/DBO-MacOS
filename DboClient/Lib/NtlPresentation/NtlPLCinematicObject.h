@@ -10,6 +10,7 @@
 #define __NTL_PL_CINEMATIC_OBJECT_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ceventhandler.h"
 #include "NtlCallbackWidget.h"
 #include "NtlDebug.h"
@@ -97,7 +98,7 @@ public:
 
 	VOID				SetPCMessage( const WCHAR* pText, RwInt32 nSize );
 	VOID				SetPCName( const WCHAR* pName );
-	VOID				SetPCSelect( RwUInt8 byIndex, std::wstring strText );
+	VOID				SetPCSelect( RwUInt8 byIndex, NtlWString strText );
 	VOID				SetPCSelectValue( RwUInt8 byIndex );
 	VOID				SetPCSelectRegion( RwUInt8 byTotalCount, RwUInt8 byPCSelectRegionHeight, RwBool bShowProc );
 	VOID				DisableAllPCSelect(VOID);

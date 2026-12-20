@@ -39,6 +39,10 @@ void NetworkLogCallback(const char *pNetLog)
 void NetworkEventHander(HSERVER hServer, int nEvent)
 {
 	SConnectData *pConnectData = GetDboGlobal()->GetConnectData();
+#ifdef __APPLE__
+	if (getenv("OPENDBO_TRACE"))
+		fprintf(stderr, "[OpenDBO game] network event %d on %d (auth %d, char %d)\n", nEvent, (int)hServer, (int)pConnectData->sAuthCon.hSocket, (int)pConnectData->sCharCon.hSocket);
+#endif
 	if(hServer == pConnectData->sAuthCon.hSocket)
 	{
 		switch(nEvent)
@@ -242,7 +246,7 @@ void CPacketProc::PopPacket(HSERVER hSocketId)
 {
 	CNtlClientNet *pNet = CDboGlobal::GetInstance()->GetNetwork();
 
-	pNet->RecvPacketProcess( CClientRecvPacketProc( hSocketId ) );
+	pNet->RecvPacketProcess( NtlAsLvalue(CClientRecvPacketProc( hSocketId )) );
 
 	//void *pData;
 	//do

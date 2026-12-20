@@ -2,13 +2,14 @@
 #pragma warning( disable : 4996 )
 
 #include "NtlSharedCommon.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlXMLDoc.h"
 #include "NtlPLCharacterProperty.h"
 #include "NtlPLXMLScriptHelper.h"
 
 // 1.1 : Bone Scale이 적용되지 않은 경우 Bone Scale Data를 저장/로드하지 않도록 변경
 
-#define CHARACTER_XML_SCRIPT_VER        L"2"
+#define CHARACTER_XML_SCRIPT_VER        NTL_W("2")
 
 /**
  * \ingroup NtlPresentation

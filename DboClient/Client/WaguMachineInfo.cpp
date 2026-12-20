@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "WaguMachineInfo.h"
 
 // core
@@ -185,7 +186,7 @@ void CWaguMachineInfoGui::HandleEvents(RWS::CMsg& msg)
 				m_stbWinnerName[j]->SetText(buff2);
 
 				std::string strTime = time.str();
-				std::wstring wstrTime(strTime.begin(), strTime.end());
+				NtlWString wstrTime(strTime.begin(), strTime.end());
 				m_stbWinnerTime[j]->SetText(wstrTime.c_str());
 
 				ItemSlot[j].SetIcon(m_CurSlotItemTblidx[0], 0);

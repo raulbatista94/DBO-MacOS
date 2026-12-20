@@ -38,13 +38,13 @@ public:
     RwBool  LoadAnimData(IXMLDOMNode* pNodeAnimData, STypeAnimData* pAnimData);                 ///< 애니메이션 데이터를 로드한다.
 
     // 내부 헬퍼 함수들
-    static void SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, RwInt32 nInt);                ///< Int형을 Attribute에 저장한다.
-    static void SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, RwUInt32 nInt);               ///< Int형을 Attribute에 저장한다.
-    static void SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, RwReal fFloat);               ///< float형을 Attribute에 저장한다.
-    static void SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, const char* szChar);          ///< char형을 Attribute에 저장한다.
-    static void SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, const RwV3d& v3d);            ///< RwV3d형을 Attribute에 저장한다.
-    static void SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, const RwV2d& v2d);            ///< RwV2d형을 Attribute에 저장한다.
-    static void SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, const RwRGBA& rgba);
+    static void SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, RwInt32 nInt);                ///< Int형을 Attribute에 저장한다.
+    static void SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, RwUInt32 nInt);               ///< Int형을 Attribute에 저장한다.
+    static void SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, RwReal fFloat);               ///< float형을 Attribute에 저장한다.
+    static void SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, const char* szChar);          ///< char형을 Attribute에 저장한다.
+    static void SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, const RwV3d& v3d);            ///< RwV3d형을 Attribute에 저장한다.
+    static void SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, const RwV2d& v2d);            ///< RwV2d형을 Attribute에 저장한다.
+    static void SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, const RwRGBA& rgba);
 
 protected:    
     static WCHAR   wBuf[128];

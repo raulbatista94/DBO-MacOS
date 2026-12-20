@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_listbox.h"
 #include "gui_componentoption.h"
 #include "gui_listbox_generic.h"
@@ -77,7 +78,7 @@ std::vector<CListBox_Item*> CListBox::GetSelectedItems(VOID) const
 	return m_pImpl->GetSelectedItems();
 }
 
-std::vector<std::wstring> CListBox::GetSelectedItemsText(VOID) const
+std::vector<NtlWString> CListBox::GetSelectedItemsText(VOID) const
 {
 	return m_pImpl->GetSelectedItemsText();
 }
@@ -92,7 +93,7 @@ CListBox_Item* CListBox::GetSelectedItem(VOID) const
 	return m_pImpl->GetSelectedItem();
 }
 
-std::wstring CListBox::GetSelectedItemText(VOID) const
+NtlWString CListBox::GetSelectedItemText(VOID) const
 {
 	return m_pImpl->GetSelectedItemText();
 }
@@ -107,7 +108,7 @@ CListBox_Item* CListBox::GetItem( INT nIndex ) const
 	return m_pImpl->GetItem( nIndex );
 }
 
-std::wstring CListBox::GetItemText( INT nIndex ) const
+NtlWString CListBox::GetItemText( INT nIndex ) const
 {
 	return m_pImpl->GetItemText( nIndex );
 }

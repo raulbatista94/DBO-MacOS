@@ -3,11 +3,12 @@
 #pragma warning( disable : 4996 )
 
 #include "NtlSharedCommon.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlXMLDoc.h"
 #include "NtlPLObjectProperty.h"
 #include "NtlPLXMLScriptHelper.h"
 
-#define OBJECT_XML_SCRIPT_VER       L"1.0"
+#define OBJECT_XML_SCRIPT_VER       NTL_W("1.0")
 
 /**
  * \ingroup NtlPresentation

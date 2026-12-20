@@ -104,10 +104,10 @@ RwBool CMascotRemoteSellGui::Create()
 		m_Slot[i].SetPosition_fromParent(SELL_SLOT_X + (i % 2) * SELL_SLOT_GAP_X, SELL_SLOT_Y + (i / 2) * SELL_SLOT_GAP_Y);
 	}
 
-	m_SellBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("TradeCart.srf", "srfSellbar"));
+	m_SellBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("TradeCart.srf", "srfSellbar")));
 	m_SellBar.SetPositionfromParent(133, 28);
 
-	m_surFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_surFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_surFocus.Show(FALSE);
 
 	m_slotExit = m_pExitButton->SigClicked().Connect(this, &CMascotRemoteSellGui::OnClickedClose);

@@ -114,7 +114,7 @@ RwBool CNtlPLDamageBox::Create( const SPLEntityCreateParam * pParam /*= NULL*/ )
 	m_vCurrPos.x += NtlRandomNumber(-1.5f, 1.5f);
 
 	RwChar chBuff[MAX_DAMAGEBOX_IMAGE_COUNT];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	_itoa_s(pDamageBoxParam->uiDamage, chBuff, MAX_DAMAGEBOX_IMAGE_COUNT, 10);
 #else
 	itoa(pDamageBoxParam->uiDamage, chBuff, IMAGE_MAX_COUNT);

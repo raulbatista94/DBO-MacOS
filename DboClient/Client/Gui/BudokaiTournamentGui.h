@@ -10,6 +10,7 @@
 #define __BUDOKAI_TOURNAMENT_GUI_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "SurfaceGui.h"
 #include "ceventhandler.h"
 #include "NtlBudokai.h"
@@ -46,7 +47,7 @@ private:
 	RwUInt8			m_byPos;
 	RwUInt16		m_wJoinID;
 	// 1. 참가자 이름.
-	std::wstring	m_wstrName;
+	NtlWString	m_wstrName;
 	// 2. 참가번호 CPanel.
 	gui::CPanel*	m_ppnlMark;
 	// 3. 포커스 Surface 

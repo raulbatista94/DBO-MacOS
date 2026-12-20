@@ -367,7 +367,8 @@ BOOL CNtlTokenizerW::Load(const char *pFileName, CallTokenPack fnCallPack)
 			m_pData = new WCHAR[m_iTotalSize+1];
 			m_pData[m_iTotalSize] = '\0';
 
-			::MultiByteToWideChar( GetACP(), 0, pData, -1, m_pData, m_iTotalSize + 1 );
+			// the length is explicit: the buffer from the pack has no terminator, and with -1 the conversion would run on past its end
+			::MultiByteToWideChar( GetACP(), 0, pData, iSize, m_pData, m_iTotalSize );
 		}
 
 		delete [] pData;

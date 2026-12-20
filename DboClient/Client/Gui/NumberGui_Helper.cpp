@@ -62,7 +62,7 @@ VOID CNumberGui_ZoomHelper::Restart()
 	m_bFinish	= FALSE;
 	m_bPlay		= FALSE;
 
-	for each( sZoomData* pZoomData in m_listZoom )
+	for (sZoomData* pZoomData : m_listZoom)
 	{
 		pZoomData->bFinish		= FALSE;
 		pZoomData->fElapsed		= 0.f;
@@ -116,7 +116,7 @@ VOID CNumberGui_ZoomHelper::RemoveAll()
 	if( m_pCallback )
 		NTL_DELETE(m_pCallback);
 
-	for each( sZoomData* pZoomData in m_listZoom )
+	for (sZoomData* pZoomData : m_listZoom)
 	{
 		NTL_DELETE(pZoomData);
 	}

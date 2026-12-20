@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "LinkItemTrasformList.h"
 #include "NtlDebug.h"
 #include "NtlLogic.h"
@@ -110,7 +111,7 @@ void CLinkItemTrasformList::Create()
 		if(pItemPropertyNode)
 		{
 			IXMLDOMNodeList* pLMPNodeList = NULL;
-			pItemPropertyNode->selectNodes(L"LINK_MESH_PREFIX", &pLMPNodeList);
+			pItemPropertyNode->selectNodes(NTL_W("LINK_MESH_PREFIX"), &pLMPNodeList);
 			if(pLMPNodeList == NULL)
 			{
 				NTL_ASSERTFAIL("CLinkItemTrasformList::Create(), pLMPNodeList == NULL");
@@ -137,7 +138,7 @@ void CLinkItemTrasformList::Create()
 						IXMLDOMNode*		pTypeNode		= NULL;
 						IXMLDOMNodeList*	pTypeNodeList	= NULL;
 
-						pLMPTypeNode->selectNodes(L"DATA", &pTypeNodeList);
+						pLMPTypeNode->selectNodes(NTL_W("DATA"), &pTypeNodeList);
 
 						if(pTypeNodeList)
 						{

@@ -89,19 +89,19 @@ RwBool CDogiGui::Create()
 	m_pSetupDogiStatic		= (gui::CStaticBox*)GetComponent( "stbSetupDogi" );	
 
 
-	m_srfPreviewDogiBar			.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" ) );
+	m_srfPreviewDogiBar			.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" )) );
 	m_srfPreviewDogiBar			.SetPositionfromParent(10, 35);
 
-	m_srfSetupDogiBar			.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" ) );
+	m_srfSetupDogiBar			.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" )) );
 	m_srfSetupDogiBar			.SetPositionfromParent(10, 300);
 
-	m_srfCharacterBackground	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dogi.srf", "srfCharacterBackground" ) );
+	m_srfCharacterBackground	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dogi.srf", "srfCharacterBackground" )) );
 	m_srfCharacterBackground	.SetPositionfromParent(50, 71);
 
-	m_srfDogiBackground			.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dogi.srf", "srfDogiBackground" ) );
+	m_srfDogiBackground			.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dogi.srf", "srfDogiBackground" )) );
 	m_srfDogiBackground			.SetPositionfromParent(15, 318);
 
-	m_srfSlotFocus				.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_srfSlotFocus				.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_srfSlotFocus				.SetPositionfromParent(48, 351);
 
 	m_srfCharacter.SetRectWH(0, 0, 132, 176);
@@ -110,7 +110,7 @@ RwBool CDogiGui::Create()
 	RwInt32 iPosY = dCOLOR_PALETTE_START_Y - 1;
 	for( RwUInt8 i = 0 ; i < dMAX_COLOR_ROW ; ++i )
 	{
-		m_srfColorDisable[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dogi.srf", "srfColorDiable" ) );
+		m_srfColorDisable[i].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Dogi.srf", "srfColorDiable" )) );
 		m_srfColorDisable[i].SetPositionfromParent(dCOLOR_PALETTE_START_X - 1, iPosY);
 
 		iPosY += dCOLOR_GAP_ROW;

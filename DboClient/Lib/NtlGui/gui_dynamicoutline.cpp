@@ -52,19 +52,19 @@ VOID CDynamicOutline::SetSurfaces( const CComponentOptions& options )
 				
 		if( pSurfaceManager )
 		{
-			AddSurface( LTC, pSurfaceManager->GetSurface( file,options.GetValue("surface_corner_lefttop",0) ) ); 
-			AddSurface( RTC, pSurfaceManager->GetSurface( file,options.GetValue("surface_corner_righttop",0) ) ); 
-			AddSurface( LBC, pSurfaceManager->GetSurface( file,options.GetValue("surface_corner_leftbottom",0) ) ); 
-			AddSurface( RBC, pSurfaceManager->GetSurface( file,options.GetValue("surface_corner_rightbottom",0) ) ); 
-			AddSurface( LL, pSurfaceManager->GetSurface( file,options.GetValue("surface_line_left",0) ) ); 
-			AddSurface( TL, pSurfaceManager->GetSurface( file,options.GetValue("surface_line_top",0) ) ); 
-			AddSurface( RL, pSurfaceManager->GetSurface( file,options.GetValue("surface_line_right",0) ) ); 
-			AddSurface( BL1, pSurfaceManager->GetSurface( file,options.GetValue("surface_line_bottom",0) ) ); 
+			AddSurface( LTC, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_corner_lefttop",0) )) ); 
+			AddSurface( RTC, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_corner_righttop",0) )) ); 
+			AddSurface( LBC, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_corner_leftbottom",0) )) ); 
+			AddSurface( RBC, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_corner_rightbottom",0) )) ); 
+			AddSurface( LL, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_line_left",0) )) ); 
+			AddSurface( TL, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_line_top",0) )) ); 
+			AddSurface( RL, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_line_right",0) )) ); 
+			AddSurface( BL1, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_line_bottom",0) )) ); 
 			
 			if( m_bBalloon )
-				AddSurface( BL2, pSurfaceManager->GetSurface( file,options.GetValue("surface_line_bottom",0) ) ); 
+				AddSurface( BL2, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_line_bottom",0) )) ); 
 			
-			AddSurface( CENTER, pSurfaceManager->GetSurface( file, options.GetValue("surface_center", 0) ) );
+			AddSurface( CENTER, NtlAsLvalue(pSurfaceManager->GetSurface( file, options.GetValue("surface_center", 0) )) );
 
 			m_nLeftCX = m_Surfaces[LL].m_Original.rtRect.GetWidth();
 			m_nRightCX = m_Surfaces[RL].m_Original.rtRect.GetWidth();
@@ -73,7 +73,7 @@ VOID CDynamicOutline::SetSurfaces( const CComponentOptions& options )
 			
 			if( m_bBalloon )
 			{
-				AddSurface( TAIL, pSurfaceManager->GetSurface( file,options.GetValue("surface_balloontail",0) ) ); 
+				AddSurface( TAIL, NtlAsLvalue(pSurfaceManager->GetSurface( file,options.GetValue("surface_balloontail",0) )) ); 
 			
 				m_cxTail = m_Surfaces[TAIL].m_Original.rtRect.GetWidth();
 				m_cyTail = m_Surfaces[TAIL].m_Original.rtRect.GetHeight();

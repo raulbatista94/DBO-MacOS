@@ -14,6 +14,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // presentation
 #include "NtlPLGui.h"
@@ -41,8 +42,8 @@ public:
 
 private:
 	VOID		SetFrameHeight(gui::CPanel* pPanel, RwInt32 iHeight);
-	VOID		SetMultiLine(gui::CMDStaticBox* pBox, const std::wstring& wstrText, COLORREF color);
-	VOID		AddWrappedLines(gui::CMDStaticBox* pBox, const std::wstring& wstrText, COLORREF color, RwInt32& iLine);
+	VOID		SetMultiLine(gui::CMDStaticBox* pBox, const NtlWString& wstrText, COLORREF color);
+	VOID		AddWrappedLines(gui::CMDStaticBox* pBox, const NtlWString& wstrText, COLORREF color, RwInt32& iLine);
 	VOID		SetRewardList(gui::CMDStaticBox* pBox, sDWCMISSION_REWARD_ENTITY* pEntity);
 	VOID		ExpandCondition(RwBool bExpand);
 	VOID		ExpandReward(RwBool bExpand);

@@ -46,7 +46,7 @@ public:
 		std::multimap<std::string, std::string>::const_iterator it = m_stlOptions.find(option_name);
 		if (it == m_stlOptions.end())
 		{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			char buf[100];
 			sprintf_s(buf, 100, "Missing component option '%s'", option_name.c_str());
 			assert(0 && "Missing component option");
@@ -61,7 +61,7 @@ public:
 			it++;
 			if (it == m_stlOptions.end())
 			{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 				
 				char buf[100];
 				sprintf_s(buf, 100, "Missing component option '%s'", option_name.c_str());
@@ -82,7 +82,7 @@ public:
 		std::multimap<std::string, std::string>::iterator it = m_stlOptions.find(option_name);
 		if (it == m_stlOptions.end())
 		{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			char buf[100];
 			sprintf_s(buf, 100, "Missing component option '%s'", option_name.c_str());
 			assert(0 && "Missing component option");
@@ -97,7 +97,7 @@ public:
 			it++;
 			if (it == m_stlOptions.end())
 			{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 				char buf[100];
 				sprintf_s(buf, 100, "Missing component option '%s'", option_name.c_str());
 				assert(0 && "Missing component option");
@@ -146,7 +146,7 @@ public:
 			val == "0")
 			return false;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		char buf[200];
 		sprintf_s(buf, 200, "Invalid bool value '%s' in component option '%s'", val.c_str(), option_name.c_str());
 #else 
@@ -169,7 +169,7 @@ public:
 		char buf[256];
 
 		options = option_name;
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		sprintf_s( buf, 256, "%d", option_value );
 #else
 		sprintf( buf, "%d", option_value );

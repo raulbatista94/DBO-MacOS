@@ -2,6 +2,7 @@
 #define __GUI_HTMLBOX_GENERIC_H__
 
 #include "gui_htmlbox.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_htmlbox_item.h"
 
 START_GUI
@@ -21,7 +22,7 @@ struct sLinkRect
 };
 
 // Callback
-typedef VOID (*HtmlLinkTagFunc)(gui::CComponent* pComponent, BYTE byType, UINT32 uiIndex, std::wstring& strFilename);
+typedef VOID (*HtmlLinkTagFunc)(gui::CComponent* pComponent, BYTE byType, UINT32 uiIndex, NtlWString& strFilename);
 
 // 전방선언
 class CHtmlDoc;

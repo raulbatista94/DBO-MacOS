@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "BroadCastSystem.h"
 
 // core
@@ -135,7 +136,7 @@ VOID CBroadCastSystem::HandleEvents(RWS::CMsg& msg)
 		}
 		else if (pNotify->MsgType == DBO_BROADCASTING_MSG_TYPE_BUDOKAI) 
 		{
-			std::wstring winner;
+			NtlWString winner;
 			if (pNotify->pData.sBudokaiRecord.byRank == 0) {
 				winner = GetDisplayStringManager()->GetString("DST_BUDOKAI_PC_STATE_FINAL_WINNER");
 			}
@@ -185,12 +186,12 @@ VOID CBroadCastSystem::HandleEvents(RWS::CMsg& msg)
 			}
 			else {
 				
-				std::wstring CharName;
+				NtlWString CharName;
 
 				for (int i = 0; i < pNotify->pData.sBudokaiRecord.byMemberCount; i++) {
 					CharName += pNotify->pData.sBudokaiRecord.awszMember[i];
 					if (i != pNotify->pData.sBudokaiRecord.byMemberCount - 1) {
-						CharName += L", ";
+						CharName += NTL_W(", ");
 					}
 				}
 
@@ -246,12 +247,12 @@ VOID CBroadCastSystem::HandleEvents(RWS::CMsg& msg)
 		}
 		else if (pNotify->MsgType == DBO_BROADCASTING_MSG_TYPE_CCBD) 
 		{
-			std::wstring CharName;
+			NtlWString CharName;
 
 			for (int i = 0; i < pNotify->pData.sCCBD.byMemberCount;i++) {
 				CharName += pNotify->pData.sCCBD.awszMember[i];
 				if (i != pNotify->pData.sCCBD.byMemberCount - 1) {
-					CharName += L", ";
+					CharName += NTL_W(", ");
 				}
 			}
 

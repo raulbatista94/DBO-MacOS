@@ -408,7 +408,7 @@ void CNtlInstanceTraceSystem::UpdateUV()
     RwUInt32 uiCount = 0;
     RwUInt32 uiListSize = m_listTraceEdge.size();
     
-    for each(STraceEdge* pTraceEdge in m_listTraceEdge)
+    for (STraceEdge* pTraceEdge : m_listTraceEdge)
     {
         if(!pTraceEdge)
             continue;
@@ -436,7 +436,7 @@ void CNtlInstanceTraceSystem::UpdateColor()
     RwRGBA color;
     RwReal fDeltaTime = 0.0f;
 
-    for each(STraceEdge* pTraceEdge in m_listTraceEdge)
+    for (STraceEdge* pTraceEdge : m_listTraceEdge)
     {
         if(!pTraceEdge)
             continue;

@@ -13,6 +13,7 @@
 #define __CHAT_BALLOON_MANAGER_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSob.h"
 #include "ceventhandler.h"
 #include "Windowby3.h"
@@ -53,8 +54,8 @@ public:
 	virtual VOID	SetMessage( RwUInt32 uiNumber ) {}
 	virtual VOID	SetMessage( const WCHAR* pMessage ) {}
 	virtual VOID	SetMessage( const WCHAR* pMessage, RwBool bTimeProc ) {}
-	virtual VOID	SetMessage( std::wstring& wstrData ) {}
-	virtual VOID	SetMessage( std::wstring& wstrData, RwBool bTimeProc, RwUInt32 uiID ) {}
+	virtual VOID	SetMessage( NtlWString& wstrData ) {}
+	virtual VOID	SetMessage( NtlWString& wstrData, RwBool bTimeProc, RwUInt32 uiID ) {}
 	virtual VOID	SetMessage( const WCHAR* pMessage, RwBool bReady, RwBool bTimeProc ) {}
 	virtual VOID	FadeoutMessage(VOID) {}
 	virtual RwInt32	Update( RwReal fElapsedTime ) = 0;
@@ -120,7 +121,7 @@ public:
 	virtual RwBool	Update( RwReal fElapsedTime );
 	virtual VOID	Paint(VOID);
 
-	std::wstring	GetText(VOID);
+	NtlWString	GetText(VOID);
 	RwUInt8			GetBalloonType(VOID) { return m_byBalloonType; }
 
 protected:
@@ -132,7 +133,7 @@ protected:
 	RwUInt8				m_byBalloonType;
 	RwBool				m_bStandardSize;
 
-	std::wstring		m_wstrString;	// 원본 메세지 저장.
+	NtlWString		m_wstrString;	// 원본 메세지 저장.
 };
 
 class CPrivateShopBalloonGui : public CBalloonGui
@@ -172,10 +173,10 @@ protected:
 class CQuestBalloonGui : public CBalloonGui
 {
 public:
-	CQuestBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, std::wstring& wstrHtmlData, RwUInt32 uiID, RwBool bTimeProc );
+	CQuestBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, NtlWString& wstrHtmlData, RwUInt32 uiID, RwBool bTimeProc );
 	virtual ~CQuestBalloonGui(VOID);
 
-	virtual VOID	SetMessage( std::wstring& wstrHtmlData, RwBool bTimeProc, RwUInt32 uiID );
+	virtual VOID	SetMessage( NtlWString& wstrHtmlData, RwBool bTimeProc, RwUInt32 uiID );
 	virtual VOID	FadeoutMessage(VOID);
 	virtual RwInt32	Update( RwReal fElapsedTime );
 	virtual VOID	Paint(VOID);
@@ -197,10 +198,10 @@ protected:
 class CMarkBalloonGui : public CBalloonGui
 {
 public:
-	CMarkBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, std::wstring& wstrHtmlData );
+	CMarkBalloonGui( CNtlSob* pOwnerObject, CPos& posOffsetDelta, NtlWString& wstrHtmlData );
 	virtual ~CMarkBalloonGui(VOID);
 
-	virtual VOID	SetMessage( std::wstring& strHtmlData );
+	virtual VOID	SetMessage( NtlWString& strHtmlData );
 	virtual VOID	FadeoutMessage(VOID);
 	virtual RwInt32	Update( RwReal fElapsedTime );
 	virtual VOID	Paint(VOID);	
@@ -299,8 +300,8 @@ public:
 	VOID AddPlayerBalloon( CNtlSob* pSobObject, const WCHAR* pMessage, RwBool bPartyMsg = FALSE);
 	VOID AddNPCBalloon( CNtlSob* pSobObject, const WCHAR* pMessage, RwReal fLifeTime, RwBool bServer = FALSE, RwBool bTimeProc = TRUE, RwUInt8 byBalloonType = 7 );
 	VOID AddPrivateShopBalloon( CNtlSob* pSobObject, const WCHAR* pMessage, RwBool bReady );
-	VOID AddQuestBalloon( CNtlSob* pSobObject, std::wstring& wstrHtmlData, RwUInt32 uiID, RwBool bTimeProc = TRUE );
-	VOID AddMarkBalloon( CNtlSob* pSobObject, std::wstring& wstrHtmlData );
+	VOID AddQuestBalloon( CNtlSob* pSobObject, NtlWString& wstrHtmlData, RwUInt32 uiID, RwBool bTimeProc = TRUE );
+	VOID AddMarkBalloon( CNtlSob* pSobObject, NtlWString& wstrHtmlData );
 	VOID AddDiceBalloon( CNtlSob* pSobObject, RwUInt32 uiNumber );
 	VOID AddBattleGauge( CNtlSob* pSobObject, const WCHAR* pName, RwUInt32 uiMaxLp, RwUInt32 uiLp, RwBool bMyTeam );
 

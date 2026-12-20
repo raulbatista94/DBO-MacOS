@@ -8,7 +8,9 @@
 #include <memory>
 #include <vector>
 #include <atomic>
+#ifdef _WIN32
 #include <winternl.h>
+#endif
 
 // shared
 
@@ -922,7 +924,8 @@ RwInt32 CNtlPLResoucePackManager::LoadPackHeader(void)
 	// the volumes are opened by absolute path, so later changes of the current folder do not matter
 	CloseVolumes();
 	m_strPackRoot.clear();
-	GetPackRoot();
+	if(GetPackRoot().empty())
+		return NTL_FILEPACK_ERROR;
 
 	LoadPack(NTL_PACK_TYPE_TEXTURE,	NTL_PACKNAME_TEXTURE_HEADER);
 	LoadPack(NTL_PACK_TYPE_OBJECT,	NTL_PACKNAME_OBJECT_HEADER);
@@ -1101,6 +1104,7 @@ namespace
 
 	constexpr size_t NTL_PACK_TEMP_FILE_POOL = 16;
 
+#ifdef _WIN32
 	using PFN_NtQueryObject = NTSTATUS (NTAPI *)(HANDLE, OBJECT_INFORMATION_CLASS, PVOID, ULONG, PULONG);
 
 	PFN_NtQueryObject GetNtQueryObject(void)
@@ -1123,8 +1127,14 @@ namespace
 
 		return static_cast<RwInt32>(sInfo.HandleCount);
 	}
+#else
+	// No NtQueryObject: the temporary-file pool cannot count handles, so every lend creates a fresh file.
+	inline void* GetNtQueryObject(void) { return nullptr; }
+	inline RwInt32 GetFileHandleCount(HANDLE) { return -1; }
+#endif
 
 	// stays in the file cache and is deleted when its last handle is closed
+#ifdef _WIN32
 	HANDLE CreateTempFile(void)
 	{
 		RwChar chTempDir[MAX_PATH];
@@ -1155,8 +1165,10 @@ namespace
 		LARGE_INTEGER liZero = {};
 		return ::SetFilePointerEx(hFile, liZero, nullptr, FILE_BEGIN);
 	}
+#endif // _WIN32
 }
 
+#ifdef _WIN32
 void* CNtlPLResoucePackManager::LendTempFile(const void *pData, RwUInt32 uiSize)
 {
 	// a pooled file is lent as a duplicate handle, which the FILE* owns; the file is free again once that is closed
@@ -1203,6 +1215,13 @@ void* CNtlPLResoucePackManager::LendTempFile(const void *pData, RwUInt32 uiSize)
 	return hFile;
 }
 
+#else
+void* CNtlPLResoucePackManager::LendTempFile(const void *, RwUInt32)
+{
+	return INVALID_HANDLE_VALUE;		// macOS: OpenEntryFile uses tmpfile()
+}
+#endif // _WIN32
+
 void CNtlPLResoucePackManager::CloseTempFiles(void)
 {
 	// a file still lent stays open through the FILE*'s handle and is deleted when that is closed
@@ -1218,12 +1237,20 @@ const std::string& CNtlPLResoucePackManager::GetPackRoot(void)
 {
 	if(m_strPackRoot.empty())
 	{
-		RwChar chPath[MAX_PATH];
-		DWORD dwLen = ::GetFullPathName(NTL_PACK_FILE_PATH, MAX_PATH, chPath, nullptr);
-		if(dwLen > 0 && dwLen < MAX_PATH)
-			m_strPackRoot = chPath;
-		else
-			m_strPackRoot = NTL_PACK_FILE_PATH;
+		DWORD dwSize = ::GetFullPathName(NTL_PACK_FILE_PATH, 0, nullptr, nullptr);
+		while(dwSize > 0)
+		{
+			std::vector<RwChar> path(dwSize);
+			DWORD dwLen = ::GetFullPathName(NTL_PACK_FILE_PATH, dwSize, path.data(), nullptr);
+			if(dwLen == 0)
+				break;
+			if(dwLen < dwSize)
+			{
+				m_strPackRoot.assign(path.data(), dwLen);
+				break;
+			}
+			dwSize = dwLen;
+		}
 	}
 
 	return m_strPackRoot;
@@ -1235,7 +1262,8 @@ void CNtlPLResoucePackManager::GetVolumePath(RwUInt8 byPackType, RwUInt8 byUnit,
 	m_pResPack[byPackType]->GetPackDataFileName(byUnit, strPackFileName);
 
 	strPath = GetPackRoot();
-	strPath += strPackFileName;
+	if(!strPath.empty())
+		strPath += strPackFileName;
 }
 
 void CNtlPLResoucePackManager::FillPackFileData(RwUInt8 byPackType, const SFilePackHeaderElement *pElement, SPackResFileData& sPackFileData)
@@ -1357,6 +1385,21 @@ FILE* CNtlPLResoucePackManager::OpenEntryFile(const SPackResFileData& sPackFileD
 		return nullptr;
 
 	// the readers seek and read through a FILE*, so they get a temporary file of the decoded bytes
+#ifndef _WIN32
+	// tmpfile(): an anonymous file that is removed when it is closed
+	FILE *tempFile = tmpfile();
+	if(tempFile == nullptr)
+		return nullptr;
+	if(fwrite(vecData.data(), 1, sPackFileData.uiSize, tempFile) != sPackFileData.uiSize)
+	{
+		fclose(tempFile);
+		return nullptr;
+	}
+	fflush(tempFile);
+	rewind(tempFile);
+	setvbuf(tempFile, nullptr, _IOFBF, 64 * 1024);
+	return tempFile;
+#else
 	HANDLE hFile = LendTempFile(vecData.data(), sPackFileData.uiSize);
 	if(hFile == INVALID_HANDLE_VALUE)
 		return nullptr;
@@ -1377,6 +1420,7 @@ FILE* CNtlPLResoucePackManager::OpenEntryFile(const SPackResFileData& sPackFileD
 
 	setvbuf(fp, nullptr, _IOFBF, 64 * 1024);
 	return fp;
+#endif // _WIN32
 }
 
 void CNtlPLResoucePackManager::CloseVolumes(void)
@@ -1398,7 +1442,9 @@ void* CNtlPLResoucePackManager::ReadEntryAlloc(RwUInt8 byPackType, const SFilePa
 	SPackResFileData sPackFileData;
 	FillPackFileData(byPackType, pElement, sPackFileData);
 
-	BYTE *pData = NTL_NEW BYTE[pElement->uiSize];
+	// one byte more, zero: text entries are handed to code that looks for a terminator
+	BYTE *pData = NTL_NEW BYTE[pElement->uiSize + 1];
+	pData[pElement->uiSize] = 0;
 	if(!ReadEntry(sPackFileData, pData))
 	{
 		NTL_ARRAY_DELETE(pData);
@@ -1482,6 +1528,8 @@ void CNtlPLResoucePackManager::CheckMemoryBuffer(RwInt32 iSize)
 
 RwTexture* CNtlPLResoucePackManager::LoadTexture(const RwChar *pPath, const RwChar *pFileName, const RwChar *pMaskName)
 {
+	std::unique_lock<std::recursive_mutex> lookupLock(m_mutexLookup);
+
 	if(m_uiFlags == 0)
 		return NULL;
 
@@ -1569,6 +1617,7 @@ ResourcPackTextureLoad_Exit:
 
 	SPackResFileData sPackFileData;
 	FillPackFileData(NTL_PACK_TYPE_TEXTURE, pElement, sPackFileData);
+	lookupLock.unlock();		// the shared path buffers are not used past this point: decoding runs in parallel
 
 	SNtlPackImage sPackImage;
 	sPackImage.pName				= pFileName;
@@ -1620,6 +1669,8 @@ ResourcPackTextureLoad_Exit:
 
 RwBool CNtlPLResoucePackManager::LoadObject(const RwChar *pFileName, SPackResFileData& sPackFileData)
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
 	if(m_uiFlags == 0)
 		return FALSE;
 
@@ -1699,37 +1750,44 @@ RwBool CNtlPLResoucePackManager::LoadObject(const RwChar *pFileName, SPackResFil
 
 RwBool CNtlPLResoucePackManager::LoadTerrain(const RwChar *pFileName, SPackResFileData& sPackFileData)
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
 	if(m_uiFlags == 0)
 		return FALSE;
 
-	FilterPathBuffer(NULL, pFileName);
-
-	SFilePackHeaderElement *pElement = NULL;
-	RwChar *pPathRoot = NULL;
-	
-	m_iBufferSize	= 0;
-
-	pPathRoot = rwstrstr(m_chFileBuffer, "world");
-	
-	m_chFullBuffer[m_iBufferSize++] = '.';
-	m_chFullBuffer[m_iBufferSize++] = '\\';
-
-	strcpy_s(&m_chFullBuffer[m_iBufferSize], NTL_FILEPACK_BUFFER_SIZE - m_iBufferSize, pPathRoot);
-	m_iBufferSize += strlen(pPathRoot);
-	m_chFullBuffer[m_iBufferSize] = 0;
-	
 	CNtlPLResourcePack *pResPack = m_pResPack[NTL_PACK_TYPE_TERRAIN];
-	pElement = pResPack->FindHeader(m_chFullBuffer);
-	if(pElement == NULL)
+	if(pFileName == NULL)
 		return FALSE;
 
-	FillPackFileData(NTL_PACK_TYPE_TERRAIN, pElement, sPackFileData);
+	std::string path;
+	for(const unsigned char *character = reinterpret_cast<const unsigned char*>(pFileName); *character; ++character)
+	{
+		char normalized = *character == '/' ? '\\' : static_cast<char>(tolower(*character));
+		if(normalized != '\\' || path.empty() || path.back() != '\\')
+			path += normalized;
+	}
 
-	return TRUE;
+	// An ancestor can also be named "world"; the index identifies the actual asset root.
+	for(size_t offset = 0; offset < path.size(); ++offset)
+	{
+		if((offset == 0 || path[offset - 1] == '\\') && path.compare(offset, 6, "world\\") == 0)
+		{
+			SFilePackHeaderElement *pElement = pResPack->FindHeader(std::string(".\\") + path.substr(offset));
+			if(pElement)
+			{
+				FillPackFileData(NTL_PACK_TYPE_TERRAIN, pElement, sPackFileData);
+				return !sPackFileData.strPackFileName.empty();
+			}
+		}
+	}
+
+	return FALSE;
 }
 
 void CNtlPLResoucePackManager::LoadGui(const RwChar *pFileName, void **pData, RwUInt32 *uiSize)
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
 	*pData	= NULL;
 	*uiSize = 0;
 
@@ -1766,6 +1824,8 @@ void CNtlPLResoucePackManager::LoadGui(const RwChar *pFileName, void **pData, Rw
 
 void CNtlPLResoucePackManager::LoadFlash(const RwChar *pFileName, void **pData, RwInt32 *iSize)
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
 	*pData	= NULL;
 	*iSize = 0;
 
@@ -1806,6 +1866,8 @@ void CNtlPLResoucePackManager::LoadFlash(const RwChar *pFileName, void **pData, 
 
 void CNtlPLResoucePackManager::LoadSound(const RwChar *pFileName, void **pData, RwInt32 *iSize)
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
 	*pData	= NULL;
 	*iSize = 0;
 
@@ -1843,6 +1905,8 @@ void CNtlPLResoucePackManager::LoadSound(const RwChar *pFileName, void **pData, 
 
 void CNtlPLResoucePackManager::LoadLanguage( const RwChar* pFileName, void** pData, RwInt32* iSize ) 
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
     *pData	= NULL;
     *iSize = 0;
 
@@ -1879,6 +1943,8 @@ void CNtlPLResoucePackManager::LoadLanguage( const RwChar* pFileName, void** pDa
 
 void CNtlPLResoucePackManager::LoadScript( const RwChar* pFileName, void** pData, RwInt32* iSize ) 
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
     *pData	= NULL;
     *iSize = 0;
 
@@ -1926,6 +1992,8 @@ void CNtlPLResoucePackManager::LoadScript( const RwChar* pFileName, void** pData
 
 void CNtlPLResoucePackManager::LoadProperty( const RwChar* pFileName, void** pData, RwInt32* iSize ) 
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
     *pData	= NULL;
     *iSize = 0;
 
@@ -1960,6 +2028,8 @@ void CNtlPLResoucePackManager::LoadProperty( const RwChar* pFileName, void** pDa
 
 void CNtlPLResoucePackManager::LoadTable( const RwChar* pFileName, void** pData, RwInt32* iSize ) 
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
 	*pData	= NULL;
 	*iSize = 0;
 
@@ -1996,6 +2066,8 @@ void CNtlPLResoucePackManager::LoadTable( const RwChar* pFileName, void** pData,
 
 bool CNtlPLResoucePackManager::IsExistSoundFile(const RwChar *pFileName)
 {
+	std::lock_guard<std::recursive_mutex> lookupGuard(m_mutexLookup);
+
 	if(m_uiFlags == 0)
 		return false;
 

@@ -1010,7 +1010,7 @@ void CNtlWorldFieldManager::UpdateNeighborFields(RwV3d& Pos)
 				DeleteFields(m_Fields7x7[0][i]);
 
 #ifdef dNTL_WORLD_SCHEDULE_LOADING
-		while (m_WorldScheduler.Scheduling(1.0f, m_WorldScheduler.GetLastPos()))
+		while (m_WorldScheduler.Scheduling(1.0f, NtlAsLvalue(m_WorldScheduler.GetLastPos())))
 		{
 			++m_iCzTestCnt;
 		}
@@ -3989,7 +3989,7 @@ RwBool CNtlWorldFieldManager::IsFieldLoaded(RwInt32 FieldIdx)
 		return FALSE;
 	}
 
-	if (CNtlWorldSectorManager::IsSectorLoaded(CNtlWorldSectorManager::GetSectorIdx(m_pFields[FieldIdx].GetSPos())))
+	if (CNtlWorldSectorManager::IsSectorLoaded(CNtlWorldSectorManager::GetSectorIdx(NtlAsLvalue(m_pFields[FieldIdx].GetSPos()))))
 	{
 		return TRUE;
 	}
@@ -4181,7 +4181,7 @@ RwBool CNtlWorldFieldManager::SaveCurFieldsBeforeExit()
 
 #ifdef dNTL_WORLD_SCHEDULE_LOADING
 	// �����췯�� ��� ���̶��, ���� �������� ���� Field�� ���� �� �ִ�. WorldScheduler�� ������ ������.
-	while (m_WorldScheduler.Scheduling(1.0f, m_WorldScheduler.GetLastPos()))
+	while (m_WorldScheduler.Scheduling(1.0f, NtlAsLvalue(m_WorldScheduler.GetLastPos())))
 	{
 		++m_iCzTestCnt;
 	}

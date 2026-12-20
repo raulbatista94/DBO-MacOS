@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DwcHeroInfoGui.h"
 
 // core
@@ -223,7 +224,7 @@ VOID CDwcHeroInfoGui::SetCard(TBLIDX dwcTblidx, sDWCMISSION_TBLDAT* pMissionTbld
 
 	WCHAR awcBuffer[256];
 
-	swprintf_s(awcBuffer, 256, L"No.%03d", uiNumber);
+	swprintf_s(awcBuffer, 256, NTL_W("No.%03d"), uiNumber);
 	m_pstbScenarioTitle->SetText(awcBuffer);
 
 	m_pstbHeroName->SetText(Logic_GetDwcText(rReward.cardNameTblidx).c_str());
@@ -286,7 +287,7 @@ VOID CDwcHeroInfoGui::SetFrameHeight(gui::CPanel* pPanel, RwInt32 iHeight)
 	pPanel->AddSurface(bottom);
 }
 
-VOID CDwcHeroInfoGui::SetMultiLine(gui::CMDStaticBox* pBox, const std::wstring& wstrText, COLORREF color)
+VOID CDwcHeroInfoGui::SetMultiLine(gui::CMDStaticBox* pBox, const NtlWString& wstrText, COLORREF color)
 {
 	pBox->Clear();
 
@@ -296,15 +297,15 @@ VOID CDwcHeroInfoGui::SetMultiLine(gui::CMDStaticBox* pBox, const std::wstring& 
 	pBox->DrawItem();
 }
 
-VOID CDwcHeroInfoGui::AddWrappedLines(gui::CMDStaticBox* pBox, const std::wstring& wstrText, COLORREF color, RwInt32& iLine)
+VOID CDwcHeroInfoGui::AddWrappedLines(gui::CMDStaticBox* pBox, const NtlWString& wstrText, COLORREF color, RwInt32& iLine)
 {
 	// cut at a blank before the letter limit
-	std::wstring wstrRest = wstrText;
+	NtlWString wstrRest = wstrText;
 	char acName[32];
 
 	while (!wstrRest.empty())
 	{
-		std::wstring wstrLine;
+		NtlWString wstrLine;
 
 		if ((RwInt32)wstrRest.size() <= dDWC_HERO_LINE_LETTERS)
 		{
@@ -313,14 +314,14 @@ VOID CDwcHeroInfoGui::AddWrappedLines(gui::CMDStaticBox* pBox, const std::wstrin
 		}
 		else
 		{
-			std::wstring::size_type pos = wstrRest.rfind(L' ', dDWC_HERO_LINE_LETTERS);
-			if (pos == std::wstring::npos || pos == 0)
+			NtlWString::size_type pos = wstrRest.rfind(NTL_W(' '), dDWC_HERO_LINE_LETTERS);
+			if (pos == NtlWString::npos || pos == 0)
 				pos = dDWC_HERO_LINE_LETTERS;
 
 			wstrLine = wstrRest.substr(0, pos);
 			wstrRest = wstrRest.substr(pos);
 
-			while (!wstrRest.empty() && wstrRest[0] == L' ')
+			while (!wstrRest.empty() && wstrRest[0] == NTL_W(' '))
 				wstrRest.erase(0, 1);
 		}
 
@@ -344,13 +345,13 @@ VOID CDwcHeroInfoGui::SetRewardList(gui::CMDStaticBox* pBox, sDWCMISSION_REWARD_
 		if (pEntity[i].tblidx == INVALID_TBLIDX)
 			continue;
 
-		std::wstring wstrLine;
+		NtlWString wstrLine;
 
 		// tw: "Item <name> <count> items" or "Title <name>"
 		if (pEntity[i].byType == DWC_REWARD_ITEM)
 		{
 			wstrLine = GetDisplayStringManager()->GetString("DST_ITEM");
-			wstrLine += L" ";
+			wstrLine += NTL_W(" ");
 
 			sITEM_TBLDAT* pItemTbldat = reinterpret_cast<sITEM_TBLDAT*>(pItemTable->FindData(pEntity[i].tblidx));
 			if (pItemTbldat)
@@ -363,7 +364,7 @@ VOID CDwcHeroInfoGui::SetRewardList(gui::CMDStaticBox* pBox, sDWCMISSION_REWARD_
 		else if (pEntity[i].byType == DWC_REWARD_TITLE)
 		{
 			wstrLine = GetDisplayStringManager()->GetString("DST_CHAR_TITLE");
-			wstrLine += L" ";
+			wstrLine += NTL_W(" ");
 
 			sCHARTITLE_TBLDAT* pTitleTbldat = reinterpret_cast<sCHARTITLE_TBLDAT*>(pTitleTable->FindData(pEntity[i].tblidx));
 			if (pTitleTbldat)

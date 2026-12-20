@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestCommonGui.h"
 
 // core
@@ -68,9 +69,9 @@ VOID CQuestCommonGui::SetQuestTitle( RwUInt32 uiTitle, RwUInt32 uiSort, RwInt32 
 	
 	m_uiTitleIdx = uiTitle;
 
-	std::wstring wstrText1;
-	std::wstring wstrText2;
-	std::wstring wstrText3;
+	NtlWString wstrText1;
+	NtlWString wstrText2;
+	NtlWString wstrText3;
 
 	if( pQuestText1 )
 		wstrText1 = gui::GetHtmlFromMemoryString( pQuestText1->wstrText.c_str(), pQuestText1->wstrText.size() );
@@ -95,7 +96,7 @@ VOID CQuestCommonGui::SetQuestTitle( RwUInt32 uiTitle, RwUInt32 uiSort, RwInt32 
 		if( pQuestText3 )
 			wstrText3 = gui::GetHtmlFromMemoryString( pQuestText3->wstrText.c_str(), pQuestText3->wstrText.size() );
 
-		m_pstbQuestGrade->Format( L"%s / %s", wstrText2.c_str(), wstrText3.c_str() );
+		m_pstbQuestGrade->Format( NTL_W("%s / %s"), wstrText2.c_str(), wstrText3.c_str() );
 	}
 
 	// set min level : TO DO
@@ -128,7 +129,7 @@ VOID CQuestCommonGui::SetRewardRectHardcode(VOID)
 	m_pstbRewardGetExpText->SetText(GetDisplayStringManager()->GetString("DST_QUESTREWARD_TEXT_GET_EXP"));
 	m_pstbRewardGetZennyText->SetText(GetDisplayStringManager()->GetString("DST_QUESTREWARD_TEXT_GET_ZENNY"));
 	m_pstbRewardSelectText->SetText(GetDisplayStringManager()->GetString("DST_QUESTREWARD_TEXT_SEL_CNT"));
-	m_pstbRewardSelectAmountText->SetText(L"0 / 1");
+	m_pstbRewardSelectAmountText->SetText(NTL_W("0 / 1"));
 
 	m_pstbRewardSelectText->Show(false);
 	m_pstbRewardSelectAmountText->Show(false);

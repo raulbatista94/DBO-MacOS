@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ItemUpgradeCardGui.h"
 
 // core
@@ -251,7 +252,7 @@ VOID CItemUpgradeCardGui::SetResult( WORD wResultMessageCode, BYTE byPrevGrade, 
 	m_wResultMessageCode = wResultMessageCode;
 	m_byPrevGrade = byPrevGrade;
 	m_byGrade = byGrade;
-	m_wstrItemName = pwszItemName ? pwszItemName : L"";
+	m_wstrItemName = pwszItemName ? pwszItemName : NTL_W("");
 	m_bGuardStoneUsed = bGuardStoneUsed;
 
 	switch( wResultMessageCode )

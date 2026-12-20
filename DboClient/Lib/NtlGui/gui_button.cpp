@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "mouse.h"
 #include "gui_precomp.h"
 #include "gui_button.h"
@@ -61,7 +62,7 @@ CButton::CButton(CRectangle& ptRect, const std::string& text, CComponent* pParen
 	m_SlotResize = SigResize().Connect( this, &CButton::OnResize );
 }
 
-CButton::CButton(CRectangle& ptRect, const std::wstring& text, CComponent* pParent, CSurfaceManager* pSurfaceManager, bool bToggleMode /* = false  */)
+CButton::CButton(CRectangle& ptRect, const NtlWString& text, CComponent* pParent, CSurfaceManager* pSurfaceManager, bool bToggleMode /* = false  */)
 : CComponent(ptRect, pParent,pSurfaceManager), m_pImpl( NULL ), m_pButtonText( NULL )
 {
 	m_pButtonText = NTL_NEW CStaticBox( CRectangle( 0, 0, ptRect.GetWidth(), ptRect.GetHeight() ), this , pSurfaceManager, COMP_TEXT_CENTER | COMP_TEXT_VERTICAL_CENTER );
@@ -108,7 +109,7 @@ CButton::CButton( CRectangle& ptRect, const std::string& text, CSurface Up, CSur
 	m_SlotResize = SigResize().Connect( this, &CButton::OnResize );
 }
 
-CButton::CButton( CRectangle& ptRect, const std::wstring& text, CSurface Up, CSurface Down, CSurface Disable, CSurface Focus,
+CButton::CButton( CRectangle& ptRect, const NtlWString& text, CSurface Up, CSurface Down, CSurface Disable, CSurface Focus,
 				 COLORREF colorUpText, COLORREF colorDownText, COLORREF colorFocusText, COLORREF colorDisableText,
 				 INT nCoordTextDownX, INT nCoordTextDownY, CComponent* pParent, CSurfaceManager* pSurfaceManager, bool bToggleMode /* = false  */)
 				 : CComponent(ptRect, pParent,pSurfaceManager), m_pImpl( NULL ), m_pButtonText( NULL )
@@ -200,7 +201,7 @@ VOID CButton::SetText( const std::string& text )
 	m_pButtonText->Show( true );
 }
 
-VOID CButton::SetText( const std::wstring& text )
+VOID CButton::SetText( const NtlWString& text )
 {
 	m_pButtonText->SetText( text.c_str() );
 	m_pButtonText->Show( true );

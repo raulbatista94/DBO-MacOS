@@ -358,7 +358,7 @@ VOID CItemChangeBattleAttributeGui::SetSlotRectHardCode(VOID)
 
 	// 占쏙옙占쏙옙暠
 	m_BackFocus.m_rtEffectSlot.SetRectWH(15, 152, 290, 276);
-	m_BackFocus.m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfSlotBack"));
+	m_BackFocus.m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfSlotBack")));
 
 	// 占쏙옙占쏙옙占쏙옙暠占쏙옙
 	m_rtSlot[SLOT_ITEM].SetRectWH(144, 267, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
@@ -378,19 +378,19 @@ VOID CItemChangeBattleAttributeGui::SetSlotRectHardCode(VOID)
 	m_aSlotEffect[SLOT_FUNNY].m_rtEffectSlot.SetRectWH(36, 239, 84, 66);
 	m_TempItemSlot.m_rtEffectSlot = m_aSlotEffect[SLOT_ITEM].m_rtEffectSlot;
 
-	m_aSlotEffect[SLOT_HONEST].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectHonest"));
-	m_aSlotEffect[SLOT_STRANGE].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectStrange"));
-	m_aSlotEffect[SLOT_WILD].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectWild"));
-	m_aSlotEffect[SLOT_ELEGANT].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectElegant"));
-	m_aSlotEffect[SLOT_FUNNY].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectFunny"));
+	m_aSlotEffect[SLOT_HONEST].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectHonest")));
+	m_aSlotEffect[SLOT_STRANGE].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectStrange")));
+	m_aSlotEffect[SLOT_WILD].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectWild")));
+	m_aSlotEffect[SLOT_ELEGANT].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectElegant")));
+	m_aSlotEffect[SLOT_FUNNY].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfEffectFunny")));
 
 
 	for (RwInt32 i = 0; i < NUM_SLOT; ++i)
 	{
 		m_surSlot[i].SetRectWH(rtScreen.left + m_rtSlot[i].left, rtScreen.top + m_rtSlot[i].top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-		m_asurFocus[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+		m_asurFocus[i].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 		m_asurFocus[i].SetRectWH(0, 0, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-		m_asurDisableSlot[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect"));
+		m_asurDisableSlot[i].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")));
 		m_asurDisableSlot[i].SetRectWH(rtScreen.left + m_rtSlot[i].left, rtScreen.top + m_rtSlot[i].top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 		m_aSlotEffect[i].m_surSlotEffect.Show(FALSE);
 	}
@@ -966,17 +966,17 @@ VOID CItemChangeBattleAttributeGui::SetAttributeSlotEffect(RwInt32 nSlotIdx, RwB
 		{
 			if (!m_pOfferItem)
 			{
-				m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectNone"));
+				m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectNone")));
 			}
 			else
 			{
 				switch (m_nOfferItemBattleSlotIdx)
 				{
-				case SLOT_HONEST: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectHonest")); break;
-				case SLOT_STRANGE: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectStrange")); break;
-				case SLOT_WILD: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectWild")); break;
-				case SLOT_ELEGANT: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectElegant")); break;
-				case SLOT_FUNNY: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectFunny")); break;
+				case SLOT_HONEST: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectHonest"))); break;
+				case SLOT_STRANGE: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectStrange"))); break;
+				case SLOT_WILD: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectWild"))); break;
+				case SLOT_ELEGANT: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectElegant"))); break;
+				case SLOT_FUNNY: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectFunny"))); break;
 				}
 			}
 
@@ -992,11 +992,11 @@ VOID CItemChangeBattleAttributeGui::SetAttributeSlotEffect(RwInt32 nSlotIdx, RwB
 
 				switch (m_nOfferItemBattleSlotIdx)
 				{
-				case SLOT_HONEST: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectHonest")); break;
-				case SLOT_STRANGE: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectStrange")); break;
-				case SLOT_WILD: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectWild")); break;
-				case SLOT_ELEGANT: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectElegant")); break;
-				case SLOT_FUNNY: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectFunny")); break;
+				case SLOT_HONEST: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectHonest"))); break;
+				case SLOT_STRANGE: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectStrange"))); break;
+				case SLOT_WILD: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectWild"))); break;
+				case SLOT_ELEGANT: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectElegant"))); break;
+				case SLOT_FUNNY: m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectFunny"))); break;
 				}
 
 				CRectangle rtScreen = m_pThis->GetScreenRect();
@@ -1022,7 +1022,7 @@ VOID CItemChangeBattleAttributeGui::SetAttributeSlotEffect(RwInt32 nSlotIdx, RwB
 			if (m_pUpgradeItem && !m_pOfferItem)
 			{
 				m_TempItemSlot.m_surSlotEffect.SetSurface(*m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.GetSurface());
-				m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectNone"));
+				m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemChangeBattleAtt.srf", "srfItemEffectNone")));
 
 				CRectangle rtScreen = m_pThis->GetScreenRect();
 				m_aSlotEffect[SLOT_ITEM].m_surSlotEffect.SetPosition(rtScreen.left + m_aSlotEffect[SLOT_ITEM].m_rtEffectSlot.left, rtScreen.top + m_aSlotEffect[SLOT_ITEM].m_rtEffectSlot.top);

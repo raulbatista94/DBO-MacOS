@@ -4,6 +4,9 @@
 // shared
 #include "NtlClientNet.h"
 #include "NtlPacketCommon.h"
+#ifdef __APPLE__
+#include "NtlPacketUG.h"
+#endif
 
 // core
 #include "NtlDebug.h"
@@ -34,11 +37,27 @@ void CNtlNetSender::SetData(HSERVER hSocketId, CNtlClientNet *pNet, RwBool bAsyn
 	m_pNet = pNet;
 }
 
+#ifdef __APPLE__
+#include <execinfo.h>
+#endif
 bool CNtlNetSender::SendPacket(RwInt32 iDataLen, void *pData)
 {
 	if(m_pNet == NULL || m_hSocketId == INVALID_HSERVER)
 		return 0;
 
+#ifdef __APPLE__
+	if (getenv("OPENDBO_TRACE") && iDataLen >= 2)
+	{
+		static bool s_bOnce = false;
+		if (!s_bOnce) { s_bOnce = true; fprintf(stderr, "[OpenDBO opcode] enum: CLIENT_INFO_NFY=%d CHIP_FUSION=%d CASHITEM_BUY=%d AUTH_KEY_COMM=%d CHAR_READY=%d END=%d\n", (int)UG_CLIENT_INFO_NFY, (int)UG_CHIP_FUSION_REQ, (int)UG_CASHITEM_BUY_REQ, (int)UG_AUTH_KEY_FOR_COMMUNITY_SERVER_REQ, (int)UG_CHAR_READY, (int)UG_OPCODE_END); }
+		fprintf(stderr, "[OpenDBO opcode] send %u (%d bytes)\n", (unsigned)*(WORD*)pData, (int)iDataLen);
+		if (getenv("OPENDBO_TRACE_OPCODE") && atoi(getenv("OPENDBO_TRACE_OPCODE")) == (int)*(WORD*)pData)
+		{
+			void* frames[16];
+			backtrace_symbols_fd(frames, backtrace(frames, 16), 2);
+		}
+	}
+#endif
     bool bError = m_pNet->PushPacket(m_hSocketId, pData, iDataLen); 
 
 	CallNotifySendPacket(pData);

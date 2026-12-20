@@ -224,7 +224,7 @@ RwBool CNtlResourceEffect::Load(FILE* pFile)
 
 RwBool CNtlResourceEffect::IsAutoDelete() 
 {
-    for each(CNtlResourceComponentSystem* pSystem in m_svResourceSystem)
+    for (CNtlResourceComponentSystem* pSystem : m_svResourceSystem)
     {
         // If one is a loop, the whole effect is a loop effect.
         if(pSystem && pSystem->m_bEternity)

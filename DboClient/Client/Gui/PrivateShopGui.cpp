@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "NtlDebug.h"
@@ -122,7 +123,7 @@ RwBool CPrivateShopItemGui::Create(const CRectangle& rectArea,
 
 	// 가격 
 	rect.SetRectWH(176, 22, 103, 20);
-	m_pShopItemPrice = NTL_NEW gui::CButton(rect, L"0",m_pShopItem, GetNtlGuiManager()->GetSurfaceManager());
+	m_pShopItemPrice = NTL_NEW gui::CButton(rect, NTL_W("0"),m_pShopItem, GetNtlGuiManager()->GetSurfaceManager());
 
 	m_pShopItemPrice->AddSurfaceUp(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShop.srf", "srfBackGroundMoney" ));
 	m_pShopItemPrice->AddSurfaceDown(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShop.srf", "srfBackGroundMoney"));
@@ -138,7 +139,7 @@ RwBool CPrivateShopItemGui::Create(const CRectangle& rectArea,
 	m_pShopItemIcon->SetPosition_fromParent(7, 6);
 
 	// Pick 되었을 때의 Surface를 세팅
-	m_EffectPick.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShop.srf", "srfShopItemPick"));
+	m_EffectPick.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShop.srf", "srfShopItemPick")));
 	m_EffectPick.SetPositionfromParent(7, 6);
 
 	// Slot
@@ -294,7 +295,7 @@ void CPrivateShopItemGui::SetIcon(RwUInt8 uiPos, RwUInt32 uiSerial, RwUInt32 uiC
 		}
 		else
 		{
-			std::wstring strBuf =  API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( m_pShopItemIcon->GetItemTable()->Name );
+			NtlWString strBuf =  API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( m_pShopItemIcon->GetItemTable()->Name );
 			m_pShopItemName->SetText( strBuf.c_str() );
 		}	
 
@@ -399,7 +400,7 @@ RwBool CPrivateShopGui::Create()
 	// Add Tabs
 	for (int i = 0; i < TAB_NUM; ++i)
 	{
-		m_pTabButton->AddTab(std::string());
+		m_pTabButton->AddTab(NtlAsLvalue(std::string()));
 	}
 
 	// SetPosition Title
@@ -459,8 +460,8 @@ RwBool CPrivateShopGui::CreateTabShop(gui::CDialog* pParent)
 	m_slotSaleClicked	= m_pSaleButton->SigClicked().Connect(this, &CPrivateShopGui::OnClickedBtnSale);
 
 	// 이펙트
-	m_EffectFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
-	m_EffectSelect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect"));
+	m_EffectFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
+	m_EffectSelect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect")));
 	
 	// Item Slot을 생성
 	for (int i = 0; i < SLOT_NUM; ++i )
@@ -515,9 +516,9 @@ RwBool CPrivateShopGui::CreateTabNote(gui::CDialog* pParent)
 	m_slotNoticeCharChanged		= m_pShopNoticeInput->SigCharChanged().Connect(this, &CPrivateShopGui::OnNoticeCharChanged);
 
 	// Surface
-	m_surAwayCheck.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShop.srf", "srfAwayCheck"));
+	m_surAwayCheck.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShop.srf", "srfAwayCheck")));
 	m_surAwayCheck.SetPositionfromParent(0, 0);
-	m_surAwayUnCheck.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShop.srf", "srfAwayUnCheck"));
+	m_surAwayUnCheck.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShop.srf", "srfAwayUnCheck")));
 	m_surAwayUnCheck.SetPositionfromParent(0, 0);
 
 	// Setting
@@ -973,13 +974,13 @@ void CPrivateShopGui::HandlePrivateShopNameTag( void* pData )
 				WCHAR awcBuffer[256];
 				if (lstrlenW(pPrivateShopNameTag->pwcPrivateShopName) > 0)
 				{
-					swprintf_s(awcBuffer, L"%s%s", pPrivateShopNameTag->pwcPrivateShopName, (pPrivateShopNameTag->bIsOwnerEmpty ? GetDisplayStringManager()->GetString("DST_PRIVATESHOP_NAMETAG_AWAY") : L""));
+					swprintf_s(awcBuffer, NTL_W("%s%s"), pPrivateShopNameTag->pwcPrivateShopName, (pPrivateShopNameTag->bIsOwnerEmpty ? GetDisplayStringManager()->GetString("DST_PRIVATESHOP_NAMETAG_AWAY") : NTL_W("")));
 				}
 				else
 				{
-					swprintf_s(awcBuffer, L"%s%s%s", Logic_GetName(GetNtlSobManager()->GetSobObject(pPrivateShopNameTag->hOwnerSerial)),
+					swprintf_s(awcBuffer, NTL_W("%s%s%s"), Logic_GetName(GetNtlSobManager()->GetSobObject(pPrivateShopNameTag->hOwnerSerial)),
 						GetDisplayStringManager()->GetString("DST_PRIVATESHOP_SHOPNAME_EMPTY"),
-						(pPrivateShopNameTag->bIsOwnerEmpty ? GetDisplayStringManager()->GetString("DST_PRIVATESHOP_NAMETAG_AWAY") : L""));
+						(pPrivateShopNameTag->bIsOwnerEmpty ? GetDisplayStringManager()->GetString("DST_PRIVATESHOP_NAMETAG_AWAY") : NTL_W("")));
 				}
 				GetBalloonManager()->AddPrivateShopBalloon(pSobObject, awcBuffer, FALSE);
 			}
@@ -1292,7 +1293,7 @@ void CPrivateShopGui::OnShopItemClicked(CPrivateShopItemGui* pShopItem, const CK
 					else
 					{
 						const WCHAR* pwcString = GetDisplayStringManager()->GetString("DST_PRIVATESHOP_MSG_ITEM_NOT_REG");
-						CDboEventGenerator::SayMessage(CHAT_TYPE_SYSTEM, L"", (RwUInt16)wcslen(pwcString), pwcString);
+						CDboEventGenerator::SayMessage(CHAT_TYPE_SYSTEM, NTL_W(""), (RwUInt16)wcslen(pwcString), pwcString);
 					}
 				}
 			}
@@ -1338,8 +1339,8 @@ void CPrivateShopGui::SetUserInterface(ePrivateShopType eType, sPRIVATESHOP_SHOP
 	{
 	case PRIVATESHOP_BUY:
 		{			
-			m_pTabButton->ChangeTabText(TAB_SHOP, std::wstring(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_TAB_BUY_1")));
-			m_pTabButton->ChangeTabText(TAB_NOTE, std::wstring(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_TAB_BUY_2")));
+			m_pTabButton->ChangeTabText(TAB_SHOP, NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_TAB_BUY_1"))));
+			m_pTabButton->ChangeTabText(TAB_NOTE, NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_TAB_BUY_2"))));
 
 			m_pAwayButton->SetPosition(dPRIVATESHOP_UI_BUY_AWAY_LEFT, 413);
 			bBool = false;
@@ -1347,8 +1348,8 @@ void CPrivateShopGui::SetUserInterface(ePrivateShopType eType, sPRIVATESHOP_SHOP
 		}
 	case PRIVATESHOP_SELL:
 		{
-			m_pTabButton->ChangeTabText(TAB_SHOP, std::wstring(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_TAB_SELL_1")));
-			m_pTabButton->ChangeTabText(TAB_NOTE, std::wstring(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_TAB_SELL_2")));
+			m_pTabButton->ChangeTabText(TAB_SHOP, NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_TAB_SELL_1"))));
+			m_pTabButton->ChangeTabText(TAB_NOTE, NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_TAB_SELL_2"))));
 
 			m_pAwayButton->SetPosition(dPRIVATESHOP_UI_SELL_AWAY_LEFT, 413);
 			bBool = true;
@@ -1372,7 +1373,7 @@ void CPrivateShopGui::SetUserInterface(ePrivateShopType eType, sPRIVATESHOP_SHOP
 	else
 	{
 		WCHAR awcBuffer[256];
-		swprintf_s(awcBuffer, L"%s%s", Logic_GetName(GetNtlSobManager()->GetSobObject(pShopData->hOwner)), GetDisplayStringManager()->GetString("DST_PRIVATESHOP_SHOPNAME_EMPTY"));
+		swprintf_s(awcBuffer, NTL_W("%s%s"), Logic_GetName(GetNtlSobManager()->GetSobObject(pShopData->hOwner)), GetDisplayStringManager()->GetString("DST_PRIVATESHOP_SHOPNAME_EMPTY"));
 		
 		m_pTitle->SetText(awcBuffer);
 		m_pShopNameInput->SetText(awcBuffer);
@@ -1395,7 +1396,7 @@ void CPrivateShopGui::SetShopItemSelect(CPrivateShopItemGui* pShopItem)
 	m_pItemSelect = pShopItem;
 	if (m_pItemSelect != NULL)
 	{
-		m_EffectSelect.SetRect(m_pItemSelect->GetShopItemRect());
+		m_EffectSelect.SetRect(NtlAsLvalue(m_pItemSelect->GetShopItemRect()));
 	}
 }
 
@@ -1404,7 +1405,7 @@ void CPrivateShopGui::SetShopItemFocus(CPrivateShopItemGui* pShopItem)
 	m_pItemFocus = pShopItem;
 	if (m_pItemFocus != NULL)
 	{
-		m_EffectFocus.SetRect(m_pItemFocus->GetShopItemRect());
+		m_EffectFocus.SetRect(NtlAsLvalue(m_pItemFocus->GetShopItemRect()));
 	}
 }
 
@@ -1573,7 +1574,7 @@ void CPrivateShopGui::SetPage(RwUInt32 iPage, bool bCheckMax)
 		m_uiPageCur = iPage;
 	}
 	
-	m_pCurrentPage->Format(L"%u / %u", m_uiPageCur + 1, m_uiPageMax);
+	m_pCurrentPage->Format(NTL_W("%u / %u"), m_uiPageCur + 1, m_uiPageMax);
 }
 
 void CPrivateShopGui::SetSale(bool bSale)

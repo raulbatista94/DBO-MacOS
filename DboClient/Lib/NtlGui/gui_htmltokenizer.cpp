@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_htmltokenizer.h"
 
 CallHtmlTokenPack g_fnHtmlCallPack = NULL;
@@ -36,12 +37,12 @@ CHtmlTokenizer::CHtmlTokenizer(const std::string &filename, bool bUsePack)
 	Tokenize();
 }
 
-CHtmlTokenizer::CHtmlTokenizer(const wchar_t *pMemory, int nSize)
+CHtmlTokenizer::CHtmlTokenizer(const WCHAR *pMemory, int nSize)
 {
 	m_pData	= NULL;
 	m_bSuccess = true;
 	m_nTotalSize = nSize;
-	m_pData = NTL_NEW wchar_t[nSize+1];
+	m_pData = NTL_NEW WCHAR[nSize+1];
 	m_pData[nSize] = '\0';
 
 	wcscpy_s( m_pData, nSize+1 , pMemory );
@@ -94,7 +95,7 @@ bool CHtmlTokenizer::Load(const char *pFileName, bool bUsePack )
 			m_nTotalSize = (int)nStrLen;
 			m_pData = NTL_NEW WCHAR[m_nTotalSize+1];
 			memcpy( m_pData, pBuffer+2, nSize-2 );
-			m_pData[m_nTotalSize] = L'\0';
+			m_pData[m_nTotalSize] = NTL_W('\0');
 		}
 		// Ansi
 		else
@@ -104,7 +105,7 @@ bool CHtmlTokenizer::Load(const char *pFileName, bool bUsePack )
 			m_pData = NTL_NEW WCHAR[m_nTotalSize+1];
 			
 			::MultiByteToWideChar( GetACP(), 0, pBuffer, -1, m_pData, m_nTotalSize);
-			m_pData[m_nTotalSize] = L'\0';
+			m_pData[m_nTotalSize] = NTL_W('\0');
 		}
 
 		// ��Ƴ��� ���۸� �����Ѵ�.
@@ -115,7 +116,7 @@ bool CHtmlTokenizer::Load(const char *pFileName, bool bUsePack )
 	{
 		FILE *fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		if(fopen_s(&fp, pFileName, "rb") != 0)
 			return false;
 #else
@@ -145,8 +146,8 @@ bool CHtmlTokenizer::Load(const char *pFileName, bool bUsePack )
 
 			// Unicode는 2byte당 1character를 사용한다.
 			int nStrLen = m_nTotalSize = (nSize/2);
-			m_pData = NTL_NEW wchar_t[nStrLen];
-			m_pData[nStrLen-1] = L'\0';
+			m_pData = NTL_NEW WCHAR[nStrLen];
+			m_pData[nStrLen-1] = NTL_W('\0');
 
 			fread(m_pData,  nSize, 1, fp);
 		}
@@ -163,7 +164,7 @@ bool CHtmlTokenizer::Load(const char *pFileName, bool bUsePack )
 
 			fread(pData, nSize, 1, fp);
 
-			m_pData = NTL_NEW wchar_t[nSize];
+			m_pData = NTL_NEW WCHAR[nSize];
 
 			// Wide Character占쏙옙 占쏙옙환
 			::MultiByteToWideChar( GetACP(), 0,pData, -1, m_pData, nSize );
@@ -192,23 +193,23 @@ bool CHtmlTokenizer::IsEnd(int cur_pos)
 	return false;
 }
 
-bool CHtmlTokenizer::IsSpace(wchar_t c)
+bool CHtmlTokenizer::IsSpace(WCHAR c)
 {
-	const wchar_t *pSpace = L" \t\r\n";
+	const WCHAR *pSpace = NTL_W(" \t\r\n");
 
 	return wcschr(pSpace, c) != NULL;
 }
 
-bool CHtmlTokenizer::IsTagStart(wchar_t c)
+bool CHtmlTokenizer::IsTagStart(WCHAR c)
 {
-	const wchar_t *pOperators = L"[";
+	const WCHAR *pOperators = NTL_W("[");
 
 	return wcschr(pOperators, c) != NULL;
 }
 
-bool CHtmlTokenizer::IsTagEnd(wchar_t c)
+bool CHtmlTokenizer::IsTagEnd(WCHAR c)
 {
-	const wchar_t *pOperators = L"]";
+	const WCHAR *pOperators = NTL_W("]");
 
 	return wcschr(pOperators, c) != NULL;
 }
@@ -225,7 +226,7 @@ VOID CHtmlTokenizer::Tokenize(VOID)
 
 	// TOKEN_TEXT 타입을 만들기 위해 사용되는 버퍼
 #define HTML_BUFFER_SIZE 200000
-	wchar_t *buffer = NTL_NEW wchar_t [HTML_BUFFER_SIZE];
+	WCHAR *buffer = NTL_NEW WCHAR [HTML_BUFFER_SIZE];
 
 	enum
 	{
@@ -257,7 +258,7 @@ VOID CHtmlTokenizer::Tokenize(VOID)
 		if (IsTagStart(m_pData[cur_pos]))
 		{
 			if(buff_pos > 0)
-				m_Tokens.push_back( CToken(CToken::TOKEN_TEXT, std::wstring(buffer, buff_pos), cur_pos, cur_line) );
+				m_Tokens.push_back( CToken(CToken::TOKEN_TEXT, NtlWString(buffer, buff_pos), cur_pos, cur_line) );
 
 			start_tag_pos = cur_pos;
 			start_tag_line = cur_line;
@@ -268,7 +269,7 @@ VOID CHtmlTokenizer::Tokenize(VOID)
 		}
 		else if(IsTagEnd(m_pData[cur_pos]))
 		{
-			m_Tokens.push_back(CToken(CToken::TOKEN_TAG, std::wstring(&m_pData[start_tag_pos], cur_pos-start_tag_pos+1), start_tag_pos, start_tag_line));
+			m_Tokens.push_back(CToken(CToken::TOKEN_TAG, NtlWString(&m_pData[start_tag_pos], cur_pos-start_tag_pos+1), start_tag_pos, start_tag_line));
 			state = HTML_STRING;
 
 			blank = false;  
@@ -296,7 +297,7 @@ VOID CHtmlTokenizer::Tokenize(VOID)
 	}
 
 	if(buff_pos > 0)
-		m_Tokens.push_back(CToken(CToken::TOKEN_TEXT, std::wstring(buffer, buff_pos), cur_pos, cur_line));
+		m_Tokens.push_back(CToken(CToken::TOKEN_TEXT, NtlWString(buffer, buff_pos), cur_pos, cur_line));
 
 	NTL_ARRAY_DELETE( buffer );
 }
@@ -309,15 +310,15 @@ bool CHtmlTokenizer::IsEmpty(void)
 	return false;
 }
 
-std::wstring CHtmlTokenizer::GetNextToken(void)
+NtlWString CHtmlTokenizer::GetNextToken(void)
 {
 	if (m_Tokens.size() == 0)
-		return L"";
+		return NTL_W("");
 
 	m_nTokenType = m_Tokens[0].tokentype;
 	m_nOffset = m_Tokens[0].offset;
 	m_nLine = m_Tokens[0].line;
-	std::wstring token = m_Tokens[0].token;
+	NtlWString token = m_Tokens[0].token;
 
 	m_Tokens.pop_front();
 

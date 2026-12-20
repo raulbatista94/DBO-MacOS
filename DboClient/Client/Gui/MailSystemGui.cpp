@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "NtlDebug.h"
@@ -90,7 +91,7 @@ void CMailSystemMsg::MsgSay(eMAILSYSTEM_MSG_SAY_TYPE eType, ...)
 		break;
 	}
 	va_end(argList);		
-	CDboEventGenerator::SayMessage(CHAT_TYPE_SYSTEM, L"", (RwUInt16)wcslen(awcMessageBuffer), awcMessageBuffer);
+	CDboEventGenerator::SayMessage(CHAT_TYPE_SYSTEM, NTL_W(""), (RwUInt16)wcslen(awcMessageBuffer), awcMessageBuffer);
 }
 
 /**
@@ -254,7 +255,7 @@ void CMailSystemMsg::ModReplyMsg(WCHAR* pwcBuffer, RwUInt32 uiSize, const sMAIL_
 	RwUInt32		uiZenny		= 0;
 	RwUInt32		uiItem		= INVALID_TBLIDX;
 	
-	swscanf_s(pMailProfile->wszText, L"T:%uI:%uZ:%u", &uiMailType, &uiItem, &uiZenny);
+	swscanf_s(pMailProfile->wszText, NTL_W("T:%uI:%uZ:%u"), &uiMailType, &uiItem, &uiZenny);
 
 	switch (uiMailType)
 	{
@@ -386,10 +387,10 @@ RwBool CMailSlotGui::Create()
 	m_slotClickedBtnLock	= m_pBtnLock->SigClicked().Connect(this, &CMailSlotGui::OnClickedBtnLock);
 	m_slotToggledBtnCheck	= m_pBtnCheck->SigToggled().Connect(this, &CMailSlotGui::OnToggledBtnCheck);
 
-	m_IconMail[ICON_MAIL].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemSlot.srf", "srfIconMail"));
-	m_IconMail[ICON_MAIL_ATTACH].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemSlot.srf", "srfIconMailAttach"));
-	m_IconMail[ICON_MAIL_READ].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemSlot.srf", "srfIconMailRead"));
-	m_IconMail[ICON_MAIL_ATTACH_READ].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemSlot.srf", "srfIconMailAttachRead"));
+	m_IconMail[ICON_MAIL].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemSlot.srf", "srfIconMail")));
+	m_IconMail[ICON_MAIL_ATTACH].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemSlot.srf", "srfIconMailAttach")));
+	m_IconMail[ICON_MAIL_READ].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemSlot.srf", "srfIconMailRead")));
+	m_IconMail[ICON_MAIL_ATTACH_READ].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemSlot.srf", "srfIconMailAttachRead")));
 	
 	for (int i = 0; i < ICON_NUM; ++i)
 	{
@@ -843,14 +844,14 @@ RwBool CMailSystemGui::CreateSendMail(gui::CComponent* pParent)
 	m_AttachItemSlot.SetPosition_fromParent(0, 0);
 	m_AttachItemSlot.SetParentPosition(m_pDlgAttachItem->GetScreenRect().left, m_pDlgAttachItem->GetScreenRect().top);
 
-	m_EffectFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_EffectFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_EffectFocus.SetPositionfromParent(0, 0);
 	m_EffectFocus.SetSize(DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 
-	m_AttachDisable.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystem.srf", "srfAttachDisable"));
+	m_AttachDisable.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystem.srf", "srfAttachDisable")));
 	m_AttachDisable.SetPositionfromParent(6, -1);
 
-	m_EffectZenny.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystem.srf", "srfBgAttachZennyEffect"));
+	m_EffectZenny.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystem.srf", "srfBgAttachZennyEffect")));
 	m_EffectZenny.SetPositionfromParent(0, 0);
 	m_EffectZenny.SetSize(129, 20);
 
@@ -1837,14 +1838,14 @@ void CMailSystemGui::OpenUserInterface(RwUInt32 uiAbilityType)
 
 	if (uiAbilityType & CNtlMailSystem::MAILSYSTEM_ABILITY_READ)
 	{
-		m_uiIndexTab[TAB_MAILBOX] = m_pTabButton->AddTab(std::string());
-		m_pTabButton->ChangeTabText(m_uiIndexTab[TAB_MAILBOX], std::wstring(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_TAB_MAILBOX")));
+		m_uiIndexTab[TAB_MAILBOX] = m_pTabButton->AddTab(NtlAsLvalue(std::string()));
+		m_pTabButton->ChangeTabText(m_uiIndexTab[TAB_MAILBOX], NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_TAB_MAILBOX"))));
 	}
 
 	if (uiAbilityType & CNtlMailSystem::MAILSYSTEM_ABILITY_SEND)
 	{
-		m_uiIndexTab[TAB_SENDMAIL] = m_pTabButton->AddTab(std::string());
-		m_pTabButton->ChangeTabText(m_uiIndexTab[TAB_SENDMAIL], std::wstring(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_TAB_SENDMAIL")));
+		m_uiIndexTab[TAB_SENDMAIL] = m_pTabButton->AddTab(NtlAsLvalue(std::string()));
+		m_pTabButton->ChangeTabText(m_uiIndexTab[TAB_SENDMAIL], NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_TAB_SENDMAIL"))));
 	}
 
 	if (m_uiIndexTab[TAB_MAILBOX] == 0)
@@ -1927,7 +1928,7 @@ void CMailSystemGui::SetMailBoxPage(RwUInt32 uiPage)
 		m_apMailSlot[i]->CheckClear();
 	}
 	
-	m_pStbPage->Format(L"%u / %u", m_uiMailBoxPageCur + 1, m_uiMailBoxPageMax);
+	m_pStbPage->Format(NTL_W("%u / %u"), m_uiMailBoxPageCur + 1, m_uiMailBoxPageMax);
 
 	if( m_uiMailBoxPageCur + 1 >= m_uiMailBoxPageMax )
 		m_pBtnNextPage->ClickEnable( FALSE );
@@ -1962,7 +1963,7 @@ void CMailSystemGui::SetSendMailZenny(bool bIsAttachSend, bool bIsAttachReq, RwU
 	else
 	{
 		m_pBtnAttachZenny->ClickEnable( TRUE );
-		m_pStbAttachZenny->Format(L"%s", Logic_FormatZeni(uiZenny));
+		m_pStbAttachZenny->Format(NTL_W("%s"), Logic_FormatZeni(uiZenny));
 	}
 
 	CalcSendMailStamp();
@@ -2268,10 +2269,10 @@ RwBool CMailSystemReadGui::Create()
 	m_AttachItemSlot.Create(m_pDlgAttachItem, DIALOG_MAILSYSTEM, REGULAR_SLOT_ITEM_TABLE, SDS_COUNT);
 	m_AttachItemSlot.SetPosition_fromParent(0, 0);
 
-	m_AttachItemAccept.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect"));
+	m_AttachItemAccept.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect")));
 	m_AttachItemAccept.SetPositionfromParent(0, 0);
 
-	m_AttachDisable.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemRead.srf", "srfAttachDisable"));
+	m_AttachDisable.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemRead.srf", "srfAttachDisable")));
 	m_AttachDisable.SetPositionfromParent(9, -1);
 
 	m_feAttachAction.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MailSystemRead.srf", "srfBtnAttachActionEffect"));
@@ -2312,8 +2313,8 @@ RwBool CMailSystemReadGui::Create()
 	::WideCharToMultiByte(GetACP(), 0, GetDisplayStringManager()->GetString("DST_MAILSYSTEM_TOOLTIP_ATTACHACTION"), -1, acBuffer, 256, NULL, NULL);
 	m_pBtnAttachAction->SetToolTip(acBuffer);
 	
-	RwUInt32 uiTabIndex = m_pTabButton->AddTab(std::string());
-	m_pTabButton->ChangeTabText(uiTabIndex, std::wstring(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_TAB_READMAIL")));
+	RwUInt32 uiTabIndex = m_pTabButton->AddTab(NtlAsLvalue(std::string()));
+	m_pTabButton->ChangeTabText(uiTabIndex, NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_TAB_READMAIL"))));
 	m_pTabButton->SelectTab(uiTabIndex);
 
 
@@ -2762,20 +2763,20 @@ void CMailSystemReadGui::DisplayReadMailItem()
 
 	m_AttachItemSlot.SetIcon(m_sMailProfile.sItemProfile.tblidx, m_sMailProfile.sItemProfile.byStackcount);
 	m_pStbAttachCategory->SetText(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_MAIL_ZENNY"));
-	m_pStbAttachZenny->SetText(L"0");
+	m_pStbAttachZenny->SetText(NTL_W("0"));
 }
 
 void CMailSystemReadGui::DisplayReadMailZenny()
 {
 	m_pStbAttachCategory->SetText(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_MAIL_ZENNY_SEND"));
-	m_pStbAttachZenny->Format(L"%s", Logic_FormatZeni(m_sMailProfile.dwZenny));
+	m_pStbAttachZenny->Format(NTL_W("%s"), Logic_FormatZeni(m_sMailProfile.dwZenny));
 	m_pPnlIconZennySend->Show(true);
 }
 
 void CMailSystemReadGui::DisplayReadMailZennyReq()
 {
 	m_pStbAttachCategory->SetText(GetDisplayStringManager()->GetString("DST_MAILSYSTEM_MAIL_ZENNY_REQ"));
-	m_pStbAttachZenny->Format(L"%s", Logic_FormatZeni(m_sMailProfile.dwZenny));
+	m_pStbAttachZenny->Format(NTL_W("%s"), Logic_FormatZeni(m_sMailProfile.dwZenny));
 	m_pPnlIconZennyReq->Show(true);
 }
 

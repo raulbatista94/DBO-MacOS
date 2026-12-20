@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DBOUIConfig.h"
 #include "NtlPlHelpers.h"
 #include "NtlSLEventFunc.h"
@@ -150,7 +151,7 @@ RwBool CDBOUIConfig::LoadTeleCast(TELECAST_TYPE eType)
     {
         m_TeleCast.fShakeFreq = (RwReal)atof(szBuf);
     }
-    if(GetTextWithAttributeName(pNodeFlash, "AMP", szBuf, sizeof(szBuf)))
+    if(GetTextWithAttributeName(pNodeShake, "AMP", szBuf, sizeof(szBuf)))
     {
         m_TeleCast.nShakeAmp = atoi(szBuf);
     }
@@ -456,7 +457,7 @@ RwBool CDBOUIConfig::LoadLoginTerrain() // load login-screen terrain data
 		if (pItemPropertyNode)
 		{
 			IXMLDOMNodeList* pLMPNodeList = NULL;
-			pItemPropertyNode->selectNodes(L"Terrain", &pLMPNodeList);
+			pItemPropertyNode->selectNodes(NTL_W("Terrain"), &pLMPNodeList);
 			if (pLMPNodeList == NULL)
 			{
 				NTL_ASSERTFAIL("CNtlSobCharDecorationProxy::CreatePLPlayerTitle(), pLMPNodeList == NULL");
@@ -505,7 +506,7 @@ RwBool CDBOUIConfig::LoadLoginTerrain() // load login-screen terrain data
 			}
 
 			IXMLDOMNodeList* pLMPNodeList2 = NULL;
-			pItemPropertyNode->selectNodes(L"Camera", &pLMPNodeList2);
+			pItemPropertyNode->selectNodes(NTL_W("Camera"), &pLMPNodeList2);
 			if (pLMPNodeList2 == NULL)
 			{
 				NTL_ASSERTFAIL("CNtlSobCharDecorationProxy::CreatePLPlayerTitle(), pLMPNodeList == NULL");
@@ -579,7 +580,7 @@ RwBool CDBOUIConfig::LoadLoginTerrain() // load login-screen terrain data
 
 
 			IXMLDOMNodeList* pLMPNodeList3 = NULL;
-			pItemPropertyNode->selectNodes(L"Avatar", &pLMPNodeList3);
+			pItemPropertyNode->selectNodes(NTL_W("Avatar"), &pLMPNodeList3);
 			if (pLMPNodeList3 == NULL)
 			{
 				NTL_ASSERTFAIL("CNtlSobCharDecorationProxy::CreatePLPlayerTitle(), pLMPNodeList == NULL");

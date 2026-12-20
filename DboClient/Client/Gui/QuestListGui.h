@@ -12,6 +12,7 @@
 #define __QUEST_LIST_GUI_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ceventhandler.h"
 #include "GuiLineTree.h"
 #include "NtlSLEvent.h"
@@ -93,11 +94,11 @@ public:
 	
 	VOID	ToggleIndicator( sTS_KEY& stTSKey, bool bToggle, RwBool bAuto = TRUE );
 	
-	typedef std::map<std::wstring,RwInt32>	MAP_REGIONID;
+	typedef std::map<NtlWString,RwInt32>	MAP_REGIONID;
 	
 protected:
 	//! Implementation
-	RwInt32	RegionNameToID( std::wstring wstrRegion );
+	RwInt32	RegionNameToID( NtlWString wstrRegion );
 
 	//! Variables
 	CQuestGui*		m_pQuestGui;
@@ -107,7 +108,7 @@ protected:
 class CRegionNode : public CGuiLineTreeNode
 {
 public:
-	CRegionNode( CGuiLineTree* pTree, RwInt32 nRegionID, std::wstring wstrRegionName );
+	CRegionNode( CGuiLineTree* pTree, RwInt32 nRegionID, NtlWString wstrRegionName );
 	~CRegionNode(VOID);
 	
 	//! Override
@@ -132,7 +133,7 @@ protected:
 class CQuestNode : public CGuiLineTreeNode, public RWS::CEventHandler
 {
 public:
-	CQuestNode( CGuiLineTree* pTree, sTS_KEY stTSKey, std::wstring wstrTitle, RwUInt32 uiType, RwUInt32 uiState, bool bShare, bool bIsNew );				
+	CQuestNode( CGuiLineTree* pTree, sTS_KEY stTSKey, NtlWString wstrTitle, RwUInt32 uiType, RwUInt32 uiState, bool bShare, bool bIsNew );				
 	~CQuestNode(VOID);
 
 	//! Operation
@@ -179,7 +180,7 @@ protected:
 	sTS_KEY				m_TSKey;			
 	RwUInt32			m_uiState;
 	RwUInt32			m_uiSortType;
-	std::wstring		m_wstrTitle;			// 원본 보관.
+	NtlWString		m_wstrTitle;			// 원본 보관.
 
 	RwUInt32			m_dwClickTime;			// 
 	bool				m_bShare;

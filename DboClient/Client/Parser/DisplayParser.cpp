@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DisplayParser.h"
 #include "NtlDebug.h"
 #include "NtlTokenizer.h"
@@ -214,9 +215,9 @@ RwBool CDisplayParser::ParseUnicodeData( const std::string &strFilename )
 
 	while(1)
 	{
-		std::wstring wstrToken = lexer.PeekNextToken(NULL, &iLine);
+		NtlWString wstrToken = lexer.PeekNextToken(NULL, &iLine);
 
-		if(wstrToken == L"") 
+		if(wstrToken == NTL_W("")) 
 			break;
 
 		if(iOldLine != iLine)
@@ -228,7 +229,7 @@ RwBool CDisplayParser::ParseUnicodeData( const std::string &strFilename )
 		switch (eState)
 		{
 		case PARSE_DATA_VARIABLE_TYPE:
-			if(wstrToken == L"=")
+			if(wstrToken == NTL_W("="))
 				eState = PARSE_DATA_VARIABLE_STRING;
 			else
 			{

@@ -196,7 +196,7 @@ RwBool CNtlWorldFieldManager4RWWorld::GetWorldShadowColor(RwV3d& Pos, RwRGBA* pO
 
 RwBool CNtlWorldFieldManager4RWWorld::IsFieldLoaded(RwInt32 FieldIdx)
 {
-	if(CNtlWorldSectorManager::IsSectorLoaded(CNtlWorldSectorManager::GetSectorIdx(m_pFields[FieldIdx].GetSPos())))
+	if(CNtlWorldSectorManager::IsSectorLoaded(CNtlWorldSectorManager::GetSectorIdx(NtlAsLvalue(m_pFields[FieldIdx].GetSPos()))))
 	{
 		return TRUE;
 	}

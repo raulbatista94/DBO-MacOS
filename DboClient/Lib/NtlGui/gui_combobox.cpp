@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_combobox.h"
 #include "gui_combobox_generic.h"
 
@@ -55,7 +56,7 @@ CComboBox::~CComboBox(VOID)
 ////////////////////////////////////////////////////////////////////////////////
 // Attributes
 
-std::wstring CComboBox::GetSelectedItemText(VOID) const
+NtlWString CComboBox::GetSelectedItemText(VOID) const
 {
 	return m_pListBox->GetSelectedItemText();
 }
@@ -75,7 +76,7 @@ DWORD CComboBox::GetItemData( INT nIndex ) const
 	return m_pListBox->GetItem(nIndex)->m_dwData;
 }
 
-std::wstring CComboBox::GetItemText( INT nIndex ) const
+NtlWString CComboBox::GetItemText( INT nIndex ) const
 {
 	return m_pListBox->GetItemText( nIndex );
 }

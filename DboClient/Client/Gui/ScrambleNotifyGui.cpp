@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ScrambleNotifyGui.h"
 
 
@@ -426,15 +427,15 @@ VOID CScrambleNotifyGui::OnFSCallback_RewardWidget(const char* pcString, const c
 	m_tREWARD_WIDGET.pRewardReputationPoint->SetText( m_tREWARD_WIDGET.uiGuildReputation );			
 
 	// 도장 지역 이름 얻어오기
-	std::wstring wstrDojoName = pGuild->GetGuildName();
-	wstrDojoName += L" ";
+	NtlWString wstrDojoName = pGuild->GetGuildName();
+	wstrDojoName += NTL_W(" ");
 	wstrDojoName += GetDisplayStringManager()->GetString("DST_DOJO");
 	m_tREWARD_WIDGET.pDojoName->SetText( wstrDojoName.c_str() );
 
 	// 획득 아이템
 	if( INVALID_TBLIDX == m_tREWARD_WIDGET.uiItemTableIndex )
 	{
-		m_tREWARD_WIDGET.pRewardItem->SetText(L"-");
+		m_tREWARD_WIDGET.pRewardItem->SetText(NTL_W("-"));
 	}
 	else
 	{
@@ -444,7 +445,7 @@ VOID CScrambleNotifyGui::OnFSCallback_RewardWidget(const char* pcString, const c
 		if( pITEM_TBLDAT )
 		{
 			CTextTable* pItemTextTable = API_GetTableContainer()->GetTextAllTable()->GetItemTbl();
-			std::wstring& strItemName = pItemTextTable->GetText(pITEM_TBLDAT->Name);		
+			NtlWString& strItemName = pItemTextTable->GetText(pITEM_TBLDAT->Name);		
 
 			GetAlarmManager()->FormattedAlarmMessage("DST_DOJO_REWARD_ITEM", FALSE, NULL, strItemName.c_str(), m_tREWARD_WIDGET.byItemCount);
 

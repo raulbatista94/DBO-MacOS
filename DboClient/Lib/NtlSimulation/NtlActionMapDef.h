@@ -12,6 +12,7 @@
 
 #ifndef __NTL_ACTIONMAP_DEF_H__
 #define __NTL_ACTIONMAP_DEF_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 // NTL Key Definition
@@ -319,7 +320,7 @@ typedef std::map< unsigned short, int >		TYPEMAP;
 /**
 * \brief 키의 이름을 보관하고 있는 맵
 */
-typedef std::map<unsigned short, std::wstring> KEYNAMEMAP;
+typedef std::map<unsigned short, NtlWString> KEYNAMEMAP;
 
 /**
 * \brief ACTIONMAP을 사용하는 모드를 열거한다.

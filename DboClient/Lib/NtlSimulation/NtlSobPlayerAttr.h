@@ -15,6 +15,7 @@
 #define __NTL_SOBPLAYER_ATTR_H__
 
 #include "NtlSharedDef.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSobAttr.h"
 
 
@@ -72,7 +73,7 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 
 	bool			m_bInvisibleTitleNameFlag;
-	std::wstring	m_wszTitleName;
+	NtlWString	m_wszTitleName;
 
 	bool			m_bIsInFreePvpZone;
 

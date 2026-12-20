@@ -121,7 +121,7 @@ private:
 	/**
 	* 카占쌨띰옙 회占쏙옙 占쏙옙占쏙옙占쏙옙 占쏙옙占싼댐옙.
 	*/
-	void CalcCameraRotateSensitivity(int iPosX, int iPosY, int iMouseDeltaX, int iMouseDeltaY);
+	void CalcCameraRotateSensitivity(RwReal mouseDeltaX, RwReal mouseDeltaY);
 
 	/**
 	* ���콺 ��ư�� �ƹ��͵� ������ �ʰ�,  keyboard�� ĳ���Ͱ� front and back ���� ������ ���

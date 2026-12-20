@@ -38,7 +38,7 @@ struct SRewardItem
 	}
 	~SRewardItem()
 	{
-		for each(SRewardItem* pItem in itemChild)
+		for (SRewardItem* pItem : itemChild)
 		{
 			NTL_DELETE(pItem);
 		}

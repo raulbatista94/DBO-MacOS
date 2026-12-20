@@ -52,7 +52,7 @@ VOID CAlarmManager::AlarmMessage(std::string string, RwBool bServerSync /* = FAL
 	//}
 }
 
-VOID CAlarmManager::AlarmMessage( WCHAR* szText, RwUInt32 uType /* = ALARM_TYPE_CHAT_WARN */, char* strKey /*= NULL*/,
+VOID CAlarmManager::AlarmMessage( const WCHAR* szText, RwUInt32 uType /* = ALARM_TYPE_CHAT_WARN */, char* strKey /*= NULL*/,
 								  RwBool bPopup /* = TRUE */, RwBool bHasInput /*= FALSE*/, RwReal fShowTime /* = 0.0f */,
 								  sMsgBoxData* pExData /* = NULL */, std::list<sMsgBoxCustomBtn>* plistCustomBtn /* = NULL  */)
 {
@@ -128,7 +128,7 @@ VOID CAlarmManager::vFormattedAlarmMessage(std::string& string, RwBool bServerSy
 	AlarmProcess( formattedText, string, bServerSync, pExData, fShowTime );
 }
 
-VOID CAlarmManager::FormattedAlarmMessage( WCHAR* szText, ... )
+VOID CAlarmManager::FormattedAlarmMessage( const WCHAR* szText, ... )
 {
 	va_list args;
 	va_start( args, szText );
@@ -136,7 +136,7 @@ VOID CAlarmManager::FormattedAlarmMessage( WCHAR* szText, ... )
 	va_end( args );
 }
 
-VOID CAlarmManager::vFormattedAlarmMessage( WCHAR* szText, va_list ArgList )
+VOID CAlarmManager::vFormattedAlarmMessage( const WCHAR* szText, va_list ArgList )
 {
 	WCHAR formattedText[GUI_TEXT_BUFFER_SIZE];
 	vswprintf_s( formattedText, GUI_TEXT_BUFFER_SIZE, szText, ArgList );

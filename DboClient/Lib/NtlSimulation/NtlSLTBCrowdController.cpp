@@ -13,7 +13,7 @@ CNtlSLTBCrowdController::CNtlSLTBCrowdController(void)
 
 CNtlSLTBCrowdController::~CNtlSLTBCrowdController(void)
 {
-    for each(CNtlSLCENode* pNode in m_listNode)
+    for (CNtlSLCENode* pNode : m_listNode)
     {
         pNode->Destory();
         NTL_DELETE(pNode);
@@ -23,7 +23,7 @@ CNtlSLTBCrowdController::~CNtlSLTBCrowdController(void)
 
 void CNtlSLTBCrowdController::Create() 
 {
-    for each(CNtlSLCENode* pNode in m_listNode)
+    for (CNtlSLCENode* pNode : m_listNode)
     {
         if(pNode) pNode->Create();
     }
@@ -31,7 +31,7 @@ void CNtlSLTBCrowdController::Create()
 
 void CNtlSLTBCrowdController::Destroy() 
 {
-    for each(CNtlSLCENode* pNode in m_listNode)
+    for (CNtlSLCENode* pNode : m_listNode)
     {
         if(pNode)
         {
@@ -42,7 +42,7 @@ void CNtlSLTBCrowdController::Destroy()
 
 RwBool CNtlSLTBCrowdController::Update( RwReal fElapsedTime ) 
 {
-    for each(CNtlSLCENode* pNode in m_listNode)
+    for (CNtlSLCENode* pNode : m_listNode)
     {
         if(pNode)
         {
@@ -120,7 +120,7 @@ RwBool CNtlSLTBCrowdController::Save(CNtlSerializer& s)
 	s<<m_v3Pos.y;
 	s<<m_v3Pos.z;
 
-    for each(CNtlSLCENode* pNode in m_listNode)
+    for (CNtlSLCENode* pNode : m_listNode)
     {
         if(pNode)
             pNode->Save(s);
@@ -140,7 +140,7 @@ void CNtlSLTBCrowdController::RemoveNode( CNtlSLCENode* pCENode )
 
 CNtlSLCENode* CNtlSLTBCrowdController::GetNode( const RwChar* szName ) 
 {
-    for each(CNtlSLCENode* pNode in m_listNode)
+    for (CNtlSLCENode* pNode : m_listNode)
     {
         if(pNode->GetName() == szName)
             return pNode;
@@ -151,7 +151,7 @@ CNtlSLCENode* CNtlSLTBCrowdController::GetNode( const RwChar* szName )
 
 void CNtlSLTBCrowdController::SetPosition( RwV3d& vPos ) 
 {
-    for each(CNtlSLCENode* pNode in m_listNode)
+    for (CNtlSLCENode* pNode : m_listNode)
     {
         if(pNode)
         {
@@ -169,6 +169,6 @@ RwV3d CNtlSLTBCrowdController::GetPosition()
 
 void CNtlSLTBCrowdController::HandleEvents(RWS::CMsg &pMsg)
 {
-	for each( CNtlSLCENode* pNode in m_listNode )
+	for (CNtlSLCENode* pNode : m_listNode)
 		pNode->HandleEvents(pMsg);
 }

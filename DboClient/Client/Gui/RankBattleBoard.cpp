@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "RankBattleBoard.h"
 
 // core
@@ -198,7 +199,7 @@ VOID CRankBattleRowItem::SetItem(  RwInt32 nRank, const WCHAR* pwcName, RwInt32 
 	// nCompare가 DWORD_INVALID 일 경우 ( 서버에 그 날짜의 기록된 등수가 없다는 것 )
 	if( nCompare == -1 )
 	{
-		m_pStbCompare->SetText( L"-" );
+		m_pStbCompare->SetText( NTL_W("-") );
 		m_pPanCompareMark->GetSurface()->clear();
 		Show( TRUE );
 		return;
@@ -228,7 +229,7 @@ VOID CRankBattleRowItem::SetCompareInfo( RwInt32 nCompare )
 {
 	if( nCompare == -1 )
 	{
-		m_pStbCompare->SetText( L"-" );
+		m_pStbCompare->SetText( NTL_W("-") );
 		m_pPanCompareMark->GetSurface()->clear();
 		Show( TRUE );
 		return;
@@ -255,14 +256,14 @@ VOID CRankBattleRowItem::SetCompareInfo( RwInt32 nCompare )
 VOID CRankBattleRowItem::ClearItem()
 {
 	m_pDlgItem->GetSurface()->clear();
-	m_pStbRank->SetText( L"---" );
-	m_pStbName->SetText( L"---" );
-	m_pStbLevel->SetText( L"---" );
+	m_pStbRank->SetText( NTL_W("---") );
+	m_pStbName->SetText( NTL_W("---") );
+	m_pStbLevel->SetText( NTL_W("---") );
 	m_pPanClass->GetSurface()->clear();
-	m_pStbGuildName->SetText( L"---" );
-	m_pStbPoint->SetText( L"---" );
-	m_pStbStraightWin->SetText( L"---" );
-	m_pStbCompare->SetText( L"---" );
+	m_pStbGuildName->SetText( NTL_W("---") );
+	m_pStbPoint->SetText( NTL_W("---") );
+	m_pStbStraightWin->SetText( NTL_W("---") );
+	m_pStbCompare->SetText( NTL_W("---") );
 	m_pPanCompareMark->GetSurface()->clear();
 	m_nRank = INVALID_DWORD;
 	m_byClass = INVALID_BYTE;
@@ -539,7 +540,7 @@ void CRankBattleBoard::MessageProc( RWS::CMsg& msg )
 			int nSize = pData->GetSize( apRank[i].wCharName );
 			::ZeroMemory( m_sRankBattleItem[i].awcName, sizeof(WCHAR) * NTL_MAX_SIZE_CHAR_NAME+1 );
 			::CopyMemory( m_sRankBattleItem[i].awcName, pData->Read( apRank[i].wCharName ), nSize);
-			m_sRankBattleItem[i].awcName[ nSize / sizeof(WCHAR) ] = L'\0';
+			m_sRankBattleItem[i].awcName[ nSize / sizeof(WCHAR) ] = NTL_W('\0');
 
 			m_sRankBattleItem[i].nLevel = apRank[i].byLevel;
 			m_sRankBattleItem[i].byClass = apRank[i].byClass;
@@ -548,7 +549,7 @@ void CRankBattleBoard::MessageProc( RWS::CMsg& msg )
 			nSize = pData->GetSize( apRank[i].wGuildName );
 			::ZeroMemory( m_sRankBattleItem[i].awcGuildName, sizeof(WCHAR) * NTL_MAX_SIZE_GUILD_NAME+1 );
 			::CopyMemory( m_sRankBattleItem[i].awcGuildName, pData->Read( apRank[i].wGuildName ), nSize );
-			m_sRankBattleItem[i].awcGuildName[ nSize / sizeof(WCHAR) ] = L'\0';
+			m_sRankBattleItem[i].awcGuildName[ nSize / sizeof(WCHAR) ] = NTL_W('\0');
 
 			m_sRankBattleItem[i].nPoint = apRank[i].nPoint;
 			m_sRankBattleItem[i].wStraightWin = apRank[i].wStraightWinCount;
@@ -589,7 +590,7 @@ void CRankBattleBoard::MessageProc( RWS::CMsg& msg )
 			int nSize = pData->GetSize( apRank[i].wCharName );
 			::ZeroMemory( m_sRankBattleItem[i].awcName, sizeof(WCHAR) * NTL_MAX_SIZE_CHAR_NAME+1 );
 			::CopyMemory( m_sRankBattleItem[i].awcName, pData->Read( apRank[i].wCharName ), nSize);
-			m_sRankBattleItem[i].awcName[ nSize / sizeof(WCHAR) ] = L'\0';
+			m_sRankBattleItem[i].awcName[ nSize / sizeof(WCHAR) ] = NTL_W('\0');
 
 			m_sRankBattleItem[i].nLevel = apRank[i].byLevel;
 			m_sRankBattleItem[i].byClass = apRank[i].byClass;
@@ -598,7 +599,7 @@ void CRankBattleBoard::MessageProc( RWS::CMsg& msg )
 			nSize = pData->GetSize( apRank[i].wGuildName );
 			::ZeroMemory( m_sRankBattleItem[i].awcGuildName, sizeof(WCHAR) * NTL_MAX_SIZE_GUILD_NAME+1 );
 			::CopyMemory( m_sRankBattleItem[i].awcGuildName, pData->Read( apRank[i].wGuildName ), nSize );
-			m_sRankBattleItem[i].awcGuildName[ nSize / sizeof(WCHAR) ] = L'\0';
+			m_sRankBattleItem[i].awcGuildName[ nSize / sizeof(WCHAR) ] = NTL_W('\0');
 
 			m_sRankBattleItem[i].nPoint = apRank[i].nPoint;
 			m_sRankBattleItem[i].wStraightWin = apRank[i].wStraightWinCount;
@@ -640,7 +641,7 @@ void CRankBattleBoard::MessageProc( RWS::CMsg& msg )
 				int nSize = pData->GetSize( apRank[i].wCharName );
 				::ZeroMemory( m_sRankBattleItem[i].awcName, sizeof(WCHAR) * NTL_MAX_SIZE_CHAR_NAME+1 );
 				::CopyMemory( m_sRankBattleItem[i].awcName, pData->Read( apRank[i].wCharName ), nSize);
-				m_sRankBattleItem[i].awcName[ nSize / sizeof(WCHAR) ] = L'\0';
+				m_sRankBattleItem[i].awcName[ nSize / sizeof(WCHAR) ] = NTL_W('\0');
 
 				m_sRankBattleItem[i].nLevel = apRank[i].byLevel;
 				m_sRankBattleItem[i].byClass = apRank[i].byClass;
@@ -649,7 +650,7 @@ void CRankBattleBoard::MessageProc( RWS::CMsg& msg )
 				nSize = pData->GetSize( apRank[i].wGuildName );
 				::ZeroMemory( m_sRankBattleItem[i].awcGuildName, sizeof(WCHAR) * NTL_MAX_SIZE_GUILD_NAME+1 );
 				::CopyMemory( m_sRankBattleItem[i].awcGuildName, pData->Read( apRank[i].wGuildName ), nSize );
-				m_sRankBattleItem[i].awcGuildName[ nSize / sizeof(WCHAR) ] = L'\0';
+				m_sRankBattleItem[i].awcGuildName[ nSize / sizeof(WCHAR) ] = NTL_W('\0');
 
 				m_sRankBattleItem[i].nPoint = apRank[i].nPoint;
 				m_sRankBattleItem[i].wStraightWin = apRank[i].wStraightWinCount;

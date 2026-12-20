@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include <math.h>
 
 // core
@@ -143,11 +144,11 @@ RwBool CItemOptionRestructureGui::Create()
 		m_pstbBeforeOptionName[i] = (gui::CStaticBox*)GetComponent(buf3);
 		m_pstbBeforeOptionValue[i] = (gui::CStaticBox*)GetComponent(buf4);
 
-		m_pstbBeforeOptionName[i]->SetText(L"");
-		m_pstbBeforeOptionValue[i]->SetText(L"");
+		m_pstbBeforeOptionName[i]->SetText(NTL_W(""));
+		m_pstbBeforeOptionValue[i]->SetText(NTL_W(""));
 
-		m_pstbAfterOptionName[i]->SetText(L"");
-		m_pstbAfterOptionValue[i]->SetText(L"");
+		m_pstbAfterOptionName[i]->SetText(NTL_W(""));
+		m_pstbAfterOptionValue[i]->SetText(NTL_W(""));
 	}
 
 	m_slotPaint = m_pThis->SigPaint().Connect(this, &CItemOptionRestructureGui::OnPaint);
@@ -322,18 +323,18 @@ void CItemOptionRestructureGui::SetSlotRectHardCode()
 	CRectangle rtItemScreen = m_ppnlTargetItemSlot->GetScreenRect();
 
 	m_surSlot[SLOT_ITEM].SetRectWH(rtItemScreen.left, rtItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurFocus[SLOT_ITEM].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_asurFocus[SLOT_ITEM].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_asurFocus[SLOT_ITEM].SetRectWH(rtItemScreen.left, rtItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurDisableSlot[SLOT_ITEM].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect"));
+	m_asurDisableSlot[SLOT_ITEM].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")));
 	m_asurDisableSlot[SLOT_ITEM].SetRectWH(rtItemScreen.left, rtItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 
 
 	CRectangle rtBoxItemScreen = m_ppnlOptionKitItemSlot->GetScreenRect();
 
 	m_surSlot[SLOT_BOX].SetRectWH(rtBoxItemScreen.left, rtBoxItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurFocus[SLOT_BOX].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_asurFocus[SLOT_BOX].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_asurFocus[SLOT_BOX].SetRectWH(rtBoxItemScreen.left, rtBoxItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurDisableSlot[SLOT_BOX].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect"));
+	m_asurDisableSlot[SLOT_BOX].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")));
 	m_asurDisableSlot[SLOT_BOX].SetRectWH(rtBoxItemScreen.left, rtBoxItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 }
 
@@ -375,7 +376,7 @@ void CItemOptionRestructureGui::SetOptionRows(gui::CStaticBox** ppstbName, gui::
 			if (pItemOptionData->system_Effect[ii] == INVALID_TBLIDX)
 				break;
 
-			std::wstring wstrName = pSystemEffectText->GetText((pItemOptionData->system_Effect[ii] * 100) + 1);
+			NtlWString wstrName = pSystemEffectText->GetText((pItemOptionData->system_Effect[ii] * 100) + 1);
 
 			ppstbName[nRow]->SetText(wstrName.c_str());
 			ppstbValue[nRow]->SetText(pItemOptionData->nValue[ii]);
@@ -393,7 +394,7 @@ void CItemOptionRestructureGui::SetOptionRows(gui::CStaticBox** ppstbName, gui::
 		if (pItemEnchantData == NULL)
 			continue;
 
-		std::wstring wstrName = pSystemEffectText->GetText((pItemEnchantData->seTblidx * 100) + 1);
+		NtlWString wstrName = pSystemEffectText->GetText((pItemEnchantData->seTblidx * 100) + 1);
 
 		ppstbName[nRow]->SetText(wstrName.c_str());
 		ppstbValue[nRow]->SetText(pOptionSet->GetRandomOptionValue(i));
@@ -406,8 +407,8 @@ void CItemOptionRestructureGui::ClearOptionRows(gui::CStaticBox** ppstbName, gui
 	for (int i = 0; i < ITEM_OPTION_MAX_COUNT; i++)
 	{
 		ppstbName[i]->SetTextColor(OPTION_RESTRUCTURE_NAME_COLOR);
-		ppstbName[i]->SetText(L"");
-		ppstbValue[i]->SetText(L"");
+		ppstbName[i]->SetText(NTL_W(""));
+		ppstbValue[i]->SetText(NTL_W(""));
 	}
 
 	if (ppstbName == m_pstbAfterOptionName)
@@ -418,7 +419,7 @@ void CItemOptionRestructureGui::EnableSelectOption(bool bFlag)
 {
 	m_bCanSelectOption = bFlag;
 
-	m_pcbbSelectOption->SetText(L"");
+	m_pcbbSelectOption->SetText(NTL_W(""));
 
 	m_wOptionIndex = INVALID_WORD;
 
@@ -444,7 +445,7 @@ void CItemOptionRestructureGui::EnableSelectOption(bool bFlag)
 			{
 				TBLIDX seTblidx = (*it)->seTblidx;
 
-				std::wstring wstrName = API_GetTableContainer()->GetTextAllTable()->GetSystemEffectTbl()->GetText((seTblidx * 100) + 1);
+				NtlWString wstrName = API_GetTableContainer()->GetTextAllTable()->GetSystemEffectTbl()->GetText((seTblidx * 100) + 1);
 
 				m_pcbbSelectOption->AddItem(wstrName.c_str(), (*it)->tblidx);
 			}
@@ -661,7 +662,7 @@ void CItemOptionRestructureGui::SetItem(CNtlSobItem * pItem)
 
 		sITEM_TBLDAT* pItemTbl = pItemAttr->GetItemTbl();
 
-		EnableSelectOption(pItemTbl->tblidx == 11120093 ? true : false);//11120093 = special equipment box that allow us to select options
+		EnableSelectOption(IsSelectOptionKit(pItemTbl->tblidx)); // special and golden equipment boxes let the player pick the option
 	}
 }
 
@@ -685,7 +686,7 @@ void CItemOptionRestructureGui::SetBoxItem(RwInt32 nStackCount, CNtlSobItem * pI
 
 	sITEM_TBLDAT* pItemTbl = pItemAttr->GetItemTbl();
 
-	EnableSelectOption(pItemTbl->tblidx == 11120093 ? true : false);//11120093 = special equipment box that allow us to select options
+	EnableSelectOption(IsSelectOptionKit(pItemTbl->tblidx)); // special and golden equipment boxes let the player pick the option
 }
 
 void CItemOptionRestructureGui::DeleteItem(bool bReplace)
@@ -1233,7 +1234,7 @@ void CItemOptionRestructureGui::OnSelectedOption(INT nSelectIndex)
 	{
 		m_wOptionIndex = (WORD)enchantIdx;
 
-		std::wstring wstrName = API_GetTableContainer()->GetTextAllTable()->GetSystemEffectTbl()->GetText((pItemEnchantData->seTblidx * 100) + 1);
+		NtlWString wstrName = API_GetTableContainer()->GetTextAllTable()->GetSystemEffectTbl()->GetText((pItemEnchantData->seTblidx * 100) + 1);
 
 		// preview the selected option in the after column
 		ClearOptionRows(m_pstbAfterOptionName, m_pstbAfterOptionValue);

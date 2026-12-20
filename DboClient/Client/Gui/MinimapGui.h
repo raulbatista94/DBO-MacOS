@@ -13,6 +13,7 @@
 #define __MINIMAP_GUI_H__
 
 #include <map>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // shared
 #include "NtlDojo.h"
@@ -190,7 +191,7 @@ public:
 		eTriggerObjectMarkType	eType;
 		RwBool				bShow;
 		RwBool				bInfoWindow;
-		std::wstring		wstrText;
+		NtlWString		wstrText;
 	};
 
 	struct sHIDDEN_OBJECT
@@ -200,7 +201,7 @@ public:
 		RwV2d				v2Icon;
 		RwBool				bShow;
 		RwBool				bInfoWindow;
-		std::wstring		wstrText;
+		NtlWString		wstrText;
 	};
 
 	struct sMONSTER
@@ -265,7 +266,7 @@ public:
 		eMiniMapPosition	eType;
 		RwBool				bShow;
 		RwReal				fAngle;
-		std::wstring		wstrText;
+		NtlWString		wstrText;
 	};	
 
 	struct sPARTYMEMBER
@@ -302,7 +303,7 @@ public:
 		RwV2d				v2Icon;
 		RwBool				bShow;
 		RwBool				bInfoWindow;
-		std::wstring		wstrName;
+		NtlWString		wstrName;
 	};
 
 	struct sSCRAMBLE_SEAL
@@ -312,7 +313,7 @@ public:
 		RwV2d				v2Icon;
 		RwBool				bShow;
 		RwBool				bInfoWindow;
-		std::wstring		wstrName;
+		NtlWString		wstrName;
 	};
 
 	struct sSCRAMBLE_SEAL_NOTIFY

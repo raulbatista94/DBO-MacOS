@@ -79,7 +79,7 @@ CSurfaceFileParser::CSurfaceFileParser(const std::string &filename)
 				// no-named component, create default name (button01 etc)
 				int nNextID = stlCompEnumerator[strComponentType]++;
 				char buf[20];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 				sprintf_s(buf, 20, "%d", nNextID);
 #else
 				sprintf(buf, "%d", nNextID);
@@ -96,7 +96,7 @@ CSurfaceFileParser::CSurfaceFileParser(const std::string &filename)
 				if(m_stlCompMap.find(token) != m_stlCompMap.end())
 				{
 					char buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 					sprintf_s(buf, 1024, "Error ==>  gui surface file에 동일한 이름 존재. [ %s ]",token.c_str());
 #else
 					sprintf(buf, "Error ==>  gui surface file에 동일한 이름 존재. [ %s ]",token.c_str());
@@ -114,7 +114,7 @@ CSurfaceFileParser::CSurfaceFileParser(const std::string &filename)
 			if (token != "{")
 			{
 				char buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 				sprintf_s(buf, 1024, "Missing '{' following declaration of component '%s'", strComponentName.c_str());
 #else
 				sprintf(buf, "Missing '{' following declaration of component '%s'", strComponentName.c_str());
@@ -210,7 +210,7 @@ CSurfaceFileParser::CSurfaceFileParser(const std::string &filename)
 				if((token == "="))
 				{
 					char buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 					sprintf_s(buf, 1024, "Error ==>  ; missing [ surface name = %s , surface variable = %s ]",strComponentName.c_str(),strVariableName.c_str());
 #else
 					sprintf(buf, "Error ==>  ; missing [ surface name = %s , surface variable = %s ]",strComponentName.c_str(),strVariableName.c_str());
@@ -330,7 +330,7 @@ std::string CSurfaceFileParser::EvaluateExpression(std::list<std::string> &expre
 
 	std::string str;
 	char buf[20];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(buf, 20, "%.2f",result_val);
 #else
 	sprintf(buf, "%.2f",result_val);

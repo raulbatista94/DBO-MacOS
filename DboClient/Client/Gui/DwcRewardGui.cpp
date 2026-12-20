@@ -102,7 +102,7 @@ RwBool CDwcRewardGui::Create(VOID)
 
 	for (RwInt32 i = 0; i < dDWC_REWARD_SLOT_COUNT; ++i)
 	{
-		m_asrfSlotBack[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlot"));
+		m_asrfSlotBack[i].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlot")));
 		m_aSlot[i].Create(m_pThis, DIALOG_DWC_REWARD, REGULAR_SLOT_ITEM_TABLE, SDS_COUNT);
 	}
 

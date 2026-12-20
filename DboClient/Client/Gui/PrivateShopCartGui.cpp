@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h" 
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "NtlDebug.h"
@@ -103,7 +104,7 @@ RwBool CPrivateShopCartGui::Create()
 		m_CartItem[i].slotCart.Create(m_pThis, DIALOG_PRIVATESHOP_CART, REGULAR_SLOT_ITEM_TABLE, SDS_COUNT);
 		m_CartItem[i].slotCart.SetPosition_fromParent(iGap, iTop);
 
-		m_CartItem[i].EffectSold.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShopCart.srf", "srfShopItemSold"));
+		m_CartItem[i].EffectSold.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PrivateShopCart.srf", "srfShopItemSold")));
 		m_CartItem[i].EffectSold.SetPositionfromParent(iGap, iTop);
 		
 		if( (i%2) != 0 )
@@ -133,7 +134,7 @@ RwBool CPrivateShopCartGui::Create()
 	//}
 
 	// Effect
-	m_EffectFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_EffectFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 
 	// Event
 	m_slotMove				= m_pThis->SigMove().Connect(this, &CPrivateShopCartGui::OnMove);
@@ -147,7 +148,7 @@ RwBool CPrivateShopCartGui::Create()
 	
 	m_pTotalBuyMoneyTitle->SetText(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_CART_PRICE"));
 	m_pBuyButton->SetText(GetDisplayStringManager()->GetString("DST_PRIVATESHOP_CART_BUY"));
-	m_pTotalBuyMoney->SetText(L"0");
+	m_pTotalBuyMoney->SetText(NTL_W("0"));
 
 	LinkMsg(g_EventPrivateShopStateVisitor, 0);
 	LinkMsg(g_EventPrivateShopItemBuying, 0);

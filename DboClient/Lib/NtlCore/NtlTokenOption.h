@@ -14,6 +14,7 @@
 #define __NTL_TOKENOPTION_H__
 
 #include <map>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include <string>
 #include <stdio.h>
 #include <rwcore.h>
@@ -61,7 +62,7 @@ public:
 		if (it == m_mmapOptions.end())
 		{
 			RwChar buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			sprintf_s(buf, 1024, "Missing component option '%s'", strOptionName.c_str());
 #else
 			sprintf(buf, "Missing component option '%s'", strOptionName.c_str());
@@ -74,7 +75,7 @@ public:
 			if (it == m_mmapOptions.end())
 			{
 				RwChar buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 				sprintf_s(buf, 1024, "Missing component option '%s'", strOptionName.c_str());
 #else
 				sprintf(buf, "Missing component option '%s'", strOptionName.c_str());
@@ -91,7 +92,7 @@ public:
 		if (it == m_mmapOptions.end())
 		{
 			char buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			sprintf_s(buf, 1024, "Missing component option '%s'", strOptionName.c_str());
 #else
 			sprintf(buf, "Missing component option '%s'", strOptionName.c_str());
@@ -104,7 +105,7 @@ public:
 			if (it == m_mmapOptions.end())
 			{
 				char buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 				sprintf_s(buf, 1024, "Missing component option '%s'", strOptionName.c_str());
 #else
 				sprintf(buf, "Missing component option '%s'", strOptionName.c_str());
@@ -168,7 +169,7 @@ class CNtlTokenOptionsW
 public:
 	//! Attributes:
 
-	typedef std::multimap<std::wstring, std::wstring> MMapOPTIONS;
+	typedef std::multimap<NtlWString, NtlWString> MMapOPTIONS;
 	typedef MMapOPTIONS::iterator Iterator;
 	typedef MMapOPTIONS::const_iterator Const_Iterator;
 
@@ -177,38 +178,38 @@ public:
 public:
 
 
-	RwBool Exists(const std::wstring &wstrOptionName) const
+	RwBool Exists(const NtlWString &wstrOptionName) const
 	{
 		return m_mmapOptions.find(wstrOptionName) != m_mmapOptions.end();
 	}
 
-	RwInt32 Count(const std::wstring &wstrOptionName) const
+	RwInt32 Count(const NtlWString &wstrOptionName) const
 	{
 		return (int)m_mmapOptions.count(wstrOptionName);
 	}
 
-	void RemoveOption(const std::wstring &wstrOptionName)
+	void RemoveOption(const NtlWString &wstrOptionName)
 	{
-		std::multimap<std::wstring, std::wstring>::iterator it = m_mmapOptions.find(wstrOptionName);
+		std::multimap<NtlWString, NtlWString>::iterator it = m_mmapOptions.find(wstrOptionName);
 		while (it != m_mmapOptions.end())
 		{
 			if (it->first != wstrOptionName) break;
-			std::multimap<std::wstring, std::wstring>::iterator it2 = it;
+			std::multimap<NtlWString, NtlWString>::iterator it2 = it;
 			++it;
 			m_mmapOptions.erase(it2);
 		}
 	}
 
-	const std::wstring& GetValue(const std::wstring &wstrOptionName, RwInt32 iOffset=0) const
+	const NtlWString& GetValue(const NtlWString &wstrOptionName, RwInt32 iOffset=0) const
 	{ 
-		std::multimap<std::wstring, std::wstring>::const_iterator it = m_mmapOptions.find(wstrOptionName);
+		std::multimap<NtlWString, NtlWString>::const_iterator it = m_mmapOptions.find(wstrOptionName);
 		if (it == m_mmapOptions.end())
 		{
-			wchar_t buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
-			swprintf_s(buf, 1024, L"Missing component option '%s'", wstrOptionName.c_str());
+			WCHAR buf[1024];
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
+			swprintf_s(buf, 1024, NTL_W("Missing component option '%s'"), wstrOptionName.c_str());
 #else
-			swprintf(buf, L"Missing component option '%s'", wstrOptionName.c_str());
+			swprintf(buf, NTL_W("Missing component option '%s'"), wstrOptionName.c_str());
 #endif
 			NTL_ASSERTFAIL(buf);
 		}
@@ -217,11 +218,11 @@ public:
 			it++;
 			if (it == m_mmapOptions.end())
 			{
-				wchar_t buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
-				swprintf_s(buf, 1024, L"Missing component option '%s'", wstrOptionName.c_str());
+				WCHAR buf[1024];
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
+				swprintf_s(buf, 1024, NTL_W("Missing component option '%s'"), wstrOptionName.c_str());
 #else
-				swprintf(buf, L"Missing component option '%s'", wstrOptionName.c_str());
+				swprintf(buf, NTL_W("Missing component option '%s'"), wstrOptionName.c_str());
 #endif
 				NTL_ASSERTFAIL(buf);
 			}
@@ -229,16 +230,16 @@ public:
 		return (*it).second; 
 	}
 
-	std::wstring& GetValueFactor(const std::wstring& wstrOptionName,RwInt32 iOffset=0) 
+	NtlWString& GetValueFactor(const NtlWString& wstrOptionName,RwInt32 iOffset=0) 
 	{
-		std::multimap<std::wstring, std::wstring>::iterator it = m_mmapOptions.find(wstrOptionName);
+		std::multimap<NtlWString, NtlWString>::iterator it = m_mmapOptions.find(wstrOptionName);
 		if (it == m_mmapOptions.end())
 		{
-			wchar_t buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
-			swprintf_s(buf, 1024, L"Missing component option '%s'", wstrOptionName.c_str());
+			WCHAR buf[1024];
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
+			swprintf_s(buf, 1024, NTL_W("Missing component option '%s'"), wstrOptionName.c_str());
 #else
-			swprintf(buf, L"Missing component option '%s'", wstrOptionName.c_str());
+			swprintf(buf, NTL_W("Missing component option '%s'"), wstrOptionName.c_str());
 #endif
 			NTL_ASSERTFAIL(buf);
 		}
@@ -247,11 +248,11 @@ public:
 			it++;
 			if (it == m_mmapOptions.end())
 			{
-				wchar_t buf[1024];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
-				swprintf_s(buf, 1024, L"Missing component option '%s'", wstrOptionName.c_str());
+				WCHAR buf[1024];
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
+				swprintf_s(buf, 1024, NTL_W("Missing component option '%s'"), wstrOptionName.c_str());
 #else
-				swprintf(buf, L"Missing component option '%s'", wstrOptionName.c_str());
+				swprintf(buf, NTL_W("Missing component option '%s'"), wstrOptionName.c_str());
 #endif
 				NTL_ASSERTFAIL(buf);
 			}
@@ -259,26 +260,26 @@ public:
 		return (*it).second; 
 	}
 
-	const std::wstring &operator[](const std::wstring &wstrOptionName) const
+	const NtlWString &operator[](const NtlWString &wstrOptionName) const
 	{
 		return GetValue(wstrOptionName, 0);
 	}
 
 	//: Get value as int
-	int GetValueAsInt(const std::wstring &wstrOptionName, int iOffset=0) const
+	int GetValueAsInt(const NtlWString &wstrOptionName, int iOffset=0) const
 	{
-		const std::wstring &val = GetValue(wstrOptionName, iOffset);
+		const NtlWString &val = GetValue(wstrOptionName, iOffset);
 		return _wtoi(val.c_str()); 
 	}
 
 	//: Get value as bool
-	RwBool GetValueAsBool(const std::wstring &wstrOptionName, int iOffset=0) const
+	RwBool GetValueAsBool(const NtlWString &wstrOptionName, int iOffset=0) const
 	{
-		const std::wstring &val = GetValue(wstrOptionName, iOffset);
+		const NtlWString &val = GetValue(wstrOptionName, iOffset);
 
-		if(val == L"yes" || val == L"true" ||	val == L"on" || val == L"1")
+		if(val == NTL_W("yes") || val == NTL_W("true") ||	val == NTL_W("on") || val == NTL_W("1"))
 			return TRUE;
-		else if(val == L"no" || val == L"false" || val == L"off" || val == L"0")
+		else if(val == NTL_W("no") || val == NTL_W("false") || val == NTL_W("off") || val == NTL_W("0"))
 			return FALSE;
 
 		return FALSE;
@@ -289,7 +290,7 @@ public:
 		return (RwInt32)m_mmapOptions.size(); 
 	}
 
-	void AddOption(const std::wstring &wstrOptionName, const std::wstring &wstrOptionValue)
+	void AddOption(const NtlWString &wstrOptionName, const NtlWString &wstrOptionValue)
 	{
 		m_mmapOptions.insert(MMapOPTIONS::value_type(wstrOptionName, wstrOptionValue));
 	}

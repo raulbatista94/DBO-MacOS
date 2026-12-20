@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 // core
 #include "NtlDebug.h"
 #include "CEventHandler.h"
@@ -29,7 +30,7 @@
 /////////////////////////////////////////////////////////////////////////////
 // class : COptionFilterCategoryNode
 
-COptionFilterCategoryNode::COptionFilterCategoryNode(CGuiLineTree* pMgr, std::wstring strTitle, RwInt32 nID)
+COptionFilterCategoryNode::COptionFilterCategoryNode(CGuiLineTree* pMgr, NtlWString strTitle, RwInt32 nID)
     : CGuiLineTreeNode(pMgr, nID)
     , m_pBtnExpand(NULL)
     , m_pBtnReduce(NULL)
@@ -120,7 +121,7 @@ void COptionFilterCategoryNode::OnClickBtnReduce(gui::CComponent* pComponent)
 #define dOPTIONCHATTING_CHECKNODE_TITLE_HEGIHT		20
 #define dOPTIONCHATTING_CHECKNODE_TITLE_COLOR		RGB(255, 255, 255)
 
-CCheckFilterNode::CCheckFilterNode(CGuiLineTree* pMgr, RwInt32 nID, std::wstring strTitle, std::wstring strToolTip)
+CCheckFilterNode::CCheckFilterNode(CGuiLineTree* pMgr, RwInt32 nID, NtlWString strTitle, NtlWString strToolTip)
     : CGuiLineTreeNode(pMgr, nID)
     , m_pBtnCheck(NULL)
     , m_pStbTitle(NULL)

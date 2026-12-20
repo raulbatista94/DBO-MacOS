@@ -54,10 +54,10 @@ RwBool CObjectClickGui::Create()
 	m_TimeEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ObjectClick.srf", "srfBackCircle" ) );
 
 	// 바늘 그림
-	m_srfNeedle.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ObjectClick.srf", "srfNeedle"));
+	m_srfNeedle.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ObjectClick.srf", "srfNeedle")));
 
 	// 반사광
-	m_srfReflectedLight.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ObjectClick.srf", "srfReflectedLight"));
+	m_srfReflectedLight.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ObjectClick.srf", "srfReflectedLight")));
 
 	// sig	
 	m_slotPaint			= m_pThis->SigPaint().Connect( this, &CObjectClickGui::OnPaint );

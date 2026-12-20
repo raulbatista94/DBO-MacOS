@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLPlantProperty.h"
 #include "NtlXMLDoc.h"
 #include "NtlDebug.h"
@@ -88,7 +89,7 @@ RwBool CNtlPLPlantProperty::Load( CNtlXMLDoc *pDoc, IXMLDOMNode *pNode )
 		pList->get_item(i, &pChildNode);
 
 		BSTR bstr = NULL;
-		if (FAILED(pChildNode->get_nodeName(&bstr)) || wcscmp(bstr, L"set_res_element"))
+		if (FAILED(pChildNode->get_nodeName(&bstr)) || wcscmp(bstr, NTL_W("set_res_element")))
 		{
 			SysFreeString(bstr);
 			pChildNode->Release();

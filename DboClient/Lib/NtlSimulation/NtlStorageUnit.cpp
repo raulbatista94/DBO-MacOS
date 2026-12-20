@@ -244,7 +244,7 @@ eNTL_STORAGE_TYPE CNtlStorageUnit::GetType()
 void CNtlStorageUnit::UnitCheck()
 {
 	NtlStorageUnitCheckFunc func;
-	for each( std::pair< unsigned int, std::string > pair in m_mapStorageData )
+	for (std::pair< unsigned int, std::string > pair : m_mapStorageData)
 	{
 		func = GetNtlStorageMTContainer()->GetUnitCheckFunc( pair.first );
 

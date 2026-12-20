@@ -990,7 +990,7 @@ void CLobbyStage::CreateDownLoadAvatar(sPC_SUMMARY *pCharInfo)
 	pAvatarInfo->uiSerialId = pCharInfo->charId;
 
 	SERIAL_HANDLE hSerialId = pAvatarInfo->uiSerialId;
-	hSerialId = hSerialId++;
+	hSerialId++;		// was `hSerialId = hSerialId++`: MSVC increments, other compilers keep the old value (the first item then shares the avatar's serial)
 
 	pAvatarInfo->sCharPf.sPcShape.byFace = pCharInfo->byFace;
 	pAvatarInfo->sCharPf.sPcShape.byHair = pCharInfo->byHair;

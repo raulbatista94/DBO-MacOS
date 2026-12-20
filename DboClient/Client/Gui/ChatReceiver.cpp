@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ChatReceiver.h"
 
 // core
@@ -195,7 +196,7 @@ const WCHAR * CChatReceiver::GetChannelString(BYTE byChannelID)
 {
 	static WCHAR wchBuffer[128];
 
-	swprintf_s(wchBuffer, 64, L"%s %d", GetDisplayStringManager()->GetString("DST_LOBBY_CHANNEL"), byChannelID);
+	swprintf_s(wchBuffer, 64, NTL_W("%s %d"), GetDisplayStringManager()->GetString("DST_LOBBY_CHANNEL"), byChannelID);
 
 	return wchBuffer;
 }
@@ -222,9 +223,9 @@ void CChatReceiver::BattleNotification(RWS::CMsg& msg)
 		BattleNotificationTarget(pActor, pAttData->GetAttackStuff(i));
 }
 
-std::wstring CChatReceiver::GetSkillName(RwUInt32 uiSkillTblidx)
+NtlWString CChatReceiver::GetSkillName(RwUInt32 uiSkillTblidx)
 {
-	std::wstring wstrName;
+	NtlWString wstrName;
 
 	sSKILL_TBLDAT* pSkillTbldat = static_cast<sSKILL_TBLDAT*>(API_GetTableContainer()->GetSkillTable()->FindData(uiSkillTblidx));
 	if (pSkillTbldat)
@@ -281,7 +282,7 @@ void CChatReceiver::BattleNotificationTarget(CNtlSobActor* pActor, SAttackStuff*
 					return;
 
 				// the pieces are combined, so they truncate instead of failing on a long name
-				std::wstring wstrSkill = GetSkillName(pAttStuff->uiAttrLogicTblId);
+				NtlWString wstrSkill = GetSkillName(pAttStuff->uiAttrLogicTblId);
 
 				WCHAR awcDamage[128];
 				_snwprintf_s(awcDamage, _TRUNCATE, GetDisplayStringManager()->GetString("DST_SYSTEMMSG_ATTACKDAMAGE"), pAttStuff->sDamage.iDamage);
@@ -446,11 +447,11 @@ VOID CChatReceiver::HandleEvents( RWS::CMsg &msg )
 
 		if( pSayMessage->byMsgType == CHAT_TYPE_SYSTEM )
 		{
-			swprintf_s( wchBuffer, CHAT_MSG_BUFFER_LEN, L"%s", pSayMessage->wchMessage );
+			swprintf_s( wchBuffer, CHAT_MSG_BUFFER_LEN, NTL_W("%s"), pSayMessage->wchMessage );
 		}
 		else if (!wchMsgType) // "all" message
 		{
-			swprintf_s(wchBuffer, CHAT_MSG_BUFFER_LEN, L"%s: %s", pSayMessage->wchUserName, pSayMessage->wchMessage);
+			swprintf_s(wchBuffer, CHAT_MSG_BUFFER_LEN, NTL_W("%s: %s"), pSayMessage->wchUserName, pSayMessage->wchMessage);
 			bBalloon = true;
 		}
 		else if (pSayMessage->byMsgType == CHAT_TYPE_WHISPER)
@@ -520,7 +521,7 @@ VOID CChatReceiver::HandleEvents( RWS::CMsg &msg )
 				CNtlSobPlayerAttr* pSobPlayerAttr = reinterpret_cast<CNtlSobPlayerAttr*>( pSobPlayer->GetSobAttr() );
 
 				memset( wchBuffer, 0, sizeof( wchBuffer ) );
-				swprintf_s(wchBuffer, CHAT_MSG_BUFFER_LEN, L"%s : %d", pSobPlayerAttr->GetName(), pEvent->byResultNum);
+				swprintf_s(wchBuffer, CHAT_MSG_BUFFER_LEN, NTL_W("%s : %d"), pSobPlayerAttr->GetName(), pEvent->byResultNum);
 
 				Chatlog_Save(CHAT_TYPE_GENERAL, wchBuffer);
 				Chatlog_Notify(CHAT_TYPE_GENERAL, wchBuffer);
@@ -537,7 +538,7 @@ VOID CChatReceiver::HandleEvents( RWS::CMsg &msg )
 				}
 
 				memset( wchBuffer, 0, sizeof( wchBuffer ) );
-				swprintf_s(wchBuffer, CHAT_MSG_BUFFER_LEN, L"%s : %d", pMember->wszMemberName, pEvent->byResultNum);
+				swprintf_s(wchBuffer, CHAT_MSG_BUFFER_LEN, NTL_W("%s : %d"), pMember->wszMemberName, pEvent->byResultNum);
 
 				Chatlog_Save(CHAT_TYPE_PARTY, wchBuffer);
 				Chatlog_Notify(CHAT_TYPE_PARTY, wchBuffer);

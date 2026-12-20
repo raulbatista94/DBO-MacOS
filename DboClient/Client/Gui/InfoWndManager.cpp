@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "InfoWndManager.h"
 
 // Presentation
@@ -190,7 +191,7 @@ VOID CInfoWndManager::ShowInfoWindow( RwBool bShow, RwInt32 eState /* = INFOWND_
 			m_pInfoWnd->SetBattleAttributeDisplay(reinterpret_cast<stINFOWND_BATTLEATTR*>(pInstance));
 			break;
 		case INFOWND_CHARTITLE_EFFECT:
-			m_pInfoWnd->SetCharTitleEffectInfo(reinterpret_cast<const std::wstring*>(pInstance));
+			m_pInfoWnd->SetCharTitleEffectInfo(reinterpret_cast<const NtlWString*>(pInstance));
 			break;
 		case INFOWND_WEIGHT:
 			m_pInfoWnd->SetWeightInfo();

@@ -59,7 +59,7 @@ void CNtlSLTBCrowdManager::Destroy()
     
 	m_listCurController.clear();
 
-	for each(std::pair<std::string, CNtlSLTBCrowdController*> pairController in m_mapControllerContainer)
+	for (std::pair<std::string, CNtlSLTBCrowdController*> pairController : m_mapControllerContainer)
     {
         NTL_DELETE(pairController.second);
     }
@@ -82,7 +82,7 @@ void CNtlSLTBCrowdManager::Update( RwReal fElapsedTime )
 	RwBool bDirectingController = FALSE;
 	RwBool bUpdate;
 
-    for each(CNtlSLTBCrowdController* pController in m_listCurController)
+    for (CNtlSLTBCrowdController* pController : m_listCurController)
 	{
 		bUpdate = pController->Update(fElapsedTime);
 
@@ -131,7 +131,7 @@ void CNtlSLTBCrowdManager::HandleEvents( RWS::CMsg &pMsg )
     }
     else if(pMsg.Id == g_EventWorldChange)
     {
-        for each(CNtlSLTBCrowdController* pController in m_listCurController)
+        for (CNtlSLTBCrowdController* pController : m_listCurController)
         {
             pController->Destroy();            
         } 
@@ -165,7 +165,7 @@ void CNtlSLTBCrowdManager::HandleEvents( RWS::CMsg &pMsg )
     }
 	else if(pMsg.Id == g_EventAnimEnd)
 	{
-		for each( CNtlSLTBCrowdController* pController in m_listCurController )
+		for (CNtlSLTBCrowdController* pController : m_listCurController)
 			pController->HandleEvents(pMsg);
 	}
 }
@@ -177,7 +177,7 @@ RwBool CNtlSLTBCrowdManager::Save( const RwChar* szFileName )
     nsl<<CNtlSLCENode::m_Version.fLastestVersion;
     nsl<<m_mapControllerContainer.size();
 
-    for each(std::pair<std::string, CNtlSLTBCrowdController*> pairController in m_mapControllerContainer)
+    for (std::pair<std::string, CNtlSLTBCrowdController*> pairController : m_mapControllerContainer)
     {
 		CNtlSLTBCrowdController* pController = pairController.second;
 
@@ -224,7 +224,7 @@ void CNtlSLTBCrowdManager::AddStep( ETBCrowdStepType eStep )
 
 void CNtlSLTBCrowdManager::ChangeStep( ETBCrowdStepType eStep ) 
 {
-	for each(CNtlSLTBCrowdController* pController in m_listCurController)
+	for (CNtlSLTBCrowdController* pController : m_listCurController)
 	{
 		pController->Destroy();        
 	} 
@@ -235,7 +235,7 @@ void CNtlSLTBCrowdManager::ChangeStep( ETBCrowdStepType eStep )
 	GetLuaFuncName(eStep, pcStepName, 128);
 	LuaExec_DirectionStep(pcStepName);
 
-	for each(CNtlSLTBCrowdController* pController in m_listCurController )
+	for (CNtlSLTBCrowdController* pController : m_listCurController)
 		pController->Create();
 }
 

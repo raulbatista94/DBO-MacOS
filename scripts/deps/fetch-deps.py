@@ -64,7 +64,7 @@ def main():
     a = ap.parse_args()
 
     m = json.load(open(MANIFEST, encoding='utf-8'))
-    plat = 'windows' if os.name == 'nt' else 'linux'
+    plat = {'win32': 'windows', 'darwin': 'macos'}.get(sys.platform, 'linux')
     deps = [d for d in m['deps'] if (a.all or plat in d['platforms']) and (not a.only or d['name'] in a.only)]
     unknown = set(a.only) - {d['name'] for d in m['deps']}
     if unknown:

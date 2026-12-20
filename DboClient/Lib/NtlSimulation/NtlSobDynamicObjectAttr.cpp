@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSobDynamicObjectAttr.h"
 #include "NtlDebug.h"
 
@@ -65,7 +66,7 @@ void CNtlSobDynamicObjectAttr::HandleEvents( RWS::CMsg& pMsg )
 				else
 				{
 					WCHAR awcErrBuffer[32];
-					swprintf_s( awcErrBuffer, 32, L"(ITEM_T_TBL)%d", pTblData->name );
+					swprintf_s( awcErrBuffer, 32, NTL_W("(ITEM_T_TBL)%d"), pTblData->name );
 					SetName( awcErrBuffer );
 					SetNameCreate(TRUE);
 				}

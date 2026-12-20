@@ -10,6 +10,7 @@
 #pragma once
 
 #include "GuiLineTree.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // Option Filter List Size
 #define dOPTIONFILTER_LIST_X			0
@@ -63,7 +64,7 @@ enum eFILTEROPTIONID
 class COptionFilterCategoryNode : public CGuiLineTreeNode
 {
 public:
-    COptionFilterCategoryNode(CGuiLineTree* pMgr, std::wstring strTitle, RwInt32 nID);
+    COptionFilterCategoryNode(CGuiLineTree* pMgr, NtlWString strTitle, RwInt32 nID);
     virtual ~COptionFilterCategoryNode();
 
     virtual void ShowProc();				///< CGuiLineTreeNode override
@@ -86,7 +87,7 @@ protected:
 class CCheckFilterNode : public CGuiLineTreeNode
 {
 public:
-    CCheckFilterNode(CGuiLineTree* pMgr, RwInt32 nID, std::wstring strTitle, std::wstring strToolTip);
+    CCheckFilterNode(CGuiLineTree* pMgr, RwInt32 nID, NtlWString strTitle, NtlWString strToolTip);
     virtual ~CCheckFilterNode();
 
     virtual void ShowProc();

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ItemSwapGui.h"
 
 // shared
@@ -99,9 +100,9 @@ RwBool CItemSwapGui::Create()
 
 	// background
 	m_BackLineSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackLineSurface.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "srfBackLineTop"));
-	m_BackLineSurface.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "srfBackLineCenter"));
-	m_BackLineSurface.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "srfBackLineBottom"));
+	m_BackLineSurface.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "srfBackLineTop")));
+	m_BackLineSurface.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "srfBackLineCenter")));
+	m_BackLineSurface.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "srfBackLineBottom")));
 	m_BackLineSurface.SetSize(303, 351);
 	m_BackLineSurface.SetPositionfromParent(9, 50);
 
@@ -110,13 +111,13 @@ RwBool CItemSwapGui::Create()
 	m_slotTab = m_pTabButton->SigSelectChanged().Connect(this, &CItemSwapGui::OnSelectChangeTabButton);
 
 	// Slot focus effect
-	m_FocusEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_FocusEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 
 	// Slot Select Effect
-	m_SelectEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect"));
+	m_SelectEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect")));
 
 	// Page background
-	m_PageBackPanel.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "PageBackPanel"));
+	m_PageBackPanel.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "PageBackPanel")));
 	m_PageBackPanel.SetPositionfromParent(203, 406);
 
 	// Exit Button
@@ -124,7 +125,7 @@ RwBool CItemSwapGui::Create()
 	m_slotCloseButton = m_pExitButton->SigClicked().Connect(this, &CItemSwapGui::ClickedCloseButton);
 
 	// Zeni background
-	m_MoneyBackPanel.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "MoneyBackPanel"));
+	m_MoneyBackPanel.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ItemSwap.srf", "MoneyBackPanel")));
 	m_MoneyBackPanel.SetPositionfromParent(194, 439);
 
 
@@ -165,7 +166,7 @@ RwBool CItemSwapGui::Create()
 		rect.SetRectWH(dITEM_NAME_START_X + 91, iPricePosY, 68, 16);
 		m_ItemPanel[i].pstbNeedItemCount = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_LEFT);
 		m_ItemPanel[i].pstbNeedItemCount->SetTextColor(INFOCOLOR_0);
-		m_ItemPanel[i].pstbNeedItemCount->SetText(L"x 1");
+		m_ItemPanel[i].pstbNeedItemCount->SetText(NTL_W("x 1"));
 
 		//// Zeni required
 		rect.SetRectWH(dPRICE_START_X, iPricePosY, 68, 16);
@@ -192,7 +193,7 @@ RwBool CItemSwapGui::Create()
 	m_pPocketMoney = NTL_NEW gui::CStaticBox(rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
 	m_pPocketMoney->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pPocketMoney->SetTextColor(RGB(202, 202, 202));
-	m_pPocketMoney->SetText(L"");
+	m_pPocketMoney->SetText(NTL_W(""));
 	m_pPocketMoney->Enable(false);
 
 	// Repair button
@@ -313,7 +314,7 @@ VOID CItemSwapGui::OpenShop(SERIAL_HANDLE hNPC, sNPC_TBLDAT* pNPC_TBLDAT)
 			continue;
 
 		// Tab 이름			
-		const wchar_t* pwcMerchantName = pMerchantTextTable->GetText(pMERCHANT_TBLDAT->Tab_Name).c_str();
+		const WCHAR* pwcMerchantName = pMerchantTextTable->GetText(pMERCHANT_TBLDAT->Tab_Name).c_str();
 		WideCharToMultiByte(GetACP(), 0, pwcMerchantName, -1, acBuffer, 256, NULL, NULL);
 		std::string str = acBuffer;
 		m_pTabButton->AddTab(str);
@@ -508,7 +509,7 @@ RwBool CItemSwapGui::SetPage(RwInt32 iPage)
 	else
 	{
 		RwUInt8 byPageCount = GetPageCount_of_CurTab();
-		m_pCurrentPage->Format(L"%d / %d", m_iCurPage + 1, byPageCount);
+		m_pCurrentPage->Format(NTL_W("%d / %d"), m_iCurPage + 1, byPageCount);
 		return TRUE;
 	}
 }
@@ -531,7 +532,7 @@ VOID CItemSwapGui::SetPanel(RwInt32 iPage)
 			m_ItemPanel[i].pItemName->SetText(m_aShopItem[m_iCurTab][iIndex].wstrItemName.c_str());
 			m_ItemPanel[i].pItemPanel->Show(true);
 
-			m_ItemPanel[i].pstbNeedItemCount->Format(L"x %d", m_aShopItem[m_iCurTab][iIndex].iCount);
+			m_ItemPanel[i].pstbNeedItemCount->Format(NTL_W("x %d"), m_aShopItem[m_iCurTab][iIndex].iCount);
 
 			m_ItemPanel[i].slotNeedItem.SetParentPosition(rtScreen.left, rtScreen.top);
 
@@ -591,13 +592,13 @@ VOID CItemSwapGui::SetZenny()
 
 VOID CItemSwapGui::SetRepairAllTooltip()
 {
-	WCHAR		awcBuffer[512] = L"";
+	WCHAR		awcBuffer[512] = NTL_W("");
 	RwUInt32	uiRepairCost = Logic_AllRepairCost();
 
 	if (0 < uiRepairCost)
 	{
 		const WCHAR* pwcText = GetDisplayStringManager()->GetString("DST_NPCSHOP_ITEM_ALL_REPAIR");
-		swprintf_s(awcBuffer, 512, L"%s : %sZ", pwcText, Logic_FormatZeni(uiRepairCost));
+		swprintf_s(awcBuffer, 512, NTL_W("%s : %sZ"), pwcText, Logic_FormatZeni(uiRepairCost));
 		m_pRepairAllButton->SetToolTip(awcBuffer);
 	}
 	else
@@ -760,7 +761,7 @@ VOID CItemSwapGui::OnMouseUp(const CKey& key)
 			CDboEventGenerator::ShopEvent(TRM_REG_ITEM_BY_NPCSHOP,
 				m_aShopItem[m_iCurTab][iItemIndex].hItem,
 				m_aShopItem[m_iCurTab][iItemIndex].uiPrice,
-				(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrNeedItemName.c_str(),
+				(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrNeedItemName.c_str(),
 				m_iCurTab, iItemIndex, 1, m_aShopItem[m_iCurTab][iItemIndex].iCount);
 		}
 	}

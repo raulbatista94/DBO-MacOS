@@ -557,7 +557,7 @@ namespace RWS
 			   RwInt32 iLen = (RwInt32)strlen (p_formatstring) + 1;
 			   pRMsg->p_format = static_cast<char *>(NTL_NEW char[iLen]);
                
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
                strcpy_s (pRMsg->p_format, iLen, p_formatstring);
 #else
 			   strcpy (pRMsg->p_format, p_formatstring);
@@ -617,7 +617,7 @@ namespace RWS
 				  RwInt32 iLen = (RwInt32)strlen (p_formatstring) + 1;
 				  pRMsg->p_format = static_cast<char *>(NTL_NEW char[iLen]);
       
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
                   strcpy_s (pRMsg->p_format, iLen, p_formatstring);
 #else
 				  strcpy (pRMsg->p_format, p_formatstring);
@@ -682,7 +682,7 @@ namespace RWS
 	  RwInt32 iLen = (RwInt32)strlen (p_msgname) + 1;
 	  pRMsg->p_msgname = static_cast<char *>(NTL_NEW char [iLen]);
    
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
       strcpy_s (pRMsg->p_msgname, iLen, p_msgname);
 #else
 	  strcpy (pRMsg->p_msgname, p_msgname);
@@ -695,7 +695,7 @@ namespace RWS
 		  RwInt32 iLen = (RwInt32)strlen (p_formatstring) + 1;
 		  pRMsg->p_format = static_cast<char *>(NTL_NEW char[strlen (p_formatstring) + 1]);
       
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
          strcpy_s (pRMsg->p_format, iLen, p_formatstring);
 #else
 		  strcpy (pRMsg->p_format, p_formatstring);

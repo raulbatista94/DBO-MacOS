@@ -1,6 +1,7 @@
 #pragma once
 
 #include <map>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "ceventhandler.h"
@@ -25,7 +26,7 @@ struct sNextQuest
 	WORLDID				WorldID;
 	TBLIDX				Tblidx;
 	RwBool				bShow;
-	std::wstring		wstrName;
+	NtlWString		wstrName;
 
 	union
 	{

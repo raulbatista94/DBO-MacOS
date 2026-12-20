@@ -341,16 +341,17 @@ bool BuildLighting(int variant, float* out, int& registers, int& lightCount)
                 p[8] = light.Position.x; p[9] = light.Position.y; p[10] = light.Position.z;
                 p[11] = light.Attenuation0; p[12] = light.Attenuation1; p[13] = light.Attenuation2;
             }
+            p[15] = 1.f;	// active: the shader always loops over kMaxLights slots
             ++lightCount;
         }
     }
     if (lightCount == 0)
     {
-        // One light that adds nothing: the shader loop always runs at least once.
-        l[7] = 1e30f; l[10] = 1.f; l[11] = 1.f;
+        // One light that adds nothing: the slot is active but contributes zero.
+        l[7] = 1e30f; l[10] = 1.f; l[11] = 1.f; l[15] = 1.f;
         lightCount = 1;
     }
-    registers = 5 + lightCount * 4;
+    registers = 5 + kMaxLights * 4;	// all slots are uploaded, the unused ones are zero
     return true;
 }
 

@@ -38,9 +38,9 @@ RwBool CGuildNoticeGui::Create(eNOTICE_TYPE eNoticeType)
 	m_pThis = (gui::CDialog*)GetComponent("dlgMain");
 
 	// 뒷 배경
-	m_srfBackboard.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildNotice.srf", "srfBackboardLeft" ) );
-	m_srfBackboard.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildNotice.srf", "srfBackboardCenter" ) );
-	m_srfBackboard.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildNotice.srf", "srfBackboardRight" ) );
+	m_srfBackboard.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildNotice.srf", "srfBackboardLeft" )) );
+	m_srfBackboard.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildNotice.srf", "srfBackboardCenter" )) );
+	m_srfBackboard.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildNotice.srf", "srfBackboardRight" )) );
 	m_srfBackboard.SetSize(277, 208);
 	m_srfBackboard.SetPositionfromParent(0, 0);	
 

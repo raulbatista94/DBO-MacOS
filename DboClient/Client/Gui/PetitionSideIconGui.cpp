@@ -118,9 +118,9 @@ RwBool CPetitionSideViewGui::Create()
 
 	// 배경
 	m_BackPanel.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PetitionSideView.srf", "srfBackUp"));
-	m_BackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PetitionSideView.srf", "srfBackCenter"));
-	m_BackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PetitionSideView.srf", "srfBackDown"));
+	m_BackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PetitionSideView.srf", "srfBackUp")));
+	m_BackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PetitionSideView.srf", "srfBackCenter")));
+	m_BackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("PetitionSideView.srf", "srfBackDown")));
 	m_BackPanel.SetSize( m_pThis->GetWidth(), m_pThis->GetHeight() );
 
 	// 취소 버튼

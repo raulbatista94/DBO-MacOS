@@ -13,6 +13,7 @@
 #define __MULTI_DIALOG_GUI_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ceventhandler.h"
 #include "GuiLineTree.h"
 #include "NtlSLEvent.h"
@@ -37,7 +38,7 @@ struct sMultiDialogData
 	// Quest Balloon 용 데이터
 	RwUInt32		uiQuestID;
 	// Quest Balloon, NPC Balloon 용 데이터
-	std::wstring	wstrText;	
+	NtlWString	wstrText;	
 };
 
 class CMultiDialogGui : public CNtlPLGui, public RWS::CEventHandler
@@ -70,10 +71,10 @@ public:
 private:
 	//! Implementation
 	VOID	SendTriggerAction( vecdef_QUEST_INFO_LIST* pTriggerList, RwUInt8 eEventGenType, RwUInt32 uiOwnerID );
-	VOID	ReserveDialog( std::wstring& wstrText, RwUInt32 uiQuestID, RwInt32 eType, RwBool bTimeProc );
-	VOID	ReserveDialog( std::wstring& wstrText, RwInt32 eType, RwBool bTimeProc );
+	VOID	ReserveDialog( NtlWString& wstrText, RwUInt32 uiQuestID, RwInt32 eType, RwBool bTimeProc );
+	VOID	ReserveDialog( NtlWString& wstrText, RwInt32 eType, RwBool bTimeProc );
 
-	VOID	SetMsgBox( std::wstring& wstrText );
+	VOID	SetMsgBox( NtlWString& wstrText );
 	
 	//! Callback
 	//gui::CSlot		m_slotClickExitButton;
@@ -234,7 +235,7 @@ public:
 					 GUILDCONTRIBUTION_MODE, BUYBANK_MODE, SERVERSELECT_MODE };
 	//! Constructor & Destructor
 	CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surface, std::string wstrText, NODE_TYPE eType );
-	CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surface, std::wstring wstrText, NODE_TYPE eType );
+	CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surface, NtlWString wstrText, NODE_TYPE eType );
 	CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surface, RwInt32 nTextID );
 	CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surface, sQUEST_INFO sData );
 	~CCommandNode(VOID);

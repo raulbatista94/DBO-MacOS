@@ -53,7 +53,7 @@ void CNtlConsole::Output(const char* szOutput /*= NULL*/, ...)
 	char		out[256];
 	va_list		va;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	// if not parameter set, write a new line
 	if(szOutput == NULL) 
 		sprintf_s(out, 256, "\n");

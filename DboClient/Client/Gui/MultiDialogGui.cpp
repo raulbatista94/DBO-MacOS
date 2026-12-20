@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "MultiDialogGui.h"
 
 // core
@@ -146,9 +147,9 @@ RwBool CMultiDialogGui::Create( CQuestGui* pQuestGui )
 	m_pstbMsg = (gui::CStaticBox*)GetComponent( "stbMsg" );
 	m_MsgBackImage.SetType( CWindowby3::WT_HORIZONTAL );
 
-	m_MsgBackImage.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MultiDialog.srf", "srfSecondTextBackup" ) );
-	m_MsgBackImage.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MultiDialog.srf", "srfSecondTextBackCenter" ) );
-	m_MsgBackImage.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MultiDialog.srf", "srfSecondTextBackDown" ) );
+	m_MsgBackImage.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MultiDialog.srf", "srfSecondTextBackup" )) );
+	m_MsgBackImage.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MultiDialog.srf", "srfSecondTextBackCenter" )) );
+	m_MsgBackImage.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MultiDialog.srf", "srfSecondTextBackDown" )) );
 
 	m_slotCaptureMouseDown = GetNtlGuiManager()->GetGuiManager()->SigCaptureMouseDown().Connect( this, &CMultiDialogGui::OnCaptureMouseDown );
 	m_slotCaptureWheelMove = GetNtlGuiManager()->GetGuiManager()->SigCaptureWheelMove().Connect( this, &CMultiDialogGui::OnCaptureWheelMove );
@@ -367,7 +368,7 @@ VOID CMultiDialogGui::SendTriggerAction( vecdef_QUEST_INFO_LIST* pTriggerList, R
 	}
 }
 
-VOID CMultiDialogGui::ReserveDialog( std::wstring& wstrText, RwUInt32 uiQuestID, RwInt32 eType, RwBool bTimeProc )
+VOID CMultiDialogGui::ReserveDialog( NtlWString& wstrText, RwUInt32 uiQuestID, RwInt32 eType, RwBool bTimeProc )
 {
 	m_stMultiDialogData.eBalloonType = eType;
 	m_stMultiDialogData.wstrText = wstrText;
@@ -375,14 +376,14 @@ VOID CMultiDialogGui::ReserveDialog( std::wstring& wstrText, RwUInt32 uiQuestID,
 	m_stMultiDialogData.uiQuestID = uiQuestID;
 }
 
-VOID CMultiDialogGui::ReserveDialog( std::wstring& wstrText, RwInt32 eType, RwBool bTimeProc )
+VOID CMultiDialogGui::ReserveDialog( NtlWString& wstrText, RwInt32 eType, RwBool bTimeProc )
 {
 	m_stMultiDialogData.eBalloonType = eType;
 	m_stMultiDialogData.wstrText = wstrText;
 	m_stMultiDialogData.bTimeProc = bTimeProc;
 }
 
-VOID CMultiDialogGui::SetMsgBox( std::wstring& wstrText )
+VOID CMultiDialogGui::SetMsgBox( NtlWString& wstrText )
 {
 	m_pstbMsg->SetText( gui::GetHtmlFromMemoryString( wstrText.c_str(), wstrText.size() ).c_str() );
 	m_pstbMsg->Show( true );
@@ -647,7 +648,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 					CNtlSLEventGenerator::TSDialogOpen(TS_DIALOG_OPEN_TYPE_PET_MACHINE);
 				}
 
-				ReserveDialog( std::wstring(awcBuffer), sMultiDialogData::TYPE_JUST_MSG, FALSE );
+				ReserveDialog( NtlAsLvalue(NtlWString(awcBuffer)), sMultiDialogData::TYPE_JUST_MSG, FALSE );
 
 				SetDialogType( TYPE_NPCTALK );
 				if( GetDialogManager()->OpenDialog( DIALOG_MULTIDIALOG, GetNtlSLGlobal()->GetSobAvatar()->GetSerialID() ) )
@@ -669,7 +670,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 
 			// Dialog내용을 입력.
 			CTextTable* pNPCText = API_GetTableContainer()->GetTextAllTable()->GetNPCTbl();
-			std::wstring wstrText;
+			NtlWString wstrText;
 			pNPCText->GetText( pTableData->Dialog_Script_Index, &wstrText );
 
 			if (NULL == GetNtlSLGlobal()->GetSobAvatar()->GetQuestAgency())
@@ -678,7 +679,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 			}
 
 			if( GetNtlSLGlobal()->GetSobAvatar()->GetQuestAgency()->HasEventNPCInProgressQuest( pTableData->tblidx ) )
-				ReserveDialog( std::wstring(), sMultiDialogData::TYPE_NONE, FALSE );
+				ReserveDialog( NtlAsLvalue(NtlWString()), sMultiDialogData::TYPE_NONE, FALSE );
 			else
 				ReserveDialog( wstrText, sMultiDialogData::TYPE_NPC_BALLOON, FALSE );			
 
@@ -703,7 +704,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 			}
 
 			CTextTable* pNPCTextTable = API_GetTableContainer()->GetTextAllTable()->GetNPCTbl();
-			std::wstring wstrText;
+			NtlWString wstrText;
 			pNPCTextTable->GetText( pTableData->Dialog_Script_Index, &wstrText );
 
 			if (NULL == GetNtlSLGlobal()->GetSobAvatar()->GetQuestAgency())
@@ -711,7 +712,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 				return;
 			}
 			if( GetNtlSLGlobal()->GetSobAvatar()->GetQuestAgency()->HasEventNPCInProgressQuest( pTableData->tblidx ) )
-				ReserveDialog( std::wstring(), sMultiDialogData::TYPE_NONE, FALSE );
+				ReserveDialog( NtlAsLvalue(NtlWString()), sMultiDialogData::TYPE_NONE, FALSE );
 			else
 				ReserveDialog( wstrText, sMultiDialogData::TYPE_JUST_NPC_BALLOON, TRUE );
 
@@ -940,7 +941,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 			if( pQuestTextTable )
 				ReserveDialog( pQuestText->wstrText, pData->uiDesc, sMultiDialogData::TYPE_QUEST_BALLOON, FALSE );				
 			else
-				ReserveDialog( std::wstring( L"InvalidQuestText" ), pData->uiDesc, sMultiDialogData::TYPE_QUEST_BALLOON, FALSE );				
+				ReserveDialog( NtlAsLvalue(NtlWString( NTL_W("InvalidQuestText") )), pData->uiDesc, sMultiDialogData::TYPE_QUEST_BALLOON, FALSE );				
 		}
 		else if( pData->eNPCConvType == eNPCCONV_TYPE_TOOLTIP )
 		{
@@ -952,7 +953,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 			if( pQuestText )
 				ReserveDialog( pQuestText->wstrText, pData->uiDesc, sMultiDialogData::TYPE_JUST_QUEST_BALLOON, TRUE );			
 			else
-				ReserveDialog( std::wstring( L"InvalidQuestText" ), pData->uiDesc, sMultiDialogData::TYPE_JUST_QUEST_BALLOON, TRUE );			
+				ReserveDialog( NtlAsLvalue(NtlWString( NTL_W("InvalidQuestText") )), pData->uiDesc, sMultiDialogData::TYPE_JUST_QUEST_BALLOON, TRUE );			
 
 			CNtlSLEventGenerator::QuestNPCDialog_Res( pData->sTSKey );
 		}		
@@ -993,7 +994,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 			if( pQuestText )
 				ReserveDialog( pQuestText->wstrText, pData->uiDesc, sMultiDialogData::TYPE_QUEST_BALLOON, FALSE );			
 			else
-				ReserveDialog( std::wstring( L"Invalid QuestText" ), pData->uiDesc, sMultiDialogData::TYPE_QUEST_BALLOON, FALSE );			
+				ReserveDialog( NtlAsLvalue(NtlWString( NTL_W("Invalid QuestText") )), pData->uiDesc, sMultiDialogData::TYPE_QUEST_BALLOON, FALSE );			
 		}
 		else if( pData->eObjConvType == eOBJCONV_TYPE_TOOLTIP )
 		{
@@ -1005,7 +1006,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 			if( pQuestText )
 				ReserveDialog( pQuestText->wstrText, pData->uiDesc, sMultiDialogData::TYPE_JUST_QUEST_BALLOON, TRUE );			
 			else
-				ReserveDialog( std::wstring( L"Invalid QuestText" ), pData->uiDesc, sMultiDialogData::TYPE_JUST_QUEST_BALLOON, TRUE );			
+				ReserveDialog( NtlAsLvalue(NtlWString( NTL_W("Invalid QuestText") )), pData->uiDesc, sMultiDialogData::TYPE_JUST_QUEST_BALLOON, TRUE );			
 
 			CNtlSLEventGenerator::QuestObjDialog_Res( pData->sTSKey );
 		}		
@@ -1136,7 +1137,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 		m_pCommandList->RegistExitCommand( CCommandNode::SERVERSELECT_MODE );
 
 		SetDialogType( TYPE_SERVERSELECT );
-		ReserveDialog( std::wstring( GetDisplayStringManager()->GetString( "DST_BUDOKAI_MUDOSA_TELEPOR_INFO" ) ), sMultiDialogData::TYPE_JUST_MSG, FALSE );
+		ReserveDialog( NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_BUDOKAI_MUDOSA_TELEPOR_INFO" ) )), sMultiDialogData::TYPE_JUST_MSG, FALSE );
 		GetDialogManager()->OpenDialog( DIALOG_MULTIDIALOG, GetNtlSLGlobal()->GetSobAvatar()->GetSerialID() );
 	}
 	// 겜블 NPC의 애니메이션이 끝났을 경우 이제 서버쪽으로 패킷을 요청해야 한다.
@@ -1188,7 +1189,7 @@ VOID CMultiDialogGui::HandleEvents( RWS::CMsg& msg )
 			swprintf_s(awcBuffer, 256, GetDisplayStringManager()->GetString("DST_GAMBLE_GUIDE_ZENNY"), Logic_FormatZeni(pMerchantTblDat->dwNeedMileage));
 		}
 
-		ReserveDialog( std::wstring(awcBuffer), sMultiDialogData::TYPE_JUST_MSG, FALSE );
+		ReserveDialog( NtlAsLvalue(NtlWString(awcBuffer)), sMultiDialogData::TYPE_JUST_MSG, FALSE );
 		GetDialogManager()->OpenDialog( DIALOG_MULTIDIALOG, GetNtlSLGlobal()->GetSobAvatar()->GetSerialID() );
 
 		if( pResult->wResultCode != GAME_SUCCESS )
@@ -1335,11 +1336,11 @@ RwBool CCommandList::Create( CRectangle& rect, gui::CComponent* pParent, RwInt32
 VOID CCommandList::RegistCommand( RwInt32 nID, RwUInt8 ucJob /* = 0xFF  */)
 {
 	gui::CSurface	surface;
-	std::wstring	wstrText;
+	NtlWString	wstrText;
 
 	switch( nID )
 	{
-		case EXIT_COMMAND:
+		case (RwInt32)EXIT_COMMAND:
 		{
 			surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MultiDialog.srf", "srfExitIcon");
 			wstrText = GetDisplayStringManager()->GetString("DST_MULTIDIALOG_MENU_EXIT");
@@ -1472,7 +1473,7 @@ VOID CCommandList::RegistCommand( RwInt32 nID, RwUInt8 ucJob /* = 0xFF  */)
 
 		case CHIP_FUSION_COMMAND:
 			surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfScouter_Merchant");
-			wstrText = L"Chip Fusion";
+			wstrText = NTL_W("Chip Fusion");
 		break;
 
 		case GUILD_DOJO_ESTABLISHMENT:
@@ -1545,7 +1546,7 @@ VOID CCommandList::RegistCommand( RwInt32 nID, RwUInt8 ucJob /* = 0xFF  */)
 			// tw: "Item Upgrade / Disassemble", the upgrade half is turned off by the server contents flags
 			surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfWeapon_Merchant");
 			wstrText = GetDisplayStringManager()->GetString("DST_ITEM");
-			wstrText += L" ";
+			wstrText += NTL_W(" ");
 			wstrText += GetDisplayStringManager()->GetString("DST_MULTIDIALOG_MENU_SMITH_DISASSEMBLE");
 		}
 		break;
@@ -1744,7 +1745,7 @@ VOID CCommandList::ClearState_ClearAndMakeGuildMenu(VOID)
 	CGuiLineTree::ClearNodes();
 
 	gui::CSurface	surface;
-	std::wstring	wstrText;
+	NtlWString	wstrText;
 
 	BOOL bGuildLeader = Logic_I_am_GuildLeader();
 
@@ -1800,7 +1801,7 @@ VOID CCommandList::ClearState_ClearAndMakeGuildPointMenu(VOID)
 {
 	CGuiLineTree::ClearNodes();
 
-	std::wstring	wstrText;
+	NtlWString	wstrText;
 	gui::CSurface	surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MultiDialog.srf", "srfGuildIcon" );
 	CNtlGuild* pGuild = GetNtlSLGlobal()->GetSobAvatar()->GetGuild();
 	SERIAL_HANDLE hTarget = Logic_GetAvatarTargetHandle();
@@ -1847,9 +1848,9 @@ VOID CCommandList::ClearState_ClearAndMakeGuildContributionMenu(VOID)
 {
 	CGuiLineTree::ClearNodes();
 
-	std::wstring	wstrText;
+	NtlWString	wstrText;
 	gui::CSurface	surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MultiDialog.srf", "srfGuildIcon" );	
-	WCHAR awcResult[128] = L"";
+	WCHAR awcResult[128] = NTL_W("");
 	
 	swprintf_s(awcResult, 128, GetDisplayStringManager()->GetString( "DST_MULTIDIALOG_GUILDMENU_CONTIBUTION_TITLE" ), Logic_FormatZeni(dGUILD_CONTRIBUTION_ZENNY_50000));
 	m_pRootNode->AddChildNode( NTL_NEW CCommandNode( this, GUILD_CONTRIBUTION_CONTRIBUTION_50000, surface, awcResult, CCommandNode::GUILDCONTRIBUTION_MODE ) );
@@ -1963,7 +1964,7 @@ CCommandNode::CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surf
 	m_slotReleasedCommand = m_pbtnCommand->SigReleased().Connect( this, &CCommandNode::OnReleasedCommand );
 }
 
-CCommandNode::CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surface, std::wstring wstrText, NODE_TYPE eType )
+CCommandNode::CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surface, NtlWString wstrText, NODE_TYPE eType )
 : CGuiLineTreeNode( pTree, nID ), m_pbtnCommand( NULL ), m_ppnlIcon( NULL ), m_eNodeType( eType )
 {
 	// gui component설정 및 surface 설정.
@@ -1996,14 +1997,14 @@ CCommandNode::CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surf
 	// gui component설정 및 surface 설정.
 	CQuestTextDataTable* pQuestTextTable = API_GetTableContainer()->GetQuestTextDataTable();
 	sQUEST_TEXT_DATA_TBLDAT* pQuestText = reinterpret_cast<sQUEST_TEXT_DATA_TBLDAT*>( pQuestTextTable->FindData( nTextID ) );
-	std::wstring wstrText;
+	NtlWString wstrText;
 
 	if( pQuestText )
 		wstrText = gui::GetHtmlFromMemoryString( pQuestText->wstrText.c_str(), pQuestText->wstrText.size() );
 	else
 	{
 		WCHAR buf[64];
-		swprintf_s( buf, 64, L"QuestTextTable %d is not present!", nTextID );
+		swprintf_s( buf, 64, NTL_W("QuestTextTable %d is not present!"), nTextID );
 		wstrText = buf;
 	}
 
@@ -2040,14 +2041,14 @@ CCommandNode::CCommandNode( CGuiLineTree* pTree, RwInt32 nID, gui::CSurface surf
 	// gui component설정 및 surface 설정.
 	CQuestTextDataTable* pQuestTextTable = API_GetTableContainer()->GetQuestTextDataTable();
 	sQUEST_TEXT_DATA_TBLDAT* pQuestText = reinterpret_cast<sQUEST_TEXT_DATA_TBLDAT*>( pQuestTextTable->FindData( sData.dwQuestTitle ) );
-	std::wstring wstrText;
+	NtlWString wstrText;
 
 	if( pQuestText )
 		wstrText = gui::GetHtmlFromMemoryString( pQuestText->wstrText.c_str(), pQuestText->wstrText.size() );
 	else
 	{
 		WCHAR buf[64];
-		swprintf_s( buf, 64, L"QuestTextTable %u is not present", sData.dwQuestTitle );
+		swprintf_s( buf, 64, NTL_W("QuestTextTable %u is not present"), sData.dwQuestTitle );
 		wstrText = buf;
 	}
 

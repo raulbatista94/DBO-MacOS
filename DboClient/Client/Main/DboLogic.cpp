@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboLogic.h"
 
 #include <algorithm>
@@ -1716,7 +1717,7 @@ VOID Logic_CaculDayHourMinSecond( RwUInt32 uiInSecond, CRetCaculDayHourMinSecond
 
 RwBool Logic_IsMailRemainTimeOverDay( DBOTIME tmTime )
 {
-	static WCHAR awcBuffer[256] = L"";
+	static WCHAR awcBuffer[256] = NTL_W("");
 
 	DBOTIME serverTime = GetNtlSLGlobal()->GetServerTime();
 
@@ -2436,6 +2437,57 @@ bool Logic_IsPassiveAirPossible()
 	return true;
 }
 
+// The rider of a flying vehicle needs no air skill (the vehicle flies), the other checks are the ones of a
+// take-off on foot (Logic_IsPassiveAirPossible). The server checks the same (CClientSession::RecvCharAirJump).
+bool Logic_IsVehicleAirPossible()
+{
+	CNtlSobAvatar* pSobAvatar = GetNtlSLGlobal()->GetSobAvatar();
+
+	if (Logic_GetFlyingVehicle(pSobAvatar) == NULL)
+		return false;
+
+	if (Logic_IsDirectMode(pSobAvatar))
+		return false;
+
+	if (GetNtlSLGlobal()->GetAvatarInfo()->bCombatMode)
+	{
+		GetAlarmManager()->AlarmMessage("DST_AIR_CAN_NOT_USE_BATTLE_MODE");
+		return false;
+	}
+
+	if (Logic_CanRequestFreeBattle() == false)
+	{
+		GetAlarmManager()->AlarmMessage("GAME_GAMERULE_REG_CANT_PLAY_IN_FREEBATTLE", TRUE);
+		return false;
+	}
+
+	if (Logic_GetActiveWorldAllowFlight() == false)
+	{
+		GetAlarmManager()->AlarmMessage("GAME_MATCH_CAN_NOT_USE_SKILL_IN_THIS_WORLD", TRUE);
+		return false;
+	}
+
+	BYTE byServerState = Logic_GetServerState(pSobAvatar);
+	if (byServerState != CHARSTATE_STANDING && byServerState != CHARSTATE_MOVING && byServerState != CHARSTATE_DESTMOVE && byServerState != CHARSTATE_FOLLOWING)
+	{
+		GetAlarmManager()->AlarmMessage("DST_AIR_CAN_NOT_FLY");
+		return false;
+	}
+
+	if (Logic_IsCondition(pSobAvatar, CHARCOND_FLAG_TAUNT) || Logic_IsCondition(pSobAvatar, CHARCOND_FLAG_DIRECT_PLAY) || Logic_IsCondition(pSobAvatar, CHARCOND_FLAG_CONFUSED)
+		|| Logic_IsCondition(pSobAvatar, CHARCOND_FLAG_TERROR) || Logic_IsCondition(pSobAvatar, CHARCOND_FLAG_FAKE_DEATH) || Logic_IsCondition(pSobAvatar, CHARCOND_FLAG_RABIES)
+		|| Logic_IsCondition(pSobAvatar, CHARCOND_FLAG_DRUNK))
+		return false;
+
+	if (GetNtlWorldConcept()->IsActivePlayConcept(WORLD_PLAY_DRAGONBALL_SCRAMBLE))
+	{
+		GetAlarmManager()->AlarmMessage("SCRAMBLE_CANNOT_DO_WHILE_JOINED", TRUE);
+		return false;
+	}
+
+	return true;
+}
+
 bool Logic_IsPassiveAirPossibleUi()
 {
 	CNtlSobAvatar* pSobAvatar = GetNtlSLGlobal()->GetSobAvatar();
@@ -2556,13 +2608,13 @@ const WCHAR* Logic_GetActiveServerName(void)
 {
 	SERVER_HANDLE hServer = GetLobbyManager()->GetSelectedServerHandle();
 	if( INVALID_SERVERFARMID == hServer )
-		return L"DBO_SERVER";
+		return NTL_W("DBO_SERVER");
 
 	CLobby* pLobby = GetLobbyManager()->GetLobby(hServer);
 	if( !pLobby )
 	{
 		DBO_FAIL("Not exist lobby infomation of server handle : " << hServer);
-		return L"DBO_SERVER";
+		return NTL_W("DBO_SERVER");
 	}
 
 	return pLobby->GetServerName();
@@ -2582,7 +2634,7 @@ RwBool Logic_MakeLoadGameOptFileName(std::string& strFileName, const WCHAR *pCha
 	str += chBuffer;
 
 	// server
-	std::wstring wstr = Logic_GetActiveServerName();
+	NtlWString wstr = Logic_GetActiveServerName();
 	WideCharToMultiByte(GetACP(), 0, wstr.c_str(), -1, chBuffer, 128, NULL, NULL);
 	str += "\\";
 	str += chBuffer;
@@ -2636,7 +2688,7 @@ RwBool Logic_MakeSaveGameOptFileName(std::string& strFileName, const WCHAR *pCha
 	::FindClose( hFile );
 
 	// server
-	std::wstring wstr = Logic_GetActiveServerName();
+	NtlWString wstr = Logic_GetActiveServerName();
 	WideCharToMultiByte(GetACP(), 0, wstr.c_str(), -1, chBuffer, 128, NULL, NULL);
 	str += "\\";
 	str += chBuffer;
@@ -2738,7 +2790,7 @@ void Logic_SaveAccountOption( void )
 static RwBool Logic_GetAccountFolderName( std::string& strFolder )
 {
 	const WCHAR* pwcUserID = GetDboGlobal()->GetUserData()->wchUserID;
-	if( pwcUserID[0] == L'\0' || wcspbrk(pwcUserID, L"\\/:*?\"<>|") || wcsstr(pwcUserID, L"..") )
+	if( pwcUserID[0] == NTL_W('\0') || wcspbrk(pwcUserID, NTL_W("\\/:*?\"<>|")) || wcsstr(pwcUserID, NTL_W("..")) )
 		return FALSE;
 
 	RwChar chBuffer[128];
@@ -3386,71 +3438,71 @@ void Logic_SaveQuestOption(void)
 //	game의 각종 callback 함수.
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void Logic_CallbackHtmlUserTag(const WCHAR *pTag, RwUInt32 uiId, std::wstring& strOut)
+void Logic_CallbackHtmlUserTag(const WCHAR *pTag, RwUInt32 uiId, NtlWString& strOut)
 {
-	std::wstring strTag = pTag;
-	if(strTag == L"npc")
+	NtlWString strTag = pTag;
+	if(strTag == NTL_W("npc"))
 	{
 		/*sNPC_TBLDAT *pNpcTblData = reinterpret_cast<sNPC_TBLDAT*>( API_GetTableContainer()->GetNpcTable()->FindData(uiId) ); */
 		CTextTable* pNPCText = API_GetTableContainer()->GetTextAllTable()->GetNPCTbl();
 		if(pNPCText)
 			strOut = pNPCText->GetText( uiId );
 	}
-	else if(strTag == L"object")
+	else if(strTag == NTL_W("object"))
 	{
 		CTextTable* pObjText = API_GetTableContainer()->GetTextAllTable()->GetObjectTbl();
 		strOut = pObjText->GetText( uiId );
 	}
-	else if(strTag == L"mob")
+	else if(strTag == NTL_W("mob"))
 	{
 		/*sMOB_TBLDAT *pMobTblData = reinterpret_cast<sMOB_TBLDAT*>( API_GetTableContainer()->GetMobTable()->FindData(uiId) ); */
 		CTextTable* pMobText = API_GetTableContainer()->GetTextAllTable()->GetMobTbl();
 		if(pMobText)
 			strOut = pMobText->GetText( uiId );
 	}
-	else if(strTag == L"etc")
+	else if(strTag == NTL_W("etc"))
 	{
 		CTextTable* pETCText = API_GetTableContainer()->GetTextAllTable()->GetETCTbl();
 		strOut = pETCText->GetText( uiId );		
 	}
-	else if(strTag == L"user")
+	else if(strTag == NTL_W("user"))
 	{
 		strOut = Logic_GetName(GetNtlSLGlobal()->GetSobAvatar());
 	}
-	else if(strTag == L"class")
+	else if(strTag == NTL_W("class"))
 	{
 		CNtlSobAvatar* pSobAvatar = GetNtlSLGlobal()->GetSobAvatar();
 		CNtlSobAvatarAttr* pSobAvatarAttr = reinterpret_cast<CNtlSobAvatarAttr*>(pSobAvatar->GetSobAttr());
 
 		strOut = Logic_GetClassName( pSobAvatarAttr->GetClass() );
 	}
-	else if(strTag == L"race")
+	else if(strTag == NTL_W("race"))
 	{
 		strOut = Logic_GetPlayerRaceName( uiId );
 	}
-	else if(strTag == L"place")	// 2008.1.3 추가 comment by Kell
+	else if(strTag == NTL_W("place"))	// 2008.1.3 추가 comment by Kell
 	{
 		CMapNameTextTable* pPlaceText = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
 		strOut = pPlaceText->GetText( uiId );
 	}
-	else if(strTag == L"item")
+	else if(strTag == NTL_W("item"))
 	{
 		CTextTable* pItemText = API_GetTableContainer()->GetTextAllTable()->GetItemTbl();
 		strOut = pItemText->GetText( uiId );
 	}
-	else if(strTag == L"questitem")
+	else if(strTag == NTL_W("questitem"))
 	{
 		CTextTable* pQuestItemText = API_GetTableContainer()->GetTextAllTable()->GetQuestItemTbl();
 		strOut = pQuestItemText->GetText( uiId );
 	}
-	else if(strTag == L"skill")
+	else if(strTag == NTL_W("skill"))
 	{
 		CTextTable* pSkillText = API_GetTableContainer()->GetTextAllTable()->GetSkillTbl();
 		strOut = pSkillText->GetText( uiId );
 	}
 }
 
-void Logic_CallbackHtmlLinkTag( gui::CComponent* pComponent, RwUInt8 byType, RwUInt32 uiIndex, std::wstring& strFilename )
+void Logic_CallbackHtmlLinkTag( gui::CComponent* pComponent, RwUInt8 byType, RwUInt32 uiIndex, NtlWString& strFilename )
 {
 	// File
 	if( byType == gui::eHTML_LINK_FILE )
@@ -3913,7 +3965,7 @@ const WCHAR * Logic_GetItemRankName(RwUInt8 byRank)
 		break;
 	}
 
-	return L"";
+	return NTL_W("");
 }
 
 // Mascot
@@ -3933,7 +3985,7 @@ const WCHAR* Logic_GetMascotRankName(RwUInt8 byRank)
 	break;
 	}
 
-	return L"";
+	return NTL_W("");
 }
 
 const RwChar* Logic_GetMascotIconName(TBLIDX mascotTblidx)
@@ -3955,7 +4007,7 @@ const RwChar* Logic_GetMascotIconName(TBLIDX mascotTblidx)
 
 const WCHAR* Logic_GetMascotName(TBLIDX mascotTblidx)
 {
-	static std::wstring s_wstrName;
+	static NtlWString s_wstrName;
 
 	sITEM_TBLDAT* pItemTbl = (sITEM_TBLDAT*)API_GetTableContainer()->GetItemTable()->FindData(mascotTblidx);
 	if (pItemTbl)
@@ -4364,11 +4416,11 @@ sDWC_TBLDAT* Logic_GetAvatarDwc(void)
 	return NULL;
 }
 
-std::wstring Logic_GetDwcText(RwUInt32 uiTextTblidx)
+NtlWString Logic_GetDwcText(RwUInt32 uiTextTblidx)
 {
 	CTextTable* pTextTable = API_GetTableContainer()->GetTextAllTable()->GetDWCTbl();
 	if (pTextTable == NULL || uiTextTblidx == INVALID_TBLIDX)
-		return std::wstring();
+		return NtlWString();
 
 	return pTextTable->GetText(uiTextTblidx);
 }
@@ -4388,7 +4440,7 @@ std::string Logic_GetDwcCardTexture(sDWCMISSION_TBLDAT* pMissionTbldat, RwUInt8 
 	RwInt32 iMaxChar = sizeof(pMissionTbldat->szImageName) / sizeof(WCHAR);
 
 	std::string strTexture = "DWC_card\\";
-	for (RwInt32 i = 0; i < iMaxChar && pwcImage[i] != L'\0'; ++i)
+	for (RwInt32 i = 0; i < iMaxChar && pwcImage[i] != NTL_W('\0'); ++i)
 		strTexture += (char)tolower((char)pwcImage[i]);
 
 	strTexture += '_';

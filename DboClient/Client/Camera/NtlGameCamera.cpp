@@ -5,6 +5,7 @@
 #include "NtlSobAvatar.h"
 #include "NtlSLEventFunc.h"
 #include "NtlPLSceneManager.h"
+#include "gui_scale.h"
 
 CNtlGameCamera::CNtlGameCamera(void) : 
 	m_fDistance(10.f),
@@ -106,8 +107,8 @@ int	CNtlGameCamera::MouseMoveHandler(uintptr_t uiMouseData)
 	if(m_bMouseMoveValidFlag)
 	{
 		RwV2d delta;
-		delta.x = (m_OldMouseMove.x - pData->iPosX);
-		delta.y = (m_OldMouseMove.y - pData->iPosY);
+		delta.x = gui::PixelDeltaToGui(m_OldMouseMove.x - pData->iPosX);
+		delta.y = gui::PixelDeltaToGui(m_OldMouseMove.y - pData->iPosY);
 		HandleMouse(delta.y, delta.x);
 		
 		m_OldMouseMove.x = pData->iPosX;

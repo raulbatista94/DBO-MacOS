@@ -13,6 +13,7 @@
 
 // share
 #include "NtlCharacter.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // client
 #include "Lobby.h"
@@ -68,7 +69,7 @@ protected:
 	RwBool			m_bWaitServerListInfo;
 	RwBool			m_bWaitChannelInfo;
 
-	std::wstring	m_wstrReservedRename;
+	NtlWString	m_wstrReservedRename;
 
 	MAP_LOBBY		m_mapLobby;
 };

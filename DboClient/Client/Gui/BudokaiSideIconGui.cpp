@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "BudokaiSideIconGui.h"
 
 // core
@@ -214,8 +215,8 @@ VOID CBudokaiSideIconGui::HandleEvents( RWS::CMsg& msg )
 		sNtlEventBudokaiUpdateMatchStateNfy* pNotify = reinterpret_cast<sNtlEventBudokaiUpdateMatchStateNfy*>(msg.pData);
 
 		WCHAR awcBuffer[256];
-		const WCHAR* strMatchType = L"";
-		std::wstring wstrNotify;
+		const WCHAR* strMatchType = NTL_W("");
+		NtlWString wstrNotify;
 		if( pNotify->byMatchType == BUDOKAI_MATCH_TYPE_INDIVIDIAUL )
 		{
 			strMatchType = GetDisplayStringManager()->GetString("DST_BUDOKAI_NOTICE_SOLO");
@@ -384,9 +385,9 @@ RwBool CBudokaiSideViewGui::Create( VOID )
 	m_pStbText = (gui::CStaticBox*)GetComponent("stbText");
 
 	m_backPanel.SetType( CWindowby3::WT_HORIZONTAL );
-	m_backPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BudokaiSideView.srf", "srfDialogBackUp"));
-	m_backPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BudokaiSideView.srf", "srfDialogBackCenter"));
-	m_backPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BudokaiSideView.srf", "srfDialogBackDown"));
+	m_backPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BudokaiSideView.srf", "srfDialogBackUp")));
+	m_backPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BudokaiSideView.srf", "srfDialogBackCenter")));
+	m_backPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BudokaiSideView.srf", "srfDialogBackDown")));
 	m_backPanel.SetSize(281, 500);
 	m_backPanel.SetPositionfromParent(0, 0);
 

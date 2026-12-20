@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPacketLockManager.h"
 
 #include "NtlDebug.h"
@@ -467,12 +468,12 @@ RwBool CNtlPacketLockManager::IsLock( RwInt32 eLockPacket )
 			if( lockedPacket.uiPacket != 0 )
 			{
 #ifndef NDEBUG
-				swprintf_s( sBuf, 256, L"%d Packet IsLock", lockedPacket.uiPacket );		
+				swprintf_s( sBuf, 256, NTL_W("%d Packet IsLock"), lockedPacket.uiPacket );		
 				CNtlSLEventGenerator::SysMsg( sBuf );
 #else 
 				if(g_bDispPacketLockMsg)
 				{
-					swprintf_s( sBuf, 256, L"%d Packet IsLock",lockedPacket.uiPacket );		
+					swprintf_s( sBuf, 256, NTL_W("%d Packet IsLock"),lockedPacket.uiPacket );		
 					CNtlSLEventGenerator::SysMsg( sBuf );
 				}
 #endif
@@ -496,12 +497,12 @@ RwBool CNtlPacketLockManager::IsLockType( RwInt32 eLockedType )
 			if( lockedPacket.uiPacket != 0 )
 			{
 #ifndef NDEBUG
-				swprintf_s( sBuf, 256, L"%d Packet",lockedPacket.uiPacket );		
+				swprintf_s( sBuf, 256, NTL_W("%d Packet"),lockedPacket.uiPacket );		
 				CNtlSLEventGenerator::SysMsg( sBuf );
 #else 
 				if(g_bDispPacketLockMsg)
 				{
-					swprintf_s( sBuf, 256, L"%d Packet",lockedPacket.uiPacket );		
+					swprintf_s( sBuf, 256, NTL_W("%d Packet"),lockedPacket.uiPacket );		
 					CNtlSLEventGenerator::SysMsg( sBuf );
 				}
 #endif
@@ -596,12 +597,12 @@ RwBool CNtlPacketLockManager::IsIndividualLock( RwInt32 eLockPacket )
 	if( it != m_setLockPacket.end() )
 	{
 #ifndef NDEBUG
-		swprintf_s( sBuf, 256, L"%d Packet IsIndividualLock",eLockPacket);		
+		swprintf_s( sBuf, 256, NTL_W("%d Packet IsIndividualLock"),eLockPacket);		
 		CNtlSLEventGenerator::SysMsg( sBuf );
 #else 
 		if(g_bDispPacketLockMsg)
 		{
-			swprintf_s( sBuf, 256, L"%d Packet IsIndividualLock",eLockPacket);		
+			swprintf_s( sBuf, 256, NTL_W("%d Packet IsIndividualLock"),eLockPacket);		
 			CNtlSLEventGenerator::SysMsg( sBuf );
 		}
 #endif

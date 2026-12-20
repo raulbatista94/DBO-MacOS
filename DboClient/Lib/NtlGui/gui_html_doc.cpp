@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_html_doc.h"
 #include "gui_componenttokenizer.h"
 #include "gui_htmltokenizer.h"
@@ -66,7 +67,7 @@ VOID CHtmlMetaTag::AddItem(CHtmlMetaTagItem *pItem)
 	m_listMetaTagItem.push_back(pItem);
 }
 
-CHtmlMetaTagItem* CHtmlMetaTag::FindItem(const wchar_t *pKey)
+CHtmlMetaTagItem* CHtmlMetaTag::FindItem(const WCHAR *pKey)
 {
 	ListMetaTagItem::iterator it;
 	for(it = m_listMetaTagItem.begin(); it != m_listMetaTagItem.end(); it++)
@@ -83,24 +84,24 @@ CHtmlMetaTagItem* CHtmlMetaTag::FindItem(const wchar_t *pKey)
 
 CHtmlMetaTagContainter::CHtmlMetaTagContainter()
 {
-	m_hmapTag[L"[meta"]		= &CHtmlMetaTagContainter::MetaTagStartHandler;
-	m_hmapTag[L"[default"]	= &CHtmlMetaTagContainter::MetaDefaultTagHandler;
-	m_hmapTag[L"[npc"]		= &CHtmlMetaTagContainter::MetaNpcTagHandler;
-	m_hmapTag[L"[mob"]		= &CHtmlMetaTagContainter::MetaMobTagHandler;
-	m_hmapTag[L"[user"]		= &CHtmlMetaTagContainter::MetaUserTagHandler;
-	m_hmapTag[L"[object"]	= &CHtmlMetaTagContainter::MetaObjectTagHandler;
-	m_hmapTag[L"[place"]	= &CHtmlMetaTagContainter::MetaPlaceTagHandler;
-	m_hmapTag[L"[class"]		= &CHtmlMetaTagContainter::MetaClassTagHandler;
-	m_hmapTag[L"[race"]		= &CHtmlMetaTagContainter::MetaRaceTagHandler;
-	m_hmapTag[L"[item"]		= &CHtmlMetaTagContainter::MetaItemTagHandler;
-	m_hmapTag[L"[questitem"]	= &CHtmlMetaTagContainter::MetaQuestItemTagHandler;
-	m_hmapTag[L"[skill"]		= &CHtmlMetaTagContainter::MetaSkillTagHandler;
-	m_hmapTag[L"[link"]		= &CHtmlMetaTagContainter::MetaLinkTagHandler;
-	m_hmapTag[L"[etc"]		= &CHtmlMetaTagContainter::MetaEtcTagHandler;
+	m_hmapTag[NTL_W("[meta")]		= &CHtmlMetaTagContainter::MetaTagStartHandler;
+	m_hmapTag[NTL_W("[default")]	= &CHtmlMetaTagContainter::MetaDefaultTagHandler;
+	m_hmapTag[NTL_W("[npc")]		= &CHtmlMetaTagContainter::MetaNpcTagHandler;
+	m_hmapTag[NTL_W("[mob")]		= &CHtmlMetaTagContainter::MetaMobTagHandler;
+	m_hmapTag[NTL_W("[user")]		= &CHtmlMetaTagContainter::MetaUserTagHandler;
+	m_hmapTag[NTL_W("[object")]	= &CHtmlMetaTagContainter::MetaObjectTagHandler;
+	m_hmapTag[NTL_W("[place")]	= &CHtmlMetaTagContainter::MetaPlaceTagHandler;
+	m_hmapTag[NTL_W("[class")]		= &CHtmlMetaTagContainter::MetaClassTagHandler;
+	m_hmapTag[NTL_W("[race")]		= &CHtmlMetaTagContainter::MetaRaceTagHandler;
+	m_hmapTag[NTL_W("[item")]		= &CHtmlMetaTagContainter::MetaItemTagHandler;
+	m_hmapTag[NTL_W("[questitem")]	= &CHtmlMetaTagContainter::MetaQuestItemTagHandler;
+	m_hmapTag[NTL_W("[skill")]		= &CHtmlMetaTagContainter::MetaSkillTagHandler;
+	m_hmapTag[NTL_W("[link")]		= &CHtmlMetaTagContainter::MetaLinkTagHandler;
+	m_hmapTag[NTL_W("[etc")]		= &CHtmlMetaTagContainter::MetaEtcTagHandler;
 
-	m_hmapTag[L"[font"]		= &CHtmlMetaTagContainter::FontTagHandler;
-	m_hmapTag[L"[strong"]	= &CHtmlMetaTagContainter::StrongTagHandler;
-	m_hmapTag[L"[u"]			= &CHtmlMetaTagContainter::UnderLineTagHandler;
+	m_hmapTag[NTL_W("[font")]		= &CHtmlMetaTagContainter::FontTagHandler;
+	m_hmapTag[NTL_W("[strong")]	= &CHtmlMetaTagContainter::StrongTagHandler;
+	m_hmapTag[NTL_W("[u")]			= &CHtmlMetaTagContainter::UnderLineTagHandler;
 
 	m_pCurrMetaTag			= NULL;
 	m_pCurrMetaTagItem		= NULL;
@@ -162,7 +163,7 @@ VOID CHtmlMetaTagContainter::Parsing(const CHAR *pFileName)
 		if(lexer.IsEmpty())
 			break;
 		// determine current state by peeking the next token in the input stream
-		const std::wstring &token = lexer.GetNextToken();
+		const NtlWString &token = lexer.GetNextToken();
 
 		if(lexer.GetTokenType() == CHtmlTokenizer::CToken::TOKEN_TEXT)
 		{
@@ -177,7 +178,7 @@ VOID CHtmlMetaTagContainter::Parsing(const CHAR *pFileName)
 
 bool CHtmlMetaTagContainter::IsTokenSpace(WCHAR c)
 {
-	const wchar_t *pSpace = L" \t\r\n]";
+	const WCHAR *pSpace = NTL_W(" \t\r\n]");
 	return wcschr(pSpace, c) != NULL;
 }
 
@@ -189,7 +190,7 @@ VOID CHtmlMetaTagContainter::TagTokenParsing(WCHAR *pwBuffer, const WCHAR *pToke
 	{
 		if(IsTokenSpace(pToken[nCurPos]))
 		{
-			std::wstring str(pToken, nCurPos);
+			NtlWString str(pToken, nCurPos);
 
 			HMapTagToken::iterator it = m_hmapTag.find(str);
 			if(it == m_hmapTag.end())
@@ -222,14 +223,14 @@ VOID CHtmlMetaTagContainter::MetaTagStartHandler(WCHAR *pwBuffer, const WCHAR *p
 
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_TAG_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_TAG_DATA;
 			}
@@ -380,29 +381,29 @@ VOID CHtmlMetaTagContainter::FontTagHandler(WCHAR *pwBuffer, const WCHAR *pToken
 	CComponentTokenizerW lexer(pToken, nSize);
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_FONT_ATTR:
-			if(token == L"size")
+			if(token == NTL_W("size"))
 			{
 				nFontAttrValue = FONT_ATTR_SIZE;
 				nState = PARSE_FONT_EQUAL;
 			}
-			else if(token == L"color")
+			else if(token == NTL_W("color"))
 			{
 				nFontAttrValue = FONT_ATTR_COLOR;
 				nState = PARSE_FONT_EQUAL;
 			}
-			else if(token == L"face")
+			else if(token == NTL_W("face"))
 			{
 				nFontAttrValue = FONT_ATTR_FACE;
 				nState = PARSE_FONT_EQUAL;
 			}
-			else if(token == L"]")
+			else if(token == NTL_W("]"))
 			{
 				return;
 			}
@@ -411,7 +412,7 @@ VOID CHtmlMetaTagContainter::FontTagHandler(WCHAR *pwBuffer, const WCHAR *pToken
 
 			break;
 		case PARSE_FONT_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_FONT_DATA;
 			}
@@ -546,46 +547,46 @@ VOID CHtmlDoc::SetHtmlFromMemory(CComponent* pParentComp, const WCHAR *pMemory, 
 
 VOID CHtmlDoc::RegisterTagParsingHandler(VOID)
 {
-	m_hmapTag[L"[metatag"] = &CHtmlDoc::MetaTagHandler;
-	m_hmapTag[L"[font"] = &CHtmlDoc::FontTagHandler;
-	m_hmapTag[L"[u]"] = &CHtmlDoc::UnderLineTagHandler;
-	m_hmapTag[L"[u"] = &CHtmlDoc::UnderLineTagHandler;
-	m_hmapTag[L"[strong]"] = &CHtmlDoc::BoldTagHandler;
-	m_hmapTag[L"[strong"] = &CHtmlDoc::BoldTagHandler;
-	m_hmapTag[L"[br"] = &CHtmlDoc::NewLineTagHandler;
-	m_hmapTag[L"[br]"] = &CHtmlDoc::NewLineTagHandler;
-	m_hmapTag[L"[align"] = &CHtmlDoc::AlignTagHandler;
-	m_hmapTag[L"[img"] = &CHtmlDoc::ImageTagHandler;
-	m_hmapTag[L"[link"] = &CHtmlDoc::LinkTagHandler;
-	m_hmapTag[L"[flash"] = &CHtmlDoc::FlashTagHandler;
-	m_hmapTag[L"[backpic"] = &CHtmlDoc::BackPicTagHandler;
+	m_hmapTag[NTL_W("[metatag")] = &CHtmlDoc::MetaTagHandler;
+	m_hmapTag[NTL_W("[font")] = &CHtmlDoc::FontTagHandler;
+	m_hmapTag[NTL_W("[u]")] = &CHtmlDoc::UnderLineTagHandler;
+	m_hmapTag[NTL_W("[u")] = &CHtmlDoc::UnderLineTagHandler;
+	m_hmapTag[NTL_W("[strong]")] = &CHtmlDoc::BoldTagHandler;
+	m_hmapTag[NTL_W("[strong")] = &CHtmlDoc::BoldTagHandler;
+	m_hmapTag[NTL_W("[br")] = &CHtmlDoc::NewLineTagHandler;
+	m_hmapTag[NTL_W("[br]")] = &CHtmlDoc::NewLineTagHandler;
+	m_hmapTag[NTL_W("[align")] = &CHtmlDoc::AlignTagHandler;
+	m_hmapTag[NTL_W("[img")] = &CHtmlDoc::ImageTagHandler;
+	m_hmapTag[NTL_W("[link")] = &CHtmlDoc::LinkTagHandler;
+	m_hmapTag[NTL_W("[flash")] = &CHtmlDoc::FlashTagHandler;
+	m_hmapTag[NTL_W("[backpic")] = &CHtmlDoc::BackPicTagHandler;
 
 
-	m_hmapTag[L"[npc"] = &CHtmlDoc::UserTagNpcHandler;
-	m_hmapTag[L"[object"] = &CHtmlDoc::UserTagObjectHandler;
-	m_hmapTag[L"[mob"] = &CHtmlDoc::UserTagMobHandler;
-	m_hmapTag[L"[etc"] = &CHtmlDoc::UserTagEtcHandler;
-	m_hmapTag[L"[user"] = &CHtmlDoc::UserTagUserHandler;
-	m_hmapTag[L"[user]"] = &CHtmlDoc::UserTagUserHandler;
-	m_hmapTag[L"[class"] = &CHtmlDoc::UserTagClassHandler;
-	m_hmapTag[L"[class]"] = &CHtmlDoc::UserTagClassHandler;
-	m_hmapTag[L"[race"] = &CHtmlDoc::UserTagRaceHandler;
-	m_hmapTag[L"[race]"] = &CHtmlDoc::UserTagRaceHandler;
-	m_hmapTag[L"[place"] = &CHtmlDoc::UserTagPlaceHandler;
-	m_hmapTag[L"[item"] = &CHtmlDoc::UserTagItemHandler;
-	m_hmapTag[L"[questitem"] = &CHtmlDoc::UserTagQuestItemHandler;
-	m_hmapTag[L"[skill"] = &CHtmlDoc::UserTagSkillHandler;
+	m_hmapTag[NTL_W("[npc")] = &CHtmlDoc::UserTagNpcHandler;
+	m_hmapTag[NTL_W("[object")] = &CHtmlDoc::UserTagObjectHandler;
+	m_hmapTag[NTL_W("[mob")] = &CHtmlDoc::UserTagMobHandler;
+	m_hmapTag[NTL_W("[etc")] = &CHtmlDoc::UserTagEtcHandler;
+	m_hmapTag[NTL_W("[user")] = &CHtmlDoc::UserTagUserHandler;
+	m_hmapTag[NTL_W("[user]")] = &CHtmlDoc::UserTagUserHandler;
+	m_hmapTag[NTL_W("[class")] = &CHtmlDoc::UserTagClassHandler;
+	m_hmapTag[NTL_W("[class]")] = &CHtmlDoc::UserTagClassHandler;
+	m_hmapTag[NTL_W("[race")] = &CHtmlDoc::UserTagRaceHandler;
+	m_hmapTag[NTL_W("[race]")] = &CHtmlDoc::UserTagRaceHandler;
+	m_hmapTag[NTL_W("[place")] = &CHtmlDoc::UserTagPlaceHandler;
+	m_hmapTag[NTL_W("[item")] = &CHtmlDoc::UserTagItemHandler;
+	m_hmapTag[NTL_W("[questitem")] = &CHtmlDoc::UserTagQuestItemHandler;
+	m_hmapTag[NTL_W("[skill")] = &CHtmlDoc::UserTagSkillHandler;
 
 
-	m_hmapTag[L"[/font]"] = &CHtmlDoc::FontEndTagHandler;
-	m_hmapTag[L"[/font"] = &CHtmlDoc::FontEndTagHandler;
-	m_hmapTag[L"[/u]"] = &CHtmlDoc::UnderLineEndTagHandler;
-	m_hmapTag[L"[/u"] = &CHtmlDoc::UnderLineEndTagHandler;
-	m_hmapTag[L"[/strong]"] = &CHtmlDoc::BoldEndTagHandler;
-	m_hmapTag[L"[/strong"] = &CHtmlDoc::BoldEndTagHandler;
-	m_hmapTag[L"[/align]"] = &CHtmlDoc::AlignEndTagHandler;
-	m_hmapTag[L"[/align"] = &CHtmlDoc::AlignEndTagHandler;
-	m_hmapTag[L"[/link"] = &CHtmlDoc::LinkEndTagHandler;
+	m_hmapTag[NTL_W("[/font]")] = &CHtmlDoc::FontEndTagHandler;
+	m_hmapTag[NTL_W("[/font")] = &CHtmlDoc::FontEndTagHandler;
+	m_hmapTag[NTL_W("[/u]")] = &CHtmlDoc::UnderLineEndTagHandler;
+	m_hmapTag[NTL_W("[/u")] = &CHtmlDoc::UnderLineEndTagHandler;
+	m_hmapTag[NTL_W("[/strong]")] = &CHtmlDoc::BoldEndTagHandler;
+	m_hmapTag[NTL_W("[/strong")] = &CHtmlDoc::BoldEndTagHandler;
+	m_hmapTag[NTL_W("[/align]")] = &CHtmlDoc::AlignEndTagHandler;
+	m_hmapTag[NTL_W("[/align")] = &CHtmlDoc::AlignEndTagHandler;
+	m_hmapTag[NTL_W("[/link")] = &CHtmlDoc::LinkEndTagHandler;
 }
 
 VOID CHtmlDoc::Parsing(const CHAR *pFileName)
@@ -595,10 +596,10 @@ VOID CHtmlDoc::Parsing(const CHAR *pFileName)
 	if(lexer.IsEmpty())
 	{
 		// Todo :: 파일이 없거나 실패했을 때 에러가 났다고 알려준다.
-		WCHAR awcBuffer[64] = L" ";
+		WCHAR awcBuffer[64] = NTL_W(" ");
 		::MultiByteToWideChar( GetACP(), 0, pFileName, -1, awcBuffer, 64 );
 
-		std::wstring wstrErrMsg(L"Could not found : ");
+		NtlWString wstrErrMsg(NTL_W("Could not found : "));
 		wstrErrMsg += awcBuffer;
 		SetHtmlFromMemory( m_pParentComp, wstrErrMsg.c_str(), (INT)wstrErrMsg.size() );
 		return;
@@ -613,7 +614,7 @@ VOID CHtmlDoc::Parsing(const CHAR *pFileName)
 			break;
 
 		// 토큰마다 비교하여 텍스트는 Item에 추가하고 태그 는 연결된 파싱 함수를 콜 한다.
-		std::wstring &token = lexer.GetNextToken();
+		NtlWString token = lexer.GetNextToken();
 
 		if(lexer.GetTokenType() == CHtmlTokenizer::CToken::TOKEN_TEXT)
 		{
@@ -637,7 +638,7 @@ VOID CHtmlDoc::Parsing(const WCHAR *pMemory, INT nSize)
 
 	if(lexer.IsEmpty())
 	{
-		std::wstring wstrErrMsg(L"Data is Null.");
+		NtlWString wstrErrMsg(NTL_W("Data is Null."));
 		SetHtmlFromMemory( m_pParentComp, wstrErrMsg.c_str(), (INT)wstrErrMsg.size() );
 		return;
 	}
@@ -649,7 +650,7 @@ VOID CHtmlDoc::Parsing(const WCHAR *pMemory, INT nSize)
 		if(lexer.IsEmpty())
 			break;
 		// determine current state by peeking the next token in the input stream
-		std::wstring token = lexer.GetNextToken();
+		NtlWString token = lexer.GetNextToken();
 
 		if(lexer.GetTokenType() == CHtmlTokenizer::CToken::TOKEN_TEXT)
 		{
@@ -675,7 +676,7 @@ VOID CHtmlDoc::TagTokenParsing(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 	{
 		if(IsTokenSpace(pToken[nCurPos]))
 		{
-			std::wstring wstr(pToken, nCurPos);
+			NtlWString wstr(pToken, nCurPos);
 
 			HMapTagToken::iterator it = m_hmapTag.find(wstr);
 			if(it == m_hmapTag.end())
@@ -698,7 +699,7 @@ VOID CHtmlDoc::TagTokenParsing(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 
 bool CHtmlDoc::IsTokenSpace(WCHAR c)
 {
-	const wchar_t *pSpace = L" \t\r\n]";
+	const WCHAR *pSpace = NTL_W(" \t\r\n]");
 	return wcschr(pSpace, c) != NULL;
 }
 
@@ -706,7 +707,7 @@ VOID CHtmlDoc::AddTextItem(const WCHAR *pwText, const WCHAR *pMetaKey)
 {
 	CHtml_StringItem *pStringItem = NTL_NEW CHtml_StringItem(m_pParentComp);
 
-	std::wstring wstrFontName = m_wstrFontName;
+	NtlWString wstrFontName = m_wstrFontName;
 	INT nFontSize			= m_nFontSize;
 	INT	nFontAttr			= m_nFontAttr;
 	COLORREF TextColor		= m_CurTextColor;
@@ -768,7 +769,7 @@ VOID CHtmlDoc::AddTextItem(WCHAR *pwBuffer, const WCHAR *pText, INT nSize, const
 
 	CHtml_StringItem *pStringItem = NTL_NEW CHtml_StringItem(m_pParentComp);
 
-	std::wstring wstrFontName = m_wstrFontName;
+	NtlWString wstrFontName = m_wstrFontName;
 	INT nFontSize			= m_nFontSize;
 	INT	nFontAttr			= m_nFontAttr;
 	COLORREF TextColor		= m_CurTextColor;
@@ -803,7 +804,7 @@ VOID CHtmlDoc::AddLinkItem( const WCHAR *pwText, const WCHAR *pMetaKey )
 {
 	CHtml_LinkItem *pLinkItem = NTL_NEW CHtml_LinkItem(m_pParentComp);
 
-	std::wstring wstrFontName = m_wstrFontName;
+	NtlWString wstrFontName = m_wstrFontName;
 	INT nFontSize			= m_nFontSize;
 	INT	nFontAttr			= m_nFontAttr;
 	COLORREF TextColor		= m_CurTextColor;
@@ -866,7 +867,7 @@ VOID CHtmlDoc::AddLinkItem(WCHAR *pwBuffer, const WCHAR *pText, INT nSize, const
 
 	CHtml_LinkItem *pLinkItem = NTL_NEW CHtml_LinkItem(m_pParentComp);
 
-	std::wstring wstrFontName = m_wstrFontName;
+	NtlWString wstrFontName = m_wstrFontName;
 	INT nFontSize			= m_nFontSize;
 	INT	nFontAttr			= m_nFontAttr;
 	COLORREF TextColor		= m_CurTextColor;
@@ -933,14 +934,14 @@ VOID CHtmlDoc::MetaTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_TAG_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_TAG_DATA;
 			}
@@ -985,29 +986,29 @@ VOID CHtmlDoc::FontTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 	CComponentTokenizerW lexer(pToken, nSize);
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_FONT_ATTR:
-			if(token == L"size")
+			if(token == NTL_W("size"))
 			{
 				nFontAttrValue = FONT_ATTR_SIZE;
 				nState = PARSE_FONT_EQUAL;
 			}
-			else if(token == L"color")
+			else if(token == NTL_W("color"))
 			{
 				nFontAttrValue = FONT_ATTR_COLOR;
 				nState = PARSE_FONT_EQUAL;
 			}
-			else if(token == L"face")
+			else if(token == NTL_W("face"))
 			{
 				nFontAttrValue = FONT_ATTR_FACE;
 				nState = PARSE_FONT_EQUAL;
 			}
-			else if(token == L"]")
+			else if(token == NTL_W("]"))
 			{
 				return;
 			}
@@ -1016,7 +1017,7 @@ VOID CHtmlDoc::FontTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 
 			break;
 		case PARSE_FONT_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_FONT_DATA;
 			}
@@ -1086,14 +1087,14 @@ VOID CHtmlDoc::AlignTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 	CComponentTokenizerW lexer(pToken, nSize);
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_ALIGN_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_ALIGN_DATA;
 			}
@@ -1103,17 +1104,17 @@ VOID CHtmlDoc::AlignTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 			}
 			break;
 		case PARSE_ALIGN_DATA:
-			if(token == L"left")
+			if(token == NTL_W("left"))
 			{
 				m_dwCurrAlign = m_dwCurrAlign & ~(COMP_TEXT_LEFT | COMP_TEXT_CENTER | COMP_TEXT_RIGHT);
 				m_dwCurrAlign |= COMP_TEXT_LEFT;
 			}
-			else if(token == L"center")
+			else if(token == NTL_W("center"))
 			{
 				m_dwCurrAlign = m_dwCurrAlign & ~(COMP_TEXT_LEFT | COMP_TEXT_CENTER | COMP_TEXT_RIGHT);
 				m_dwCurrAlign |= COMP_TEXT_CENTER;
 			}
-			else if(token == L"right")
+			else if(token == NTL_W("right"))
 			{
 				m_dwCurrAlign = m_dwCurrAlign & ~(COMP_TEXT_LEFT | COMP_TEXT_CENTER | COMP_TEXT_RIGHT);
 				m_dwCurrAlign |= COMP_TEXT_RIGHT;
@@ -1148,7 +1149,7 @@ VOID CHtmlDoc::ImageTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 	INT nState = PARSE_IMAGE_ATTR;
 	INT nImageAttrValue = IMAGE_ATTR_SOURCE;
 
-	std::wstring strImage = L"None";
+	NtlWString strImage = NTL_W("None");
 	INT nWidth	= -1;
 	INT nHeight = -1;
 	INT nAlign	= HTML_WRAP_ALIGN_NONE;
@@ -1156,34 +1157,34 @@ VOID CHtmlDoc::ImageTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 	CComponentTokenizerW lexer(pToken, nSize);
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_IMAGE_ATTR:
-			if(token == L"src")
+			if(token == NTL_W("src"))
 			{
 				nImageAttrValue = IMAGE_ATTR_SOURCE;
 				nState = PARSE_IMAGE_EQUAL;
 			}
-			else if(token == L"width")
+			else if(token == NTL_W("width"))
 			{
 				nImageAttrValue = IMAGE_ATTR_WIDTH;
 				nState = PARSE_IMAGE_EQUAL;
 			}
-			else if(token == L"height")
+			else if(token == NTL_W("height"))
 			{
 				nImageAttrValue = IMAGE_ATTR_HEIGHT;
 				nState = PARSE_IMAGE_EQUAL;
 			}
-			else if(token == L"align")
+			else if(token == NTL_W("align"))
 			{
 				nImageAttrValue = IMAGE_ATTR_ALIGN;
 				nState = PARSE_IMAGE_EQUAL;
 			}
-			else if(token == L"]")
+			else if(token == NTL_W("]"))
 			{
 				CHtml_PictureItem *pPicItem = NTL_NEW CHtml_PictureItem(m_pParentComp);
 				pPicItem->SetPicture(strImage.c_str(), nWidth, nHeight, nAlign);
@@ -1195,7 +1196,7 @@ VOID CHtmlDoc::ImageTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 
 			break;
 		case PARSE_IMAGE_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_IMAGE_DATA;
 			}
@@ -1220,15 +1221,15 @@ VOID CHtmlDoc::ImageTagHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 				}
 				else if(nImageAttrValue == IMAGE_ATTR_ALIGN)
 				{
-					if(token == L"left")
+					if(token == NTL_W("left"))
 					{
 						nAlign = HTML_WRAP_ALIGN_LEFT;
 					}
-					else if(token == L"right")
+					else if(token == NTL_W("right"))
 					{
 						nAlign = HTML_WRAP_ALIGN_RIGHT;
 					}
-					else if(token == L"center")
+					else if(token == NTL_W("center"))
 					{
 						nAlign = HTML_WRAP_ALIGN_CENTER;
 					}
@@ -1267,7 +1268,7 @@ VOID CHtmlDoc::FlashTagHandler( WCHAR *pwBuffer, const WCHAR *pToken, INT nSize 
 	INT nState = PARSE_FLASH_ATTR;
 	INT nFlashAttrValue = FLASH_ATTR_SOURCE;
 
-	std::wstring strFlash = L"None";
+	NtlWString strFlash = NTL_W("None");
 	INT nWidth	= -1;
 	INT nHeight = -1;
 	INT nAlign	= HTML_WRAP_ALIGN_NONE;
@@ -1277,44 +1278,44 @@ VOID CHtmlDoc::FlashTagHandler( WCHAR *pwBuffer, const WCHAR *pToken, INT nSize 
 	CComponentTokenizerW lexer(pToken, nSize);
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_FLASH_ATTR:
-			if(token == L"src")
+			if(token == NTL_W("src"))
 			{
 				nFlashAttrValue = FLASH_ATTR_SOURCE;
 				nState = PARSE_FLASH_EQUAL;
 			}
-			else if(token == L"width")
+			else if(token == NTL_W("width"))
 			{
 				nFlashAttrValue = FLASH_ATTR_WIDTH;
 				nState = PARSE_FLASH_EQUAL;
 			}
-			else if(token == L"height")
+			else if(token == NTL_W("height"))
 			{
 				nFlashAttrValue = FLASH_ATTR_HEIGHT;
 				nState = PARSE_FLASH_EQUAL;
 			}
-			else if(token == L"align")
+			else if(token == NTL_W("align"))
 			{
 				nFlashAttrValue = FLASH_ATTR_ALIGN;
 				nState = PARSE_FLASH_EQUAL;
 			}
-			else if(token == L"resize")
+			else if(token == NTL_W("resize"))
 			{
 				nFlashAttrValue = FLASH_ATTR_RESIZE;
 				nState = PARSE_FLASH_EQUAL;
 			}
-			else if(token == L"autor")
+			else if(token == NTL_W("autor"))
 			{
 				nFlashAttrValue = FLASH_ATTR_AUTOR;
 				nState = PARSE_FLASH_EQUAL;
 			}
-			else if(token == L"]")
+			else if(token == NTL_W("]"))
 			{
 				CHtml_FlashItem* pFlashItem = NTL_NEW CHtml_FlashItem(m_pParentComp);
 				pFlashItem->SetFlash( strFlash.c_str(), nWidth, nHeight, nAlign, nResizeType, bAutoRewind );
@@ -1326,7 +1327,7 @@ VOID CHtmlDoc::FlashTagHandler( WCHAR *pwBuffer, const WCHAR *pToken, INT nSize 
 
 			break;
 		case PARSE_FLASH_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_FLASH_DATA;
 			}
@@ -1351,27 +1352,27 @@ VOID CHtmlDoc::FlashTagHandler( WCHAR *pwBuffer, const WCHAR *pToken, INT nSize 
 				}
 				else if(nFlashAttrValue == FLASH_ATTR_ALIGN)
 				{
-					if(token == L"left")
+					if(token == NTL_W("left"))
 						nAlign = HTML_WRAP_ALIGN_LEFT;
-					else if(token == L"right")
+					else if(token == NTL_W("right"))
 						nAlign = HTML_WRAP_ALIGN_RIGHT;
-					else if(token == L"center")
+					else if(token == NTL_W("center"))
 						nAlign = HTML_WRAP_ALIGN_CENTER;
 				}
 				else if(nFlashAttrValue == FLASH_ATTR_RESIZE )
 				{
-					if( token == L"noscale" )
+					if( token == NTL_W("noscale") )
 						nResizeType = CFlash::NOSCALE;
-					else if( token == L"showall" )
+					else if( token == NTL_W("showall") )
 						nResizeType = CFlash::SHOWALL;
-					else if( token == L"exactfit" )
+					else if( token == NTL_W("exactfit") )
 						nResizeType = CFlash::EXACTFIT;
 				}
 				else if(nFlashAttrValue == FLASH_ATTR_AUTOR )
 				{
-					if( token == L"true" )
+					if( token == NTL_W("true") )
 						bAutoRewind = TRUE;
-					else if( token == L"false" )
+					else if( token == NTL_W("false") )
 						bAutoRewind = FALSE;
 				}
 
@@ -1405,36 +1406,36 @@ VOID CHtmlDoc::BackPicTagHandler( WCHAR *pwcBuffer, const WCHAR *pToken, INT nSi
 	INT nState = PARSE_BACKPIC_ATTR;
 	INT nBackPicAttrValue = BACKPIC_ATTR_SOURCE;
 
-	std::wstring strBackPic = L"None";
+	NtlWString strBackPic = NTL_W("None");
 	INT nWidth	= -1;
 	INT nHeight = -1;
 
 	CComponentTokenizerW lexer(pToken, nSize);
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_BACKPIC_ATTR:
-			if(token == L"src")
+			if(token == NTL_W("src"))
 			{
 				nBackPicAttrValue = BACKPIC_ATTR_SOURCE;
 				nState = PARSE_BACKPIC_EQUAL;
 			}
-			else if(token == L"width")
+			else if(token == NTL_W("width"))
 			{
 				nBackPicAttrValue = BACKPIC_ATTR_WIDTH;
 				nState = PARSE_BACKPIC_EQUAL;
 			}
-			else if(token == L"height")
+			else if(token == NTL_W("height"))
 			{
 				nBackPicAttrValue = BACKPIC_ATTR_HEIGHT;
 				nState = PARSE_BACKPIC_EQUAL;
 			}
-			else if(token == L"]")
+			else if(token == NTL_W("]"))
 			{
 				CHtml_BackPicItem* pBackPicItem = NTL_NEW CHtml_BackPicItem(m_pParentComp);
 
@@ -1449,7 +1450,7 @@ VOID CHtmlDoc::BackPicTagHandler( WCHAR *pwcBuffer, const WCHAR *pToken, INT nSi
 
 			break;
 		case PARSE_BACKPIC_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_BACKPIC_DATA;
 			}
@@ -1512,24 +1513,24 @@ VOID CHtmlDoc::LinkTagHandler( WCHAR *pwBuffer, const WCHAR *pToken, INT nSize )
 	CComponentTokenizerW lexer(pToken, nSize);
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
 		switch(nState)
 		{
 		case PARSE_LINK_ATTR:
-			if(token == L"file")
+			if(token == NTL_W("file"))
 			{
 				nLinkAttrValue = LINK_ATTR_FILE;
 				nState = PARSE_LINK_EQUAL;
 			}
-			else if(token == L"index")
+			else if(token == NTL_W("index"))
 			{
 				nLinkAttrValue = LINK_ATTR_INDEX;
 				nState = PARSE_LINK_EQUAL;
 			}
-			else if(token == L"]")
+			else if(token == NTL_W("]"))
 			{
 				return;
 			}
@@ -1538,7 +1539,7 @@ VOID CHtmlDoc::LinkTagHandler( WCHAR *pwBuffer, const WCHAR *pToken, INT nSize )
 
 			break;
 		case PARSE_LINK_EQUAL:
-			if(token == L"=")
+			if(token == NTL_W("="))
 			{
 				nState = PARSE_LINK_DATA;
 			}
@@ -1574,15 +1575,15 @@ VOID CHtmlDoc::LinkTagHandler( WCHAR *pwBuffer, const WCHAR *pToken, INT nSize )
 UINT CHtmlDoc::GetUserTagTableId(const WCHAR *pToken, INT nSize)
 {
 	UINT nId = 0;
-	std::wstring strId;
+	NtlWString strId;
 	CComponentTokenizerW lexer(pToken, nSize);
 	while (true)
 	{
-		const std::wstring &token = lexer.PeekNextToken();
-		if (token == L"") 
+		const NtlWString &token = lexer.PeekNextToken();
+		if (token == NTL_W("")) 
 			break;
 
-		if(token == L"=")
+		if(token == NTL_W("="))
 		{
 			strId = lexer.PeekNextToken();
 			nId = (UINT)(_wtoi(strId.c_str()));
@@ -1597,12 +1598,12 @@ UINT CHtmlDoc::GetUserTagTableId(const WCHAR *pToken, INT nSize)
 
 VOID CHtmlDoc::UserTagNpcHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 {
-	std::wstring str = L"npc";
+	NtlWString str = NTL_W("npc");
 
 	if( m_fnUserTag )
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"npc", nId, str);
+		(*m_fnUserTag)(NTL_W("npc"), nId, str);
 
 		AddTextItem(str.c_str(), HTML_META_KEY_NPC);
 	}
@@ -1610,12 +1611,12 @@ VOID CHtmlDoc::UserTagNpcHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize
 
 VOID CHtmlDoc::UserTagObjectHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 {
-	std::wstring str = L"object";
+	NtlWString str = NTL_W("object");
 
 	if(m_fnUserTag)
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"object", nId, str);
+		(*m_fnUserTag)(NTL_W("object"), nId, str);
 
 		AddTextItem(str.c_str(), HTML_META_KEY_OBJECT);
 	}
@@ -1623,12 +1624,12 @@ VOID CHtmlDoc::UserTagObjectHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nS
 
 VOID CHtmlDoc::UserTagMobHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 {
-	std::wstring str = L"mob";
+	NtlWString str = NTL_W("mob");
 
 	if(m_fnUserTag)
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"mob", nId, str);
+		(*m_fnUserTag)(NTL_W("mob"), nId, str);
 
 		AddTextItem(str.c_str(), HTML_META_KEY_MOB);
 	}
@@ -1636,12 +1637,12 @@ VOID CHtmlDoc::UserTagMobHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize
 
 VOID CHtmlDoc::UserTagEtcHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 {
-	std::wstring str = L"etc";
+	NtlWString str = NTL_W("etc");
 
 	if(m_fnUserTag)
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"etc", nId, str);
+		(*m_fnUserTag)(NTL_W("etc"), nId, str);
 
 		AddTextItem(str.c_str(), HTML_META_KEY_ETC);
 	}
@@ -1649,47 +1650,47 @@ VOID CHtmlDoc::UserTagEtcHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize
 
 VOID CHtmlDoc::UserTagUserHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 {
-	std::wstring str = L"user";
+	NtlWString str = NTL_W("user");
 
 	if(m_fnUserTag)
 	{
-		(*m_fnUserTag)(L"user", 0, str);
+		(*m_fnUserTag)(NTL_W("user"), 0, str);
 		AddTextItem(str.c_str(), HTML_META_KEY_USER);
 	}
 }
 
 VOID CHtmlDoc::UserTagClassHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 {
-	std::wstring str = L"class";
+	NtlWString str = NTL_W("class");
 
 	if(m_fnUserTag)
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"class", nId, str);
+		(*m_fnUserTag)(NTL_W("class"), nId, str);
 		AddTextItem(str.c_str(), HTML_META_KEY_CLASS);
 	}
 }
 
 VOID CHtmlDoc::UserTagRaceHandler(WCHAR *pwBuffer, const WCHAR *pToken, INT nSize)
 {
-	std::wstring str = L"race";
+	NtlWString str = NTL_W("race");
 
 	if(m_fnUserTag)
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"race", nId, str);
+		(*m_fnUserTag)(NTL_W("race"), nId, str);
 		AddTextItem(str.c_str(), HTML_META_KEY_RACE);
 	}
 }
 
 VOID CHtmlDoc::UserTagPlaceHandler( WCHAR *pwcBuffer, const WCHAR *pToken, INT nSize ) 
 {
-	std::wstring str = L"place";
+	NtlWString str = NTL_W("place");
 
 	if( m_fnUserTag )
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"place", nId, str );
+		(*m_fnUserTag)(NTL_W("place"), nId, str );
 
 		AddTextItem(str.c_str(), HTML_META_KEY_PLACE);
 	}
@@ -1697,12 +1698,12 @@ VOID CHtmlDoc::UserTagPlaceHandler( WCHAR *pwcBuffer, const WCHAR *pToken, INT n
 
 VOID CHtmlDoc::UserTagItemHandler( WCHAR *pwcBuffer, const WCHAR *pToken, INT nSize ) 
 {
-	std::wstring str = L"item";
+	NtlWString str = NTL_W("item");
 
 	if( m_fnUserTag )
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"item", nId, str );
+		(*m_fnUserTag)(NTL_W("item"), nId, str );
 
 		AddTextItem(str.c_str(), HTML_META_KEY_ITEM);
 	}
@@ -1710,12 +1711,12 @@ VOID CHtmlDoc::UserTagItemHandler( WCHAR *pwcBuffer, const WCHAR *pToken, INT nS
 
 VOID CHtmlDoc::UserTagQuestItemHandler( WCHAR *pwcBuffer, const WCHAR* pToken, INT nSize ) 
 {
-	std::wstring str = L"questitem";
+	NtlWString str = NTL_W("questitem");
 
 	if( m_fnUserTag )
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"questitem", nId, str );
+		(*m_fnUserTag)(NTL_W("questitem"), nId, str );
 
 		AddTextItem(str.c_str(), HTML_META_KEY_QUESTITEM);
 	}
@@ -1723,12 +1724,12 @@ VOID CHtmlDoc::UserTagQuestItemHandler( WCHAR *pwcBuffer, const WCHAR* pToken, I
 
 VOID CHtmlDoc::UserTagSkillHandler( WCHAR *pwcBuffer, const WCHAR* pToken, INT nSize ) 
 {
-	std::wstring str = L"skill";
+	NtlWString str = NTL_W("skill");
 
 	if( m_fnUserTag )
 	{
 		UINT nId = GetUserTagTableId(pToken, nSize);
-		(*m_fnUserTag)(L"skill", nId, str );
+		(*m_fnUserTag)(NTL_W("skill"), nId, str );
 
 		AddTextItem(str.c_str(), HTML_META_KEY_SKILL);
 	}

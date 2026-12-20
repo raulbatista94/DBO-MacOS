@@ -745,11 +745,11 @@ void CNtlPLCharacter::UpdatePreBoneScale()
             RwReal fAngle = acos(RwV3dDotProduct(&vDir, &vTargetDir));
 
             // 왼쪽, 오른쪽 어깨에 따라서 휘어지는 각도가 다르다.
-            if(strstr(m_szBoneStretchAxisBone, " L ") > 0)
+            if(strstr(m_szBoneStretchAxisBone, " L ") != NULL)
             {
                 fAngle = vBonePos.y <= m_vBoneStretchTargetPos.y ? fAngle : -fAngle;
             }
-            else if(strstr(m_szBoneStretchAxisBone, " R ") > 0)
+            else if(strstr(m_szBoneStretchAxisBone, " R ") != NULL)
             {
                 fAngle = vBonePos.y <= m_vBoneStretchTargetPos.y ? -fAngle : fAngle;
             }
@@ -1111,7 +1111,7 @@ RwReal CNtlPLCharacter::GetDepth()
 void CNtlPLCharacter::Destroy()
 {
 	RemoveWorld();
-	for each(SPLAttachAttr* pPLAttachAttr in m_listAttachAttr)
+	for (SPLAttachAttr* pPLAttachAttr : m_listAttachAttr)
 	{
 		if(!pPLAttachAttr->pPLEntity)
 			continue;
@@ -1205,7 +1205,7 @@ RpHAnimHierarchy *CNtlPLCharacter::GetBaseHierarchy()
 RpAtomic* CNtlPLCharacter::GetAtomic( const std::string& strName ) 
 {   
     std::string strAtomicName;
-    for each(SEntityAtomicData* pAtomicData in m_vecAtomicList)
+    for (SEntityAtomicData* pAtomicData : m_vecAtomicList)
     {
         strAtomicName = Helper_AtomicName(pAtomicData->pData);
         if(strName == strAtomicName)
@@ -2256,7 +2256,7 @@ void CNtlPLCharacter::OnEventTraceEffect( SEventTrace* pEventTrace )
 	}
 	else
 	{
-		for each(CNtlPLItem* pItem in *(m_pEquipItem->GetEquipItemList()))
+		for (CNtlPLItem* pItem : *(m_pEquipItem->GetEquipItemList()))
 		{
 			if(!pItem)
 				continue;
@@ -2348,7 +2348,7 @@ void CNtlPLCharacter::OnEventVisualEffect( SEventVisualEffect* pEventVisualEffec
 	{
 		if(m_pEquipItem)
 		{
-			for each(CNtlPLItem* pItem in *(m_pEquipItem->GetEquipItemList()))
+			for (CNtlPLItem* pItem : *(m_pEquipItem->GetEquipItemList()))
 			{
 				if(!pItem || pItem->GetProperty()->GetResType() != ITEM_RES_EQUIP_MAIN)
 					continue;
@@ -2370,7 +2370,7 @@ void CNtlPLCharacter::OnEventVisualEffect( SEventVisualEffect* pEventVisualEffec
 	{
 		if(m_pEquipItem)
 		{
-			for each(CNtlPLItem* pItem in *(m_pEquipItem->GetEquipItemList()))
+			for (CNtlPLItem* pItem : *(m_pEquipItem->GetEquipItemList()))
 			{
 				if(!pItem || pItem->GetProperty()->GetResType() != ITEM_RES_EQUIP_SUB)
 					continue;
@@ -2615,7 +2615,7 @@ void CNtlPLCharacter::SetInkThickness(RwReal fThickness)
 
 void CNtlPLCharacter::ClearLoopEffect()
 {
-    for each(SLoopEffect* pLoopEffect in m_listLoopEffect)
+    for (SLoopEffect* pLoopEffect : m_listLoopEffect)
     {
         if(pLoopEffect && pLoopEffect->pLoopEffectIntance)
         {
@@ -2825,7 +2825,7 @@ void CNtlPLCharacter::SetVisible(RwBool bVisible)
 
     m_LinkEffectInstance.SetVisible(bVisible);
     
-    for each(SLoopEffect* pEffect in m_listLoopEffect)
+    for (SLoopEffect* pEffect : m_listLoopEffect)
     {
         if(pEffect && pEffect->pLoopEffectIntance)
         {
@@ -2847,7 +2847,7 @@ void CNtlPLCharacter::SetPicking(RwBool bPicking)
 			(*it).second->SetPicking(bPicking);
 		}
 
-		for each(CNtlPLItem* pItem in *(m_pEquipItem->GetEquipItemList()))
+		for (CNtlPLItem* pItem : *(m_pEquipItem->GetEquipItemList()))
 		{
 			if(!pItem)
 				continue;
@@ -2863,7 +2863,7 @@ RwBool CNtlPLCharacter::SetItemGradeEffect( ENtlPLItemGrade eGrade )
 {
 	if(m_pEquipItem)
 	{
-		for each(CNtlPLItem* pItem in *(m_pEquipItem->GetEquipItemList()))
+		for (CNtlPLItem* pItem : *(m_pEquipItem->GetEquipItemList()))
 		{
 			if(!pItem)
 				continue;

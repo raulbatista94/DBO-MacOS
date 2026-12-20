@@ -4,6 +4,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboPacketHandler.h"
 
 // shared
@@ -44,6 +45,6 @@ void PacketHandler_GUChipFusionRes(void* pPacket)
 	}
 
 	WCHAR message[192];
-	swprintf_s(message, 192, L"%s", chip_fusion_policy::ReasonText(pRes->byReason));
+	swprintf_s(message, 192, NTL_W("%s"), chip_fusion_policy::ReasonText(pRes->byReason));
 	GetAlarmManager()->AlarmMessage(message);
 }

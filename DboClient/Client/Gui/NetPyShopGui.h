@@ -15,6 +15,7 @@
 
 // Core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 
 // Shared
@@ -65,7 +66,7 @@ public:
 		CSurfaceGui			srfNeedItem;	///< Need Item
 		gui::CStaticBox*	pItemName;		///< 이름
 		gui::CStaticBox*	pPoint;			///< 필요한 포인트(가격, 천하제일 무도회 포인트 등...)
-		std::wstring		wstrNeedItemName;
+		NtlWString		wstrNeedItemName;
 
 		RwBool				bNeedItem;
 	};
@@ -73,7 +74,7 @@ public:
 	struct ShopItem
 	{
 		SERIAL_HANDLE	hItem;
-		std::wstring	wstrItemName;
+		NtlWString	wstrItemName;
 		RwInt32			iCount;
 		RwUInt32		uiPrice;
 		RwUInt32		uiPoint;

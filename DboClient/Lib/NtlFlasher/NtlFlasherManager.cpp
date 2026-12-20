@@ -1,4 +1,5 @@
 #include "precomp_ntlflasher.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlFlasherManager.h"
 #include "NtlFlasher.h"
 
@@ -217,11 +218,11 @@ VOID CNtlFlasherManager::SetFontMapData( std::string& strMapName, std::string& s
 	INT nLen = (INT)strlen( strMapName.c_str() );
 	WCHAR pBuffer[1024];
 	::MultiByteToWideChar(GetACP(), 0, strMapName.c_str(), -1, pBuffer, nLen+1);
-	std::wstring wstrMapName = pBuffer;
+	NtlWString wstrMapName = pBuffer;
 
 	nLen = (INT)strlen( strFontname.c_str() );
 	::MultiByteToWideChar(GetACP(), 0, strFontname.c_str(), -1, pBuffer, nLen+1);
-	std::wstring wstrFontName = pBuffer;
+	NtlWString wstrFontName = pBuffer;
 
 	m_pFontMap->MapFont( wstrMapName.c_str(), wstrFontName.c_str(), FontFlags );	
 }

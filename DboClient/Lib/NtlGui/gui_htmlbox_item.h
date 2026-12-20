@@ -2,6 +2,7 @@
 #define __GUI_HTMLBOX_ITEM_H__
 
 #include "gui_define.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 //#include "precomp_ntlflasher.h"
 #include "gui_htmlbox.h"
 #include "gui_flash.h"
@@ -114,7 +115,7 @@ class CHtml_NewLineItem : public CHtml_Item
 {
 private:
 
-	std::wstring	m_wstrFontName;		// font name
+	NtlWString	m_wstrFontName;		// font name
 	INT				m_nFontSize;		// font size
 	INT				m_nFontAttr;		// font attribute
 
@@ -134,7 +135,7 @@ public:
 	INT			m_nSerachIdx;
 	INT			m_nTextLen;
 	CUniBuffer *m_pUniBuffer;
-	std::wstring m_wstrFontName;		// font name
+	NtlWString m_wstrFontName;		// font name
 	INT			m_nFontSize;
 	INT			m_nFontAttr;
 	float		m_fFontRatio;			// font Ratio
@@ -173,7 +174,7 @@ class CHtml_LinkItem : public CHtml_Item
 	INT			m_nSerachIdx;
 	INT			m_nTextLen;
 	CUniBuffer *m_pUniBuffer;
-	std::wstring m_wstrFontName;		// font name
+	NtlWString m_wstrFontName;		// font name
 	INT			m_nFontSize;
 	INT			m_nFontAttr;
 	float		m_fFontRatio;			// font Ratio
@@ -184,7 +185,7 @@ class CHtml_LinkItem : public CHtml_Item
 	BOOL		m_bInverseColor;
 	
 	// Link
-	std::wstring m_wstrFileName;
+	NtlWString m_wstrFileName;
 	INT			m_nLinkIndex;
 	INT			m_nLinkType;
 
@@ -206,11 +207,11 @@ public:
 
 	// Hyper Link
 	VOID			SetLink( INT nLinkType, INT nLinkIndex );
-	VOID			SetLink( INT nLinkType, std::wstring& wstrFileName );
-	VOID			SetLink( INT nLinkType, INT nLinkIndex, std::wstring& wstrFileName );
+	VOID			SetLink( INT nLinkType, NtlWString& wstrFileName );
+	VOID			SetLink( INT nLinkType, INT nLinkIndex, NtlWString& wstrFileName );
 	INT				GetLinkType();
 	INT				GetLinkIndex(); 
-	std::wstring&	GetLinkFilename(); 
+	NtlWString&	GetLinkFilename(); 
 
 	VOID		ResetItemDisposition(VOID);
 	CHtml_Item* ItemDisposition(CRectangle& rect, CRectangle rtClipping, std::list<CHtml_Item*>& listItems, INT nLineIntervalY, BOOL bFixedTopBottom, BOOL& bLineOver); 
@@ -230,7 +231,7 @@ private:
 	PlaneSnapShot	m_SnapShot;
 	CTexture		*m_pTexture;
 
-	std::wstring		m_strPic;
+	NtlWString		m_strPic;
 	INT				m_nRenderPosX;
 	INT				m_nRenderPosY;
 
@@ -257,7 +258,7 @@ class CHtml_FlashItem : public CHtml_Item
 {
 private:
 	CFlash*				m_pFlash;	
-	std::wstring		m_strFlash;
+	NtlWString		m_strFlash;
 	INT					m_nRenderPosX;
 	INT					m_nRenderPosY;
 	BOOL				m_bAutoRewind;
@@ -290,7 +291,7 @@ private:
 	PlaneSnapShot	m_SnapShot;
 	CTexture		*m_pTexture;
 
-	std::wstring	m_strPic;
+	NtlWString	m_strPic;
 	INT				m_nRenderPosX;
 	INT				m_nRenderPosY;
 

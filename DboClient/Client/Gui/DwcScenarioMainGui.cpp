@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DwcScenarioMainGui.h"
 
 // core
@@ -21,11 +22,11 @@
 #include "DisplayStringManager.h"
 
 // tw: the line colors of the dwc, the required mission and the optional missions
-#define dDWC_SCENARIO_TARGET_LINE		L"- [font size = \"10\" color = \"f4d762\"]"
-#define dDWC_SCENARIO_ESSENTIAL_LINE	L"- [font size = \"10\" color = \"f36a7c\"]"
-#define dDWC_SCENARIO_CHOOSE_LINE		L"- [font size = \"10\" color = \"ffff00\"]"
-#define dDWC_SCENARIO_LINE_END			L"[/font]"
-#define dDWC_SCENARIO_LINE_BREAK		L"[/font][br]"
+#define dDWC_SCENARIO_TARGET_LINE		NTL_W("- [font size = \"10\" color = \"f4d762\"]")
+#define dDWC_SCENARIO_ESSENTIAL_LINE	NTL_W("- [font size = \"10\" color = \"f36a7c\"]")
+#define dDWC_SCENARIO_CHOOSE_LINE		NTL_W("- [font size = \"10\" color = \"ffff00\"]")
+#define dDWC_SCENARIO_LINE_END			NTL_W("[/font]")
+#define dDWC_SCENARIO_LINE_BREAK		NTL_W("[/font][br]")
 #define dDWC_SCENARIO_LINE_SPACE		3
 
 
@@ -113,7 +114,7 @@ VOID CDwcScenarioMainGui::Refresh(VOID)
 	CDwcMissionTable* pMissionTable = API_GetTableContainer()->GetDwcMissionTable();
 
 	// tw: the dwc name
-	std::wstring wstrHtml = dDWC_SCENARIO_TARGET_LINE;
+	NtlWString wstrHtml = dDWC_SCENARIO_TARGET_LINE;
 	wstrHtml += Logic_GetDwcText(pDwcTbldat->tblNameIndex);
 	wstrHtml += dDWC_SCENARIO_LINE_END;
 	SetHtml(m_phbxTargetText, wstrHtml);
@@ -144,7 +145,7 @@ VOID CDwcScenarioMainGui::Refresh(VOID)
 	SetHtml(m_phbxChooseText, wstrHtml);
 }
 
-VOID CDwcScenarioMainGui::SetHtml(gui::CHtmlBox* pHtmlBox, const std::wstring& wstrHtml)
+VOID CDwcScenarioMainGui::SetHtml(gui::CHtmlBox* pHtmlBox, const NtlWString& wstrHtml)
 {
 	pHtmlBox->Clear();
 

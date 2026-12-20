@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLCinematicGui.h"
 
 // core
@@ -233,9 +234,9 @@ VOID CNtlPLCinematicGui::SetCinematicBalloon( void* pData )
 
 		m_pCinematicObject->ShowImage( TRUE );
 		m_pCinematicObject->SetImageTexture( "3511101_1.png" );
-		m_pCinematicObject->SetName( L"Dummy" );
+		m_pCinematicObject->SetName( NTL_W("Dummy") );
 
-		std::wstring wstrTextData = L"In order to display all information, you must inherit the class";
+		NtlWString wstrTextData = NTL_W("In order to display all information, you must inherit the class");
 		m_pCinematicObject->GetHtmlText()->SetHtmlFromMemory( wstrTextData.c_str(), wstrTextData.size() );		
 	}
 	else

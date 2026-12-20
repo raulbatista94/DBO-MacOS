@@ -1,5 +1,6 @@
 // precomp
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "InputActionMap.h"
 
 // core
@@ -611,7 +612,7 @@ int CInputActionMap::KeyUpHandler(uintptr_t pKeyData)
 			// 만약 해제해줘야 하는 Action들의 List가 있다면 모두 해제해준다.
 			if( !uiActionUpList.empty() )
 			{
-				for each( unsigned short uiActionUp in uiActionUpList )
+				for (unsigned short uiActionUp : uiActionUpList)
 				{
 					ActionUpMoveHandler( uiActionUp );
 					ActionUpDashMoveHandler( uiActionUp );
@@ -724,7 +725,7 @@ void CInputActionMap::SetInputMode( RwUInt32 nAction )
 	}
 }
 
-std::wstring CInputActionMap::GetKeyName( RwUInt32 nAction ) 
+NtlWString CInputActionMap::GetKeyName( RwUInt32 nAction ) 
 {
 	return m_ActionMapManager.GetKeyName( (RwUInt16)nAction );
 }

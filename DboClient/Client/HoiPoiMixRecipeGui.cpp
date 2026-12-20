@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "HoiPoiMixRecipeGui.h"
 
 // Debug
@@ -109,7 +110,7 @@ RwBool CRecipeDlgItem::Create(RwInt32 nIndex, CHoiPoiMixRecipeGui* pParentGui, T
 	else
 	{
 		WCHAR awcErrBuffer[32];
-		swprintf_s(awcErrBuffer, 32, L"(ITEM_T_TBL)%d", m_pItemRecipeTblDat->dwName);
+		swprintf_s(awcErrBuffer, 32, NTL_W("(ITEM_T_TBL)%d"), m_pItemRecipeTblDat->dwName);
 		m_pStbRecipeName->SetText(awcErrBuffer);
 	}
 	m_pStbRecipeName->SetClippingMode(true);
@@ -290,7 +291,7 @@ VOID CRecipeDlgItem::OnMouseMove(RwInt32 nKeys, RwInt32 nX, RwInt32 nY)
 		else
 		{
 			WCHAR awcBuffer[128];
-			swprintf_s(awcBuffer, 128, L"Invalid recipe table idx %d", GetRecipeTableIndex());
+			swprintf_s(awcBuffer, 128, NTL_W("Invalid recipe table idx %d"), GetRecipeTableIndex());
 			GetInfoWndManager()->ShowInfoWindow(TRUE, CInfoWndManager::INFOWND_JUST_WTEXT,
 				rect.left + m_Slot.GetX_fromParent(), rect.top + m_Slot.GetY_fromParent(),
 				(VOID*)awcBuffer,
@@ -347,7 +348,7 @@ RwBool CHoiPoiMixRecipeGui::Create()
 	m_ptabHoipoiMix = (gui::CTabButton*)GetComponent("tabHoipoiMix");
 	m_slotSelectTab = m_ptabHoipoiMix->SigSelectChanged().Connect(this, &CHoiPoiMixRecipeGui::OnSelectTab);
 
-	m_ptabHoipoiMix->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_HOIPOIMIX_RECIPE_TAB")), FALSE);
+	m_ptabHoipoiMix->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_HOIPOIMIX_RECIPE_TAB"))), FALSE);
 	m_ptabHoipoiMix->SelectTab(RECIPE_TAB);
 
 	m_pdlgRecipe = (gui::CDialog*)GetComponent("dlgRecipe");
@@ -554,7 +555,7 @@ RwBool CHoiPoiMixRecipeGui::CreateAvatarRecipeList()
 		CNtlSLHoipoiMix::MAPDEF_RECIPEDATA* pMapRecipeData = pHoipoiMix->GetRecipeData();
 
 		int nIndex = 0;
-		for each(std::pair< RwUInt32, sRECIPE_DATA* > pairData in (*pMapRecipeData))
+		for (std::pair< RwUInt32, sRECIPE_DATA* > pairData : (*pMapRecipeData))
 		{
 			CRecipeDlgItem* pRecipeItem = NTL_NEW CRecipeDlgItem();
 			pRecipeItem->Create(nIndex, this, pairData.second->recipeTblidx, m_byDiscountRate);
@@ -582,7 +583,7 @@ RwBool CHoiPoiMixRecipeGui::CreateAvatarRecipeList()
 
 VOID CHoiPoiMixRecipeGui::DestroyAvatarRecipeList()
 {
-	for each(CRecipeDlgItem* pItem in m_vecAvatarRecipe)
+	for (CRecipeDlgItem* pItem : m_vecAvatarRecipe)
 	{
 		if (m_pSelectDlgItem == pItem)
 			m_pSelectDlgItem = NULL;
@@ -626,7 +627,7 @@ VOID CHoiPoiMixRecipeGui::CreateRecipeFilterList()
 	bool bSelectAccessory = m_pBtnFilter[FILTER_ACCESSORY]->IsDown();
 
 
-	for each(CRecipeDlgItem* pItem in m_vecAvatarRecipe)
+	for (CRecipeDlgItem* pItem : m_vecAvatarRecipe)
 	{
 		// normal
 		if (bSelectNormal)
@@ -665,7 +666,7 @@ VOID CHoiPoiMixRecipeGui::RecipeDispoisition()
 	if (!m_pThis->IsVisible())
 		return;
 
-	for each(CRecipeDlgItem* pItem in m_vecAvatarRecipe)
+	for (CRecipeDlgItem* pItem : m_vecAvatarRecipe)
 	{
 		pItem->Show(FALSE);
 	}
@@ -680,7 +681,7 @@ VOID CHoiPoiMixRecipeGui::RecipeDispoisition()
 
 	// ItemDisposition
 	int nIndex = 0;
-	for each(CRecipeDlgItem* pItem in m_vecShowListRecipe)
+	for (CRecipeDlgItem* pItem : m_vecShowListRecipe)
 	{
 		pItem->RecipeItemDisposition(nIndex++);
 		pItem->Show(TRUE);
@@ -735,7 +736,7 @@ VOID CHoiPoiMixRecipeGui::DeSelectRecipeItem()
 VOID CHoiPoiMixRecipeGui::SelectFirstItem()
 {
 	RwInt32 nCount = 0;
-	for each(CRecipeDlgItem* pItem in m_vecShowListRecipe)
+	for (CRecipeDlgItem* pItem : m_vecShowListRecipe)
 	{
 		if (nCount == 0)
 			SelectRecipe(pItem);

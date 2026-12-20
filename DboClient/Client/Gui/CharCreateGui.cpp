@@ -95,7 +95,7 @@ RwBool CCharCreateGuiGui::Create()
 	m_pCharMakePartGui->Create(this);
 
 	// Name Back surface
-	m_srfNameBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharCreate.srf", "srfNameBack" ));
+	m_srfNameBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharCreate.srf", "srfNameBack" )));
 
 	// 'name'
 	rect.SetRectWH(415, 692, 60, 14);

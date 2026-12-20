@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLPlayerName.h"
 #include "NtlDebug.h"
 #include "NtlPLEntityFreeList.h"
@@ -100,7 +101,7 @@ RwBool CNtlPLPlayerName::Create( const SPLEntityCreateParam * pParam )
 	else if( wcslen( pPlayerNameParam->pGuildName ) > 0 )
 	{
 		WCHAR wchGuildName[NTL_MAX_SIZE_GUILD_NAME * 2 + 1];
-		swprintf_s(wchGuildName, L"<%s>", pPlayerNameParam->pGuildName);
+		swprintf_s(wchGuildName, NTL_W("<%s>"), pPlayerNameParam->pGuildName);
 
 		if( CreateGuildNameTexture(wchGuildName) )
 			m_byFlag |= dNTL_PL_FLAG_GUILD;
@@ -603,7 +604,7 @@ RwBool CNtlPLPlayerName::CreateNameTexture( const WCHAR* pName )
 #ifdef dNTL_WORLD_TOOL_MODE
 	COLORREF color = RGB(255, 255, 255);
 
-	m_pFont->TextOutW(L"               ", 0, 0);
+	m_pFont->TextOutW(NTL_W("               "), 0, 0);
 	m_pFont->TextOutW(pName, 0, 0);
 
 	CRectangle rect;
@@ -864,7 +865,7 @@ void CNtlPLPlayerName::SetNameColor(const WCHAR* pwcName, COLORREF color)
 	if( m_pTexture )
 		m_pTexture->FillClear();
 
-	m_pFont->TextOutW(L"                ");
+	m_pFont->TextOutW(NTL_W("                "));
 	m_pFont->TextOutW(pwcName);
 
 	if( m_pTexture )
@@ -930,7 +931,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 				m_byFlag |= dNTL_PL_FLAG_TITLE;
 		}
 
-		swprintf_s(wchGuildName, L"<%s>", pwcGuildName);
+		swprintf_s(wchGuildName, NTL_W("<%s>"), pwcGuildName);
 
 		// If the guild name is successfully created, the emblem is judged.
 		if( CreateGuildNameTexture(wchGuildName) )
@@ -964,7 +965,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 		if( m_byFlag & dNTL_PL_FLAG_EMBLEM )
 		{
 			// create guild name
-			m_pGuildFont->TextOutW(L"                                ");
+			m_pGuildFont->TextOutW(NTL_W("                                "));
 			m_pGuildFont->TextOutW(wchGuildName);
 
 			CPos size2 = m_pGuildFont->GetTextWSize(wchGuildName, (int)wcslen(wchGuildName));
@@ -980,7 +981,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 
 			if (m_byFlag & dNTL_PL_FLAG_TITLE)
 			{
-				m_pTitleFont->TextOutW(L"                                ");
+				m_pTitleFont->TextOutW(NTL_W("                                "));
 				m_pTitleFont->TextOutW(pwcTitleName);
 
 				CPos size3 = m_pTitleFont->GetTextWSize(pwcTitleName, (int)wcslen(pwcTitleName));
@@ -995,7 +996,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 				g_FontMgr.BitmapToTexture(m_pTexture, rect, titlecolor, TE_OUTLINE, 0, 2);
 			}
 
-			m_pFont->TextOutW(L"                ");
+			m_pFont->TextOutW(NTL_W("                "));
 			m_pFont->TextOutW(pwcName);
 
 			CPos size = m_pFont->GetTextWSize(pwcName, (int)wcslen(pwcName));
@@ -1010,7 +1011,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 		else if( m_byFlag & dNTL_PL_FLAG_GUILD )
 		{
 			// create guild name
-			m_pGuildFont->TextOutW(L"                                ");
+			m_pGuildFont->TextOutW(NTL_W("                                "));
 			m_pGuildFont->TextOutW(wchGuildName);
 
 			CPos size2 = m_pGuildFont->GetTextWSize(wchGuildName, (int)wcslen(wchGuildName));
@@ -1028,7 +1029,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 
 			if (m_byFlag & dNTL_PL_FLAG_TITLE)
 			{
-				m_pTitleFont->TextOutW(L"                                ");
+				m_pTitleFont->TextOutW(NTL_W("                                "));
 				m_pTitleFont->TextOutW(pwcTitleName);
 
 				CPos size3 = m_pTitleFont->GetTextWSize(pwcTitleName, (int)wcslen(pwcTitleName));
@@ -1043,7 +1044,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 				g_FontMgr.BitmapToTexture(m_pTexture, rect, titlecolor, TE_OUTLINE, 0, 2);
 			}
 
-			m_pFont->TextOutW(L"                ");
+			m_pFont->TextOutW(NTL_W("                "));
 			m_pFont->TextOutW(pwcName);
 
 			rect.left = lLeft;
@@ -1062,7 +1063,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 
 			if (m_byFlag & dNTL_PL_FLAG_TITLE)
 			{
-				m_pTitleFont->TextOutW(L"                                ");
+				m_pTitleFont->TextOutW(NTL_W("                                "));
 				m_pTitleFont->TextOutW(pwcTitleName);
 
 				CPos size3 = m_pTitleFont->GetTextWSize(pwcTitleName, (int)wcslen(pwcTitleName));
@@ -1077,7 +1078,7 @@ void CNtlPLPlayerName::SetNameColor( const WCHAR* pwcName, COLORREF color, const
 				g_FontMgr.BitmapToTexture(m_pTexture, rect, titlecolor, TE_OUTLINE, 0, 2);
 			}
 
-			m_pFont->TextOutW(L"                ");
+			m_pFont->TextOutW(NTL_W("                "));
 			m_pFont->TextOutW(pwcName);
 
 			rect.left = lLeft;
@@ -1157,7 +1158,7 @@ void CNtlPLPlayerName::SetNickNameColor( const WCHAR* pwcTitle, COLORREF color )
 	}
 	
 
-	m_pNickFont->TextOutW(L"                ");
+	m_pNickFont->TextOutW(NTL_W("                "));
 	m_pNickFont->TextOutW(pwcTitle);
 
 	if( m_pNickTexture )

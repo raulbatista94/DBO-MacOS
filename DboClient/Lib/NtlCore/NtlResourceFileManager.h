@@ -13,6 +13,7 @@
 #pragma warning(disable:4267) 
 
 #include <Winsock2.h>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include <windows.h>
 #include <vector>
 #include <string>
@@ -25,7 +26,7 @@
 
 struct STRING_COMPARE_NOCASE
 {
-	static bool compare_nocase(wchar_t c1, wchar_t c2)
+	static bool compare_nocase(WCHAR c1, WCHAR c2)
 	{
 		return toupper(c1) < toupper(c2);
 	}
@@ -78,7 +79,7 @@ public:
 
 		RwChar strExt[MAX_PATH], strName[NTL_MAX_DIR_PATH];
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		strcpy_s(strName, NTL_MAX_DIR_PATH, strFileName);
 		_strlwr_s(strName, NTL_MAX_DIR_PATH);
 #else
@@ -89,7 +90,7 @@ public:
 		svdef_String::iterator it;
 		for (it = m_svExt.begin(); it != m_svExt.end(); ++ it)
 		{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			strcpy_s(strExt, MAX_PATH, (*it).c_str());
 			_strlwr_s(strExt, MAX_PATH);
 #else

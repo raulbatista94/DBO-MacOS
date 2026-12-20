@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestProgressGui.h"
 
 // core
@@ -291,8 +292,8 @@ VOID CQuestProgressGui::SetBasicUISetting(VOID)
 	m_pbtnQuestClose->SetTextDownCoordDiff( NTL_BUTTON_CLICK_DIFFX, NTL_BUTTON_CLICK_DIFFY );
 	m_pbtnQuestClose->ApplyText();
 
-	m_ptbtTab->AddTab( std::wstring( GetDisplayStringManager()->GetString( "DST_QUEST_TEXT_CONVERSATION" ) ) );
-	m_ptbtTab->AddTab( std::wstring( GetDisplayStringManager()->GetString( "DST_QUEST_TEXT_AIM" ) ) );
+	m_ptbtTab->AddTab( NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_QUEST_TEXT_CONVERSATION" ) )) );
+	m_ptbtTab->AddTab( NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_QUEST_TEXT_AIM" ) )) );
 	m_ptbtTab->SelectTab( 0 );	
 }
 
@@ -437,7 +438,7 @@ VOID CQuestProgressGui::UpdateUIData( eSTOC_EVT_DATA_TYPE eEvtInfoType, uSTOC_EV
 			if( !pQuestTextData )
 				continue;
 
-			std::wstring strQuestText = gui::GetHtmlFromMemoryString( pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size() );
+			NtlWString strQuestText = gui::GetHtmlFromMemoryString( pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size() );
 			UpdateResultItem( strQuestText.c_str(), puEvtInfoData->sCustomEvtCnt[i].nCurCnt, puEvtInfoData->sCustomEvtCnt[i].nMaxCnt, i );
 		}
 	}
@@ -452,7 +453,7 @@ VOID CQuestProgressGui::UpdateUIData( eSTOC_EVT_DATA_TYPE eEvtInfoType, uSTOC_EV
 			if( !pQuestTextData )
 				continue;
 
-			std::wstring wstrText = gui::GetHtmlFromMemoryString( pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size() );
+			NtlWString wstrText = gui::GetHtmlFromMemoryString( pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size() );
 			UpdateResultItem( wstrText.c_str(), puEvtInfoData->sVisitEvt[i].bCompleted, i );
 		}
 	}
@@ -514,7 +515,7 @@ VOID CQuestProgressGui::SetSenderRecieverData( RwUInt32 uiEventType, RwUInt32 ui
 VOID CQuestProgressGui::UpdateResultItem( const WCHAR* pInfo, RwInt32 nCurVal, RwInt32 nTargetVal, RwInt32 i )
 {
 	m_pstbProgressInfo[i]->SetText( pInfo );
-	m_pstbProgressResult[i]->Format( L" : %d / %d", nCurVal, nTargetVal );									 			
+	m_pstbProgressResult[i]->Format( NTL_W(" : %d / %d"), nCurVal, nTargetVal );									 			
 
 	RwInt32 nFitWidth = m_pstbProgressResult[i]->GetFitWidthToString();
 	m_pstbProgressResult[i]->SetWidth( nFitWidth );

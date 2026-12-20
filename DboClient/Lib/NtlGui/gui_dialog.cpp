@@ -51,8 +51,8 @@ VOID CDialog::AddDynamicSurfaces( CSurface& surCenter, CSurface& surLTC, CSurfac
 								  CSurface& surLL, CSurface& surTL, CSurface& surRL, CSurface& surBL )
 {
 	m_pImpl->CreateDynamicOutline();
-	m_pImpl->m_pOutline->AddSurfaces( surCenter, surLTC, surRTC, surLBC, surRBC, surLL, surTL, surRL, surBL, CSurface() );
-	m_pImpl->m_pOutline->SetOutScreenRect( GetScreenRect() );
+	m_pImpl->m_pOutline->AddSurfaces( surCenter, surLTC, surRTC, surLBC, surRBC, surLL, surTL, surRL, surBL, NtlAsLvalue(CSurface()) );
+	m_pImpl->m_pOutline->SetOutScreenRect( NtlAsLvalue(GetScreenRect()) );
 }
 
 VOID CDialog::SetMovable(BOOL bMovable)

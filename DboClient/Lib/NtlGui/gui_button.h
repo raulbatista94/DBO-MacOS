@@ -12,6 +12,7 @@
 #define __GUI_BUTTON_H__
 
 #include "gui_component.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_surface.h"
 
 START_GUI
@@ -30,7 +31,7 @@ public:
 	CButton( CRectangle& rtRect, CComponent* pParent, CSurfaceManager* pSurfaceManager, bool bToggleMode = false );
 	CButton( CRectangle& ptRect, const std::string& text, CComponent* pParent, CSurfaceManager* pSurfaceManager,
 			 bool bToggleMode = false );
-	CButton( CRectangle& ptRect, const std::wstring& text, CComponent* pParent, CSurfaceManager* pSurfaceManager,
+	CButton( CRectangle& ptRect, const NtlWString& text, CComponent* pParent, CSurfaceManager* pSurfaceManager,
 			 bool bToggleMode = false );
 
 	//: Button Constructor
@@ -38,7 +39,7 @@ public:
 			 COLORREF colorUpText, COLORREF colorDownText, COLORREF colorFocusText, COLORREF colorDisableText,
 			 INT nCoordTextDownX, INT nCoordTextDownY, CComponent* pParent, CSurfaceManager* pSurfaceManager, bool bToggleMode = false );
 
-	CButton( CRectangle& ptRect, const std::wstring& text, CSurface Up, CSurface Down, CSurface Disable, CSurface Focus,
+	CButton( CRectangle& ptRect, const NtlWString& text, CSurface Up, CSurface Down, CSurface Disable, CSurface Focus,
 		COLORREF colorUpText, COLORREF colorDownText, COLORREF colorFocusText, COLORREF colorDisableText,
 		INT nCoordTextDownX, INT nCoordTextDownY, CComponent* pParent, CSurfaceManager* pSurfaceManager, bool bToggleMode = false );
 	
@@ -79,7 +80,7 @@ public:
 public:
 	//: Sets the button text.
 	VOID SetText( const std::string& text );
-	VOID SetText( const std::wstring& text );
+	VOID SetText( const NtlWString& text );
 	void SetText(const int nNumber);
 
 	//: Sets the Button text color.

@@ -21,7 +21,7 @@ class CNtlFakeBuffContainer;
 class CNtlSobBuff;
 class CNtlSobBuffAttr;
 struct sNtlFakeBuff;
-enum eBUFF_TYPE;
+#include "../../../DboShared/NtlShared2/NtlSkill.h"
 
 class CBuff
 {

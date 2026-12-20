@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "HLShopGui.h"
 
 // core
@@ -107,7 +108,7 @@ RwBool CHLShopGui::Create()
 
 	m_pipbHLSSearch = (gui::CInputBox*)GetComponent("ipbHLSSearch");
 	m_pipbHLSSearch->SetMaxLength(NTL_MAX_LENGTH_ITEM_NAME_TEXT);
-	m_pipbHLSSearch->SetText(L"");
+	m_pipbHLSSearch->SetText(NTL_W(""));
 
 	m_pbtnSearch = (gui::CButton*)GetComponent("btnSearch");
 	m_pbtnSearch->SetText(GetDisplayStringManager()->GetString("DST_HLS_SEARCH"));
@@ -309,7 +310,7 @@ void CHLShopGui::CreateCategoryButton()
 		if (abIsCategoryActice[i] == false)
 			continue;
 
-		std::wstring wstrMerchantName = pMerchantTextTable->GetText(i + 1 + 100000); // category names start at ID 100001
+		NtlWString wstrMerchantName = pMerchantTextTable->GetText(i + 1 + 100000); // category names start at ID 100001
 
 		rect.SetRectWH(3, iButtonY, 97, 36);
 		m_pBtnCategory[i] = NTL_NEW gui::CButton(rect, wstrMerchantName,
@@ -405,7 +406,7 @@ void CHLShopGui::CreateItems()
 		pProduct->ItemSlot.SetParentPosition(pProduct->ppnlItemSlot->GetScreenRect().left, pProduct->ppnlItemSlot->GetScreenRect().top);
 		pProduct->ItemSlot.SetIcon(pItemTbldat->tblidx, pHlsItem->byStackCount);
 
-		pProduct->mSurface.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLS.srf", "srfSlotBack"));
+		pProduct->mSurface.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLS.srf", "srfSlotBack")));
 
 		rect.SetRectWH(50, 15, 165, 14);
 		pProduct->pstbItemName = NTL_NEW gui::CStaticBox(rect, pProduct->pDialog, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
@@ -553,7 +554,7 @@ void CHLShopGui::CreateWaguItem()
 		}
 
 		// background
-		pProduct->mSurface.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLS.srf", "srfWaguBack"));
+		pProduct->mSurface.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLS.srf", "srfWaguBack")));
 
 		// prev button
 		rect.SetRectWH(99, 80, 33, 21);
@@ -629,7 +630,7 @@ void CHLShopGui::CreateWaguItem()
 		pProduct->stbChampionItemName->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 		if (pProduct->ItemSlot[0].GetItemTable())
 		{
-			std::wstring text = pItemTable->GetText(pProduct->ItemSlot[0].GetItemTable()->Name);
+			NtlWString text = pItemTable->GetText(pProduct->ItemSlot[0].GetItemTable()->Name);
 			pProduct->stbChampionItemName->SetText(text.c_str());
 		}
 		pProduct->stbChampionItemName->SetTextColor(RGB(255, 255, 255), true);
@@ -857,7 +858,7 @@ void CHLShopGui::SetPage(int nCurPage, int nMaxPage)
 	m_nCurrentPage = nCurPage;
 	m_nMaxPage = nMaxPage;
 
-	m_pstbPage->Format(L"%d / %d", nCurPage, nMaxPage);
+	m_pstbPage->Format(NTL_W("%d / %d"), nCurPage, nMaxPage);
 
 	//do onmove to refresh image position
 	OnMove(0,0);
@@ -1186,7 +1187,7 @@ void CHLShopGui::OnClickedBtnSearch(gui::CComponent * pComponent)
 		{
 			sHLS_PRODUCTS* pProduct = *it;
 
-			std::wstring wstrItemName = pItemTextTable->GetText(pProduct->ItemSlot.GetItemTable()->Name);
+			NtlWString wstrItemName = pItemTextTable->GetText(pProduct->ItemSlot.GetItemTable()->Name);
 
 			if(wstrItemName.find(searchText) != string::npos) // search
 			{
@@ -1240,7 +1241,7 @@ void CHLShopGui::OnClickedBtnInitSearchList(gui::CComponent * pComponent)
 {
 	if (m_bSearch)
 	{
-		m_pipbHLSSearch->SetText(L"");
+		m_pipbHLSSearch->SetText(NTL_W(""));
 		InitSearch();
 	}
 
@@ -1527,7 +1528,7 @@ void CHLShopGui::OnClickGiftButton(gui::CComponent * pComponent)
 
 		if (pProduct->pBtnGift == pComponent)
 		{
-			CDboEventGenerator::HLShopEventGift(false, pProduct->hlsItemTblidx, L"");
+			CDboEventGenerator::HLShopEventGift(false, pProduct->hlsItemTblidx, NTL_W(""));
 
 			break;
 		}
@@ -1645,7 +1646,7 @@ void CHLShopGui::OnClickedWaguPrev(gui::CComponent* pComponent)
 
 			if (pProduct->ItemSlot[pProduct->CurShowItem].GetItemTable())
 			{
-				std::wstring text = pItemTable->GetText(pProduct->ItemSlot[pProduct->CurShowItem].GetItemTable()->Name);
+				NtlWString text = pItemTable->GetText(pProduct->ItemSlot[pProduct->CurShowItem].GetItemTable()->Name);
 				pProduct->stbChampionItemName->SetText(text.c_str());
 			}
 
@@ -1675,7 +1676,7 @@ void CHLShopGui::OnClickedWaguNext(gui::CComponent* pComponent)
 
 			if (pProduct->ItemSlot[pProduct->CurShowItem].GetItemTable())
 			{
-				std::wstring text = pItemTable->GetText(pProduct->ItemSlot[pProduct->CurShowItem].GetItemTable()->Name);
+				NtlWString text = pItemTable->GetText(pProduct->ItemSlot[pProduct->CurShowItem].GetItemTable()->Name);
 				pProduct->stbChampionItemName->SetText(text.c_str());
 			}
 
@@ -1837,7 +1838,7 @@ void CHLShopGui::RefreshWaguInfo(BYTE WaguType, WORD* CurCap, WORD* MaxCap, TBLI
 		pProduct->pProgressbar->SetPos(CurWaguPercent);
 
 		WCHAR Buff[64];
-		swprintf_s(Buff, 64, L"%d / %d", CurCap[i], MaxCap[i]);
+		swprintf_s(Buff, 64, NTL_W("%d / %d"), CurCap[i], MaxCap[i]);
 		pProduct->stbLeftCapsuleNum->SetText(Buff);
 
 		const char* pSkinSuffix = (CurWaguPercent > 75) ? "_4" : (CurWaguPercent > 50) ? "_3" : (CurWaguPercent > 25) ? "_2" : "_1";

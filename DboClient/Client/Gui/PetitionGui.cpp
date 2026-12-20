@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "PetitionGui.h"
 
 // core
@@ -84,18 +85,18 @@ RwBool CPetitionGui::Create()
 
 	// 배경
 	m_BackPanel.SetType(CWindowby3::WT_VERTICAL);
-	m_BackPanel.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfPanelLeft" ) );
-	m_BackPanel.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfPanelCenter" ) );
-	m_BackPanel.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfPanelRight" ) );
+	m_BackPanel.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfPanelLeft" )) );
+	m_BackPanel.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfPanelCenter" )) );
+	m_BackPanel.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfPanelRight" )) );
 	m_BackPanel.SetSize(269, 286);
 	m_BackPanel.SetPositionfromParent(12, 71);	
 
 	// 카테고리 1 배경
-	m_srfCaregoryBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfCategoryBack" ) );
+	m_srfCaregoryBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfCategoryBack" )) );
 	m_srfCaregoryBack.SetPositionfromParent(12, 47);
 
 	// 카테고리 2 배경
-	m_srfCaregoryBack2.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfCategoryBack" ) );
+	m_srfCaregoryBack2.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Petition.srf", "srfCategoryBack" )) );
 	m_srfCaregoryBack2.SetPositionfromParent(150, 47);
 
 	// 대분류 카테고리 선택 메세지
@@ -180,7 +181,7 @@ VOID CPetitionGui::SetTextCategory(RwInt32 iSelect /* = INVALID_INDEX */)
 	const WCHAR* pwcText = GetDisplayStringManager()->GetString("DST_PETITION_GREAT_CATEGORY");
 	const WCHAR* pwcText2 = GetCategory1Text(iSelectedIndex);
 
-	m_pCategoryMessage->Format(L"%s : %s", pwcText, pwcText2);
+	m_pCategoryMessage->Format(NTL_W("%s : %s"), pwcText, pwcText2);
 	m_pCategoryMessage2->Clear();
 }
 
@@ -190,9 +191,9 @@ VOID CPetitionGui::SetTextCategory2(RwInt32 iSelect /* = INVALID_INDEX */)
 		m_pCategory2->SelectItem(iSelect);
 
 	const WCHAR* pwcText = GetDisplayStringManager()->GetString("DST_PETITION_SMALL_CATEGORY");
-	std::wstring wstrText2 = m_pCategory2->GetSelectedItemText();
+	NtlWString wstrText2 = m_pCategory2->GetSelectedItemText();
 
-	m_pCategoryMessage2->Format(L"%s : %s", pwcText, wstrText2.c_str());
+	m_pCategoryMessage2->Format(NTL_W("%s : %s"), pwcText, wstrText2.c_str());
 }
 
 const WCHAR * CPetitionGui::GetCategory1Text(RwInt32 iSelect)
@@ -207,7 +208,7 @@ const WCHAR * CPetitionGui::GetCategory1Text(RwInt32 iSelect)
 
 	DBO_ASSERT(true, "Not defined petition categoty1: " << iSelect);
 
-	return L"";
+	return NTL_W("");
 }
 
 const WCHAR* CPetitionGui::GetCategory2Text(RwInt32 iSelect)
@@ -227,7 +228,7 @@ const WCHAR* CPetitionGui::GetCategory2Text(RwInt32 iSelect)
 
 	DBO_ASSERT(true, "Not defined petition categoty2: " << iSelect);
 
-	return L"";
+	return NTL_W("");
 }
 
 VOID CPetitionGui::OnClicked_CloseButton(gui::CComponent* pComponent)

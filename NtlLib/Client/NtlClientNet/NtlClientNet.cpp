@@ -62,12 +62,21 @@ const int		BUFSIZE_LOG = 1024;
 //---------------------------------------------------------------------------------------
 //
 //---------------------------------------------------------------------------------------
+#ifdef _MSC_VER
 #define NET_LOG( LOGMSG, ...)	Log( NULL, NULL, -1, false, LOGMSG, __VA_ARGS__)
 #define NET_LOGD( LOGMSG, ...)	Log( NULL, NULL, -1, true,  LOGMSG, __VA_ARGS__)
 #define NET_LOGDL( LOGMSG, ...) Log( __FILE__, __FUNCTION__, __LINE__, true, LOGMSG, __VA_ARGS__)
 #define CONNECTION_LOG( LOGMSG, ...)	m_pParent->Log( NULL, NULL, -1, false, LOGMSG, __VA_ARGS__)
 #define CONNECTION_LOGD( LOGMSG, ...)	m_pParent->Log( NULL, NULL, -1, true,  LOGMSG, __VA_ARGS__)
 #define CONNECTION_LOGDL( LOGMSG, ...) m_pParent->Log( __FILE__, __FUNCTION__, __LINE__, true, LOGMSG, __VA_ARGS__)
+#else	// clang / gcc: a call without arguments after the message needs the GNU comma swallow
+#define NET_LOG( LOGMSG, ...)	Log( NULL, NULL, -1, false, LOGMSG, ##__VA_ARGS__)
+#define NET_LOGD( LOGMSG, ...)	Log( NULL, NULL, -1, true,  LOGMSG, ##__VA_ARGS__)
+#define NET_LOGDL( LOGMSG, ...) Log( __FILE__, __FUNCTION__, __LINE__, true, LOGMSG, ##__VA_ARGS__)
+#define CONNECTION_LOG( LOGMSG, ...)	m_pParent->Log( NULL, NULL, -1, false, LOGMSG, ##__VA_ARGS__)
+#define CONNECTION_LOGD( LOGMSG, ...)	m_pParent->Log( NULL, NULL, -1, true,  LOGMSG, ##__VA_ARGS__)
+#define CONNECTION_LOGDL( LOGMSG, ...) m_pParent->Log( __FILE__, __FUNCTION__, __LINE__, true, LOGMSG, ##__VA_ARGS__)
+#endif
 //---------------------------------------------------------------------------------------
 
 
@@ -992,6 +1001,16 @@ int	CServerConnection::Recv()
 	if( false == m_recvBuffer.IsFull() )
 	{
 		nSize = m_socket.RecvStream( m_recvBuffer.GetQueuePushPtr(), m_recvBuffer.GetLinearFreeSize() );
+#ifdef __APPLE__
+		if( getenv("OPENDBO_TRACE") ) fprintf( stderr, "[OpenDBO net] recv -> %d (errno %d)\n", nSize, nSize < 0 ? errno : 0 );
+#endif
+
+#ifdef __APPLE__
+		// A read notification can outlive the data it announced (another read drained it). Winsock does not report that
+		// as an error, so an empty non-blocking socket is "0 bytes", not a broken connection.
+		if( nSize < 0 && ( errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR ) )
+			nSize = 0;
+#endif
 
 		if( nSize > 0 )
 		{
@@ -1018,6 +1037,14 @@ int CServerConnection::Send()
 		// 아래 코드에서 마지막인자를 false에서 true로 바꿈[6/19/2008 SGpro]
 		//nSize = m_socket.SendStream( m_sendBuffer.GetQueuePopPtr(), m_sendBuffer.GetCurSize(), false );
 		nSize = m_socket.SendStream( m_sendBuffer.GetQueuePopPtr(), m_sendBuffer.GetCurSize(), true );
+#ifdef __APPLE__
+		if( getenv("OPENDBO_TRACE") )
+		{
+			unsigned char* pHead = (unsigned char*)m_sendBuffer.GetQueuePopPtr();
+			fprintf( stderr, "[OpenDBO net] send %d bytes -> %d (errno %d) head: %02x %02x %02x %02x %02x %02x %02x %02x\n", (int)m_sendBuffer.GetCurSize(), nSize, nSize < 0 ? errno : 0,
+				pHead[0], pHead[1], pHead[2], pHead[3], pHead[4], pHead[5], pHead[6], pHead[7] );
+		}
+#endif
 
 //#if __SGPRO_BOTSYSTEM_SENDANDRECVTESTCODE__
 //		m_cConsolLog.WriteBotSystemLog( reinterpret_cast< void * >( m_sendBuffer.GetQueuePopPtr() )
@@ -1421,6 +1448,18 @@ bool CClientNetImp::OpenThread()
 //-----------------------------------------------------------------------------------
 void CClientNetImp::Log(const char * lpszFile, const char * lpszFunc, int nLine, bool bDate, const char * lpszText, ...)
 {
+#ifdef __APPLE__
+	// macOS port: OPENDBO_TRACE=1 shows the network layer's own log lines on stderr
+	if( getenv("OPENDBO_TRACE") )
+	{
+		char szTrace[1024];
+		va_list traceArgs;
+		va_start( traceArgs, lpszText );
+		vsnprintf( szTrace, sizeof(szTrace), lpszText, traceArgs );
+		va_end( traceArgs );
+		fprintf( stderr, "[OpenDBO net] %s (%s:%d)\n", szTrace, lpszFunc ? lpszFunc : "", nLine );
+	}
+#endif
 	if( m_pfnLogCallBack )
 	{
 		char szLogBuffer[ BUFSIZE_LOG + 1 ] = { 0x00, };

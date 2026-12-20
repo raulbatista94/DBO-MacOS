@@ -1,0 +1,690 @@
+diff --git a/src/d3d9/d3d9_main.cpp b/src/d3d9/d3d9_main.cpp
+index 3fe778a..a6bebdc 100644
+--- a/src/d3d9/d3d9_main.cpp
++++ b/src/d3d9/d3d9_main.cpp
+@@ -20,7 +20,14 @@ namespace dxvk {
+     if (!ppDirect3D9Ex)
+       return D3DERR_INVALIDCALL;
+ 
+-    *ppDirect3D9Ex = ref(new D3D9InterfaceEx(Extended, pOverrideList, OverrideCount));
++    try {
++      *ppDirect3D9Ex = ref(new D3D9InterfaceEx(Extended, pOverrideList, OverrideCount));
++    } catch (const DxvkError& e) {
++      // macOS port: report why instead of terminating (no Vulkan loader, no MoltenVK, missing feature, ...)
++      Logger::err(e.message());
++      *ppDirect3D9Ex = nullptr;
++      return D3DERR_NOTAVAILABLE;
++    }
+     return D3D_OK;
+   }
+ }
+diff --git a/src/d3d9/d3d9_shader.cpp b/src/d3d9/d3d9_shader.cpp
+index e0f77eb..d144198 100644
+--- a/src/d3d9/d3d9_shader.cpp
++++ b/src/d3d9/d3d9_shader.cpp
+@@ -939,8 +939,15 @@ namespace dxvk {
+           } break;
+ 
+           case ir::LegacySamplerStateLayout::eUseDepthCompare: {
++#if defined(__APPLE__)
++            // macOS port: a depth-compare sample (OpImageSampleDref*) anywhere in the shader makes MoltenVK declare the
++            // image as a depth texture, and then every ordinary sample returns the red channel in all four. Direct3D 9
++            // shadow-map sampling is not used by this client, so the branch is not generated.
++            resultOp.addOperand(m_builder.makeConstant(false));
++#else
+             resultOp.addOperand(m_builder.addBefore(ref, ir::Op::UGe(ir::ScalarType::eBool,
+               samplerMode, m_builder.makeConstant(uint32_t(D3D9SamplerMode::Dref)))));
++#endif
+           } break;
+ 
+           case ir::LegacySamplerStateLayout::eUseProjection: {
+diff --git a/src/d3d9/meson.build b/src/d3d9/meson.build
+index 53d23a6..9e2ab4b 100644
+--- a/src/d3d9/meson.build
++++ b/src/d3d9/meson.build
+@@ -55,7 +55,7 @@ d3d9_src = [
+ d3d9_ld_args      = []
+ d3d9_link_depends = []
+ 
+-if platform != 'windows'
++if platform != 'windows' and platform != 'darwin'
+   d3d9_ld_args      += [ '-Wl,--version-script', join_paths(meson.current_source_dir(), 'd3d9.sym') ]
+   d3d9_link_depends += files('d3d9.sym')
+ endif
+@@ -75,7 +75,7 @@ d3d9_dep = declare_dependency(
+   include_directories : [ dxvk_include_path ],
+ )
+ 
+-if platform != 'windows'
++if platform != 'windows' and platform != 'darwin'
+   pkg.generate(d3d9_dll,
+     filebase: dxvk_pkg_prefix + 'd3d9',
+     subdirs:  'dxvk',
+diff --git a/src/d3d9/shaders/d3d9_fixed_function_frag.glsl b/src/d3d9/shaders/d3d9_fixed_function_frag.glsl
+index f91a4fb..09eff51 100644
+--- a/src/d3d9/shaders/d3d9_fixed_function_frag.glsl
++++ b/src/d3d9/shaders/d3d9_fixed_function_frag.glsl
+@@ -1,3 +1,5 @@
++// macOS port: no depth-compare sampling (MoltenVK declares the whole image as a depth texture otherwise)
++#define NO_DREF 1
+ #extension GL_GOOGLE_include_directive : enable
+ #extension GL_EXT_scalar_block_layout : require
+ #extension GL_EXT_spirv_intrinsics : require
+@@ -303,18 +305,24 @@ vec4 sampleTexture(uint stage, vec4 texcoord, vec4 previousStageTextureVal) {
+ 
+     switch (state.type) {
+         case TEXTURE_TYPE_2D:
++#ifndef NO_DREF
+             if (state.mode >= SAMPLER_MODE_DREF) {
+                 texcoord.z = adjustDref(texcoord.z, state);
+                 texVal = texture(sampler2DShadow(t2d[stage], sampler_heap[loadSamplerHeapIndex(stage)]), texcoord.xyz).xxxx;
+-            } else {
++            } else
++#endif
++            {
+                 texVal = texture(sampler2D(t2d[stage], sampler_heap[loadSamplerHeapIndex(stage)]), texcoord.xy);
+             }
+             break;
+         case TEXTURE_TYPE_CUBE:
++#ifndef NO_DREF
+             if (state.mode >= SAMPLER_MODE_DREF) {
+                 texcoord.w = adjustDref(texcoord.w, state);
+                 texVal = texture(samplerCubeShadow(tcube[stage], sampler_heap[loadSamplerHeapIndex(stage)]), texcoord).xxxx;
+-            } else {
++            } else
++#endif
++            {
+                 texVal = texture(samplerCube(tcube[stage], sampler_heap[loadSamplerHeapIndex(stage)]), texcoord.xyz);
+             }
+             break;
+diff --git a/src/dxgi/meson.build b/src/dxgi/meson.build
+index a9ed5e7..9772d5f 100644
+--- a/src/dxgi/meson.build
++++ b/src/dxgi/meson.build
+@@ -19,7 +19,7 @@ dxgi_extra_dep    = []
+ 
+ if platform == 'windows'
+   dxgi_extra_dep    += [ cpp.find_library('version') ]
+-else
++elif platform != 'darwin'
+   dxgi_ld_args      += [ '-Wl,--version-script', join_paths(meson.current_source_dir(), 'dxgi.sym') ]
+   dxgi_link_depends += files('dxgi.sym')
+ endif
+diff --git a/src/dxvk/dxvk_cmdlist.cpp b/src/dxvk/dxvk_cmdlist.cpp
+index 1a5b3ad..d857c4e 100644
+--- a/src/dxvk/dxvk_cmdlist.cpp
++++ b/src/dxvk/dxvk_cmdlist.cpp
+@@ -236,12 +236,29 @@ namespace dxvk {
+     else
+       m_transferPool = m_graphicsPool;
+ 
++#ifdef __APPLE__
++    VkFenceCreateInfo fenceInfo = { VK_STRUCTURE_TYPE_FENCE_CREATE_INFO };
++    m_completionFenceCount = m_device->hasDedicatedTransferQueue() ? 2u : 1u;
++
++    for (uint32_t index = 0; index < m_completionFenceCount; index++) {
++      if (m_vkd->vkCreateFence(m_vkd->device(), &fenceInfo, nullptr, &m_completionFences[index])) {
++        for (uint32_t created = 0; created < index; created++)
++          m_vkd->vkDestroyFence(m_vkd->device(), m_completionFences[created], nullptr);
++        throw DxvkError("DxvkCommandList: Failed to create completion fence");
++      }
++    }
++#endif
++
+     resetCheckpoints();
+   }
+   
+   
+   DxvkCommandList::~DxvkCommandList() {
+     this->reset();
++#ifdef __APPLE__
++    for (uint32_t index = 0; index < m_completionFenceCount; index++)
++      m_vkd->vkDestroyFence(m_vkd->device(), m_completionFences[index], nullptr);
++#endif
+   }
+   
+   
+@@ -376,8 +393,37 @@ namespace dxvk {
+       }
+     }
+ 
++#ifdef __APPLE__
++    // MoltenVK timeline events can wake the host before Metal completes the
++    // command buffer. Fence-only submissions retire after each queue's work.
++    status = m_vkd->vkQueueSubmit2(graphics.queueHandle, 0, nullptr, m_completionFences[0]);
++
++    if (status != VK_SUCCESS)
++      return status;
++
++    if (m_completionFenceCount > 1u) {
++      status = m_vkd->vkQueueSubmit2(transfer.queueHandle, 0, nullptr, m_completionFences[1]);
++
++      if (status != VK_SUCCESS)
++        return status;
++    }
++#endif
++
+     return VK_SUCCESS;
+   }
++
++
++#ifdef __APPLE__
++  VkResult DxvkCommandList::waitForCompletion(uint64_t timeout) {
++    VkResult status = m_vkd->vkWaitForFences(m_vkd->device(),
++      m_completionFenceCount, m_completionFences.data(), VK_TRUE, timeout);
++
++    if (status == VK_SUCCESS)
++      status = m_vkd->vkResetFences(m_vkd->device(), m_completionFenceCount, m_completionFences.data());
++
++    return status;
++  }
++#endif
+   
+   
+   void DxvkCommandList::init() {
+diff --git a/src/dxvk/dxvk_cmdlist.h b/src/dxvk/dxvk_cmdlist.h
+index 585d1c1..09d7205 100644
+--- a/src/dxvk/dxvk_cmdlist.h
++++ b/src/dxvk/dxvk_cmdlist.h
+@@ -257,6 +257,10 @@ namespace dxvk {
+     VkResult submit(
+       const DxvkTimelineSemaphores&       semaphores,
+             DxvkTimelineSemaphoreValues&  timelines);
++
++#ifdef __APPLE__
++    VkResult waitForCompletion(uint64_t timeout);
++#endif
+     
+     /**
+      * \brief Stat counters
+@@ -1365,6 +1369,11 @@ namespace dxvk {
+     PresenterSync             m_wsiSemaphores = { };
+     uint64_t                  m_trackingId = 0u;
+ 
++#ifdef __APPLE__
++    std::array<VkFence, 2>    m_completionFences = { };
++    uint32_t                  m_completionFenceCount = 0u;
++#endif
++
+     DxvkObjectTracker         m_objectTracker;
+     DxvkSignalTracker         m_signalTracker;
+     DxvkStatCounters          m_statCounters;
+diff --git a/src/dxvk/dxvk_context.cpp b/src/dxvk/dxvk_context.cpp
+index 28741ea..8d057b7 100644
+--- a/src/dxvk/dxvk_context.cpp
++++ b/src/dxvk/dxvk_context.cpp
+@@ -7110,9 +7110,10 @@ namespace dxvk {
+ 
+               trackUniformBufferBinding<TrackBindings>(binding, slice);
+             } else {
+-              descriptorInfo.buffer.buffer = VK_NULL_HANDLE;
+-              descriptorInfo.buffer.offset = 0;
+-              descriptorInfo.buffer.range = VK_WHOLE_SIZE;
++              auto nullBuffer = m_common->dummyResources().bufferInfo();   // macOS port: no nullDescriptor
++              descriptorInfo.buffer.buffer = nullBuffer.buffer;
++              descriptorInfo.buffer.offset = nullBuffer.offset;
++              descriptorInfo.buffer.range = nullBuffer.size;
+             }
+           } else {
+             switch (binding.getDescriptorType()) {
+@@ -7134,14 +7135,10 @@ namespace dxvk {
+ 
+                     m_cmd->track(view->image(), DxvkAccess::Read);
+                   } else {
+-                    descriptorInfo.image.sampler = VK_NULL_HANDLE;
+-                    descriptorInfo.image.imageView = VK_NULL_HANDLE;
+-                    descriptorInfo.image.imageLayout = VK_IMAGE_LAYOUT_UNDEFINED;
++                    descriptorInfo = nullImageDescriptor(binding.getViewType());   // macOS port: no nullDescriptor
+                   }
+                 } else {
+-                  descriptorInfo.image.sampler = VK_NULL_HANDLE;
+-                  descriptorInfo.image.imageView = VK_NULL_HANDLE;
+-                  descriptorInfo.image.imageLayout = VK_IMAGE_LAYOUT_UNDEFINED;
++                  descriptorInfo = nullImageDescriptor(binding.getViewType());   // macOS port: no nullDescriptor
+                 }
+               } break;
+ 
+@@ -7157,9 +7154,7 @@ namespace dxvk {
+ 
+                   trackImageViewBinding<TrackBindings, true>(binding, *res.imageView);
+                 } else {
+-                  descriptorInfo.image.sampler = VK_NULL_HANDLE;
+-                  descriptorInfo.image.imageView = VK_NULL_HANDLE;
+-                  descriptorInfo.image.imageLayout = VK_IMAGE_LAYOUT_UNDEFINED;
++                  descriptorInfo = nullImageDescriptor(binding.getViewType());   // macOS port: no nullDescriptor
+                 }
+               } break;
+ 
+@@ -7207,9 +7202,10 @@ namespace dxvk {
+ 
+                   trackBufferViewBinding<TrackBindings, false>(binding, *res.bufferView);
+                 } else {
+-                  descriptorInfo.buffer.buffer = VK_NULL_HANDLE;
+-                  descriptorInfo.buffer.offset = 0;
+-                  descriptorInfo.buffer.range = VK_WHOLE_SIZE;
++                  auto nullBuffer = m_common->dummyResources().bufferInfo();   // macOS port: no nullDescriptor
++                  descriptorInfo.buffer.buffer = nullBuffer.buffer;
++                  descriptorInfo.buffer.offset = nullBuffer.offset;
++                  descriptorInfo.buffer.range = nullBuffer.size;
+                 }
+               } break;
+ 
+@@ -7225,9 +7221,10 @@ namespace dxvk {
+ 
+                   trackBufferViewBinding<TrackBindings, true>(binding, *res.bufferView);
+                 } else {
+-                  descriptorInfo.buffer.buffer = VK_NULL_HANDLE;
+-                  descriptorInfo.buffer.offset = 0;
+-                  descriptorInfo.buffer.range = VK_WHOLE_SIZE;
++                  auto nullBuffer = m_common->dummyResources().bufferInfo();   // macOS port: no nullDescriptor
++                  descriptorInfo.buffer.buffer = nullBuffer.buffer;
++                  descriptorInfo.buffer.offset = nullBuffer.offset;
++                  descriptorInfo.buffer.range = nullBuffer.size;
+                 }
+               } break;
+ 
+@@ -7802,11 +7799,25 @@ namespace dxvk {
+       m_cmd->track(m_state.vi.indexBuffer.buffer(), DxvkAccess::Read);
+     } else {
+       // Bind null index buffer to read all zeroes, not too useful but well-defined
+-      m_cmd->cmdBindIndexBuffer2(VK_NULL_HANDLE, 0, VK_WHOLE_SIZE, m_state.vi.indexType);
++      // (macOS port: MoltenVK has no nullDescriptor, so this is the zero-filled dummy buffer)
++      auto nullBuffer = m_common->dummyResources().bufferInfo();
++      m_cmd->cmdBindIndexBuffer2(nullBuffer.buffer, nullBuffer.offset, nullBuffer.size, m_state.vi.indexType);
+     }
+   }
+   
+   
++  DxvkLegacyDescriptor DxvkContext::nullImageDescriptor(VkImageViewType viewType) {
++    // macOS port: a 1x1 dummy image of the right dimensionality for slots nothing is bound to
++    auto view = m_common->dummyResources().imageView(viewType);
++    const DxvkDescriptor* descriptor = view->getDescriptor(viewType);
++
++    if (!descriptor)
++      descriptor = view->getDescriptor();
++
++    return descriptor->legacy;
++  }
++
++
+   void DxvkContext::updateVertexBufferBindings() {
+     m_flags.clr(DxvkContextFlag::GpDirtyVertexBuffers);
+ 
+@@ -7819,7 +7830,7 @@ namespace dxvk {
+     std::array<VkDeviceSize, MaxNumVertexBindings> strides;
+     
+     bool oldDynamicStrides = m_flags.test(DxvkContextFlag::GpDynamicVertexStrides);
+-    bool newDynamicStrides = true;
++    bool newDynamicStrides = DxvkGraphicsPipelineStateInfo::supportsDynamicVertexStrides;
+ 
+     // Set buffer handles and offsets for active bindings
+     for (uint32_t i = 0; i < m_state.gp.state.il.bindingCount(); i++) {
+@@ -7847,9 +7858,10 @@ namespace dxvk {
+ 
+         m_cmd->track(m_state.vi.vertexBuffers[binding].buffer(), DxvkAccess::Read);
+       } else {
+-        buffers[i] = VK_NULL_HANDLE;
+-        offsets[i] = 0;
+-        lengths[i] = 0;
++        auto nullBuffer = m_common->dummyResources().bufferInfo();   // macOS port: no nullDescriptor
++        buffers[i] = nullBuffer.buffer;
++        offsets[i] = nullBuffer.offset;
++        lengths[i] = nullBuffer.size;
+         strides[i] = 0;
+       }
+     }
+diff --git a/src/dxvk/dxvk_context.h b/src/dxvk/dxvk_context.h
+index df247b9..241db11 100644
+--- a/src/dxvk/dxvk_context.h
++++ b/src/dxvk/dxvk_context.h
+@@ -1752,6 +1752,8 @@ namespace dxvk {
+       const VkImageSubresourceRange& subresources);
+ 
+     void updateIndexBufferBinding();
++    DxvkLegacyDescriptor nullImageDescriptor(VkImageViewType viewType);
++
+     void updateVertexBufferBindings();
+ 
+     void updateTransformFeedbackBuffers();
+diff --git a/src/dxvk/dxvk_device_info.cpp b/src/dxvk/dxvk_device_info.cpp
+index 0720e78..5c9f1c7 100644
+--- a/src/dxvk/dxvk_device_info.cpp
++++ b/src/dxvk/dxvk_device_info.cpp
+@@ -876,7 +876,7 @@ namespace dxvk {
+       ENABLE_FEATURE(core.features, fillModeNonSolid, true),
+       ENABLE_FEATURE(core.features, fragmentStoresAndAtomics, true),
+       ENABLE_FEATURE(core.features, fullDrawIndexUint32, true),
+-      ENABLE_FEATURE(core.features, geometryShader, true),
++      ENABLE_FEATURE(core.features, geometryShader, false),
+       ENABLE_FEATURE(core.features, imageCubeArray, true),
+       ENABLE_FEATURE(core.features, independentBlend, true),
+       ENABLE_FEATURE(core.features, largePoints, false),
+@@ -889,7 +889,7 @@ namespace dxvk {
+       ENABLE_FEATURE(core.features, sampleRateShading, true),
+       ENABLE_FEATURE(core.features, samplerAnisotropy, true),
+       ENABLE_FEATURE(core.features, shaderClipDistance, true),
+-      ENABLE_FEATURE(core.features, shaderCullDistance, true),
++      ENABLE_FEATURE(core.features, shaderCullDistance, false),
+       ENABLE_FEATURE(core.features, shaderFloat64, false),
+       ENABLE_FEATURE(core.features, shaderImageGatherExtended, true),
+       ENABLE_FEATURE(core.features, shaderInt16, true),
+@@ -974,7 +974,7 @@ namespace dxvk {
+       ENABLE_EXT_FEATURE(extCustomBorderColor, customBorderColorWithoutFormat, false),
+ 
+       /* Depth clip matches D3D semantics where depth clamp does not */
+-      ENABLE_EXT_FEATURE(extDepthClipEnable, depthClipEnable, true),
++      ENABLE_EXT_FEATURE(extDepthClipEnable, depthClipEnable, false),
+ 
+       /* Controls depth bias behaviour with emulated depth formats */
+       ENABLE_EXT_FEATURE(extDepthBiasControl, depthBiasControl, false),
+@@ -1035,9 +1035,9 @@ namespace dxvk {
+       ENABLE_EXT_FEATURE(extPresentTiming, presentAtRelativeTime, false),
+ 
+       /* Robustness, all features effectively required for correctness */
+-      ENABLE_EXT_FEATURE(extRobustness2, robustBufferAccess2, true),
++      ENABLE_EXT_FEATURE(extRobustness2, robustBufferAccess2, false),
+       ENABLE_EXT_FEATURE(extRobustness2, robustImageAccess2, false),
+-      ENABLE_EXT_FEATURE(extRobustness2, nullDescriptor, true),
++      ENABLE_EXT_FEATURE(extRobustness2, nullDescriptor, false),
+ 
+       /* Sample locations, used to "disable" MSAA rendering */
+       ENABLE_EXT(extSampleLocations, false),
+diff --git a/src/dxvk/dxvk_graphics_state.h b/src/dxvk/dxvk_graphics_state.h
+index ca58c30..ee55151 100644
+--- a/src/dxvk/dxvk_graphics_state.h
++++ b/src/dxvk/dxvk_graphics_state.h
+@@ -664,8 +664,15 @@ namespace dxvk {
+       return format && (lookupFormatInfo(format)->aspectMask & VK_IMAGE_ASPECT_STENCIL_BIT);
+     }
+ 
++    // MoltenVK can bind MTLAttributeStrideStatic to a dynamic Metal layout.
++#ifdef __APPLE__
++    static constexpr bool supportsDynamicVertexStrides = false;
++#else
++    static constexpr bool supportsDynamicVertexStrides = true;
++#endif
++
+     bool useDynamicVertexStrides() const {
+-      if (!il.bindingCount())
++      if (!supportsDynamicVertexStrides || !il.bindingCount())
+         return false;
+ 
+       bool result = true;
+diff --git a/src/dxvk/dxvk_instance.cpp b/src/dxvk/dxvk_instance.cpp
+index fc646eb..1c5f7c0 100644
+--- a/src/dxvk/dxvk_instance.cpp
++++ b/src/dxvk/dxvk_instance.cpp
+@@ -252,6 +252,13 @@ namespace dxvk {
+       info.pApplicationInfo         = &appInfo;
+       info.enabledLayerCount        = layerNames.size();
+       info.ppEnabledLayerNames      = layerNames.data();
++
++#if defined(__APPLE__)
++      // macOS port: MoltenVK is a portability driver; the loader hides it unless the instance asks for it.
++      extensionNames.push_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
++      info.flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
++#endif
++
+       info.enabledExtensionCount    = extensionNames.size();
+       info.ppEnabledExtensionNames  = extensionNames.data();
+ 
+diff --git a/src/dxvk/dxvk_queue.cpp b/src/dxvk/dxvk_queue.cpp
+index dbbdbec..c0f8d89 100644
+--- a/src/dxvk/dxvk_queue.cpp
++++ b/src/dxvk/dxvk_queue.cpp
+@@ -1,7 +1,68 @@
++#ifdef __APPLE__
++#include <algorithm>
++#include <atomic>
++#include <chrono>
++#include <cstdlib>
++#include <thread>
++#endif
++
+ #include "dxvk_device.h"
+ #include "dxvk_queue.h"
+ 
+ namespace dxvk {
++
++#ifdef __APPLE__
++  [[noreturn]] static void abortQueueWorker(const char* operation, VkResult status) {
++    const char* reason = status == VK_ERROR_DEVICE_LOST ? "VK_ERROR_DEVICE_LOST"
++      : status == VK_TIMEOUT ? "GPU completion timed out" : "unexpected Vulkan error";
++
++    Logger::err(str::format("DxvkSubmissionQueue: ", operation, ": ", reason,
++      " (", status, "); aborting to avoid unsafe GPU resource cleanup"));
++    std::abort();
++  }
++
++  // Test aid for the fail-fast path: OPENDBO_TEST_GPU_FAULT=<device-lost|hang>@<seconds>
++  // makes one command list, the first after <seconds> from the first submission,
++  // fail the way a lost or stalled Metal device does. Unset, it does nothing.
++  enum class InjectedGpuFault { None, DeviceLost, Hang };
++
++  static bool takeInjectedGpuFault(InjectedGpuFault site) {
++    struct FaultPlan {
++      InjectedGpuFault kind = InjectedGpuFault::None;
++      std::chrono::steady_clock::time_point due = { };
++    };
++
++    static const FaultPlan plan = [] {
++      FaultPlan result;
++      std::string setting = env::getEnvVar("OPENDBO_TEST_GPU_FAULT");
++      size_t separator = setting.find('@');
++      std::string kind = setting.substr(0, separator);
++      double seconds = separator == std::string::npos ? 0.0 : std::atof(setting.c_str() + separator + 1);
++
++      if (kind == "device-lost")
++        result.kind = InjectedGpuFault::DeviceLost;
++      else if (kind == "hang")
++        result.kind = InjectedGpuFault::Hang;
++      else if (!setting.empty())
++        Logger::warn(str::format("OPENDBO_TEST_GPU_FAULT: unknown fault '", setting, "'"));
++
++      result.due = std::chrono::steady_clock::now() + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
++        std::chrono::duration<double>(seconds));
++
++      if (result.kind != InjectedGpuFault::None)
++        Logger::warn(str::format("OPENDBO_TEST_GPU_FAULT: injecting '", kind, "' after ", seconds, " s"));
++
++      return result;
++    }();
++
++    static std::atomic<bool> fired = { false };
++
++    if (plan.kind != site || std::chrono::steady_clock::now() < plan.due)
++      return false;
++
++    return !fired.exchange(true);
++  }
++#endif
+   
+   DxvkSubmissionQueue::DxvkSubmissionQueue(DxvkDevice* device, const DxvkQueueCallback& callback)
+   : m_device        (device),
+@@ -167,6 +228,16 @@ namespace dxvk {
+           m_callback(false);
+       }
+ 
++#ifdef __APPLE__
++      if (entry.submit.cmdList && status == VK_SUCCESS && takeInjectedGpuFault(InjectedGpuFault::DeviceLost))
++        status = VK_ERROR_DEVICE_LOST;
++
++      // A command list may already be partially in flight. Do not release it
++      // or call waitForIdle(), which would wait for this worker to drain.
++      if (status == VK_ERROR_DEVICE_LOST || (entry.submit.cmdList && status != VK_SUCCESS))
++        abortQueueWorker(entry.submit.cmdList ? "Command submission" : "Presentation", status);
++#endif
++
+       if (entry.timeline)
+         m_submitTimeline.signal(entry.timeline);
+ 
+@@ -203,7 +274,9 @@ namespace dxvk {
+   void DxvkSubmissionQueue::finishCmdLists() {
+     env::setThreadName("dxvk-queue");
+ 
++#ifndef __APPLE__
+     auto vk = m_device->vkd();
++#endif
+ 
+     while (!m_stopped.load()) {
+       std::unique_lock<dxvk::mutex> lock(m_mutex);
+@@ -227,6 +300,22 @@ namespace dxvk {
+       lock.unlock();
+       
+       if (entry.submit.cmdList != nullptr) {
++#ifdef __APPLE__
++        // D3D9 can request an infinite wait. Keep a finite bound on MoltenVK
++        // fences, which may never signal if Metal stops making progress.
++        constexpr uint64_t MaxCompletionTimeout = 5'000'000'000ull; // ns
++        uint64_t timeout = std::min(submissionTimeout, MaxCompletionTimeout);
++        VkResult status = entry.submit.cmdList->waitForCompletion(timeout);
++
++        if (status == VK_SUCCESS && takeInjectedGpuFault(InjectedGpuFault::Hang)) {
++          // A fence that never signals: the wait runs out its whole bound.
++          std::this_thread::sleep_for(std::chrono::nanoseconds(timeout));
++          status = VK_TIMEOUT;
++        }
++
++        if (status != VK_SUCCESS)
++          abortQueueWorker("Command completion", status);
++#else
+         VkResult status = m_lastError.load();
+ 
+         if (status != VK_ERROR_DEVICE_LOST) {
+@@ -257,6 +346,7 @@ namespace dxvk {
+           if (status != VK_ERROR_DEVICE_LOST)
+             m_device->waitForIdle();
+         }
++#endif
+       } else if (entry.present.presenter != nullptr) {
+         // Signal the frame and then immediately destroy the reference.
+         // This is necessary since the front-end may want to explicitly
+diff --git a/src/dxvk/dxvk_unbound.cpp b/src/dxvk/dxvk_unbound.cpp
+index 4c62d36..9d345e0 100644
+--- a/src/dxvk/dxvk_unbound.cpp
++++ b/src/dxvk/dxvk_unbound.cpp
+@@ -41,6 +41,59 @@ namespace dxvk {
+   }
+ 
+ 
++  Rc<DxvkImageView> DxvkUnboundResources::imageView(VkImageViewType viewType) {
++    uint32_t index = 0u;
++    VkImageViewType type = VK_IMAGE_VIEW_TYPE_2D;
++
++    if (viewType == VK_IMAGE_VIEW_TYPE_3D) {
++      index = 1u;
++      type = VK_IMAGE_VIEW_TYPE_3D;
++    } else if (viewType == VK_IMAGE_VIEW_TYPE_CUBE || viewType == VK_IMAGE_VIEW_TYPE_CUBE_ARRAY) {
++      index = 2u;
++      type = VK_IMAGE_VIEW_TYPE_CUBE;
++    }
++
++    std::lock_guard lock(m_mutex);
++
++    if (m_views[index] == nullptr) {
++      DxvkImageCreateInfo info;
++      info.type       = index == 1u ? VK_IMAGE_TYPE_3D : VK_IMAGE_TYPE_2D;
++      info.format     = VK_FORMAT_R8G8B8A8_UNORM;
++      info.flags      = index == 2u ? VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT : 0u;
++      info.sampleCount = VK_SAMPLE_COUNT_1_BIT;
++      info.extent     = { 1u, 1u, 1u };
++      info.numLayers  = index == 2u ? 6u : 1u;
++      info.mipLevels  = 1u;
++      info.usage      = VK_IMAGE_USAGE_SAMPLED_BIT
++                      | VK_IMAGE_USAGE_STORAGE_BIT
++                      | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
++      info.stages     = m_device->getShaderPipelineStages();
++      info.access     = VK_ACCESS_SHADER_READ_BIT
++                      | VK_ACCESS_SHADER_WRITE_BIT;
++      info.tiling     = VK_IMAGE_TILING_OPTIMAL;
++      info.layout     = VK_IMAGE_LAYOUT_GENERAL;
++      info.debugName  = "Null image";
++
++      m_images[index] = m_device->createImage(info, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
++
++      DxvkImageViewKey key;
++      key.viewType    = type;
++      key.usage       = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_STORAGE_BIT;
++      key.format      = info.format;
++      key.layout      = VK_IMAGE_LAYOUT_GENERAL;
++      key.aspects     = VK_IMAGE_ASPECT_COLOR_BIT;
++      key.mipIndex    = 0u;
++      key.mipCount    = 1u;
++      key.layerIndex  = 0u;
++      key.layerCount  = uint16_t(info.numLayers);
++
++      m_views[index] = m_images[index]->createView(key);
++    }
++
++    return m_views[index];
++  }
++
++
+   Rc<DxvkSampler> DxvkUnboundResources::createSampler() {
+     DxvkSamplerKey info;
+     info.setFilter(VK_FILTER_LINEAR, VK_FILTER_LINEAR, VK_SAMPLER_MIPMAP_MODE_LINEAR);
+diff --git a/src/dxvk/dxvk_unbound.h b/src/dxvk/dxvk_unbound.h
+index 4de7ec9..ec37817 100644
+--- a/src/dxvk/dxvk_unbound.h
++++ b/src/dxvk/dxvk_unbound.h
+@@ -43,7 +43,20 @@ namespace dxvk {
+      */
+     DxvkSamplerDescriptor samplerInfo();
+ 
++    /**
++     * \brief Dummy image view for a view type
++     *
++     * macOS port: MoltenVK has no VK_EXT_robustness2 nullDescriptor, so a slot that nothing is bound to gets a
++     * 1x1 image (2D, 3D or cube, as the shader expects) instead of VK_NULL_HANDLE.
++     * \param [in] viewType The view type the shader samples
++     * \returns Dummy view, owned by this object
++     */
++    Rc<DxvkImageView> imageView(VkImageViewType viewType);
++
+   private:
++
++    Rc<DxvkImage>           m_images[3];
++    Rc<DxvkImageView>       m_views[3];
+     
+     DxvkDevice*             m_device;
+ 
+diff --git a/src/util/util_math.h b/src/util/util_math.h
+index 902eae0..6039f1c 100644
+--- a/src/util/util_math.h
++++ b/src/util/util_math.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <cmath>
++#include <cstddef>
+ 
+ namespace dxvk {
+   
+diff --git a/src/util/util_win32_compat.h b/src/util/util_win32_compat.h
+index b706dca..7a4b4a1 100644
+--- a/src/util/util_win32_compat.h
++++ b/src/util/util_win32_compat.h
+@@ -1,6 +1,6 @@
+ #pragma once
+ 
+-#if defined(__unix__)
++#if defined(__unix__) || defined(__APPLE__)
+ 
+ #include <windows.h>
+ #include <dlfcn.h>
+diff --git a/src/vulkan/vulkan_loader.cpp b/src/vulkan/vulkan_loader.cpp
+index a9d8ffb..ffc4bdf 100644
+--- a/src/vulkan/vulkan_loader.cpp
++++ b/src/vulkan/vulkan_loader.cpp
+@@ -15,6 +15,11 @@ namespace dxvk::vk {
+       "winevulkan.dll",
+       "vulkan-1.dll",
+ #elif defined(__APPLE__)
++      // macOS port: dyld reads its search path variables only at process start, so the places the loader can be are
++      // listed here: next to the application (a bundle's Frameworks folder), then Homebrew, then dyld's own search.
++      "@executable_path/../Frameworks/libvulkan.1.dylib",
++      "/opt/homebrew/lib/libvulkan.1.dylib",
++      "/usr/local/lib/libvulkan.1.dylib",
+       "libvulkan.1.dylib",
+       "libvulkan.dylib",
+ #else

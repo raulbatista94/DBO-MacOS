@@ -466,8 +466,8 @@ RwBool CMoviePlayer::ReadyMovie(const char* pcFileName, eMovieSizeType eSizeType
 
 	LPDIRECT3DDEVICE9 pD3DDevice = static_cast<LPDIRECT3DDEVICE9>( RwD3D9GetCurrentD3DDevice() );
 
-	RwInt32 iScreenWidth		= (RwInt32)GetDboGlobal()->GetScreenWidth();
-	RwInt32 iScreenHeight		= (RwInt32)GetDboGlobal()->GetScreenHeight();
+	RwInt32 iScreenWidth		= CNtlApplication::GetInstance()->GetScreenWidth();
+	RwInt32 iScreenHeight		= CNtlApplication::GetInstance()->GetScreenHeight();
 	RwInt32 iMovieWidth			= m_pDecoder->iWidth;
 	RwInt32 iMovieHeight		= m_pDecoder->iHeight;
 

@@ -839,7 +839,7 @@ RwBool Helper_IsToonClump( RpClump* pClump )
     ENTITY_ATOMIC_VEC vecAtomic;
     Helper_SetClumpAllAtomics(pClump, &vecAtomic);    
     RpToonGeo *pToonGeo = NULL;
-    for each(SEntityAtomicData* pData in vecAtomic)
+    for (SEntityAtomicData* pData : vecAtomic)
     {
         if(pData->pData)
         {
@@ -856,7 +856,7 @@ RpAtomic* Helper_GetEnvMapAtomic( RpClump* pClump )
 {
     ENTITY_ATOMIC_VEC vecAtomic;
     Helper_SetClumpAllAtomics(pClump, &vecAtomic);    
-    for each(SEntityAtomicData* pData in vecAtomic)
+    for (SEntityAtomicData* pData : vecAtomic)
     {
         if(RpNtlAtomicGetFlag(pData->pData) & NTL_ENVMAP_TEX)
             return pData->pData;

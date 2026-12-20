@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_tabbutton_item.h"
 #include "gui_tabbutton_generic.h"
 #include "gui_renderer.h"
@@ -27,7 +28,7 @@ CTabButton_Item::CTabButton_Item( CTabButton_Generic* pGeneric, INT nIndex, std:
 	SetText( strTab.c_str() );
 }
 
-CTabButton_Item::CTabButton_Item( CTabButton_Generic* pGeneric, INT nIndex, std::wstring& wstrTab )
+CTabButton_Item::CTabButton_Item( CTabButton_Generic* pGeneric, INT nIndex, NtlWString& wstrTab )
 : m_nIndex( nIndex ), m_pGeneric( pGeneric ), m_bFocus( FALSE )
 {
 	m_pText = NTL_NEW CStaticBox( CRectangle( 0, 0, pGeneric->m_nUnselWidth, pGeneric->m_pTabButton->GetHeight() ), pGeneric->m_pTabButton, pGeneric->m_pTabButton->GetSurfaceManager() );

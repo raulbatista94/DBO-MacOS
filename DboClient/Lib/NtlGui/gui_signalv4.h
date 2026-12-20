@@ -26,7 +26,7 @@ public:
 	//: Signal V4 destructor
 	~CSignal_v4()
 	{
-		for (std::list<CSlot_v4<PARAM1, PARAM2, PARAM3, PARAM4>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end(); slot_it++)
+		for (typename std::list<CSlot_v4<PARAM1, PARAM2, PARAM3, PARAM4>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end(); slot_it++)
 		{
 			Slot slot = *slot_it;
 			slot->ReleaseSignalRef();
@@ -44,10 +44,10 @@ public:
 	//: Call
 	VOID Call(PARAM1 param1, PARAM2 param2, PARAM3 param3, PARAM4 param4)
 	{
-		std::list<std::list<CSlot_v4<PARAM1, PARAM2, PARAM3, PARAM4>*>::iterator> RemoveSlots;
+		std::list<typename std::list<CSlot_v4<PARAM1, PARAM2, PARAM3, PARAM4>*>::iterator> RemoveSlots;
 
 		// call slots connected to signal:
-		for (std::list<CSlot_v4<PARAM1, PARAM2, PARAM3, PARAM4>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end(); slot_it++)
+		for (typename std::list<CSlot_v4<PARAM1, PARAM2, PARAM3, PARAM4>*>::iterator slot_it = m_Slots.begin(); slot_it != m_Slots.end(); slot_it++)
 		{
 			Slot slot = *slot_it;
 
@@ -63,7 +63,7 @@ public:
 		}
 
 		// remove all slots no longer connected to any CL_Slot.
-		std::list<std::list<CSlot_v4<PARAM1, PARAM2, PARAM3, PARAM4>*>::iterator>::iterator RemoveIt;
+		typename std::list<typename std::list<CSlot_v4<PARAM1, PARAM2, PARAM3, PARAM4>*>::iterator>::iterator RemoveIt;
 		for (RemoveIt = RemoveSlots.begin(); RemoveIt != RemoveSlots.end(); RemoveIt++)
 		{
 			Slot slot = **RemoveIt;

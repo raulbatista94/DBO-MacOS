@@ -14,6 +14,7 @@
 #pragma once
 
 #include "GuiLineTree.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // OptionControlList의 Size
 #define dOPTIONCONTROL_LIST_X			0
@@ -104,7 +105,7 @@
 class COptionControlCategoryNode : public CGuiLineTreeNode
 {
 public:
-	COptionControlCategoryNode(CGuiLineTree* pMgr, std::wstring strTitle, RwInt32 nID);
+	COptionControlCategoryNode(CGuiLineTree* pMgr, NtlWString strTitle, RwInt32 nID);
 	virtual ~COptionControlCategoryNode();
 
 	virtual void ShowProc();				///< CGuiLineTreeNode에서의 Override
@@ -130,7 +131,7 @@ protected:
 class COptionControlActionNode : public CGuiLineTreeNode
 {
 public:
-	COptionControlActionNode(CGuiLineTree* pMgr, std::wstring strTitle, RwUInt32 nAction, RwBool bFixed = false);
+	COptionControlActionNode(CGuiLineTree* pMgr, NtlWString strTitle, RwUInt32 nAction, RwBool bFixed = false);
 	virtual ~COptionControlActionNode();
 
 	virtual void ShowProc();
@@ -140,7 +141,7 @@ public:
 	void OnClickBtnSetKey(gui::CComponent* pComponent);
 
 	///< 키 버튼의 이름을 지정
-	void SetText( std::wstring& strTitle );
+	void SetText( NtlWString& strTitle );
 	
 	void Update();
 

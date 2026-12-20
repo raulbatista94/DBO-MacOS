@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "FriendListGui.h"
 
 #include "DialogDefine.h"
@@ -140,8 +141,8 @@ RwBool CFriendListGui::Create()
     m_pSttDialogTitle->SetText(GetDisplayStringManager()->GetString("DST_FRIEND_TAB_FRIEND"));
 
     // 탭 설정            
-    std::wstring wstrTabFriend = GetDisplayStringManager()->GetString("DST_FRIEND_TAB_FRIEND");
-    std::wstring wstrTabBlack = GetDisplayStringManager()->GetString("DST_FRIEND_TAB_BLACKLIST");
+    NtlWString wstrTabFriend = GetDisplayStringManager()->GetString("DST_FRIEND_TAB_FRIEND");
+    NtlWString wstrTabBlack = GetDisplayStringManager()->GetString("DST_FRIEND_TAB_BLACKLIST");
     m_pTabMode->AddTab(wstrTabFriend);
     m_pTabMode->AddTab(wstrTabBlack);
     m_pTabMode->SelectTab(0);
@@ -302,7 +303,7 @@ VOID CFriendListGui::HandleEvents( RWS::CMsg &pMsg )
 			if (pSob == NULL)
 				return;
 
-			std::wstring wstrCharName = Logic_GetName(pSob);
+			NtlWString wstrCharName = Logic_GetName(pSob);
 			if (IsEnableAdd(wstrCharName.c_str(), FRIEND_LIST))
 			{
 				GetDboGlobal()->GetChatPacketGenerator()->SendFriend_Add_Req(wstrCharName.c_str());
@@ -331,7 +332,7 @@ VOID CFriendListGui::HandleEvents( RWS::CMsg &pMsg )
 			const WCHAR* wchCharName = Logic_GetName(pSob);
 			
 			WCHAR buf[128] = { 0, };
-			swprintf_s(buf, L"/w %s", wchCharName);
+			swprintf_s(buf, NTL_W("/w %s"), wchCharName);
 			CDboEventGenerator::SetTextToInputChat(buf);
 		}
     }
@@ -416,7 +417,7 @@ VOID CFriendListGui::OnWhisperClicked( gui::CComponent* pComponent )
         return;
     
     WCHAR buf[128] = {0,};
-    swprintf_s(buf, L"/w %s", pMember->wszMemberName);
+    swprintf_s(buf, NTL_W("/w %s"), pMember->wszMemberName);
     CDboEventGenerator::SetTextToInputChat(buf);
 }
 
@@ -605,7 +606,7 @@ VOID CFriendListGui::CreateInfoStaticBox()
 
 gui::CButton* CFriendListGui::OnCreateItem() 
 {
-    gui::CButton* pButton = NTL_NEW gui::CButton(CRectangle(0, 0, FRIEND_ITEM_WITH, FRIEND_ITEM_HEIGHT), L"", NULL,
+    gui::CButton* pButton = NTL_NEW gui::CButton(NtlAsLvalue(CRectangle(0, 0, FRIEND_ITEM_WITH, FRIEND_ITEM_HEIGHT)), NTL_W(""), NULL,
         GetNtlGuiManager()->GetSurfaceManager());
  
     pButton->AddSurfaceDown(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("FriendList.srf", "srfListFoc"));
@@ -794,7 +795,7 @@ VOID CFriendListGui::UpdateInfo( RwUInt32 uiCharID )
                     m_pSttLevel[i - nCurValue]->SetText(pMember->byLevel);                
                     m_pSttChannel[i - nCurValue]->SetText(pMember->byChannel);
                     m_pSttChannel[i - nCurValue]->SetTextColor(FRIEND_ITEM_COLOR_ONLINE, TRUE);                
-                    std::wstring strAreaName;                
+                    NtlWString strAreaName;                
                     Logic_GetAreaNameFromTblIDX(pMember->mapTblIdx, &strAreaName);
                     m_pSttLoc[i - nCurValue]->SetText(strAreaName.c_str());
 

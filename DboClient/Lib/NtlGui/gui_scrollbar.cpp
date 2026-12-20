@@ -15,8 +15,8 @@ CScrollBar::CScrollBar(CComponent *pParent, CSurfaceManager *pSurfaceManager)
 	//------------------------------------------
 	// decrease and increase button을 생성한다.
 
-	m_pBtnInc = NTL_NEW CButton(CRectangle(0,0,0,0),"",this,pSurfaceManager);
-	m_pBtnDec = NTL_NEW CButton(CRectangle(0,0,0,0),"",this,pSurfaceManager);
+	m_pBtnInc = NTL_NEW CButton(NtlAsLvalue(CRectangle(0,0,0,0)),"",this,pSurfaceManager);
+	m_pBtnDec = NTL_NEW CButton(NtlAsLvalue(CRectangle(0,0,0,0)),"",this,pSurfaceManager);
 
 	//----------------------
 	// signal call function
@@ -39,8 +39,8 @@ CScrollBar::CScrollBar(const CRectangle &rtPos, int nMin, int nMax, bool bOrient
 	//------------------------------------------
 	// decrease and increase button을 생성한다.
 
-	m_pBtnInc = NTL_NEW CButton(CRectangle(0,0,0,0),"",this,pSurfaceManager);
-	m_pBtnDec = NTL_NEW CButton(CRectangle(0,0,0,0),"",this,pSurfaceManager);
+	m_pBtnInc = NTL_NEW CButton(NtlAsLvalue(CRectangle(0,0,0,0)),"",this,pSurfaceManager);
+	m_pBtnDec = NTL_NEW CButton(NtlAsLvalue(CRectangle(0,0,0,0)),"",this,pSurfaceManager);
 
 	//----------------------
 	// signal call function
@@ -64,8 +64,8 @@ CScrollBar::CScrollBar(const CRectangle &ptPos,bool bOrientation,CComponent *pPa
 	//------------------------------------------
 	// decrease and increase button을 생성한다.
 
-	m_pBtnInc = NTL_NEW CButton(CRectangle(0,0,0,0),"",this,pSurfaceManager);
-	m_pBtnDec = NTL_NEW CButton(CRectangle(0,0,0,0),"",this,pSurfaceManager);
+	m_pBtnInc = NTL_NEW CButton(NtlAsLvalue(CRectangle(0,0,0,0)),"",this,pSurfaceManager);
+	m_pBtnDec = NTL_NEW CButton(NtlAsLvalue(CRectangle(0,0,0,0)),"",this,pSurfaceManager);
 
 	//----------------------
 	// signal call function

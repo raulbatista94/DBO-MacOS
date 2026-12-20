@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 #include "NtlStringUtil.h"
 
@@ -64,7 +65,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	sEmitter.strName = chBuffer;
 
 	// EMITTER
-	if (FAILED(pNode->selectSingleNode(L"emitter", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("emitter"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -139,7 +140,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 
 	// PARTICLE
-	if (FAILED(pNode->selectSingleNode(L"particle", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("particle"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -177,7 +178,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 	
 	// MOTION
-	if (FAILED(pNode->selectSingleNode(L"motion", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("motion"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -259,7 +260,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 
 	// COLOR
-	if (FAILED(pNode->selectSingleNode(L"color", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("color"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -397,7 +398,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 
 
 	// CREATE
-	if (FAILED(pNode->selectSingleNode(L"create", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("create"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -488,7 +489,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 
 	// DESTROY
-	if (FAILED(pNode->selectSingleNode(L"destroy", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("destroy"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -529,7 +530,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 
 	// COLLISION
-	if (FAILED(pNode->selectSingleNode(L"collision", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("collision"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -623,7 +624,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 
 	// FRUSTUM
-	if (FAILED(pNode->selectSingleNode(L"frustum", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("frustum"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -665,7 +666,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 
 	// BILLBOARD
-	if (FAILED(pNode->selectSingleNode(L"billboard", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("billboard"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -718,7 +719,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 
 	// RENDERSTATE
-	if (FAILED(pNode->selectSingleNode(L"renderstate", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("renderstate"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -760,7 +761,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 	}
 
 	// SOUND
-	if (FAILED(pNode->selectSingleNode(L"sound", &pNodeChild)))
+	if (FAILED(pNode->selectSingleNode(NTL_W("sound"), &pNodeChild)))
 	{
 		NTL_RETURN(FALSE);
 	}
@@ -796,7 +797,7 @@ RwBool CNtlPLWeatherProperty::Load(CNtlXMLDoc *pDoc, IXMLDOMNode *pNode)
 			pNodeList->get_item(i, &pNodeTemp);
 
 			BSTR bstr = NULL;
-			if (FAILED(pNodeTemp->get_nodeName(&bstr)) || wcscmp(bstr, L"particle_sound"))
+			if (FAILED(pNodeTemp->get_nodeName(&bstr)) || wcscmp(bstr, NTL_W("particle_sound")))
 			{
 				SysFreeString(bstr);
 				pNodeTemp->Release();

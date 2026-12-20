@@ -118,8 +118,29 @@ static UINT ResolveCodePage( UINT cp )
 	return cp;
 }
 
+// Windows-1252, the default code page, converted by a table: no iconv descriptor per call (iconv_open can fail when several
+// threads call it at once on macOS, which turned the language file of the client into a handful of strings)
+static const char16_t kCp1252High[32] = {
+	0x20AC, '?', 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, '?', 0x017D, '?',
+	'?', 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, '?', 0x017E, 0x0178 };
+
+static char16_t Cp1252ToUtf16( unsigned char byteValue )
+{
+	return ( byteValue >= 0x80 && byteValue < 0xA0 ) ? kCp1252High[byteValue - 0x80] : (char16_t)byteValue;
+}
+
+static int Utf16ToCp1252( char16_t unit )		// -1 = not representable
+{
+	if ( unit < 0x80 || ( unit >= 0xA0 && unit <= 0xFF ) ) return (int)unit;
+	for ( int index = 0; index < 32; ++index )
+		if ( kCp1252High[index] == unit && unit != '?' ) return 0x80 + index;
+	return -1;
+}
+
 static bool IconvConvert( const char* from, const char* to, const char* in, size_t inBytes, std::string& out )
 {
+	static std::mutex s_iconvLock;
+	std::lock_guard<std::mutex> lock( s_iconvLock );
 	iconv_t cd = iconv_open( to, from );
 	if ( cd == (iconv_t)-1 ) return false;
 	out.assign( inBytes * 4 + 16, '\0' );
@@ -171,6 +192,12 @@ int MultiByteToWideChar( UINT codePage, DWORD flags, const char* src, int srcLen
 		w = Utf8ToUtf16Impl( src, len, &invalid );
 		if ( invalid && ( flags & MB_ERR_INVALID_CHARS ) ) { SetLastError( 1113 /*ERROR_NO_UNICODE_TRANSLATION*/ ); return 0; }
 	}
+	else if ( cp == 1252 )
+	{
+		w.resize( len );
+		for ( size_t index = 0; index < len; ++index )
+			w[index] = Cp1252ToUtf16( (unsigned char)src[index] );
+	}
 	else
 	{
 		std::string raw;
@@ -193,6 +220,16 @@ int WideCharToMultiByte( UINT codePage, DWORD, const char16_t* src, int srcLen, 
 	if ( usedDefault ) *usedDefault = FALSE;
 	if ( cp == CP_UTF8 )
 		out = NtlUtf16ToUtf8( src, len );
+	else if ( cp == 1252 )
+	{
+		out.resize( len );
+		for ( size_t index = 0; index < len; ++index )
+		{
+			int converted = Utf16ToCp1252( src[index] );
+			if ( converted < 0 ) { converted = '?'; if ( usedDefault ) *usedDefault = TRUE; }
+			out[index] = (char)converted;
+		}
+	}
 	else
 	{
 		bool ok = IconvConvert( "UTF-16LE", ( CodePageName( cp ) + "//TRANSLIT" ).c_str(), (const char*)src, len * 2, out );

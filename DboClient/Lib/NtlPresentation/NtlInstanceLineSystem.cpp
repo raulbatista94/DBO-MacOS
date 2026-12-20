@@ -520,7 +520,7 @@ void CNtlInstanceLineSystem::UpdateColor( RwReal fDeltaTime )
     // 각각의 라인마다 Color를 Update한다.
     RwRGBA color;
 
-    for each(SLineSystemVertex* pLineSystemVertex in m_listLineSystemVertex)
+    for (SLineSystemVertex* pLineSystemVertex : m_listLineSystemVertex)
     {
         RwReal fLineDeltaTime = pLineSystemVertex->fLifeTime / m_pResourceLineSystem->m_EmitterStandard.m_fLineLifeTime;
         
@@ -544,7 +544,7 @@ void CNtlInstanceLineSystem::UpdateSize( RwReal fDeltaTime )
     // 각각의 라인마다 Size를 Update한다.
     RwV3d size;
 
-    for each(SLineSystemVertex* pLineSystemVertex in m_listLineSystemVertex)
+    for (SLineSystemVertex* pLineSystemVertex : m_listLineSystemVertex)
     {
         RwReal fLineDeltaTime = pLineSystemVertex->fLifeTime / m_pResourceLineSystem->m_EmitterStandard.m_fLineLifeTime;
 

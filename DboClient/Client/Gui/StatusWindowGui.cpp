@@ -2,6 +2,7 @@
 
 // shared
 #include "NtlItem.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlCharacter.h"
 #include "NtlResultCode.h"
 #include "MobTable.h"
@@ -294,7 +295,7 @@ RwBool CStatusAvatarTab::Create(CNtlPLGui* pParent)
 	}
 
 	if (m_pstbWeightSlash)
-		m_pstbWeightSlash->SetText(L"/");
+		m_pstbWeightSlash->SetText(NTL_W("/"));
 
 	// replaces the frm's srfLimitShameEmptyBg, which StatusWnd.srf doesn't define
 	UpdateWeightData();
@@ -565,8 +566,8 @@ VOID CStatusAvatarTab::UpdateStatData(VOID)
 
 	if (pAvatarAttr->m_uiMaxExp)
 	{
-		m_pstbStat[EXP_CUR]->Format(L"%s : %d", GetDisplayStringManager()->GetString("DST_STATUS_CURRENT_EXP"), pAvatarAttr->m_uiExp);
-		m_pstbStat[EXP_MAX]->Format(L"%s : %d", GetDisplayStringManager()->GetString("DST_STATUS_GOAL_EXP"), pAvatarAttr->m_uiMaxExp);
+		m_pstbStat[EXP_CUR]->Format(NTL_W("%s : %d"), GetDisplayStringManager()->GetString("DST_STATUS_CURRENT_EXP"), pAvatarAttr->m_uiExp);
+		m_pstbStat[EXP_MAX]->Format(NTL_W("%s : %d"), GetDisplayStringManager()->GetString("DST_STATUS_GOAL_EXP"), pAvatarAttr->m_uiMaxExp);
 
 		if (m_pstbStat[EXP_CUR]->GetFitWidthToString() > m_pstbStat[EXP_CUR]->GetWidth())
 			m_pstbStat[EXP_CUR]->SetText(pAvatarAttr->m_uiExp);
@@ -621,7 +622,7 @@ VOID CStatusAvatarTab::UpdateWeightData(VOID)
 	if (m_pstbWeightRate)
 	{
 		m_pstbWeightRate->SetTextColor(uiColor);
-		m_pstbWeightRate->Format(L"(%d%%)", (RwInt32)fRate);
+		m_pstbWeightRate->Format(NTL_W("(%d%%)"), (RwInt32)fRate);
 	}
 
 	// keep an open tooltip in sync
@@ -678,7 +679,7 @@ const WCHAR* CStatusAvatarTab::GetEquipSlotText(RwInt32 nSlotIdx)
 	case EQUIP_SLOT_TYPE_COSTUME_BACK_ACCESSORY: return GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_ACCESSORY3"); break;
 	}
 
-	static WCHAR* text = L"Equip slot not";
+	static const WCHAR* text = NTL_W("Equip slot not");
 	return text;
 }
 
@@ -815,11 +816,11 @@ VOID CStatusAvatarTab::SetSlotRectHardCode(VOID)
 	{
 		m_surIcon[i].SetRect(rtScreen.left + m_rtEquipSlot[i].left, rtScreen.top + m_rtEquipSlot[i].top,
 			rtScreen.left + m_rtEquipSlot[i].right, rtScreen.top + m_rtEquipSlot[i].bottom);
-		m_surFocusSlot[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+		m_surFocusSlot[i].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 		m_surFocusSlot[i].SetRect(rtScreen.left + m_rtEquipSlot[i].left, rtScreen.top + m_rtEquipSlot[i].top,
 			rtScreen.left + m_rtEquipSlot[i].right, rtScreen.top + m_rtEquipSlot[i].bottom);
 
-		m_surDisableSlot[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect"));
+		m_surDisableSlot[i].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")));
 		m_surDisableSlot[i].SetRect(rtScreen.left + m_rtEquipSlot[i].left, rtScreen.top + m_rtEquipSlot[i].top,
 			rtScreen.left + m_rtEquipSlot[i].right, rtScreen.top + m_rtEquipSlot[i].bottom);
 		m_surDisableSlot[i].Show(false);
@@ -828,7 +829,7 @@ VOID CStatusAvatarTab::SetSlotRectHardCode(VOID)
 		m_surFritzSlot[i].Show(false);
 	}
 
-	m_surPickedUp.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect"));
+	m_surPickedUp.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect")));
 
 	m_surCharacter.SetRectWH(rtScreen.left + 43, rtScreen.top + 96, 132, 176);
 }
@@ -939,10 +940,10 @@ VOID CStatusAvatarTab::FritzEffect(eFRITZEFFECT eFritzState, RwInt32 nSlotIdx)
 		m_surFritzSlot[nSlotIdx].Show(FALSE);
 		return;
 	case FRITZ_HALF:
-		m_surFritzSlot[nSlotIdx].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfHalfFritzSlotEffect"));
+		m_surFritzSlot[nSlotIdx].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfHalfFritzSlotEffect")));
 		break;
 	case FRITZ_ABSOLUTE:
-		m_surFritzSlot[nSlotIdx].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfFritzSlotEffect"));
+		m_surFritzSlot[nSlotIdx].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfFritzSlotEffect")));
 		break;
 	}
 
@@ -1236,7 +1237,7 @@ VOID CStatusAvatarTab::OnCharTitleComboHighlighted(RwInt32 nIndex)
 {
 	TBLIDX uiTitleIdx = (TBLIDX)m_pCbbCharTitle->GetItemData(nIndex);
 
-	std::map<TBLIDX, std::wstring>::iterator it = m_mapTitleEffectText.find(uiTitleIdx);
+	std::map<TBLIDX, NtlWString>::iterator it = m_mapTitleEffectText.find(uiTitleIdx);
 	if (it == m_mapTitleEffectText.end())
 	{
 		GetInfoWndManager()->ShowInfoWindow(FALSE);
@@ -1482,7 +1483,7 @@ void CStatusAvatarTab::LoadCharTitleCombo()
 		bool bRegistered = Logic_IsExistFlag(pAvatarInfo->abyTitleIndexFlag, pTblData->tblidx - 1, -1) ? true : false;
 
 		// blocked titles show as "Not Obtained" instead of revealing their name
-		std::wstring wstrTitleText = bRegistered ?
+		NtlWString wstrTitleText = bRegistered ?
 			pTitleTextTable->GetText(pTblData->tblNameIndex) :
 			GetDisplayStringManager()->GetString("DST_CHARTITLE_INVALID");
 
@@ -1492,17 +1493,17 @@ void CStatusAvatarTab::LoadCharTitleCombo()
 		if (!bRegistered)
 			continue;
 
-		std::wstring wstrToolTip;
+		NtlWString wstrToolTip;
 		for (BYTE i = 0; i < NTL_MAX_CHAR_TITLE_EFFECT; ++i)
 		{
 			if (pTblData->atblSystem_Effect_Index[i] == INVALID_TBLIDX)
 				break;
 
-			std::wstring wstrEffect;
+			NtlWString wstrEffect;
 			if (Logic_GetSystemEffectText(pTblData->atblSystem_Effect_Index[i], (float)pTblData->abySystem_Effect_Value[i], wstrEffect, pTblData->abySystem_Effect_Type[i]))
 			{
 				if (!wstrToolTip.empty())
-					wstrToolTip += L"\n";
+					wstrToolTip += NTL_W("\n");
 
 				wstrToolTip += wstrEffect;
 			}
@@ -2122,7 +2123,7 @@ VOID CStatusTechnicTab::Refresh(void* pNotify)
 			RwUInt32 uiMaxExp = pTblDat->dwNeedEXP;
 
 			WCHAR awcBuffer[128];
-			swprintf_s(awcBuffer, 128, L"%u / %u", uiExp, uiMaxExp);
+			swprintf_s(awcBuffer, 128, NTL_W("%u / %u"), uiExp, uiMaxExp);
 
 			m_pStbMixExpData->SetText(awcBuffer);
 			RwInt32 nPercent = 0;
@@ -2421,9 +2422,9 @@ VOID CStatusWindowGui::SetBasicUISetting(VOID)
 {
 	m_pstbTitle->SetText(GetDisplayStringManager()->GetString("DST_STATUS_WINDOW_TITLE"));
 
-	m_ptabStatus->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_STATUS_TAB_AVATAR")));
-	m_ptabStatus->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_STATUS_TAB_FAMILY")));
-	m_ptabStatus->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_STATUS_TECHNIC_TITLE")));
+	m_ptabStatus->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_STATUS_TAB_AVATAR"))));
+	m_ptabStatus->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_STATUS_TAB_FAMILY"))));
+	m_ptabStatus->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_STATUS_TECHNIC_TITLE"))));
 
 	m_ptabStatus->SelectTab((RwInt32)TAB_AVATAR);
 	SelectTab(TAB_AVATAR);

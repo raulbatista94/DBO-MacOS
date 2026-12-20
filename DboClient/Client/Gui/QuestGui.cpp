@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestGui.h"
 
 // Core
@@ -294,14 +295,14 @@ VOID CQuestGui::HandleEvents( RWS::CMsg &msg )
 			return;
 
 		sQUEST_TEXT_DATA_TBLDAT* pQuestTitle = reinterpret_cast<sQUEST_TEXT_DATA_TBLDAT*>( pQuestTextTable->FindData( pData->uiQuestTitle ) );
-		std::wstring wstrQuestTitle;
+		NtlWString wstrQuestTitle;
 
 		if( pQuestTitle )
 			wstrQuestTitle = pQuestTitle->wstrText;
 		else
 		{
 			WCHAR wBuf[256];
-			swprintf_s( wBuf, 256, L"%d QuestTextData is Missing", pData->uiQuestTitle );
+			swprintf_s( wBuf, 256, NTL_W("%d QuestTextData is Missing"), pData->uiQuestTitle );
 			wstrQuestTitle = wBuf;
 		}
 		

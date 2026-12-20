@@ -33,6 +33,10 @@ namespace RWS
 		#error "Your platform specific break code here"
 	#endif
 #endif
+#ifndef _WIN32
+	// macOS: no debugger hook, an assert is logged and the game keeps running
+	#define RWS_DEBUGBREAK
+#endif
 
 // custom assert
 #define GET_OUTPUT_STREAM() RWS::cdbg()

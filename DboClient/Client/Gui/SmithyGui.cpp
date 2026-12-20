@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "SmithyGui.h"
 
 // shared
@@ -123,16 +124,16 @@ RwBool CItemDisassembleTabGui::Create(gui::CComponent* pParent)
 	m_pbtnCancel->SetText(GetDisplayStringManager()->GetString("DST_ITEMDISASSEMBLE_CLOSE"));
 
 	m_TopBack.SetType(CWindowby3::WT_HORIZONTAL);
-	m_TopBack.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineTop"));
-	m_TopBack.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineCenter"));
-	m_TopBack.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineBottom"));
+	m_TopBack.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineTop")));
+	m_TopBack.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineCenter")));
+	m_TopBack.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineBottom")));
 	m_TopBack.SetSize(DISASSEMBLE_BACK_WIDTH, DISASSEMBLE_TOP_BACK_HEIGHT);
 	m_TopBack.SetPositionfromParent(DISASSEMBLE_BACK_X, DISASSEMBLE_TOP_BACK_Y);
 
 	m_BottomBack.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BottomBack.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineTop"));
-	m_BottomBack.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineCenter"));
-	m_BottomBack.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineBottom"));
+	m_BottomBack.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineTop")));
+	m_BottomBack.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineCenter")));
+	m_BottomBack.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("BaseTabStateGui.srf", "srfBackLineBottom")));
 	m_BottomBack.SetSize(DISASSEMBLE_BACK_WIDTH, DISASSEMBLE_BOTTOM_BACK_HEIGHT);
 	m_BottomBack.SetPositionfromParent(DISASSEMBLE_BACK_X, DISASSEMBLE_BOTTOM_BACK_Y);
 
@@ -385,22 +386,22 @@ RwBool CSmithyGui::Create(VOID)
 	m_ptabSmithy = (gui::CTabButton*)GetComponent("SmithyTabButton");
 
 	// tw: "Item " + "Upgrade" / "Disassemble" for the tabs that are on
-	std::wstring wstrTitle = GetDisplayStringManager()->GetString("DST_ITEM");
-	wstrTitle += L" ";
+	NtlWString wstrTitle = GetDisplayStringManager()->GetString("DST_ITEM");
+	wstrTitle += NTL_W(" ");
 	wstrTitle += GetDisplayStringManager()->GetString("DST_MULTIDIALOG_MENU_SMITH_DISASSEMBLE");
 	m_pstbTitle->SetText(wstrTitle.c_str());
 
 	m_BackLine.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackLine.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfBackLineTop"));
-	m_BackLine.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfBackLineCenter"));
-	m_BackLine.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfBackLineBottom"));
+	m_BackLine.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfBackLineTop")));
+	m_BackLine.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfBackLineCenter")));
+	m_BackLine.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfBackLineBottom")));
 	m_BackLine.SetSize(SMITHY_BACK_WIDTH, SMITHY_BACK_HEIGHT);
 	m_BackLine.SetPositionfromParent(SMITHY_BACK_X, SMITHY_BACK_Y);
 
 	if (!m_DisassembleTab.Create(m_pThis))
 		NTL_RETURN(FALSE);	// AddDialog calls Destroy
 
-	m_ptabSmithy->AddTab(std::wstring(GetDisplayStringManager()->GetString("DST_ITEMDISASSEMBLETABNAME")));
+	m_ptabSmithy->AddTab(NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_ITEMDISASSEMBLETABNAME"))));
 	m_ptabSmithy->SelectTab(0);
 
 	m_slotClickExit = m_pbtnExit->SigClicked().Connect(this, &CSmithyGui::OnClickExit);

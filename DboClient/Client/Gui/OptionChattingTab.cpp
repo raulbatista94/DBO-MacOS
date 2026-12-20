@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 // core
 #include "NtlDebug.h"
 #include "CEventHandler.h"
@@ -51,7 +52,7 @@
 * \param strTitle	(std::wstring) 카테고리의 텍스트
 * \param nID		(RwInt32) 현재 노드의 ID
 */
-COptionChattingCategoryNode::COptionChattingCategoryNode( CGuiLineTree* pMgr, std::wstring strTitle, RwInt32 nID )
+COptionChattingCategoryNode::COptionChattingCategoryNode( CGuiLineTree* pMgr, NtlWString strTitle, RwInt32 nID )
 : CGuiLineTreeNode( pMgr, nID )
 , m_pBtnExpand( NULL )
 , m_pBtnReduce( NULL )
@@ -164,7 +165,7 @@ void COptionChattingCategoryNode::OnClickBtnReduce( gui::CComponent* pComponent 
 #define dOPTIONCHATTING_CHECKNODE_TITLE_HEGIHT		20
 #define dOPTIONCHATTING_CHECKNODE_TITLE_COLOR		RGB(255, 255, 255)
 
-CCheckBoxNode::CCheckBoxNode( CGuiLineTree* pMgr, RwInt32 nID, std::wstring strTitle, std::wstring strToolTip )
+CCheckBoxNode::CCheckBoxNode( CGuiLineTree* pMgr, RwInt32 nID, NtlWString strTitle, NtlWString strToolTip )
 : CGuiLineTreeNode( pMgr, nID )
 , m_pBtnCheck(NULL)
 , m_pStbTitle(NULL)
@@ -251,7 +252,7 @@ void CCheckBoxNode::OnToggledCheckBox( gui::CComponent* pComponent, bool bDown )
 #define dOPTIONCHATTING_SLIDERNODE_SLIDER_SLIDER_WIDTH	10
 #define dOPTIONCHATTING_SLIDERNODE_SLIDER_SLIDER_HEIGHT	20
 
-CSliderNode::CSliderNode( CGuiLineTree* pMgr, RwInt32 nID, std::wstring strTitle, std::wstring strToolTip )
+CSliderNode::CSliderNode( CGuiLineTree* pMgr, RwInt32 nID, NtlWString strTitle, NtlWString strToolTip )
 : CGuiLineTreeNode( pMgr, nID )
 , m_pStbTitle(NULL)
 , m_pScrSlider(NULL)

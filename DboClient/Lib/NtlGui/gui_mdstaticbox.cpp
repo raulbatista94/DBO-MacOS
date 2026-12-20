@@ -146,7 +146,7 @@ VOID CMDStaticBox::SetItem( const INT nNumber, const CHAR* szName, DWORD dwFontI
 	CHAR text[GUI_NUMBER_BUFFER_SIZE];
 	memset( text, 0, GUI_NUMBER_BUFFER_SIZE );
 	
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s( text, GUI_NUMBER_BUFFER_SIZE, "%d", nNumber );
 #else
 	sprintf( text, "%d", number );
@@ -161,7 +161,7 @@ VOID CMDStaticBox::Format( const CHAR* szName, DWORD dwFontIndex, DWORD dwStyle,
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -177,7 +177,7 @@ VOID CMDStaticBox::Format( const CHAR* szName, DWORD dwFontIndex, DWORD dwStyle,
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -194,7 +194,7 @@ VOID CMDStaticBox::Format( const CHAR* szName, DWORD dwFontIndex, DWORD dwStyle,
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );
@@ -210,7 +210,7 @@ VOID CMDStaticBox::Format( const CHAR* szName, DWORD dwFontIndex, DWORD dwStyle,
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );
@@ -255,7 +255,7 @@ VOID CMDStaticBox::SetItemXY( const INT nNumber, const CHAR* szName, DWORD dwFon
 	CHAR text[GUI_NUMBER_BUFFER_SIZE];
 	memset( text, 0, GUI_NUMBER_BUFFER_SIZE );
 
-#if defined( _MSC_VER ) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s( text, GUI_NUMBER_BUFFER_SIZE, "%d", nNumber );
 #else
 	sprintf( text, "%d", number );
@@ -270,7 +270,7 @@ VOID CMDStaticBox::FormatXY( const CHAR* szName, DWORD dwFontIndex, INT nX, INT 
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -286,7 +286,7 @@ VOID CMDStaticBox::FormatXY( const CHAR* szName, DWORD dwFontIndex, INT nX, INT 
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vsprintf( text, format, args );
@@ -302,7 +302,7 @@ VOID CMDStaticBox::FormatXY( const CHAR* szName, DWORD dwFontIndex, INT nX, INT 
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );
@@ -318,7 +318,7 @@ VOID CMDStaticBox::FormatXY( const CHAR* szName, DWORD dwFontIndex, INT nX, INT 
 
 	va_list args;
 	va_start( args, format );
-#if defined(_MSC_VER) && ( _MSC_VER >= 1400 )
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s( text, GUI_TEXT_BUFFER_SIZE, format, args );
 #else
 	vswprintf( text, format, args );

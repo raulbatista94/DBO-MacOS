@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "NtlDebug.h"
@@ -856,8 +857,8 @@ RwBool CHintSideIconGui::UpdateHint()
 		return FALSE;
 	}
 
-	wchar_t strText[256];
-	swprintf_s(strText, 256, L"%d", (int)m_vecHelpHint.size());
+	WCHAR strText[256];
+	swprintf_s(strText, 256, NTL_W("%d"), (int)m_vecHelpHint.size());
 	m_pIconButton->SetText(strText);
 	return TRUE;
 }
@@ -1016,9 +1017,9 @@ RwBool CHelpHintSideViewGui::Create()
 
 
 	m_BackPanel.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HelpHintSideView.srf", "srfDialogBackUp"));
-	m_BackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HelpHintSideView.srf", "srfDialogBackCenter"));
-	m_BackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HelpHintSideView.srf", "srfDialogBackDown"));
+	m_BackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HelpHintSideView.srf", "srfDialogBackUp")));
+	m_BackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HelpHintSideView.srf", "srfDialogBackCenter")));
+	m_BackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HelpHintSideView.srf", "srfDialogBackDown")));
 	m_BackPanel.SetSize(43, 43);
 	m_BackPanel.SetPositionfromParent(0, 0);
 
@@ -1353,9 +1354,9 @@ RwBool CStringHintSideViewGui::Create()
  
 
 	m_BackPanel.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("StringHintSideView.srf", "srfDialogBackUp"));
-	m_BackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("StringHintSideView.srf", "srfDialogBackCenter"));
-	m_BackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("StringHintSideView.srf", "srfDialogBackDown"));
+	m_BackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("StringHintSideView.srf", "srfDialogBackUp")));
+	m_BackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("StringHintSideView.srf", "srfDialogBackCenter")));
+	m_BackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("StringHintSideView.srf", "srfDialogBackDown")));
 	m_BackPanel.SetSize(200, 124);
 	m_BackPanel.SetPositionfromParent(0, 0);
 

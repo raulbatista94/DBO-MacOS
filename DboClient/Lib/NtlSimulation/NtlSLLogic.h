@@ -687,6 +687,8 @@ RwBool			Logic_IsBus(SERIAL_HANDLE hHandle);
 
 RwBool          Logic_IsVehicleDriver(CNtlSobActor* pSobObj);   /// 해당 액터가 탈것의 운전자인지 확인한다.
 RwBool			Logic_IsVehicleDriver(SERIAL_HANDLE hHandle);
+class CNtlSobVehicle* Logic_GetFlyingVehicle(CNtlSobActor* pDriver);	/// the flying vehicle (IsFlyingVehicle) the actor drives, or NULL
+RwBool			Logic_IsDrivingOnGround(CNtlSobActor* pDriver);		/// a vehicle driver, but not one flying a flying vehicle
 
 // TRUE		: 탑승 가능 또는 해당 아이템이 Vehicle 아이템이 아님
 // FALSE	: 탑승 불가

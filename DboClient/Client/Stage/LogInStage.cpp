@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "LogInStage.h"
 
 // shared
@@ -268,7 +269,7 @@ void CLogInStage::LoginStageStateEnter(RWS::CMsg &pMsg)
 			}
 			else
 			{
-				GetAlarmManager()->AlarmMessage(L"Fail read MAC address", CAlarmManager::ALARM_TYPE_LOBBY_MSGBOX);
+				GetAlarmManager()->AlarmMessage(NTL_W("Fail read MAC address"), CAlarmManager::ALARM_TYPE_LOBBY_MSGBOX);
 			}
 		}
 	}

@@ -2,6 +2,7 @@
 #include "gui_guimanager.h"
 #include "gui_guimanager_generic.h"
 #include "gui_inputbox_generic.h"
+#include "gui_scale.h"
 
 /////////////////////////////////////////////////////////////////////////////
 // GUIManager Construction:
@@ -183,8 +184,8 @@ bool CGUIManager::InputProcess(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 	{
 	case WM_MOUSEMOVE:
 		{
-			INT nX = LOWORD(lParam);
-			INT nY = HIWORD(lParam);
+			INT nX = PixelToGui(GET_X_LPARAM(lParam));
+			INT nY = PixelToGui(GET_Y_LPARAM(lParam));
 			m_pImpl->OnMouseMove((int)wParam,nX,nY);		
 		}
 		return true;
@@ -196,13 +197,13 @@ bool CGUIManager::InputProcess(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 				
 			::ScreenToClient( hWnd, &point );
 
-			m_pImpl->OnMouseWheel( LOWORD(wParam), HIWORD(wParam), point.x, point.y );   
+			m_pImpl->OnMouseWheel(LOWORD(wParam), HIWORD(wParam), PixelToGui(point.x), PixelToGui(point.y));
 		}
 		break;
 	case WM_LBUTTONDOWN: 
 		{
-			INT nX = LOWORD(lParam);
-			INT nY = HIWORD(lParam);
+			INT nX = PixelToGui(GET_X_LPARAM(lParam));
+			INT nY = PixelToGui(GET_Y_LPARAM(lParam));
 			CInputDevice InputDevice;
 			InputDevice.m_Type = CInputDevice::TYPE_MOUSE;
 			CKey key(UD_LEFT_BUTTON,CKey::PRESSED, (INT)wParam,(float)nX, (float)nY);
@@ -211,8 +212,8 @@ bool CGUIManager::InputProcess(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 		return true;
 	case WM_RBUTTONDOWN:
 		{
-			INT nX = LOWORD(lParam);
-			INT nY = HIWORD(lParam);
+			INT nX = PixelToGui(GET_X_LPARAM(lParam));
+			INT nY = PixelToGui(GET_Y_LPARAM(lParam));
 			CInputDevice InputDevice;
 			InputDevice.m_Type = CInputDevice::TYPE_MOUSE;
 			CKey key(UD_RIGHT_BUTTON,CKey::PRESSED, (INT)wParam,(float)nX, (float)nY);
@@ -221,8 +222,8 @@ bool CGUIManager::InputProcess(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 		return true;
 	case WM_LBUTTONDBLCLK:
 		{
-			INT nX = LOWORD(lParam);
-			INT nY = HIWORD(lParam);
+			INT nX = PixelToGui(GET_X_LPARAM(lParam));
+			INT nY = PixelToGui(GET_Y_LPARAM(lParam));
 			CInputDevice InputDevice;
 			InputDevice.m_Type = CInputDevice::TYPE_MOUSE;
 			CKey key(UD_LEFT_BUTTON,CKey::DBLPRESSED, (INT)wParam,(float)nX, (float)nY);
@@ -231,8 +232,8 @@ bool CGUIManager::InputProcess(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 		return true;
 	case WM_RBUTTONDBLCLK:
 		{
-			INT nX = LOWORD(lParam);
-			INT nY = HIWORD(lParam);
+			INT nX = PixelToGui(GET_X_LPARAM(lParam));
+			INT nY = PixelToGui(GET_Y_LPARAM(lParam));
 			CInputDevice InputDevice;
 			InputDevice.m_Type = CInputDevice::TYPE_MOUSE;
 			CKey key(UD_RIGHT_BUTTON,CKey::DBLPRESSED, (INT)wParam, (float)nX, (float)nY);
@@ -241,8 +242,8 @@ bool CGUIManager::InputProcess(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 		return true;
 	case WM_LBUTTONUP: 
 		{
-			INT nX = LOWORD(lParam);
-			INT nY = HIWORD(lParam);			
+			INT nX = PixelToGui(GET_X_LPARAM(lParam));
+			INT nY = PixelToGui(GET_Y_LPARAM(lParam));
 			CInputDevice InputDevice;
 			InputDevice.m_Type = CInputDevice::TYPE_MOUSE;
 			CKey key(UD_LEFT_BUTTON,CKey::RELEASE, (INT)wParam, (float)nX, (float)nY);
@@ -251,8 +252,8 @@ bool CGUIManager::InputProcess(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPara
 		return true;
 	case WM_RBUTTONUP:
 		{
-			INT nX = LOWORD(lParam);
-			INT nY = HIWORD(lParam);			
+			INT nX = PixelToGui(GET_X_LPARAM(lParam));
+			INT nY = PixelToGui(GET_Y_LPARAM(lParam));
 			CInputDevice InputDevice;
 			InputDevice.m_Type = CInputDevice::TYPE_MOUSE;
 			CKey key(UD_RIGHT_BUTTON,CKey::RELEASE, (INT)wParam, (float)nX, (float)nY);

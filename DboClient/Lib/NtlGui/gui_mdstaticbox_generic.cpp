@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_mdstaticbox_generic.h"
 #include "gui_componentoption.h"
 #include "gui_renderer.h"
@@ -158,7 +159,7 @@ VOID CMDStaticBox_Generic::SetBlankLine( INT nCY /* = -1  */)
 		nCY = m_vecFont[m_dwDefaultFont]->GetHeight();
 	}
 
-	m_listItem.push_back( NTL_NEW CMDStaticBox_Item( L"", "", 0, 0, 0, nCY, m_dwDefaultFont, m_colorText, m_colorEffect, m_nEffectMode, m_nEffectValue, m_dwStyle ) );
+	m_listItem.push_back( NTL_NEW CMDStaticBox_Item( NTL_W(""), "", 0, 0, 0, nCY, m_dwDefaultFont, m_colorText, m_colorEffect, m_nEffectMode, m_nEffectValue, m_dwStyle ) );
 	CalcMaxWidthHeight( 0, nCY, 0, FALSE );
 }
 
@@ -362,7 +363,7 @@ VOID CMDStaticBox_Generic::DetectLineFeed( CMDStaticBox_Item* pItem, CMDStaticBo
 		WCHAR wCurentChar = m_uniBuffer[i];
 		WCHAR wNextChar	  = m_uniBuffer[i+1];
 
-		if( wCurentChar == L'\\' && wNextChar == L'n' )
+		if( wCurentChar == NTL_W('\\') && wNextChar == NTL_W('n') )
 		{
 			m_uniBuffer.CPtoX( i , FALSE, &nPos );
 			nCX = nPos - nPointerPos;

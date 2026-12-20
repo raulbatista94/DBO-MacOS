@@ -12,6 +12,7 @@
 #pragma once
 
 #include <map>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include <string>
 #include <vector>
 
@@ -85,7 +86,7 @@ private:
 	gui::CButton*		m_pbtnClose;
 
 	std::vector<sREWARD>					m_vecReward;
-	std::map<CHARACTERID, std::wstring>		m_mapName;		///< receiver names of the character rewards
+	std::map<CHARACTERID, NtlWString>		m_mapName;		///< receiver names of the character rewards
 
 	SERIAL_HANDLE		m_hNPCSerial;
 	RwInt32				m_iCurPage;		///< 1 based like tw

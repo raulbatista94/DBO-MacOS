@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ExpGui.h"
 
 // Core
@@ -51,21 +52,21 @@ CExpEffect::~CExpEffect(VOID)
 
 VOID CExpEffect::Create(VOID)
 {
-	m_surEXP.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPText" ) );
+	m_surEXP.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPText" )) );
 	m_nInitWidth = m_surEXP.GetWidth();
 	m_nInitHeight = m_surEXP.GetHeight();
 
 	m_numEXP.Create( ND_RIGHT );
-	m_numEXP.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum0" ) );
-	m_numEXP.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum1" ) );
-	m_numEXP.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum2" ) );
-	m_numEXP.SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum3" ) );
-	m_numEXP.SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum4" ) );
-	m_numEXP.SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum5" ) );
-	m_numEXP.SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum6" ) );
-	m_numEXP.SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum7" ) );
-	m_numEXP.SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum8" ) );
-	m_numEXP.SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum9" ) );
+	m_numEXP.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum0" )) );
+	m_numEXP.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum1" )) );
+	m_numEXP.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum2" )) );
+	m_numEXP.SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum3" )) );
+	m_numEXP.SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum4" )) );
+	m_numEXP.SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum5" )) );
+	m_numEXP.SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum6" )) );
+	m_numEXP.SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum7" )) );
+	m_numEXP.SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum8" )) );
+	m_numEXP.SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfEXPNum9" )) );
 	m_numEXP.SetRate( 0.5f );
 	m_numEXP.SetNumGap(-5);
 }
@@ -341,7 +342,7 @@ VOID CExpGui::SetExpInfoWnd(VOID)
 	}	
 	else
 	{
-		swprintf_s( wBuf, 32, L"MAX EXP" );
+		swprintf_s( wBuf, 32, NTL_W("MAX EXP") );
 	}
 
 	GetInfoWndManager()->ShowInfoWindow( TRUE, CInfoWndManager::INFOWND_JUST_WTEXT, CMouse::GetX(), rtScreen.top, wBuf, DIALOG_EXP );	

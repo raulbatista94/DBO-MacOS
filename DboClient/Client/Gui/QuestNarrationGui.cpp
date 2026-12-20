@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestNarrationGui.h"
 
 // core
@@ -361,7 +362,7 @@ VOID CQuestNarrationGui::SetUIData( SNtlEventQuestNarrationDialog_Req* pData )
 		if( pData->uiDialog != INVALID_TBLIDX )
 		{
 			WCHAR buf[256];
-			swprintf_s( buf, 256, L"QuestTextTable (%u) is missing", pData->uiDialog );
+			swprintf_s( buf, 256, NTL_W("QuestTextTable (%u) is missing"), pData->uiDialog );
 			if( eOwnerType == NPCMOB )
 				m_pCinematicObject->SetHtmlText( buf, wcslen( buf ) );
 			else
@@ -442,12 +443,12 @@ VOID CQuestNarrationGui::SetUIData( SNtlEventQuestNarrationUserSelectDialog_Req*
 				if( Logic_IsUIDevInfoVisible() )
 				{
 					WCHAR buf[256];
-					swprintf_s( buf, 256, L"QuestTextTable : %u idx is Invalid", pData->asBranchInfo[i].uiBranchText );
+					swprintf_s( buf, 256, NTL_W("QuestTextTable : %u idx is Invalid"), pData->asBranchInfo[i].uiBranchText );
 					m_pCinematicObject->SetPCSelect( i, buf );				
 				}				
 				else
 				{
-					m_pCinematicObject->SetPCSelect( i, L" " );
+					m_pCinematicObject->SetPCSelect( i, NTL_W(" ") );
 				}
 			}
 

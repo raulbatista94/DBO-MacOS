@@ -3,7 +3,9 @@
 
 #include "gui_Flash.h"
 #include "gui_surface.h"
+#ifndef DBO_GFX_STUB
 #include "NtlFlasher.h"
+#endif
 
 #ifdef FMOD_SOUND_ATTACHED_TO_GUI
 #include "NtlSoundManager.h"
@@ -16,7 +18,9 @@ START_GUI
 // desc : Flash Library
 //////////////////////////////////////////////////////////////////////////////////////
 
+#ifndef DBO_GFX_STUB
 #define SCALEFORM_GFX
+#endif
 
 #ifndef SCALEFORM_GFX
 typedef VOID		CGuiFlashObject;

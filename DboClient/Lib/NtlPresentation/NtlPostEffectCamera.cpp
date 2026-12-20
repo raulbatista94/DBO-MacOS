@@ -1649,8 +1649,104 @@ void CNtlPostEffectCamera::PostCameraEndUpdate(void)
 		RwCameraEndUpdate(m_pMainCamera);
 }
 
+#ifdef __APPLE__
+// Dev aid: OPENDBO_DUMP_RT=<seconds since start> writes the world image, the bloom temp texture and the back buffer after the
+// composite to ScreenShot/rt_source.bmp, rt_temp.bmp and rt_composite.bmp.
+static void DumpSurfaceToBmp(IDirect3DDevice9* pDevice, IDirect3DSurface9* pSurface, const char* pPath)
+{
+	D3DSURFACE_DESC desc;
+	pSurface->GetDesc(&desc);
+	IDirect3DSurface9* pCopy = NULL;
+	if (SUCCEEDED(pDevice->CreateOffscreenPlainSurface(desc.Width, desc.Height, desc.Format, D3DPOOL_SYSTEMMEM, &pCopy, NULL)) &&
+		SUCCEEDED(pDevice->GetRenderTargetData(pSurface, pCopy)))
+	{
+		D3DLOCKED_RECT locked;
+		if (SUCCEEDED(pCopy->LockRect(&locked, NULL, D3DLOCK_READONLY)))
+		{
+			FILE* pFile = fopen(pPath, "wb");
+			if (pFile)
+			{
+				const unsigned int rowBytes = desc.Width * 3, padded = (rowBytes + 3) & ~3u, imageSize = padded * desc.Height;
+				unsigned char header[54] = { 'B', 'M' };
+				const unsigned int fileSize = 54 + imageSize, offset = 54, infoSize = 40, planes = 1, bits = 24;
+				memcpy(header + 2, &fileSize, 4); memcpy(header + 10, &offset, 4); memcpy(header + 14, &infoSize, 4);
+				memcpy(header + 18, &desc.Width, 4);
+				const int negativeHeight = -(int)desc.Height;
+				memcpy(header + 22, &negativeHeight, 4); memcpy(header + 26, &planes, 2); memcpy(header + 28, &bits, 2);
+				memcpy(header + 34, &imageSize, 4);
+				fwrite(header, 1, 54, pFile);
+				std::vector<unsigned char> row(padded, 0);
+				for (UINT y = 0; y < desc.Height; ++y)
+				{
+					const unsigned char* source = static_cast<const unsigned char*>(locked.pBits) + y * locked.Pitch;
+					for (UINT x = 0; x < desc.Width; ++x)
+					{
+						if (desc.Format == D3DFMT_A8R8G8B8 || desc.Format == D3DFMT_X8R8G8B8)
+						{
+							row[x * 3 + 0] = source[x * 4 + 0]; row[x * 3 + 1] = source[x * 4 + 1]; row[x * 3 + 2] = source[x * 4 + 2];
+						}
+					}
+					fwrite(row.data(), 1, padded, pFile);
+				}
+				fclose(pFile);
+				fprintf(stderr, "[OpenDBO rt] wrote %s (%ux%u format %d)\n", pPath, desc.Width, desc.Height, (int)desc.Format);
+			}
+			pCopy->UnlockRect();
+		}
+	}
+	if (pCopy) pCopy->Release();
+}
+
+static void DumpTextureToBmp(RwTexture* pTexture, const char* pPath)
+{
+	IDirect3DBaseTexture9* pBase = NULL;
+	RwD3D9SetTexture(pTexture, 0);
+	IDirect3DDevice9* pDevice = static_cast<IDirect3DDevice9*>(RwD3D9GetCurrentD3DDevice());
+	pDevice->GetTexture(0, &pBase);
+	RwD3D9SetTexture(NULL, 0);
+	if (pBase == NULL || pBase->GetType() != D3DRTYPE_TEXTURE)
+	{
+		if (pBase) pBase->Release();
+		return;
+	}
+	IDirect3DSurface9* pSurface = NULL;
+	if (SUCCEEDED(static_cast<IDirect3DTexture9*>(pBase)->GetSurfaceLevel(0, &pSurface)))
+	{
+		DumpSurfaceToBmp(pDevice, pSurface, pPath);
+		pSurface->Release();
+	}
+	pBase->Release();
+}
+
+static void DumpBackBufferToBmp(const char* pPath)
+{
+	IDirect3DDevice9* pDevice = static_cast<IDirect3DDevice9*>(RwD3D9GetCurrentD3DDevice());
+	IDirect3DSurface9* pBack = NULL;
+	if (SUCCEEDED(pDevice->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &pBack)))
+	{
+		DumpSurfaceToBmp(pDevice, pBack, pPath);
+		pBack->Release();
+	}
+}
+#endif
+
+
 RwCamera* CNtlPostEffectCamera::MainCameraBeginUpdate(RwReal fElapsed)
 {
+#ifdef __APPLE__
+	{
+		static time_t s_start = time(NULL);
+		static bool s_done = false;
+		const char* pWanted = getenv("OPENDBO_DUMP_RT");
+		if (pWanted && !s_done && difftime(time(NULL), s_start) >= atof(pWanted) && m_pSourceTexture)
+		{
+			s_done = true;
+			DumpTextureToBmp(m_pSourceTexture, "ScreenShot/rt_source.bmp");
+			if (m_pTempTexture)
+				DumpTextureToBmp(m_pTempTexture, "ScreenShot/rt_temp.bmp");
+		}
+	}
+#endif
 	// MSAA mode: the main camera was already begun in PostCameraBeginUpdate
 	// (the world rendered directly into the backbuffer). Just return it so
 	// the UI renders on top; MainCameraEndUpdate performs the end.
@@ -1752,6 +1848,18 @@ RwCamera* CNtlPostEffectCamera::MainCameraBeginUpdate(RwReal fElapsed)
 		}
 
 		m_pSourceTexture = pWorldTexture;
+#ifdef __APPLE__
+		{
+			static bool s_dumped = false;
+			const char* pWanted = getenv("OPENDBO_DUMP_RT");
+			static time_t s_begin = time(NULL);
+			if (pWanted && !s_dumped && difftime(time(NULL), s_begin) >= atof(pWanted) + 1.0)
+			{
+				s_dumped = true;
+				DumpBackBufferToBmp("ScreenShot/rt_composite.bmp");
+			}
+		}
+#endif
 
 		// Name tags / damage text overlay: alpha-blended over the (possibly
 		// FXAA'd) world, with per-pixel alpha from the A8R8G8B8 texture.
@@ -1778,7 +1886,7 @@ RwCamera* CNtlPostEffectCamera::MainCameraBeginUpdate(RwReal fElapsed)
 		}
 
 		// LensFlare Render (by agebreak 2007.4.23)
-		for each(CNtlPLLensFlare* pLensFlare in m_listLensFlare)
+		for (CNtlPLLensFlare* pLensFlare : m_listLensFlare)
 		{
 			if(pLensFlare && pLensFlare->IsVisible())
 			{
@@ -1787,7 +1895,7 @@ RwCamera* CNtlPostEffectCamera::MainCameraBeginUpdate(RwReal fElapsed)
 		}		
 
 		// Post Effect Render		
-        for each(CNtlInstancePostEffectSystem* pPostEffectSystem in m_listPostEffectSystem)
+        for (CNtlInstancePostEffectSystem* pPostEffectSystem : m_listPostEffectSystem)
         {
             if(pPostEffectSystem->GetComicState() != CNtlInstancePostEffectSystem::COMIC_STATE_IDLE)
             {

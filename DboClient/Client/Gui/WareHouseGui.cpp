@@ -159,10 +159,10 @@ VOID CWarehouseGui::Init()
 	}
 
 	// 슬롯 포커스 이펙트
-	m_FocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect") );
+	m_FocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect")) );
 
 	// 슬롯 셀렉트 이펙트
-	m_SelectEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
+	m_SelectEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" )) );
 
 	LinkMsg(g_EventSobInfoUpdate);
 	LinkMsg(g_EventCalcPopupResult);
@@ -664,7 +664,7 @@ RwBool CWarehouseCommonGui::Create()
 	m_pMoneyIconTexture = Logic_CreateTexture( MONEYICON_NAME );
 
 	// 제니 슬롯 Destination 이미지
-	m_srfZennySlotDestination.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "BasicBag.srf", "srfMoneyBtnWayFocus" ) );
+	m_srfZennySlotDestination.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "BasicBag.srf", "srfMoneyBtnWayFocus" )) );
 	m_srfZennySlotDestination.SetPositionfromParent(31, 32);
 
 	// sig
@@ -1015,7 +1015,7 @@ RwInt32 CWarehouseBarGui::SwitchDialog(bool bOpen)
 			CMsgBoxManager::LIST_MSGBOX listMSGBOX;
 			GetMsgBoxManager()->GetMsgBox("DST_ITEM_CONFIRM_DROP", &listMSGBOX);
 
-			for each( CMsgBoxGui* pMsgBox in listMSGBOX )
+			for (CMsgBoxGui* pMsgBox : listMSGBOX)
 			{
 				SERIAL_HANDLE hItem = pMsgBox->GetMsgBoxData()->sItemInfo.hSerial;
 				RwUInt8 byWarehouseIndex, bySlot_of_warehouse;

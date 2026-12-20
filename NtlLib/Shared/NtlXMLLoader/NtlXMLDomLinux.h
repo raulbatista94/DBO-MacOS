@@ -32,6 +32,7 @@
 
 #include "../NtlPlatform/NtlPlatform.h"
 #include <atomic>
+#include <string>
 #include <vector>
 
 namespace pugi { struct xml_node_struct; }
@@ -63,6 +64,33 @@ typedef enum tagDOMNodeType
 
 class IXMLDOMNodeList;
 
+// Minimal _variant_t: the callers only build one from a string or a number to hand to
+// setAttribute() / save(). It is stored as UTF-8 text (MSXML converts numbers to text for
+// an attribute the same way). Plain `char*` is taken as UTF-8.
+class _variant_t
+{
+public:
+	_variant_t( void ) {}
+	_variant_t( const OLECHAR* pwszText ) : m_text( pwszText ? NtlUtf16ToUtf8( pwszText ) : std::string() ) {}
+	_variant_t( const char* pszText ) : m_text( pszText ? pszText : "" ) {}
+	_variant_t( const std::string& text ) : m_text( text ) {}
+	_variant_t( int value ) : m_text( std::to_string( value ) ) {}
+	_variant_t( unsigned int value ) : m_text( std::to_string( value ) ) {}
+	_variant_t( long value ) : m_text( std::to_string( value ) ) {}
+	_variant_t( unsigned long value ) : m_text( std::to_string( value ) ) {}
+	_variant_t( float value ) : m_text( std::to_string( value ) ) {}
+	_variant_t( double value ) : m_text( std::to_string( value ) ) {}
+
+	const std::string& GetUtf8Linux( void ) const { return m_text; }
+
+private:
+	std::string m_text;
+};
+
+class IXMLDOMElement;
+class IXMLDOMText;
+class IXMLDOMProcessingInstruction;
+
 class IXMLDOMNode
 {
 public:
@@ -84,6 +112,12 @@ public:
 	HRESULT	selectSingleNode( const OLECHAR* pwszPattern, IXMLDOMNode** ppNode );
 	HRESULT	selectNodes( const OLECHAR* pwszPattern, IXMLDOMNodeList** ppList );
 
+	// Writing (model / item / character script tools and the extra error report).
+	// appendChild moves the child (a node made by IXMLDOMDocument::createX, or an attached one)
+	// to the end of this node's children; ppOutChild may be NULL.
+	HRESULT	appendChild( IXMLDOMNode* pNewChild, IXMLDOMNode** ppOutChild );
+	HRESULT	put_text( const OLECHAR* pwszText );	// replaces the children with one text node
+
 	// Linux-only helper used by CNtlXMLDoc::GetTextWithAttributeName (MSXML goes through
 	// get_attributes()->getNamedItem()->get_nodeValue()). S_FALSE + NULL when missing.
 	HRESULT	GetAttributeValueLinux( const OLECHAR* pwszName, BSTR* pValue );
@@ -103,11 +137,39 @@ private:
 	pugi::xml_node_struct*	m_pNode;
 };
 
+class IXMLDOMElement : public IXMLDOMNode
+{
+public:
+	IXMLDOMElement( sNtlXmlDocState* pDoc, pugi::xml_node_struct* pNode ) : IXMLDOMNode( pDoc, pNode ) {}
+
+	HRESULT	setAttribute( const OLECHAR* pwszName, const _variant_t& value );
+};
+
+class IXMLDOMText : public IXMLDOMNode
+{
+public:
+	IXMLDOMText( sNtlXmlDocState* pDoc, pugi::xml_node_struct* pNode ) : IXMLDOMNode( pDoc, pNode ) {}
+};
+
+class IXMLDOMProcessingInstruction : public IXMLDOMNode
+{
+public:
+	IXMLDOMProcessingInstruction( sNtlXmlDocState* pDoc, pugi::xml_node_struct* pNode ) : IXMLDOMNode( pDoc, pNode ) {}
+};
+
 // The document node (CNtlXMLDoc::GetDocument()).
 class IXMLDOMDocument : public IXMLDOMNode
 {
 public:
 	IXMLDOMDocument( sNtlXmlDocState* pDoc, pugi::xml_node_struct* pNode ) : IXMLDOMNode( pDoc, pNode ) {}
+
+	// New nodes are detached until appendChild() puts them into the tree.
+	HRESULT	createElement( const OLECHAR* pwszName, IXMLDOMElement** ppElement );
+	HRESULT	createTextNode( const OLECHAR* pwszData, IXMLDOMText** ppText );
+	HRESULT	createProcessingInstruction( const OLECHAR* pwszTarget, const OLECHAR* pwszData, IXMLDOMProcessingInstruction** ppInstruction );
+
+	// UTF-8 file, tab-indented. Returns S_OK, or E_FAIL when the file can not be written.
+	HRESULT	save( const _variant_t& destination );
 };
 
 class IXMLDOMNodeList

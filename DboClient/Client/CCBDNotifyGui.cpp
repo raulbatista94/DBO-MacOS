@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "CCBDNotifyGui.h"
 
 
@@ -70,7 +71,7 @@ RwBool CCCBDNotifyGui::Create()
 
 	m_psttAim = (gui::CStaticBox*)GetComponent("sttAim");
 	m_psttAim->SetTextColor(INFOCOLOR_7);
-	m_psttAim->SetText(L"ABABCVBFVBDFHSHF");
+	m_psttAim->SetText(NTL_W("ABABCVBFVBDFHSHF"));
 	m_psttAim->Show(false);
 
 

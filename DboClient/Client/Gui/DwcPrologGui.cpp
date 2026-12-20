@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DwcPrologGui.h"
 
 // core
@@ -92,7 +93,7 @@ RwInt32 CDwcPrologGui::SwitchDialog(bool bOpen)
 		if (pDwcTbldat == NULL)
 			return -1;
 
-		std::wstring wstrHtml = Logic_GetDwcText(pDwcTbldat->prologueTblidx);
+		NtlWString wstrHtml = Logic_GetDwcText(pDwcTbldat->prologueTblidx);
 
 		m_phbxMessage->Clear();
 		if (!wstrHtml.empty())
@@ -123,7 +124,7 @@ VOID CDwcPrologGui::SetPageInfo(VOID)
 	if (iPageCount < 1)
 		iPageCount = 1;
 
-	m_pstbPageInfo->Format(L"%d / %d", iPage + 1, iPageCount);
+	m_pstbPageInfo->Format(NTL_W("%d / %d"), iPage + 1, iPageCount);
 
 	m_pbtnPrev->ClickEnable(iPage > 0);
 	m_pbtnNext->ClickEnable(iPage + 1 < iPageCount);

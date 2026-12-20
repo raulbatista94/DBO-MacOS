@@ -5,6 +5,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // presentation
 #include "NtlPLGui.h"
@@ -73,7 +74,7 @@ protected:
 
 	RwReal				m_fBoxPresentPosX;
 	RwReal				m_fBoxPresentPosXTwo;
-	std::vector<std::wstring>		m_sTextOne;
-	std::vector<std::wstring>		m_sTextTwo;
+	std::vector<NtlWString>		m_sTextOne;
+	std::vector<NtlWString>		m_sTextTwo;
 };
 #endif

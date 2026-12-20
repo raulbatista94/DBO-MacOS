@@ -15,6 +15,7 @@
 #define __GUI_STATICBOX_H__
 
 #include "gui_component.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_surface.h"
 
 START_GUI
@@ -44,7 +45,7 @@ public:
 	std::list<CSurface>* GetSurface(VOID) const;
 
 	//: Returns Current String
-	std::wstring GetText(VOID) const;
+	NtlWString GetText(VOID) const;
 
 	//: Gets Fit Size To String
 	INT GetFitWidthToString(VOID);

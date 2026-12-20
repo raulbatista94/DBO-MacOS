@@ -172,12 +172,12 @@ public:
 	void KeyUpHandler(unsigned int uiChar, unsigned int uiRepCount);
 	void MouseDownHandler(unsigned int uiFlags, int nPosX, int nPosY, char chBtnType, bool bDblClick);
 	void MouseUpHandler(unsigned int uiFlags, int nPosX, int nPosY, char chBtnType, unsigned int uiDeltaTime);
-	void MouseMoveHandler(unsigned int uiFlags, int nPosX, int nPosY);
+	void MouseMoveHandler(unsigned int uiFlags, int nPosX, int nPosY, LPARAM nativeMotion = 0);
 	void MouseWheelHandler(unsigned int uiFlags, short shDelta, int nPosX, int nPosY);
 
 	// mouse capture
 	void	EnableMouseCapture(HWND hWnd, RwBool bEnable);
-	void	UpdateMouseCapture(void);					///< keeps the cursor in the middle of the window (every frame)
+	void	UpdateMouseCapture(void);
 	void	ReleaseMouseCapture(void);					///< ends the capture (window lost the focus, ...)
 	RwBool	IsMouseCaptured(void) { return m_sMouseCapture.uiButtonMask != 0; }
 };

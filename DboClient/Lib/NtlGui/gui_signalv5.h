@@ -62,7 +62,7 @@ public:
 		}
 
 		// remove all slots no longer connected to any CL_Slot.
-		std::list<SlotIterator>::iterator RemoveIt;
+		typename std::list<SlotIterator>::iterator RemoveIt;
 		for (RemoveIt = RemoveSlots.begin(); RemoveIt != RemoveSlots.end(); RemoveIt++)
 		{
 			Slot slot = **remove_it;

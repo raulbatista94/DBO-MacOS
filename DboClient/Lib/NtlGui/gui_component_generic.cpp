@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_component_generic.h"
 #include "gui_component.h"
 
@@ -131,7 +132,7 @@ VOID CComponent_Generic::OnMouseLeave( CComponent* pComponent )
 	HideToolTip();
 }
 
-VOID CComponent_Generic::SetToolTip( const std::wstring& wstrToolTip )
+VOID CComponent_Generic::SetToolTip( const NtlWString& wstrToolTip )
 {
 	m_wstrToolTip = wstrToolTip;
 

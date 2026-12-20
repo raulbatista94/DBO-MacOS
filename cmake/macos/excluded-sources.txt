@@ -1,0 +1,9 @@
+# Sources of the macOS client build that are not built, with the reason. Format:  <project>: <file name>   # why
+NtlCore: NtlBugTrap.cpp          # BugTrap crash reporter (Windows only); a stub replaces it
+Client: Msjexhnd.cpp             # Windows structured-exception crash dumper (imagehlp)
+NtlGui: gui_flash_generic.cpp    # Scaleform GFx uses wchar_t: needs the conversion layer (step 5)
+NtlFlasher: NtlFlasher.cpp       # same
+NtlFlasher: NtlFlasherManager.cpp # same
+Util: CryptRSA.cpp               # Windows CryptoAPI (HCRYPTKEY): server side signing only
+zlib: gvmat32c.c            # x86 assembly helper
+zlib: iowin32.c              # Win32 file API for minizip

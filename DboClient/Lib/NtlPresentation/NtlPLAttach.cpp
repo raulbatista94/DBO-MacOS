@@ -264,7 +264,7 @@ RwBool CNtlPLAttach::AttachBoneOffsetPosRootRotateY(CNtlPLAttach *pPLAttachEntit
 	pAttachAttr->eType = PL_ATTACH_BONE_OFFSET_POS_ROOT_ROTATE_Y;
 	pAttachAttr->vOffsetPos = vOffset;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
     strcpy_s(pAttachAttr->chBoneName, MAX_ATTR_BONE_NAME, pBoneName);
 #else
     strcpy(pAttachAttr->chBoneName, pBoneName);

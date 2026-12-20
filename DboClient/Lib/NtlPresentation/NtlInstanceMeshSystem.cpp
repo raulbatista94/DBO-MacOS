@@ -653,7 +653,7 @@ void CNtlInstanceMeshSystem::CreateToonData(RpClump* pClump, SToonData* pToonDat
 
     ENTITY_ATOMIC_VEC vecAtomic;
     Helper_SetClumpAllAtomics(pClump, &vecAtomic);        
-    for each(SEntityAtomicData* pAtomic in vecAtomic)
+    for (SEntityAtomicData* pAtomic : vecAtomic)
     {
         Helper_SetAtomicAllMaterialSkinInfo(pAtomic->pData);
         RpGeometry* pGeom = RpAtomicGetGeometry(pAtomic->pData);

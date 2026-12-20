@@ -106,7 +106,7 @@ int CCCBDRewardGui::Create()
 		{
 			sprintf_s(acBuffer, 128, "srfCharState_%d", e + 1);
 
-			pMember->srfSelectState[e].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDRewardGui.srf", acBuffer));
+			pMember->srfSelectState[e].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDRewardGui.srf", acBuffer)));
 			pMember->srfSelectState[e].SetPositionfromParent(28, nY);
 			pMember->srfSelectState[e].SetPositionbyParent(rtScreen.left, rtScreen.top);
 		}
@@ -121,15 +121,15 @@ int CCCBDRewardGui::Create()
 	m_pstbChoiceReward->SetText(GetDisplayStringManager()->GetString("DST_CCBD_REWARD_EXPLAIN2"));
 
 
-	m_srfNameBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDRewardGui.srf", "srfNameBar"));
+	m_srfNameBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDRewardGui.srf", "srfNameBar")));
 	m_srfNameBar.SetPositionfromParent(0, 163);
 	m_srfNameBar.SetPositionbyParent(rtScreen.left, rtScreen.top);
 
-	m_srfHideSelectButtons.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDRewardGui.srf", "srfCCBDBoardBack_Last"));
+	m_srfHideSelectButtons.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDRewardGui.srf", "srfCCBDBoardBack_Last")));
 	m_srfHideSelectButtons.SetPositionfromParent(0, 372);
 	m_srfHideSelectButtons.SetPositionbyParent(rtScreen.left, rtScreen.top);
 
-	m_srfChoiceRewardBar.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDRewardGui.srf", "srfChoiceRewardBar"));
+	m_srfChoiceRewardBar.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDRewardGui.srf", "srfChoiceRewardBar")));
 	m_srfChoiceRewardBar.SetPositionfromParent(0, 349);
 	m_srfChoiceRewardBar.SetPositionbyParent(rtScreen.left, rtScreen.top);
 

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DynamicFieldSideViewGui.h"
 
 // core
@@ -55,9 +56,9 @@ RwBool CDynamicFieldSideViewGui::Create()
 	m_pThis = (gui::CDialog*)GetComponent("dlgMain");
 
 	m_BackPanel.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DynamicFieldSideView.srf", "srfDialogBackUp"));
-	m_BackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DynamicFieldSideView.srf", "srfDialogBackCenter"));
-	m_BackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DynamicFieldSideView.srf", "srfDialogBackDown"));
+	m_BackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DynamicFieldSideView.srf", "srfDialogBackUp")));
+	m_BackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DynamicFieldSideView.srf", "srfDialogBackCenter")));
+	m_BackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DynamicFieldSideView.srf", "srfDialogBackDown")));
 
 	m_slotPaint = m_pThis->SigPaint().Connect(this, &CDynamicFieldSideViewGui::OnPaint);
 	m_slotMove = m_pThis->SigMove().Connect(this, &CDynamicFieldSideViewGui::OnMove);
@@ -140,17 +141,17 @@ VOID CDynamicFieldSideViewGui::Update(RwReal fElapsed)
 
 VOID CDynamicFieldSideViewGui::RefreshProgressText()
 {
-	m_pstbProgress->Format(L"%.1f%%", m_sCount.GetProgressPercent());
+	m_pstbProgress->Format(NTL_W("%.1f%%"), m_sCount.GetProgressPercent());
 
 	if (m_sCount.IsEventActive())
 	{
 		m_nShownEventSecs = (RwInt32)m_fRemainEventTime;
 
-		m_pstbCount->Format(L"%02d:%02d:%02d", m_nShownEventSecs / 3600, (m_nShownEventSecs / 60) % 60, m_nShownEventSecs % 60);
+		m_pstbCount->Format(NTL_W("%02d:%02d:%02d"), m_nShownEventSecs / 3600, (m_nShownEventSecs / 60) % 60, m_nShownEventSecs % 60);
 	}
 	else
 	{
-		m_pstbCount->Format(L"%u / %u", m_sCount.dwCurCount, m_sCount.dwMaxCount);
+		m_pstbCount->Format(NTL_W("%u / %u"), m_sCount.dwCurCount, m_sCount.dwMaxCount);
 	}
 }
 

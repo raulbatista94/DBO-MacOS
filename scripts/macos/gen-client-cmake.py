@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Generate CMake source lists for the native macOS client from the Visual Studio projects.
+
+The .vcxproj files stay the source of truth (Release|x64). This reads each one with the same parser as
+port-probe.py and writes cmake/macos/generated/<project>.cmake with its sources, include directories,
+preprocessor definitions, character set and precompiled header. cmake/macos/CMakeLists.txt turns them into
+static libraries. Run it again after editing a .vcxproj.
+
+Sources that do not build yet are listed with a reason in cmake/macos/excluded-sources.txt
+("<project>: <file name>  # reason") and are dropped from the generated list.
+
+Usage:  python3 scripts/macos/gen-client-cmake.py
+"""
+import importlib.util
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+NS = "{http://schemas.microsoft.com/developer/msbuild/2003}"
+OUTPUT = REPO / "cmake/macos/generated"
+EXCLUDED = REPO / "cmake/macos/excluded-sources.txt"
+
+spec = importlib.util.spec_from_file_location("port_probe", REPO / "scripts/macos/port-probe.py")
+probe = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(probe)
+
+# The game executable's dependency closure. The RenderWare libraries are listed by the name the client links.
+CLIENT_PROJECTS = [
+    "DboClient/Lib/NtlCore/NtlCore.vcxproj",
+    "DboClient/Lib/NtlFramework/NtlFramework.vcxproj",
+    "DboClient/Lib/NtlSound/NtlSound.vcxproj",
+    "DboClient/Lib/NtlMovie/NtlMovie.vcxproj",
+    "DboClient/Lib/NtlGui/NtlGui.vcxproj",
+    "DboClient/Lib/NtlSimulation/NtlSimulation.vcxproj",
+    "DboClient/Lib/NtlPresentation/NtlPresentation.vcxproj",
+    "DboClient/Lib/NtlFlasher/NtlFlasher.vcxproj",
+    "DboClient/Lib/NtlLocalize/NtlLocalize.vcxproj",
+    "DboClient/Lib/Ntl_Plugin_Collis/Ntl_Plugin_Collis.vcxproj",
+    "DboClient/Lib/Ntl_Plugin_Toon/Ntl_Plugin_Toon.vcxproj",
+    "DboClient/Lib/Ntl_Plugin_World/Ntl_Plugin_World.vcxproj",
+    "DboClient/Client/Client.vcxproj",
+    "DboShared/DboTrigger/DboTrigger.vcxproj",
+    "DboShared/NtlGameTable/NtlGameTable.vcxproj",
+    "DboShared/NtlShared2/NtlShared.vcxproj",
+    "NtlLib/Client/NtlClientNet/NtlClientNet.vcxproj",
+    "NtlLib/Shared/Lua/Lua.vcxproj",
+    "NtlLib/Shared/NtlTrigger/NtlTrigger.vcxproj",
+    "NtlLib/Shared/NtlXMLLoader/NtlXMLLoader.vcxproj",
+    "NtlLib/Shared/Util/Util.vcxproj",
+    "NtlLib/Shared/Zip/zlib123/projects/zlib.vcxproj",
+]
+RENDERWARE_LIBRARIES = [
+    "rwplcore", "rtdict", "rtcharse", "rtfsyst", "rtbmp", "rtpng", "rtintsec", "rtpick", "rttoc", "rtanim", "rphanim", "rtquat",
+    "rplogo", "rpuserdat", "rpid", "rpmatfx", "rpuvanim", "rpprtstd", "rpprtadv", "rpptank", "rpskintoon", "rprandom", "rtimport",
+    "rtgcond", "rtwing", "rtray", "rplodatm", "rppvs", "rpltmap", "rtltmap", "rpmipkl", "rtpitexd", "rtbary",
+]
+
+
+def load_excluded():
+    excluded = {}
+    if EXCLUDED.exists():
+        for line in EXCLUDED.read_text().splitlines():
+            line = line.split("#")[0].strip()
+            if ":" in line:
+                project, file_name = [part.strip() for part in line.split(":", 1)]
+                excluded.setdefault(project.lower(), set()).add(file_name.lower())
+    return excluded
+
+
+def project_facts(vcxproj):
+    root = ET.parse(vcxproj).getroot()
+    kind = next((node.text for node in root.iter(NS + "ConfigurationType")), "StaticLibrary")
+    standard = next((node.text for node in root.iter(NS + "LanguageStandard") if node.text), "")
+    no_pch = set()
+    for item in root.iter(NS + "ClCompile"):
+        for child in item:
+            if child.tag == NS + "PrecompiledHeader" and child.text in ("NotUsing", "Create"):
+                no_pch.add(item.get("Include", "").replace("\\", "/").lower())
+    return kind, standard, no_pch
+
+
+def cmake_path(path):
+    path = str(path)
+    root = str(REPO)
+    return "${DBO_ROOT}" + path[len(root):] if path.startswith(root) else path
+
+
+# Files only the macOS build has (stand-ins for subsystems that are not ported yet), added to the project's sources.
+EXTRA_SOURCES = {
+    "ntlgui": ["DboClient/Lib/NtlGui/gui_flash_stub_mac.cpp"],
+    "ntlflasher": ["DboClient/Lib/NtlFlasher/NtlFlasherStubMac.cpp"],
+}
+
+
+def write_project(vcxproj, excluded):
+    name = vcxproj.stem
+    sources, include_dirs, defines, pch_header = probe.parse_project(vcxproj)
+    sources = [found for found in map(probe.resolve_case_insensitive, sources) if found]
+    kind, standard, no_pch = project_facts(vcxproj)
+    dropped = excluded.get(name.lower(), set())
+    kept = [source for source in sources if source.name.lower() not in dropped]
+    kept += [REPO / extra for extra in EXTRA_SOURCES.get(name.lower(), [])]
+
+    unicode_build = any("UNICODE" in entry for entry in defines)
+    plain_defines = [definition for entry in defines for definition in entry.split(";") if definition and definition not in ("UNICODE", "_UNICODE", "_MBCS")]
+    lines = [f"# Generated by scripts/macos/gen-client-cmake.py from {vcxproj.relative_to(REPO)}. Do not edit.",
+             f"set({name}_TYPE {'EXECUTABLE' if kind == 'Application' else 'LIBRARY'})",
+             f"set({name}_UNICODE {'ON' if unicode_build else 'OFF'})",
+             f"set({name}_CXX_STANDARD {'20' if 'latest' in standard or '20' in standard else '17'})",
+             f"set({name}_PCH \"{pch_header or ''}\")",
+             f"set({name}_DEFINES {' '.join(sorted(set(plain_defines)))})",
+             f"set({name}_INCLUDES"]
+    include_dirs = [str(vcxproj.parent)] + list(include_dirs)      # a project always finds its own headers (the PCH header)
+    for directory in dict.fromkeys(include_dirs):
+        lines.append(f"    \"{cmake_path(Path(directory).resolve()) if Path(directory).exists() else cmake_path(directory)}\"")
+    lines.append(")")
+    lines.append(f"set({name}_SOURCES")
+    for source in kept:
+        lines.append(f"    \"{cmake_path(source)}\"")
+    lines.append(")")
+    nopch = [cmake_path(source) for source in kept if str(source.relative_to(vcxproj.parent)).replace("\\", "/").lower() in no_pch]
+    lines.append(f"set({name}_NO_PCH_SOURCES")
+    lines += [f"    \"{path}\"" for path in nopch]
+    lines.append(")")
+    (OUTPUT / f"{name}.cmake").write_text("\n".join(lines) + "\n")
+    return name, len(kept), len(sources) - len(kept)
+
+
+def main():
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    excluded = load_excluded()
+    projects = [REPO / project for project in CLIENT_PROJECTS]
+    projects += [path for name in dict.fromkeys(RENDERWARE_LIBRARIES) for path in (REPO / "DboClient/Renderware/Include").rglob(f"{name}.vcxproj")]
+    names = []
+    for vcxproj in projects:
+        if not vcxproj.exists():
+            print(f"missing {vcxproj}")
+            continue
+        name, kept, dropped = write_project(vcxproj, excluded)
+        names.append(name)
+        print(f"{name:22s} {kept:4d} sources" + (f", {dropped} excluded" if dropped else ""))
+    (OUTPUT / "projects.cmake").write_text("set(DBO_CLIENT_PROJECTS " + " ".join(names) + ")\n")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

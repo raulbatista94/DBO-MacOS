@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ESCMenuGui.h"
 
 // Core
@@ -50,11 +51,11 @@ RwBool CESCMenuGui::Create(VOID)
 
 	m_pThis->SetPriority( dDIALOGPRIORITY_ESCMENU );
 
-	m_pbtnHelp->SetText( std::wstring( GetDisplayStringManager()->GetString( "DST_MAINMENU_HELP" ) ) );
-	m_pbtnOption->SetText( std::wstring( GetDisplayStringManager()->GetString( "DST_MAINMENU_OPTION" ) ) );
-	m_pbtnChangeChannel->SetText( std::wstring( GetDisplayStringManager()->GetString( "DST_MAINMENU_CHANNEL_CHANGE" ) ) );
-	m_pbtnLogOut->SetText( std::wstring( GetDisplayStringManager()->GetString( "DST_MAINMENU_END_SESSION" ) ) );
-	m_pbtnGameExit->SetText( std::wstring( GetDisplayStringManager()->GetString( "DST_MAINMENU_END_GAME" ) ) );
+	m_pbtnHelp->SetText( NtlWString( GetDisplayStringManager()->GetString( "DST_MAINMENU_HELP" ) ) );
+	m_pbtnOption->SetText( NtlWString( GetDisplayStringManager()->GetString( "DST_MAINMENU_OPTION" ) ) );
+	m_pbtnChangeChannel->SetText( NtlWString( GetDisplayStringManager()->GetString( "DST_MAINMENU_CHANNEL_CHANGE" ) ) );
+	m_pbtnLogOut->SetText( NtlWString( GetDisplayStringManager()->GetString( "DST_MAINMENU_END_SESSION" ) ) );
+	m_pbtnGameExit->SetText( NtlWString( GetDisplayStringManager()->GetString( "DST_MAINMENU_END_GAME" ) ) );
 
 	m_slotClickHelp = m_pbtnHelp->SigClicked().Connect( this, &CESCMenuGui::OnClickedHelp );
 	m_slotClickOption = m_pbtnOption->SigClicked().Connect( this, &CESCMenuGui::OnClickedOption );

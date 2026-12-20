@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ChipFusionGui.h"
 
 // core
@@ -151,17 +152,17 @@ RwBool CChipFusionGui::Create(VOID)
 	Panel(m_pThis, 1, 1, WND_W - 2, WND_H - 2, RGB(18, 20, 30), 240);
 	Panel(m_pThis, 1, 1, WND_W - 2, TITLE_H - 1, RGB(34, 30, 18), 240);
 	Panel(m_pThis, 1, TITLE_H - 1, WND_W - 2, 1, RGB(200, 160, 60), 230);
-	Label(m_pThis, 10, 0, 200, TITLE_H, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_GOLD, 110, L"Chip Fusion");
+	Label(m_pThis, 10, 0, 200, TITLE_H, COMP_TEXT_LEFT | COMP_TEXT_VERTICAL_CENTER, COL_GOLD, 110, NTL_W("Chip Fusion"));
 
 	for (int i = 0; i < INPUTS; ++i)
 		Inset(m_pThis, SLOT_X[i], SLOT_Y, PLATE, PLATE, RGB(110, 170, 240));
-	Label(m_pThis, SLOT_X[2] + PLATE, SLOT_Y, RESULT_X - SLOT_X[2] - PLATE, PLATE, COMP_TEXT_CENTER | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 110, L">>");
+	Label(m_pThis, SLOT_X[2] + PLATE, SLOT_Y, RESULT_X - SLOT_X[2] - PLATE, PLATE, COMP_TEXT_CENTER | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 110, NTL_W(">>"));
 	Inset(m_pThis, RESULT_X, SLOT_Y, PLATE, PLATE, RGB(230, 190, 70));
 
-	m_pInfo = Label(m_pThis, 10, SLOT_Y + PLATE + 10, WND_W - 20, 18, COMP_TEXT_CENTER | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"");
-	m_pStatus = Label(m_pThis, 10, SLOT_Y + PLATE + 32, WND_W - 20, 36, COMP_TEXT_CENTER | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, L"");
+	m_pInfo = Label(m_pThis, 10, SLOT_Y + PLATE + 10, WND_W - 20, 18, COMP_TEXT_CENTER | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, NTL_W(""));
+	m_pStatus = Label(m_pThis, 10, SLOT_Y + PLATE + 32, WND_W - 20, 36, COMP_TEXT_CENTER | COMP_TEXT_VERTICAL_CENTER, COL_TEXT, 90, NTL_W(""));
 
-	m_pBtnFuse = NTL_NEW gui::CButton(Rect((WND_W - FUSE_W) / 2, WND_H - FUSE_H - 14, FUSE_W, FUSE_H), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
+	m_pBtnFuse = NTL_NEW gui::CButton(NtlAsLvalue(Rect((WND_W - FUSE_W) / 2, WND_H - FUSE_H - 14, FUSE_W, FUSE_H)), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	m_pBtnFuse->AddSurfaceUp(CommonSurface("srfCommonBtnUp", FUSE_W, FUSE_H));
 	m_pBtnFuse->AddSurfaceFocus(CommonSurface("srfCommonBtnFoc", FUSE_W, FUSE_H));
 	m_pBtnFuse->AddSurfaceDown(CommonSurface("srfCommonBtnDown", FUSE_W, FUSE_H));
@@ -171,10 +172,10 @@ RwBool CChipFusionGui::Create(VOID)
 	m_pBtnFuse->SetTextFocusColor(RGB(255, 232, 150));
 	m_pBtnFuse->SetTextDownColor(RGB(200, 200, 200));
 	m_pBtnFuse->SetTextDisableColor(RGB(120, 120, 120));
-	m_pBtnFuse->SetText(std::wstring(L"Fuse"));
+	m_pBtnFuse->SetText(NtlWString(NTL_W("Fuse")));
 	m_slotFuse = m_pBtnFuse->SigClicked().Connect(this, &CChipFusionGui::OnClickFuse);
 
-	m_pBtnClose = NTL_NEW gui::CButton(Rect(WND_W - 21, 6, 14, 14), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
+	m_pBtnClose = NTL_NEW gui::CButton(NtlAsLvalue(Rect(WND_W - 21, 6, 14, 14)), m_pThis, GetNtlGuiManager()->GetSurfaceManager());
 	m_pBtnClose->AddSurfaceUp(CommonSurface("srfCloseBtnUp", 0, 0));
 	m_pBtnClose->AddSurfaceFocus(CommonSurface("srfCloseBtnFoc", 0, 0));
 	m_pBtnClose->AddSurfaceDown(CommonSurface("srfCloseBtnDown", 0, 0));
@@ -343,7 +344,7 @@ bool CChipFusionGui::NpcInRange(VOID)
 VOID CChipFusionGui::SetStatus(const WCHAR* text, COLORREF col)
 {
 	m_pStatus->SetTextColor(col);
-	m_pStatus->SetText(text ? text : L"");
+	m_pStatus->SetText(text ? text : NTL_W(""));
 	m_dwStatusUntil = GetTickCount() + STATUS_HOLD_MS;
 }
 
@@ -452,7 +453,7 @@ bool CChipFusionGui::AutoPlace(SERIAL_HANDLE hItem)
 			return true;
 		}
 	}
-	SetStatus(L"The 3 slots are full. Click a slot to take a chip out.", COL_BAD);
+	SetStatus(NTL_W("The 3 slots are full. Click a slot to take a chip out."), COL_BAD);
 	PlaySound(GSD_SYSTEM_WARNING_NOTIFY);
 	return true;
 }
@@ -482,19 +483,19 @@ VOID CChipFusionGui::Refresh(VOID)
 		const std::uint32_t result = cfg.bRequireSameFamily ? cf::ResultChip(cfg, ids, 0) : cf::INVALID_CHIP;
 		if (result != cf::INVALID_CHIP)
 			m_slotResult.SetIcon(REGULAR_SLOT_ITEM_TABLE, result);
-		swprintf_s(info, 128, L"Cost: %s Zeni    Success: %d%%", Logic_FormatZeni(cost), cfg.nSuccessPercent);
+		swprintf_s(info, 128, NTL_W("Cost: %s Zeni    Success: %d%%"), Logic_FormatZeni(cost), cfg.nSuccessPercent);
 	}
 	else
-		swprintf_s(info, 128, L"Chips: %d/%d    Success: %d%%", loaded, (int)INPUTS, cfg.nSuccessPercent);
+		swprintf_s(info, 128, NTL_W("Chips: %d/%d    Success: %d%%"), loaded, (int)INPUTS, cfg.nSuccessPercent);
 	m_pInfo->SetText(info);
 
 	if (m_dwStatusUntil == 0 || GetTickCount() >= m_dwStatusUntil)
 	{
 		m_dwStatusUntil = 0;
-		const WCHAR* text = L"Put 3 chips of the same level here.";
+		const WCHAR* text = NTL_W("Put 3 chips of the same level here.");
 		COLORREF col = COL_TEXT;
 		if (m_bWaiting)
-			text = L"Fusing...";
+			text = NTL_W("Fusing...");
 		else if (bFull && !bValid)
 		{
 			text = cf::ReasonText(check);
@@ -507,12 +508,12 @@ VOID CChipFusionGui::Refresh(VOID)
 		}
 		else if (bValid && m_bConfirm)
 		{
-			text = L"Press Fuse again to confirm.";
+			text = NTL_W("Press Fuse again to confirm.");
 			col = COL_GOLD;
 		}
 		else if (bValid)
 		{
-			text = L"Ready. Press Fuse.";
+			text = NTL_W("Ready. Press Fuse.");
 			col = COL_GOOD;
 		}
 		m_pStatus->SetTextColor(col);

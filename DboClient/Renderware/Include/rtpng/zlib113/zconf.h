@@ -209,7 +209,7 @@
 #   define FAR
 #endif
 
-#if !defined(MACOS) && !defined(TARGET_OS_MAC) || defined(DOLPHIN)
+#if !defined(MACOS) || defined(DOLPHIN)
 typedef unsigned char  Byte;  /* 8 bits */
 #endif
 

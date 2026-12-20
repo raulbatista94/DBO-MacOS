@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "TutorialMessageGui.h"
 
 // core
@@ -261,7 +262,7 @@ VOID CTutorialMessageGui::HandleEvents( RWS::CMsg &msg )
 		if( !pQUEST_TEXT_DATA_TBLDAT )
 		{
 			WCHAR awcBuffer[256];
-			swprintf_s(awcBuffer, 256, L"Not exist quest text table data of index : %u", pEvent->uiTextTblIdx);
+			swprintf_s(awcBuffer, 256, NTL_W("Not exist quest text table data of index : %u"), pEvent->uiTextTblIdx);
 			m_pMessage->SetHtmlFromMemory(awcBuffer, wcslen(awcBuffer));
 		}
 		else

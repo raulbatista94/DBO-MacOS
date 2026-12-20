@@ -10,6 +10,7 @@
 #define __INFO_WIDOOW_GUI_H__
 
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_precomp.h"
 #include "NtlPLGui.h"
 #include "DboDef.h"
@@ -82,7 +83,7 @@ public:
 	VOID    SetFriendInfo(sFriendMember* pMember);                             // 친구 리스트에 등록된 친구의 세부정보 표시 툴팁
 	VOID	SetUpgradeInfo(stINFOWND_UPGRADE* pUpgrade);
 	VOID	SetBattleAttributeDisplay(stINFOWND_BATTLEATTR* pBattleAttr);
-	VOID	SetCharTitleEffectInfo(const std::wstring* pEffectText);
+	VOID	SetCharTitleEffectInfo(const NtlWString* pEffectText);
 	VOID	SetWeightInfo(VOID);
 	VOID	SetQuestSearch(QUEST_SEARCH_LIST* pQuestInfo);
 	VOID	SetQuestIndicateInfo(RwUInt32 uiQuestTitle, RwUInt32 uiQuestGoal);
@@ -167,7 +168,7 @@ private:
 	VOID	SetBattleAttrInfo_Upgrade(stINFOWND_BATTLEATTR* pAttr);
 
 	// Etc
-	RwBool	GetSystemEffectData(RwUInt32 uiSystemEffectIdx, RwReal fValue, std::wstring& wstrText, RwUInt8 byPercentType, sSKILL_TBLDAT* pSkillData = NULL, RwUInt32* pColor = NULL, RwBool* pBuffShow = NULL);
+	RwBool	GetSystemEffectData(RwUInt32 uiSystemEffectIdx, RwReal fValue, NtlWString& wstrText, RwUInt8 byPercentType, sSKILL_TBLDAT* pSkillData = NULL, RwUInt32* pColor = NULL, RwBool* pBuffShow = NULL);
 	VOID	EquipInfoProc(sITEM_TBLDAT* pData);
 	RwBool  SetEquipInfo(gui::CMDStaticBox* pmdBox, RwUInt32 hSerial);
 

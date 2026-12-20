@@ -1,10 +1,11 @@
 #include "precomp_ntlcore.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlStringUtil.h"
 
 
-RwUInt32 GetByte(const wchar_t* pwcText)
+RwUInt32 GetByte(const WCHAR* pwcText)
 {
-	if( wcscmp(pwcText, L"") == 0 )
+	if( wcscmp(pwcText, NTL_W("")) == 0 )
 		return 0;
 
 	char *pcFirst, *pcNext;

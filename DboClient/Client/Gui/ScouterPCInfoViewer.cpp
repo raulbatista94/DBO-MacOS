@@ -50,11 +50,11 @@ RwBool CScouterPCInfoViewerGui::Create()
 	m_pCloseButton = (gui::CButton*)GetComponent("btnClose");
 	m_slotCloseButton = m_pCloseButton->SigClicked().Connect(this, &CScouterPCInfoViewerGui::OnClicked_CloseButton);
 	
-	m_srfWeaponBack		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfWeaponBack") );
-	m_srfDefneceBack	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfDefenceBack") );
-	m_srfAccessaryBack	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfAccessaryBack") );
-	m_srfSpecialBack	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfSpecialBack") );
-	m_srfCostumeBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfCostumeBack"));
+	m_srfWeaponBack		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfWeaponBack")) );
+	m_srfDefneceBack	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfDefenceBack")) );
+	m_srfAccessaryBack	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfAccessaryBack")) );
+	m_srfSpecialBack	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfSpecialBack")) );
+	m_srfCostumeBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("ScouterPCInfoViewer.srf", "srfCostumeBack")));
 
 	m_srfWeaponBack		.SetPositionfromParent(42, 56);
 	m_srfDefneceBack	.SetPositionfromParent(20, 119);
@@ -62,11 +62,11 @@ RwBool CScouterPCInfoViewerGui::Create()
 	m_srfSpecialBack	.SetPositionfromParent(42, 283);
 	m_srfCostumeBack.SetPositionfromParent(20, 346);
 
-	m_srfLine	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine") );
-	m_srfLine2	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine") );
-	m_srfLine3	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine") );
-	m_srfLine4.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine"));
-	m_srfLine5.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine"));
+	m_srfLine	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine")) );
+	m_srfLine2	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine")) );
+	m_srfLine3	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine")) );
+	m_srfLine4.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine")));
+	m_srfLine5.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSideContourLine")));
 
 	m_srfLine	.SetPositionfromParent(0, 97);
 	m_srfLine2	.SetPositionfromParent(0, 159);

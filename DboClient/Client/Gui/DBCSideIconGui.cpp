@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DBCSideIconGui.h"
 
 // core
@@ -222,9 +223,9 @@ RwBool CDBCSideViewGui::Create()
 
 	// 배경
 	m_BackPanel.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DBCSideView.srf", "srfDialogBackUp"));
-	m_BackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DBCSideView.srf", "srfDialogBackCenter"));
-	m_BackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DBCSideView.srf", "srfDialogBackDown"));	
+	m_BackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DBCSideView.srf", "srfDialogBackUp")));
+	m_BackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DBCSideView.srf", "srfDialogBackCenter")));
+	m_BackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DBCSideView.srf", "srfDialogBackDown")));	
 
 	// Side View 제목
 	rect.SetRectWH(20, 20, 250, 14);
@@ -287,8 +288,8 @@ void CDBCSideViewGui::OnSideViewLocate(const CRectangle& rectSideIcon)
 
 VOID CDBCSideViewGui::SetState(eDBCSideIconType eState)
 {
-	std::wstring wstrTitle;
-	std::wstring wstrTerm;
+	NtlWString wstrTitle;
+	NtlWString wstrTerm;
 
 	switch( eState )
 	{
@@ -309,7 +310,7 @@ VOID CDBCSideViewGui::SetState(eDBCSideIconType eState)
 			tm tmStart, tmEnd;
 			localtime_s(&tmStart, &GetDboGlobal()->GetDBCScheduleInfo()->nStartTime);
 			localtime_s(&tmEnd, &GetDboGlobal()->GetDBCScheduleInfo()->nEndTime);						
-			swprintf_s(buf, L"%s : %d%s %d%s ~ %d%s %d%s", GetDisplayStringManager()->GetString("DST_TERM"), 
+			swprintf_s(buf, NTL_W("%s : %d%s %d%s ~ %d%s %d%s"), GetDisplayStringManager()->GetString("DST_TERM"), 
 										 tmStart.tm_mon + 1, GetDisplayStringManager()->GetString("DST_TIME_MONTH"),
 										 tmStart.tm_mday, GetDisplayStringManager()->GetString("DST_TIME_DAY"),
 										 tmEnd.tm_mon + 1, GetDisplayStringManager()->GetString("DST_TIME_MONTH"),

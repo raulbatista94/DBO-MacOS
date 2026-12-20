@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "PortalGui.h"
 #include "NtlDebug.h"
 
@@ -128,7 +129,7 @@ VOID CPortalGui::Destroy()
 	UnLinkMsg(g_EventDialog);
 	UnLinkMsg(g_EventPortalInfoRes);
 
-    for each(PAIRPortalInfo pair in m_mapPortalInfo)
+    for (PAIRPortalInfo pair : m_mapPortalInfo)
     {
         NTL_DELETE(pair.second);
     }
@@ -364,7 +365,7 @@ VOID CPortalGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
     CRectangle rect;
     SPortalInfo* pSelectPortal = NULL;
 
-    for each(PAIRPortalInfo pair in m_mapPortalInfo)    
+    for (PAIRPortalInfo pair : m_mapPortalInfo)    
     {
 		if(pair.second->m_eIconType == MAX_ICON_TYPE_NOT)
             continue;
@@ -447,7 +448,7 @@ VOID CPortalGui::OnMouseUp( const CKey& key )
     if(!pPortalData)
         return;
 
-    std::wstring wstrMapName = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl()->GetText(pPortalData->dwPointName);                    
+    NtlWString wstrMapName = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl()->GetText(pPortalData->dwPointName);                    
     
     GetInfoWndManager()->ShowInfoWindow(FALSE);
     GetAlarmManager()->FormattedAlarmMessage("DST_PORTAL_CONFIRM", FALSE, &data, Logic_FormatZeni(pInfo->m_nZenny), wstrMapName.c_str());
@@ -456,7 +457,7 @@ VOID CPortalGui::OnMouseUp( const CKey& key )
 
 VOID CPortalGui::OnPaint()
 {
-    for each(PAIRPortalInfo pair in m_mapPortalInfo)    
+    for (PAIRPortalInfo pair : m_mapPortalInfo)    
     {
 		if (pair.second->m_eIconType != MAX_ICON_TYPE_NOT)
 			pair.second->m_surIcon.Render();
@@ -615,7 +616,7 @@ void CPortalGui::UpdatePortalIcon()
 {
 	sPORTAL_TBLDAT* pPortalData = NULL;
 
-	for each(PAIRPortalInfo pair in m_mapPortalInfo)
+	for (PAIRPortalInfo pair : m_mapPortalInfo)
 	{
 		SPortalInfo* pPortalInfo = pair.second;
 		if (!pPortalInfo)

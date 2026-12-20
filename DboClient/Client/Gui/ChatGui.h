@@ -14,6 +14,7 @@
 #define __CHAT_GUI_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "SurfaceGui.h"
 #include "ceventhandler.h"
 #include "Windowby3.h"
@@ -68,10 +69,10 @@ public:
 	eChatType GetChatType();
 
 	VOID			SetLastRecieveWhisperName(WCHAR* pwcName);
-	std::wstring&	GetLastRecieveWhisperName(VOID) { return m_wstrLastRecieveWhisterName; }
+	NtlWString&	GetLastRecieveWhisperName(VOID) { return m_wstrLastRecieveWhisterName; }
 
 	VOID			SetLastSentWhisperName(WCHAR* pwcName);
-	std::wstring&	GetLastSentWhisperName() { return m_wstrLastSentWhisperName; }
+	NtlWString&	GetLastSentWhisperName() { return m_wstrLastSentWhisperName; }
 
 	CChatReceiver*	GetReceiver() { return m_pChatReceiver; }
 
@@ -147,8 +148,8 @@ protected:
 	CChatReceiver*		m_pChatReceiver;
 	CChatSender*		m_pSender;
 
-	std::wstring		m_wstrLastSentWhisperName;	// Character name we last sent a whisper to.
-	std::wstring		m_wstrLastRecieveWhisterName;	// Character name we last received a whisper from.
+	NtlWString		m_wstrLastSentWhisperName;	// Character name we last sent a whisper to.
+	NtlWString		m_wstrLastRecieveWhisterName;	// Character name we last received a whisper from.
 
 	RwBool				m_bChatModeEndReturn;
 	RwBool				m_bRenderBackground;

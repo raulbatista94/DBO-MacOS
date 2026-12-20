@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLGuild.h"
 
 // core
@@ -556,7 +557,7 @@ VOID CNtlGuild::HandleEvents(RWS::CMsg &pMsg)
 					if( pMapNameTextTable->GetSectorName(pMember->uiWorldNameTable, &pMember->wstrArea) == FALSE )
 					{
 						if( pMapNameTextTable->GetZoneName(pMember->uiWorldNameTable, &pMember->wstrArea) == FALSE )
-							pMember->wstrArea = L"";
+							pMember->wstrArea = NTL_W("");
 					}
 				}
 
@@ -623,7 +624,7 @@ VOID CNtlGuild::HandleEvents(RWS::CMsg &pMsg)
 					if( pMapNameTextTable->GetSectorName(pMember->uiWorldNameTable, &pMember->wstrArea) == FALSE )
 					{
 						if( pMapNameTextTable->GetZoneName(pMember->uiWorldNameTable, &pMember->wstrArea) == FALSE )
-							pMember->wstrArea = L"unknown";
+							pMember->wstrArea = NTL_W("unknown");
 					}
 				}
 
@@ -742,7 +743,7 @@ VOID CNtlGuild::HandleEvents(RWS::CMsg &pMsg)
 				if( pMapNameTextTable->GetSectorName(pMember->uiWorldNameTable, &pMember->wstrArea) == FALSE )
 				{
 					if( pMapNameTextTable->GetZoneName(pMember->uiWorldNameTable, &pMember->wstrArea) == FALSE )
-						pMember->wstrArea = L"unknown";
+						pMember->wstrArea = NTL_W("unknown");
 				}
 			}
 

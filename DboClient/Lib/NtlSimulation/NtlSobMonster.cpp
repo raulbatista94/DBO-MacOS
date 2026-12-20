@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSobMonster.h"
 
 //shared
@@ -193,10 +194,10 @@ void CNtlSobMonster::CreateScanRangeEffect(RwBool bAlert)
 		return;
 
 	sCOMMONCONFIG_TBLDAT* pConfig = reinterpret_cast<sCOMMONCONFIG_TBLDAT*>(API_GetTableContainer()->GetCommonConfigTable()->FindData(pMobTbl->scanRangeConfigTblidx));
-	if (pConfig == NULL || pConfig->wstrName != L"MOB_SCAN_RANGE_SHOW_EFFECT")
+	if (pConfig == NULL || pConfig->wstrName != NTL_W("MOB_SCAN_RANGE_SHOW_EFFECT"))
 		return;
 
-	const std::wstring& wstrEffect = (bAlert && !pConfig->wstrValue[8].empty()) ? pConfig->wstrValue[8] : pConfig->wstrValue[0];
+	const NtlWString& wstrEffect = (bAlert && !pConfig->wstrValue[8].empty()) ? pConfig->wstrValue[8] : pConfig->wstrValue[0];
 	if (wstrEffect.empty())
 		return;
 

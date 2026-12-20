@@ -2,6 +2,7 @@
 #define __GUI_LISTBOX_ITEM_H__
 
 #include "gui_define.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_unibuffer.h"
 
 START_GUI
@@ -28,7 +29,7 @@ public:
 
 	bool operator< ( const CListBox_Item &item ) const
 	{
-		std::wstring str1, str2;
+		NtlWString str1, str2;
 		str1 = m_pBuf->GetBuffer();
 		str2 = item.m_pBuf->GetBuffer();
 
@@ -37,7 +38,7 @@ public:
 
 	bool operator== ( const CListBox_Item &item ) const
 	{
-		std::wstring str1, str2;
+		NtlWString str1, str2;
 		str1 = m_pBuf->GetBuffer();
 		str2 = item.m_pBuf->GetBuffer();
 

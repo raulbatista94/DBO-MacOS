@@ -116,7 +116,7 @@ VOID CPartyMemberBuffGui::Show(bool bShow)
 
 VOID CPartyMemberBuffGui::SetPosition(RwInt32 iXPos, RwInt32 iYPos)
 {
-	m_pBuff->SetMove(CRectangle(iXPos, iYPos, iXPos, iYPos));
+	m_pBuff->SetMove(NtlAsLvalue(CRectangle(iXPos, iYPos, iXPos, iYPos)));
 }
 
 VOID CPartyMemberBuffGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
@@ -272,21 +272,21 @@ RwBool CPartyMemberGui::Create(SERIAL_HANDLE hSerial, WCHAR* pcText, RwUInt8 byC
 	m_pLevel->Enable(false);
 
 	// 다른 월드에 있는 파티원의 패널
-	m_srfOtherWorldPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfAbsentee" ) );	
+	m_srfOtherWorldPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfAbsentee" )) );	
 
 	// 사망시 패널
-	m_srfDeathPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfDeathPanel" ) );	
+	m_srfDeathPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfDeathPanel" )) );	
 
 	// 리더 마크
-	m_srfLeaderMark.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfPartyLeaderMark_for_MemberGui" ) );
+	m_srfLeaderMark.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfPartyLeaderMark_for_MemberGui" )) );
 	m_srfLeaderMark.SetPositionfromParent(12, 12);
 
 	// 사망 마크
-	m_srfDeathMark.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfDeathMark_for_MemberGui" ) );
+	m_srfDeathMark.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfDeathMark_for_MemberGui" )) );
 	m_srfDeathMark.SetPositionfromParent(12, 12);
 
 	// 멀리 떨어진 파티원
-	m_srfTooFarMark.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfTooFarMark_for_MemberGui" ) );
+	m_srfTooFarMark.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMember.srf", "srfTooFarMark_for_MemberGui" )) );
 	m_srfTooFarMark.SetPositionfromParent(12, 12);
 
 	// LP 경고 표시등

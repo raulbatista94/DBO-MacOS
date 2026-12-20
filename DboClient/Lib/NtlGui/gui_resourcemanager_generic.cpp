@@ -60,7 +60,7 @@ bool CResourceManager_Generic::AddPage(const std::string& str)
 				break;
 			nLen--;
 		}
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		char buffer [256];
 		strcpy_s(buffer, 256, &temp[nLen+1]);
 #else
@@ -94,7 +94,7 @@ VOID CResourceManager_Generic::RemovePage(const std::string& str)
 	int nIndex = (int)str.find("\\");
 	if(nIndex != -1)
 	{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		char buffer [256];
 		strcpy_s(buffer, 256, str.data() + nIndex+1);
 #else
@@ -118,7 +118,7 @@ CResourcePage* CResourceManager_Generic::GetPage(const std::string& str)
 /*
 if(nIndex != -1)
 	{
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		char buffer [256];
 		strcpy_s(buffer, 256, str.data() + nIndex+1);
 #else
@@ -139,7 +139,7 @@ if(nIndex != -1)
 				break;
 			nLen--;
 		}
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		char buffer [256];
 		strcpy_s(buffer, 256, &temp[nLen+1]);
 #else

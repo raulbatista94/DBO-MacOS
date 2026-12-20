@@ -49,21 +49,21 @@ VOID CFlash::Update( FLOAT fElapsedTime )
 VOID CFlash::PlayMovie( BOOL bPlay )
 {
 #ifdef SCALEFORM_GFX
-	m_pImpl->m_pFlashObject->Play( bPlay );
+	if (m_pImpl->m_pFlashObject) m_pImpl->m_pFlashObject->Play( bPlay );
 #endif
 }
 
 VOID CFlash::RestartMovie(VOID)
 {
 #ifdef SCALEFORM_GFX
-	m_pImpl->m_pFlashObject->RestartMovie();
+	if (m_pImpl->m_pFlashObject) m_pImpl->m_pFlashObject->RestartMovie();
 #endif
 }
 
 VOID CFlash::Rotate( RwInt32 nDegree )
 {
 #ifdef SCALEFORM_GFX
-	m_pImpl->m_pFlashObject->SetRotate( nDegree );
+	if (m_pImpl->m_pFlashObject) m_pImpl->m_pFlashObject->SetRotate( nDegree );
 #endif
 }
 
@@ -82,7 +82,7 @@ VOID CFlash::Show( bool bShow )
 VOID CFlash::AutoRewind( BOOL bAutoRewind )
 {
 #ifdef SCALEFORM_GFX
-	m_pImpl->m_pFlashObject->AutoRewind( bAutoRewind );
+	if (m_pImpl->m_pFlashObject) m_pImpl->m_pFlashObject->AutoRewind( bAutoRewind );
 #endif
 }
 
@@ -93,7 +93,9 @@ VOID CFlash::SetResizeType( eRESIZETYPE eResizeType )
 
 VOID CFlash::SetUseFont( BOOL bUseFont )
 {
-	m_pImpl->m_pFlashObject->SetUseFont( bUseFont );
+#ifdef SCALEFORM_GFX
+	if (m_pImpl->m_pFlashObject) m_pImpl->m_pFlashObject->SetUseFont( bUseFont );
+#endif
 }
 
 CRectangle CFlash::GetFrameResolution(VOID)

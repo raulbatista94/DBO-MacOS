@@ -1,5 +1,6 @@
 ﻿#include "precomp_dboclient.h"
 #include "HpGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "NtlDebug.h"
@@ -622,7 +623,7 @@ void CHpGui::HandleEvents(RWS::CMsg &pMsg)
 		char			acBuffer[1024];
 		WCHAR			awcBuffer[1024];
 
-		swprintf_s(awcBuffer, 1024, L"%s", GetDisplayStringManager()->GetString("DST_MAILSYSTEM_STATUS"));
+		swprintf_s(awcBuffer, 1024, NTL_W("%s"), GetDisplayStringManager()->GetString("DST_MAILSYSTEM_STATUS"));
 		CNtlMailSystem* pMailSystem			= GetNtlSLGlobal()->GetSobAvatar()->GetMailSystem();
 		RwUInt32		uiUnreadMailCount	= pMailSystem->GetUnreadMailCountNormal() + pMailSystem->GetUnreadMailCountManager();
 		RwBool			bMailFull			= FALSE;
@@ -632,14 +633,14 @@ void CHpGui::HandleEvents(RWS::CMsg &pMsg)
 		{
 			WCHAR awcTemp[1024];
 			swprintf_s(awcTemp, 1024, GetDisplayStringManager()->GetString("DST_MAILSYSTEM_STATUS_UNREAD"), uiUnreadMailCount);
-			swprintf_s(awcBuffer, 1024, L"%s\\n%s", awcBuffer, awcTemp);
+			swprintf_s(awcBuffer, 1024, NTL_W("%s\\n%s"), awcBuffer, awcTemp);
 
 			bUnreadMail = TRUE;
 		}
 
 		if (pMailSystem->GetMailCount() >= NTL_MAX_MAIL_SLOT_COUNT)
 		{
-			swprintf_s(awcBuffer, 1024, L"%s\\n%s", awcBuffer, GetDisplayStringManager()->GetString("DST_MAILSYSTEM_STATUS_FULL"));
+			swprintf_s(awcBuffer, 1024, NTL_W("%s\\n%s"), awcBuffer, GetDisplayStringManager()->GetString("DST_MAILSYSTEM_STATUS_FULL"));
 			Logic_PlayGUISound("System\\GENERAL_BLINK.wav");
 			bMailFull = TRUE;
 		}
@@ -896,7 +897,7 @@ void CHpGui::SetAP(int nAP, int nMaxAP)
 		if (m_eAirColor != TYPE_RED)
 		{
 			m_surMidAir.UnsetTexture();
-			m_surMidAir.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeMiddleRed"));
+			m_surMidAir.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeMiddleRed")));
 			m_rRoundAir.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeRoundRed"));
 			SetAirGuiPosition();
 			m_eAirColor = TYPE_RED;
@@ -907,7 +908,7 @@ void CHpGui::SetAP(int nAP, int nMaxAP)
 		if (m_eAirColor != TYPE_YELLOW)
 		{
 			m_surMidAir.UnsetTexture();
-			m_surMidAir.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeMiddleYellow"));
+			m_surMidAir.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeMiddleYellow")));
 			m_rRoundAir.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeRoundYellow"));
 			SetAirGuiPosition();
 			m_eAirColor = TYPE_YELLOW;
@@ -918,7 +919,7 @@ void CHpGui::SetAP(int nAP, int nMaxAP)
 		if (m_eAirColor != TYPE_BLUE)
 		{
 			m_surMidAir.UnsetTexture();
-			m_surMidAir.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeMiddleBlue"));
+			m_surMidAir.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeMiddleBlue")));
 			m_rRoundAir.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("AirPoint.srf", "srfTimeRoundBlue"));
 			SetAirGuiPosition();
 			m_eAirColor = TYPE_BLUE;

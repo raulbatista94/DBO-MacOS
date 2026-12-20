@@ -9,6 +9,7 @@
 // its ini and sends it to the client at login (GU_CHIP_FUSION_INFO_NFY); with the feature off nothing is sent and the
 // NPC menu entry stays hidden.
 #include <cstdint>
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 namespace chip_fusion_policy
 {
@@ -173,25 +174,25 @@ namespace chip_fusion_policy
     }
 
     // English texts shown by the client.
-    inline const wchar_t* ReasonText(unsigned reason)
+    inline const WCHAR* ReasonText(unsigned reason)
     {
         switch (reason)
         {
-        case REASON_FUSED: return L"Fusion successful! You received a higher level chip.";
-        case REASON_FAILED_ROLL: return L"Fusion failed. The chips were lost in the process.";
-        case REASON_DISABLED: return L"Chip Fusion is not available right now.";
-        case REASON_INVALID_CHIP: return L"Only fusion chips can be fused.";
-        case REASON_MAX_LEVEL: return L"These chips are already at the maximum level.";
-        case REASON_LEVEL_MISMATCH: return L"The 3 chips must have the same level.";
-        case REASON_FAMILY_MISMATCH: return L"The 3 chips must be of the same type.";
-        case REASON_NO_ZENI: return L"You do not have enough Zeni for this fusion.";
-        case REASON_TOO_FAR: return L"You are too far from the scouter merchant.";
-        case REASON_BUSY: return L"Please wait a moment before the next fusion.";
-        case REASON_INVENTORY_FULL: return L"Your inventory is full. Free one slot for the new chip.";
-        case REASON_ITEM_LOCKED: return L"One of the chips cannot be used right now.";
-        case REASON_STATE_BLOCKED: return L"You cannot use Chip Fusion right now.";
-        case REASON_STACK_TOO_SMALL: return L"You do not have enough chips in that stack.";
+        case REASON_FUSED: return NTL_W("Fusion successful! You received a higher level chip.");
+        case REASON_FAILED_ROLL: return NTL_W("Fusion failed. The chips were lost in the process.");
+        case REASON_DISABLED: return NTL_W("Chip Fusion is not available right now.");
+        case REASON_INVALID_CHIP: return NTL_W("Only fusion chips can be fused.");
+        case REASON_MAX_LEVEL: return NTL_W("These chips are already at the maximum level.");
+        case REASON_LEVEL_MISMATCH: return NTL_W("The 3 chips must have the same level.");
+        case REASON_FAMILY_MISMATCH: return NTL_W("The 3 chips must be of the same type.");
+        case REASON_NO_ZENI: return NTL_W("You do not have enough Zeni for this fusion.");
+        case REASON_TOO_FAR: return NTL_W("You are too far from the scouter merchant.");
+        case REASON_BUSY: return NTL_W("Please wait a moment before the next fusion.");
+        case REASON_INVENTORY_FULL: return NTL_W("Your inventory is full. Free one slot for the new chip.");
+        case REASON_ITEM_LOCKED: return NTL_W("One of the chips cannot be used right now.");
+        case REASON_STATE_BLOCKED: return NTL_W("You cannot use Chip Fusion right now.");
+        case REASON_STACK_TOO_SMALL: return NTL_W("You do not have enough chips in that stack.");
         }
-        return L"Fusion failed.";
+        return NTL_W("Fusion failed.");
     }
 }

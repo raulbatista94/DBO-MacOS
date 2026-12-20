@@ -1,5 +1,6 @@
 #ifndef __GUI_DEFINE_H__
 #define __GUI_DEFINE_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 #pragma warning (disable:4995)
 #pragma warning (disable:4786)
@@ -47,12 +48,12 @@ enum TEXT_EFFECT
 #define GUI_NUMBER_BUFFER_SIZE	32
 
 #define DEFAULT_FONT			"Default"
-#define DEFAULT_FONTW			L"Default"
+#define DEFAULT_FONTW			NTL_W("Default")
 #define DEFAULT_FONT_SIZE		90
 #define DEFAULT_FONT_ATTR		0
 
 #define DETAIL_FONT				"detail"
-#define DETAIL_FONTW			L"detail"
+#define DETAIL_FONTW			NTL_W("detail")
 
 #define DEFAULT_SHADOW_EFFECT_VALUE		1
 #define DEFAULT_OUTLINE_EFFECT_VALUE	0	
@@ -136,7 +137,7 @@ enum TEXT_EFFECT
 typedef uintptr_t	COMPPAGE_HANDLE;
 	typedef uintptr_t	RESOURCE_HANDLE;
 
-#define UNISCRIBE_DLLNAME L"\\usp10.dll"
+#define UNISCRIBE_DLLNAME NTL_W("\\usp10.dll")
 
 #define GETPROCADDRESS( Module, APIName, Temp ) \
     Temp = GetProcAddress( Module, #APIName ); \
@@ -146,8 +147,8 @@ typedef uintptr_t	COMPPAGE_HANDLE;
 #define PLACEHOLDERPROC( APIName ) \
     _##APIName = Dummy_##APIName
 
-#define IMM32_DLLNAME L"\\imm32.dll"
-#define VER_DLLNAME L"\\version.dll"
+#define IMM32_DLLNAME NTL_W("\\imm32.dll")
+#define VER_DLLNAME NTL_W("\\version.dll")
 
 #define GUI_PI	3.1415926535897932384626433832795028841971693993751f
 #define GUI_DEG2RAD(_x) ((_x) * ( (GUI_PI) / (180.0f) ))
@@ -157,9 +158,9 @@ typedef uintptr_t	COMPPAGE_HANDLE;
 // staticbox symbol macro
 // desc : 占쏙옙침표, 占쏙옙占쏙옙占쏙옙표 占쏙옙.
 //////////////////////////////////////////////////////////////////////////////////////
-#define STATICBOX_SYMBOL_CHARACTER_PERIOD	L'.'
-#define STATICBOX_SYMBOL_STRING_ELLIPSIS	L"..."
-#define STATICBOX_NULL_STRING				L'\0'
+#define STATICBOX_SYMBOL_CHARACTER_PERIOD	NTL_W('.')
+#define STATICBOX_SYMBOL_STRING_ELLIPSIS	NTL_W("...")
+#define STATICBOX_NULL_STRING				NTL_W('\0')
 
 //////////////////////////////////////////////////////////////////////////////////////
 // FONT

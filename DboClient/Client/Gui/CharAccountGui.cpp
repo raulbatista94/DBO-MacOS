@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "CharAccountGui.h"
 
 // core
@@ -45,13 +46,13 @@ RwBool CAccountGui::Create()
 
 	// 배경
 	m_Background.SetType(CWindowby3::WT_HORIZONTAL);
-	m_Background.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_Account.srf", "srfBackgroundUp"));
-	m_Background.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_Account.srf", "srfBackgroundCenter"));
-	m_Background.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_Account.srf", "srfBackgroundBottom"));
+	m_Background.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_Account.srf", "srfBackgroundUp")));
+	m_Background.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_Account.srf", "srfBackgroundCenter")));
+	m_Background.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_Account.srf", "srfBackgroundBottom")));
 	m_Background.SetSize(233, 172);
 
 	// 계정 정보 배경
-	m_srtAccountBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_Account.srf", "srfBar"));
+	m_srtAccountBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_Account.srf", "srfBar")));
 
 	// 'title box'
 	rect.SetRect(52, 6, 172, 26);
@@ -135,7 +136,7 @@ VOID CAccountGui::SetServerInfo()
 		return;
 	}
 
-	m_pServerName->Format(L"%s", pLobby->GetServerName());
+	m_pServerName->Format(NTL_W("%s"), pLobby->GetServerName());
 }
 
 VOID CAccountGui::SetServerState(RwUInt8 byState, RwUInt8 byRate)

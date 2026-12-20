@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "LittleQuestContainer.h"
 
 // core
@@ -172,7 +173,7 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 	}	
 
 	// 퀘스트 제목
-	std::wstring wTitlestring = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
+	NtlWString wTitlestring = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
 	m_pQuestTitle->Show(true);
 	m_pQuestTitle->SetText(wTitlestring.c_str());
 
@@ -195,7 +196,7 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 
 			m_pQuestAim[iProgress]->Show(true);
 			m_pQuestAim[iProgress]->SetTextColor(uiTextColor, TRUE);
-			m_pQuestAim[iProgress]->Format(L"%s : %d/%d",
+			m_pQuestAim[iProgress]->Format(NTL_W("%s : %d/%d"),
 				pMobText->GetText( pMobData->Name ).c_str(),
 				pQuestData->uEvtInfoData.sMobKillCnt[j].nCurMobCnt,
 				pQuestData->uEvtInfoData.sMobKillCnt[j].nMobCnt);
@@ -221,7 +222,7 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 
 			m_pQuestAim[iProgress]->Show(true);
 			m_pQuestAim[iProgress]->SetTextColor(uiTextColor, TRUE);
-			m_pQuestAim[iProgress]->Format(L"%s : %d/%d",
+			m_pQuestAim[iProgress]->Format(NTL_W("%s : %d/%d"),
 				pQuestItemText->GetText( pItemData->ItemName ).c_str(),
 				pQuestData->uEvtInfoData.sMobKillItemCnt[j].nCurMobLICnt,
 				pQuestData->uEvtInfoData.sMobKillItemCnt[j].nMobLICnt);
@@ -248,7 +249,7 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 
 			m_pQuestAim[iProgress]->Show(true);
 			m_pQuestAim[iProgress]->SetTextColor(uiTextColor, TRUE);
-			m_pQuestAim[iProgress]->Format(L"%s : %d/%d",
+			m_pQuestAim[iProgress]->Format(NTL_W("%s : %d/%d"),
 				pQuestItemText->GetText( pItemData->ItemName ).c_str(),
 				pQuestData->uEvtInfoData.sDeliveryItemCnt[j].nCurItemCnt,
 				pQuestData->uEvtInfoData.sDeliveryItemCnt[j].nItemCnt);
@@ -275,7 +276,7 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 
 			m_pQuestAim[iProgress]->Show(true);
 			m_pQuestAim[iProgress]->SetTextColor(uiTextColor, TRUE);
-			m_pQuestAim[iProgress]->Format(L"%s : %d/%d",
+			m_pQuestAim[iProgress]->Format(NTL_W("%s : %d/%d"),
 				pQuestItemText->GetText( pItemData->ItemName ).c_str(),
 				pQuestData->uEvtInfoData.sObjectItemCnt[j].nCurItemCnt,
 				pQuestData->uEvtInfoData.sObjectItemCnt[j].nItemCnt);
@@ -311,7 +312,7 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 			*/
 			m_pQuestAim[0]->Show(true);
 			m_pQuestAim[0]->SetTextColor(uiTextColor, TRUE);
-			m_pQuestAim[0]->Format(L"%s : %d/%d",
+			m_pQuestAim[0]->Format(NTL_W("%s : %d/%d"),
 				pQuestItemText->GetText( pItemData->ItemName ).c_str(),
 				pQuestData->uEvtInfoData.sPublicMobItemCnt[j].nCurItemCnt,
 				pQuestData->uEvtInfoData.sPublicMobItemCnt[j].nItemCnt);
@@ -334,11 +335,11 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 				uiTextColor = QUEST_INDICATOR_COLOR_BLUE;
 
 
-			std::wstring& wstrText = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
+			NtlWString wstrText = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
 
 			m_pQuestAim[iProgress]->Show(true);
 			m_pQuestAim[iProgress]->SetTextColor(uiTextColor, TRUE);
-			m_pQuestAim[iProgress]->Format(L"%s : %d/%d",
+			m_pQuestAim[iProgress]->Format(NTL_W("%s : %d/%d"),
 				wstrText.c_str(),
 				pQuestData->uEvtInfoData.sCustomEvtCnt[j].nCurCnt,
 				pQuestData->uEvtInfoData.sCustomEvtCnt[j].nMaxCnt);
@@ -363,11 +364,11 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 			else
 				uiTextColor = QUEST_INDICATOR_COLOR_BLUE;
 
-			std::wstring& wstrText = gui::GetHtmlFromMemoryString( pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size() );
+			NtlWString wstrText = gui::GetHtmlFromMemoryString( pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size() );
 
 			m_pQuestAim[iProgress]->Show(true);
 			m_pQuestAim[iProgress]->SetTextColor(uiTextColor, TRUE);
-			m_pQuestAim[iProgress]->Format(L"%s", wstrText.c_str());
+			m_pQuestAim[iProgress]->Format(NTL_W("%s"), wstrText.c_str());
 
 			++iProgress;
 		}
@@ -398,7 +399,7 @@ VOID CLittleQuestContainer::SetIndicator(sQuestData* pQuestData)
 
 			m_pQuestAim[iProgress]->Show(true);
 			m_pQuestAim[iProgress]->SetTextColor(uiTextColor, TRUE);
-			m_pQuestAim[iProgress]->Format(L"%s%02d:%02d", GetDisplayStringManager()->GetString("DST_TMQ_BALLOON_REMAIN_TIME"), uiMinute, uiSecond);
+			m_pQuestAim[iProgress]->Format(NTL_W("%s%02d:%02d"), GetDisplayStringManager()->GetString("DST_TMQ_BALLOON_REMAIN_TIME"), uiMinute, uiSecond);
 		}
 		else
 		{

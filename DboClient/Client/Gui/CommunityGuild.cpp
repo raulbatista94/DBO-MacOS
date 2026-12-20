@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "CommunityGuild.h"
 
 // Share
@@ -177,8 +178,8 @@ VOID CGuildMemberGui::SetMember(sGuildMember* pGuildMember)
 
 	if( pGuild->IsGuildMaster(pGuildMember->charID) )
 	{
-		std::wstring wstrTooltip = GetDisplayStringManager()->GetString("DST_GUILD_MASTER");
-		wstrTooltip.append(L" / ");
+		NtlWString wstrTooltip = GetDisplayStringManager()->GetString("DST_GUILD_MASTER");
+		wstrTooltip.append(NTL_W(" / "));
 		wstrTooltip.append(pwcClassName);
 
 		pTributarySimbol->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfGuildMasterMark" ) );
@@ -186,8 +187,8 @@ VOID CGuildMemberGui::SetMember(sGuildMember* pGuildMember)
 	}
 	else if( pGuild->IsSecondGuildMaster(pGuildMember->charID) )
 	{
-		std::wstring wstrTooltip = GetDisplayStringManager()->GetString("DST_GUILD_SECOND_MASTER");
-		wstrTooltip.append(L" / ");
+		NtlWString wstrTooltip = GetDisplayStringManager()->GetString("DST_GUILD_SECOND_MASTER");
+		wstrTooltip.append(NTL_W(" / "));
 		wstrTooltip.append(pwcClassName);
 
 		pTributarySimbol->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSecondGuildMasterMark" ) );
@@ -416,16 +417,16 @@ RwBool CCommunityGuild::Create(CNtlPLGui* pParent)
 	m_slotAreaButton = m_pAreaButton->SigClicked().Connect(this, &CCommunityGuild::ClickedAreaButton);
 
 	// 길드 맴버 배경
-	m_GuildMemBackSurface.SetSurface(0,  GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfMemberPanelLeft" ) );
-	m_GuildMemBackSurface.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfMemberPanelCenter" ) );
-	m_GuildMemBackSurface.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfMemberPanelRight" ) );
+	m_GuildMemBackSurface.SetSurface(0,  NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfMemberPanelLeft" )) );
+	m_GuildMemBackSurface.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfMemberPanelCenter" )) );
+	m_GuildMemBackSurface.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfMemberPanelRight" )) );
 	m_GuildMemBackSurface.SetSize(275, 180);
 	m_GuildMemBackSurface.SetPositionfromParent(17, 152);
 
 
 
 	// 사람 모양
-	m_srfHumanShapeSurface.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfHumanShape" ) );
+	m_srfHumanShapeSurface.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfHumanShape" )) );
 	m_srfHumanShapeSurface.SetPositionfromParent(280, 336);
 
 	// 길드 인원
@@ -433,7 +434,7 @@ RwBool CCommunityGuild::Create(CNtlPLGui* pParent)
 	m_pGuildNum = NTL_NEW gui::CStaticBox( rect, m_pParent->GetDialog(), GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT );
 	m_pGuildNum->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);	
 	m_pGuildNum->SetTextColor(RGB(186, 186, 186));
-	m_pGuildNum->SetText(L"0/0");
+	m_pGuildNum->SetText(NTL_W("0/0"));
 	m_pGuildNum->Enable(false);
 	m_pGuildNum->Show(false);
 
@@ -441,13 +442,13 @@ RwBool CCommunityGuild::Create(CNtlPLGui* pParent)
 
 
 	// 길드 공지 바
-	m_srfNoticeBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "PartyHeadLine" ) );
+	m_srfNoticeBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "PartyHeadLine" )) );
 	m_srfNoticeBar.SetPositionfromParent(10, 346);
 
 	// 길드 공지 배경
-	m_NoticeSurface.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfNoticePanelLeft" ) );
-	m_NoticeSurface.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfNoticePanelCenter" ) );
-	m_NoticeSurface.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfNoticePanelRight" ) );
+	m_NoticeSurface.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfNoticePanelLeft" )) );
+	m_NoticeSurface.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfNoticePanelCenter" )) );
+	m_NoticeSurface.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Community.srf", "srfNoticePanelRight" )) );
 	m_NoticeSurface.SetSize(290, 90);
 	m_NoticeSurface.SetPositionfromParent(16, 365);
 
@@ -544,7 +545,7 @@ VOID CCommunityGuild::Clear()
 	m_pMaxGuildPointText->Clear();
 	m_pCurGuildPoint->Clear();
 	m_pMaxGuildPoint->Clear();
-	m_pGuildNum			->SetText(L"0/0");
+	m_pGuildNum			->SetText(NTL_W("0/0"));
 	m_pGuildNoticer		->Clear();
 	m_pNotice			->Clear();
 
@@ -709,7 +710,7 @@ VOID CCommunityGuild::SetOnlineMemberCount(CNtlGuild* pGuild)
 		return;
 	}
 
-	m_pGuildNum->Format(L"%d/%d", pGuild->GetOnlineMemberCount(), pGuild->GetMemberCount());
+	m_pGuildNum->Format(NTL_W("%d/%d"), pGuild->GetOnlineMemberCount(), pGuild->GetMemberCount());
 }
 
 VOID CCommunityGuild::CheckInfoWindow()
@@ -1310,7 +1311,7 @@ VOID CCommunityGuild::HandleEvents( RWS::CMsg &msg )
 		case SLGE_CANCLE_DISBAND:
 			{
 				m_pNotice->Clear();
-				m_pNotice->Format(L"%s", GetDisplayStringManager()->GetString("DST_GUILD_CANCELED_DISSOLVE"));
+				m_pNotice->Format(NTL_W("%s"), GetDisplayStringManager()->GetString("DST_GUILD_CANCELED_DISSOLVE"));
 				m_pNotice->FirstLine();
 				break;
 			}
@@ -1350,7 +1351,7 @@ VOID CCommunityGuild::HandleEvents( RWS::CMsg &msg )
 				m_pGuildNoticer->SetText(pGuildNotice->awcCharName);
 
 				m_pNotice->Clear();
-				m_pNotice->Format(L"%s", pGuildNotice->awcNotice);
+				m_pNotice->Format(NTL_W("%s"), pGuildNotice->awcNotice);
 				m_pNotice->FirstLine();
 				break;
 			}

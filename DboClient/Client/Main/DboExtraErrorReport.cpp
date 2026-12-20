@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboExtraErrorReport.h"
 
 #include <atlbase.h>
@@ -26,12 +27,12 @@ RwBool CDboExtraErrorReport::Open()
 
     IXMLDOMProcessingInstruction* pPI    = NULL;        
 
-    m_pXMLDocument->createProcessingInstruction(L"xml", L"version=\"1.0\" encoding = \"UTF-8\"", &pPI);
+    m_pXMLDocument->createProcessingInstruction(NTL_W("xml"), NTL_W("version=\"1.0\" encoding = \"UTF-8\""), &pPI);
     if(!pPI)
         return FALSE;
     m_pXMLDocument->appendChild(pPI, NULL);
 
-    m_pXMLDocument->createElement(L"EXTRA_ERROR_INFO", &m_pRootElem);
+    m_pXMLDocument->createElement(NTL_W("EXTRA_ERROR_INFO"), &m_pRootElem);
     if(!m_pRootElem)
         return FALSE;
 
@@ -78,6 +79,10 @@ void CDboExtraErrorReport::WriteInfo( RwChar* szNodeName, WCHAR* szInfo )
 
 RwBool CDboExtraErrorReport::SetIndent() 
 {
+#ifndef _WIN32
+    // No MSXML / XSL here: the file is written already indented.
+    return TRUE;
+#else
     IXMLDOMDocument* pXSL = NULL;
     CoCreateInstance(__uuidof(DOMDocument30), NULL, CLSCTX_INPROC_SERVER, __uuidof(IXMLDOMDocument), (void**)&pXSL);
     if(!pXSL)
@@ -85,7 +90,7 @@ RwBool CDboExtraErrorReport::SetIndent()
 
     VARIANT_BOOL vBool;
     pXSL->put_async(VARIANT_FALSE);
-    pXSL->load((_variant_t)L"indent.xsl", &vBool);
+    pXSL->load((_variant_t)NTL_W("indent.xsl"), &vBool);
 
     VARIANT vObject;
     VariantInit(&vObject);
@@ -101,6 +106,7 @@ RwBool CDboExtraErrorReport::SetIndent()
     }
 
     return TRUE;
+#endif
 }
 
 void CDboExtraErrorReport::SetDXDiagLog() 

@@ -79,6 +79,8 @@ public:
 	virtual RwBool CanClick(void);	// 이 액터를 클릭해서 선택할 수 있는지에 대한 유무
 
 	virtual RwBool IsAirMode(void);
+
+	RwBool IsFlyingVehicleDriverEvent(CNtlSob* pVehicleObj, RWS::CMsg &pMsg);
 	virtual RwBool IsFightingMode(void);
 	virtual RwBool IsClickDisable(void);
 	virtual RwBool IsClientUIDisable(void);

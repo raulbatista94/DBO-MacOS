@@ -121,7 +121,7 @@ VOID CToolTip::SetTextStyle( DWORD dwStyle )
 VOID CToolTip::AddSurfaces( CSurface& surCenter, CSurface& surLTC, CSurface& surRTC, CSurface& surLBC, CSurface& surRBC, 
 							CSurface& surLL, CSurface& surTL, CSurface& surRL, CSurface& surBL )
 {
-	m_pImpl->m_pOutline->AddSurfaces( surCenter, surLTC, surRTC, surLBC, surRBC, surLL, surTL, surRL, surBL, CSurface() );
+	m_pImpl->m_pOutline->AddSurfaces( surCenter, surLTC, surRTC, surLBC, surRBC, surLL, surTL, surRL, surBL, NtlAsLvalue(CSurface()) );
 	SetTextPosition();
 }
 

@@ -22,7 +22,12 @@
 #include <sys/mman.h>
 #include <fnmatch.h>
 #include <sys/syscall.h>
+#ifdef __APPLE__
+#include <sys/sysctl.h>
+#include <mach/mach.h>
+#else
 #include <sys/sysinfo.h>
+#endif
 #include <limits.h>
 
 //=============================================================================
@@ -801,6 +806,7 @@ HANDLE CreateFileA( LPCSTR name, DWORD access, DWORD, LPSECURITY_ATTRIBUTES, DWO
 	int flags = 0;
 	if ( ( access & GENERIC_READ ) && ( access & GENERIC_WRITE ) ) flags = O_RDWR;
 	else if ( access & GENERIC_WRITE ) flags = O_WRONLY;
+	else if ( access & FILE_APPEND_DATA ) flags = ( ( access & GENERIC_READ ) ? O_RDWR : O_WRONLY ) | O_APPEND;
 	else flags = O_RDONLY;
 	switch ( disposition )
 	{
@@ -821,15 +827,18 @@ static sFile* AsFile( HANDLE h )
 	return (sFile*)h;
 }
 
-BOOL ReadFile( HANDLE h, LPVOID buf, DWORD toRead, LPDWORD pRead, LPOVERLAPPED )
+BOOL ReadFile( HANDLE h, LPVOID buf, DWORD toRead, LPDWORD pRead, LPOVERLAPPED pOverlapped )
 {
 	sFile* f = AsFile( h );
 	if ( pRead ) *pRead = 0;
 	if ( !f ) return FALSE;
 	size_t done = 0;
+	// Like Windows, an OVERLAPPED carries the file offset to read at (positional read, no shared file position).
+	const off_t offset = pOverlapped ? (off_t)( ( (uint64_t)pOverlapped->OffsetHigh << 32 ) | pOverlapped->Offset ) : 0;
 	while ( done < toRead )
 	{
-		ssize_t n = read( f->fd, (char*)buf + done, toRead - done );
+		ssize_t n = pOverlapped ? pread( f->fd, (char*)buf + done, toRead - done, offset + (off_t)done )
+								: read( f->fd, (char*)buf + done, toRead - done );
 		if ( n < 0 ) { if ( errno == EINTR ) continue; SetLastErrorFromErrno(); return FALSE; }
 		if ( n == 0 ) break;
 		done += (size_t)n;
@@ -838,15 +847,17 @@ BOOL ReadFile( HANDLE h, LPVOID buf, DWORD toRead, LPDWORD pRead, LPOVERLAPPED )
 	return TRUE;
 }
 
-BOOL WriteFile( HANDLE h, LPCVOID buf, DWORD toWrite, LPDWORD pWritten, LPOVERLAPPED )
+BOOL WriteFile( HANDLE h, LPCVOID buf, DWORD toWrite, LPDWORD pWritten, LPOVERLAPPED pOverlapped )
 {
 	sFile* f = AsFile( h );
 	if ( pWritten ) *pWritten = 0;
 	if ( !f ) return FALSE;
 	size_t done = 0;
+	const off_t offset = pOverlapped ? (off_t)( ( (uint64_t)pOverlapped->OffsetHigh << 32 ) | pOverlapped->Offset ) : 0;
 	while ( done < toWrite )
 	{
-		ssize_t n = write( f->fd, (const char*)buf + done, toWrite - done );
+		ssize_t n = pOverlapped ? pwrite( f->fd, (const char*)buf + done, toWrite - done, offset + (off_t)done )
+								: write( f->fd, (const char*)buf + done, toWrite - done );
 		if ( n < 0 ) { if ( errno == EINTR ) continue; SetLastErrorFromErrno(); return FALSE; }
 		done += (size_t)n;
 	}
@@ -1255,6 +1266,33 @@ void GetSystemInfo( LPSYSTEM_INFO info )
 
 void GetNativeSystemInfo( LPSYSTEM_INFO info ) { GetSystemInfo( info ); }
 
+#ifdef __APPLE__
+BOOL GlobalMemoryStatusEx( LPMEMORYSTATUSEX status )
+{
+	uint64_t totalBytes = 0;
+	size_t totalSize = sizeof( totalBytes );
+	if ( !status || sysctlbyname( "hw.memsize", &totalBytes, &totalSize, NULL, 0 ) != 0 ) return FALSE;
+
+	// Memory the system can hand out without paging: free, inactive and speculative pages.
+	vm_statistics64_data_t vmStats;
+	mach_msg_type_number_t vmCount = HOST_VM_INFO64_COUNT;
+	uint64_t availableBytes = 0;
+	if ( host_statistics64( mach_host_self(), HOST_VM_INFO64, (host_info64_t)&vmStats, &vmCount ) == KERN_SUCCESS )
+		availableBytes = ( (uint64_t)vmStats.free_count + vmStats.inactive_count + vmStats.speculative_count ) * (uint64_t)vm_page_size;
+
+	DWORD len = status->dwLength;
+	memset( status, 0, sizeof( *status ) );
+	status->dwLength = len;
+	status->ullTotalPhys = totalBytes;
+	status->ullAvailPhys = availableBytes;
+	status->ullTotalPageFile = totalBytes;
+	status->ullAvailPageFile = availableBytes;
+	status->ullTotalVirtual = 0x7FFFFFFFFFFFULL;
+	status->ullAvailVirtual = status->ullTotalVirtual;
+	status->dwMemoryLoad = totalBytes ? (DWORD)( 100 - availableBytes * 100 / totalBytes ) : 0;
+	return TRUE;
+}
+#else
 BOOL GlobalMemoryStatusEx( LPMEMORYSTATUSEX status )
 {
 	struct sysinfo si;
@@ -1271,8 +1309,12 @@ BOOL GlobalMemoryStatusEx( LPMEMORYSTATUSEX status )
 	status->dwMemoryLoad = status->ullTotalPhys ? (DWORD)( 100 - status->ullAvailPhys * 100 / status->ullTotalPhys ) : 0;
 	return TRUE;
 }
+#endif
 
 void OutputDebugStringA( LPCSTR text )						{ if ( text ) fputs( text, stderr ); }
+#ifdef __APPLE__
+__attribute__((weak))	// the macOS client replaces it with a native alert (NtlWindowMac.cpp)
+#endif
 int MessageBoxA( HWND, LPCSTR text, LPCSTR caption, UINT )	{ fprintf( stderr, "[%s] %s\n", caption ? caption : "Message", text ? text : "" ); return 1; }
 void ExitProcess( UINT uExitCode )							{ fflush( NULL ); _exit( (int)uExitCode ); }
 BOOL SetConsoleTitleA( LPCSTR title )						{ if ( title && isatty( STDOUT_FILENO ) ) { printf( "\033]0;%s\007", title ); fflush( stdout ); } return TRUE; }
@@ -1421,9 +1463,15 @@ BOOL GetFileTime( HANDLE h, LPFILETIME pCreation, LPFILETIME pLastAccess, LPFILE
 	if ( !f ) return FALSE;
 	struct stat st;
 	if ( fstat( f->fd, &st ) != 0 ) { SetLastErrorFromErrno(); return FALSE; }
+#ifdef __APPLE__
+	if ( pCreation ) TimespecToFileTime( st.st_birthtimespec, pCreation );
+	if ( pLastAccess ) TimespecToFileTime( st.st_atimespec, pLastAccess );
+	if ( pLastWrite ) TimespecToFileTime( st.st_mtimespec, pLastWrite );
+#else
 	if ( pCreation ) TimespecToFileTime( st.st_ctim, pCreation );		// no birth time in struct stat
 	if ( pLastAccess ) TimespecToFileTime( st.st_atim, pLastAccess );
 	if ( pLastWrite ) TimespecToFileTime( st.st_mtim, pLastWrite );
+#endif
 	return TRUE;
 }
 

@@ -651,7 +651,11 @@ inline LONG InterlockedCompareExchange( volatile DWORD* p, DWORD v, DWORD cmp )	
 }
 #endif
 #define MemoryBarrier()		__atomic_thread_fence(__ATOMIC_SEQ_CST)
+#if defined(__aarch64__) || defined(__arm64__)
+#define YieldProcessor()	__asm__ __volatile__("yield")
+#else
 #define YieldProcessor()	__builtin_ia32_pause()
+#endif
 
 //-----------------------------------------------------------------------------
 // Critical sections (recursive, like Win32)
@@ -744,6 +748,7 @@ BOOL		TlsSetValue( DWORD index, LPVOID value );
 //-----------------------------------------------------------------------------
 #define GENERIC_READ					0x80000000
 #define GENERIC_WRITE					0x40000000
+#define FILE_APPEND_DATA				0x0004
 #define FILE_SHARE_READ					0x00000001
 #define FILE_SHARE_WRITE				0x00000002
 #define FILE_SHARE_DELETE				0x00000004

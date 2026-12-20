@@ -1,5 +1,6 @@
 ﻿#include "precomp_ntlsimulation.h"
 #include "ActionMap.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // framework
 #include "NtlApplication.h"
@@ -629,7 +630,7 @@ VOID CActionMapManager::ClearResult()
 * \param usAction
 * \return 키의 이름(유니코드)
 */
-std::wstring CActionMapManager::GetKeyName( WORD wAction ) 
+NtlWString CActionMapManager::GetKeyName( WORD wAction ) 
 {
 	uNtlKey uKey;
 	memset( &uKey, 0, sizeof(uNtlKey) );
@@ -644,7 +645,7 @@ std::wstring CActionMapManager::GetKeyName( WORD wAction )
 		uKey.key = m_pDefaultMap->FindKey( wAction );
 	}
 
-	std::wstring wstrKeyName;
+	NtlWString wstrKeyName;
 
 	// 키가 정의가 안되어 있으면 공백을 리턴
 	if( uKey.key == dNTL_KEY_EMPTY )
@@ -653,11 +654,11 @@ std::wstring CActionMapManager::GetKeyName( WORD wAction )
 	// 조합키가 들어 가있다면 조합키의 이름을 넣어준다.
 	if( uKey.BIT.bit8 == 0x1 )	// ALT
 	{
-		wstrKeyName += L"@";
+		wstrKeyName += NTL_W("@");
 	}
 	if(	uKey.BIT.bit7 == 0x1 )	// CTRL
 	{
-		wstrKeyName += L"^";
+		wstrKeyName += NTL_W("^");
 	}
 
 	// 키가 있다면 키의 이름을 더하고 아니라면 등록되지 않은 키 이름이다.
@@ -667,7 +668,7 @@ std::wstring CActionMapManager::GetKeyName( WORD wAction )
 	}
 	else
 	{
-		wstrKeyName += L"UNKNOWN";
+		wstrKeyName += NTL_W("UNKNOWN");
 	}
 
 	return wstrKeyName.c_str();
@@ -955,96 +956,96 @@ void CActionMapManager::MakeComposition( uNtlKey& uMakeKey )
 */
 VOID CActionMapManager::RegisterKeyName( VOID ) 
 {
-	m_mapKeyName[NTL_KEY_BACKSPACE] = L"BackSP";
-	m_mapKeyName[NTL_KEY_TAB] = L"TAB";
-	m_mapKeyName[NTL_KEY_RETURN] = L"ENTER";
+	m_mapKeyName[NTL_KEY_BACKSPACE] = NTL_W("BackSP");
+	m_mapKeyName[NTL_KEY_TAB] = NTL_W("TAB");
+	m_mapKeyName[NTL_KEY_RETURN] = NTL_W("ENTER");
 
-	m_mapKeyName[NTL_KEY_NUMPAD0] = L"NUM 0";
-	m_mapKeyName[NTL_KEY_NUMPAD1] = L"NUM 1";
-	m_mapKeyName[NTL_KEY_NUMPAD2] = L"NUM 2";
-	m_mapKeyName[NTL_KEY_NUMPAD3] = L"NUM 3";
-	m_mapKeyName[NTL_KEY_NUMPAD4] = L"NUM 4";
-	m_mapKeyName[NTL_KEY_NUMPAD5] = L"NUM 5";
-	m_mapKeyName[NTL_KEY_NUMPAD6] = L"NUM 6";
-	m_mapKeyName[NTL_KEY_NUMPAD7] = L"NUM 7";
-	m_mapKeyName[NTL_KEY_NUMPAD8] = L"NUM 8";
-	m_mapKeyName[NTL_KEY_NUMPAD9] = L"NUM 9";
-	m_mapKeyName[NTL_KEY_MULTIPLY] = L"NUM *";
-	m_mapKeyName[NTL_KEY_ADD] = L"NUM +";
-	m_mapKeyName[NTL_KEY_SUBTRACT] = L"NUM -";
-	m_mapKeyName[NTL_KEY_DECIMAL] = L"NUM .";
-	m_mapKeyName[NTL_KEY_DIVIDE] = L"NUM /";
+	m_mapKeyName[NTL_KEY_NUMPAD0] = NTL_W("NUM 0");
+	m_mapKeyName[NTL_KEY_NUMPAD1] = NTL_W("NUM 1");
+	m_mapKeyName[NTL_KEY_NUMPAD2] = NTL_W("NUM 2");
+	m_mapKeyName[NTL_KEY_NUMPAD3] = NTL_W("NUM 3");
+	m_mapKeyName[NTL_KEY_NUMPAD4] = NTL_W("NUM 4");
+	m_mapKeyName[NTL_KEY_NUMPAD5] = NTL_W("NUM 5");
+	m_mapKeyName[NTL_KEY_NUMPAD6] = NTL_W("NUM 6");
+	m_mapKeyName[NTL_KEY_NUMPAD7] = NTL_W("NUM 7");
+	m_mapKeyName[NTL_KEY_NUMPAD8] = NTL_W("NUM 8");
+	m_mapKeyName[NTL_KEY_NUMPAD9] = NTL_W("NUM 9");
+	m_mapKeyName[NTL_KEY_MULTIPLY] = NTL_W("NUM *");
+	m_mapKeyName[NTL_KEY_ADD] = NTL_W("NUM +");
+	m_mapKeyName[NTL_KEY_SUBTRACT] = NTL_W("NUM -");
+	m_mapKeyName[NTL_KEY_DECIMAL] = NTL_W("NUM .");
+	m_mapKeyName[NTL_KEY_DIVIDE] = NTL_W("NUM /");
 
-	m_mapKeyName[NTL_KEY_F1] = L"F1";
-	m_mapKeyName[NTL_KEY_F2] = L"F2";
-	m_mapKeyName[NTL_KEY_F3] = L"F3";
-	m_mapKeyName[NTL_KEY_F4] = L"F4";
-	m_mapKeyName[NTL_KEY_F5] = L"F5";
-	m_mapKeyName[NTL_KEY_F6] = L"F6";
-	m_mapKeyName[NTL_KEY_F7] = L"F7";
-	m_mapKeyName[NTL_KEY_F8] = L"F8";
-	m_mapKeyName[NTL_KEY_F9] = L"F9";
-	m_mapKeyName[NTL_KEY_F10] = L"F10";
-	m_mapKeyName[NTL_KEY_F11] = L"F11";
-	m_mapKeyName[NTL_KEY_F12] = L"F12";
+	m_mapKeyName[NTL_KEY_F1] = NTL_W("F1");
+	m_mapKeyName[NTL_KEY_F2] = NTL_W("F2");
+	m_mapKeyName[NTL_KEY_F3] = NTL_W("F3");
+	m_mapKeyName[NTL_KEY_F4] = NTL_W("F4");
+	m_mapKeyName[NTL_KEY_F5] = NTL_W("F5");
+	m_mapKeyName[NTL_KEY_F6] = NTL_W("F6");
+	m_mapKeyName[NTL_KEY_F7] = NTL_W("F7");
+	m_mapKeyName[NTL_KEY_F8] = NTL_W("F8");
+	m_mapKeyName[NTL_KEY_F9] = NTL_W("F9");
+	m_mapKeyName[NTL_KEY_F10] = NTL_W("F10");
+	m_mapKeyName[NTL_KEY_F11] = NTL_W("F11");
+	m_mapKeyName[NTL_KEY_F12] = NTL_W("F12");
 
-	m_mapKeyName[NTL_KEY_PAUSE] = L"PAUSE";
-	m_mapKeyName[NTL_KEY_TOCHINESE] = L"CHINESE";
-	m_mapKeyName[NTL_KEY_ESCAPE] = L"ESC";
-	m_mapKeyName[NTL_KEY_SPACE] = L"SPACE";
-	m_mapKeyName[NTL_KEY_SHIFT] = L"SHIFT";
+	m_mapKeyName[NTL_KEY_PAUSE] = NTL_W("PAUSE");
+	m_mapKeyName[NTL_KEY_TOCHINESE] = NTL_W("CHINESE");
+	m_mapKeyName[NTL_KEY_ESCAPE] = NTL_W("ESC");
+	m_mapKeyName[NTL_KEY_SPACE] = NTL_W("SPACE");
+	m_mapKeyName[NTL_KEY_SHIFT] = NTL_W("SHIFT");
 
-	m_mapKeyName[NTL_KEY_PRIOR] = L"PGUP";
-	m_mapKeyName[NTL_KEY_NEXT] = L"PGDN";
-	m_mapKeyName[NTL_KEY_END] = L"END";
-	m_mapKeyName[NTL_KEY_HOME] = L"HOME";
-	m_mapKeyName[NTL_KEY_INSERT] = L"INS";
-	m_mapKeyName[NTL_KEY_DELETE] = L"DEL";	
+	m_mapKeyName[NTL_KEY_PRIOR] = NTL_W("PGUP");
+	m_mapKeyName[NTL_KEY_NEXT] = NTL_W("PGDN");
+	m_mapKeyName[NTL_KEY_END] = NTL_W("END");
+	m_mapKeyName[NTL_KEY_HOME] = NTL_W("HOME");
+	m_mapKeyName[NTL_KEY_INSERT] = NTL_W("INS");
+	m_mapKeyName[NTL_KEY_DELETE] = NTL_W("DEL");	
 
-	m_mapKeyName[NTL_KEY_LEFT] = L"◀";
-	m_mapKeyName[NTL_KEY_UP] = L"▲";
-	m_mapKeyName[NTL_KEY_RIGHT] = L"▶";
-	m_mapKeyName[NTL_KEY_DOWN] = L"▼";
+	m_mapKeyName[NTL_KEY_LEFT] = NTL_W("◀");
+	m_mapKeyName[NTL_KEY_UP] = NTL_W("▲");
+	m_mapKeyName[NTL_KEY_RIGHT] = NTL_W("▶");
+	m_mapKeyName[NTL_KEY_DOWN] = NTL_W("▼");
 
-	m_mapKeyName[NTL_KEY_SELECT] = L"SELECT";
-	m_mapKeyName[NTL_KEY_PRINT] = L"PRINT";
-	m_mapKeyName[NTL_KEY_EXECUTE] = L"EXECUTE";
-	m_mapKeyName[NTL_KEY_SNAPSHOT] = L"PRC/SRQ";
-	m_mapKeyName[NTL_KEY_HELP] = L"HELP";
-	m_mapKeyName[NTL_KEY_LEFTWINDOW] = L"LEFT WIN";
-	m_mapKeyName[NTL_KEY_RIGHTWINDOW] = L"RIGHT WIN";
+	m_mapKeyName[NTL_KEY_SELECT] = NTL_W("SELECT");
+	m_mapKeyName[NTL_KEY_PRINT] = NTL_W("PRINT");
+	m_mapKeyName[NTL_KEY_EXECUTE] = NTL_W("EXECUTE");
+	m_mapKeyName[NTL_KEY_SNAPSHOT] = NTL_W("PRC/SRQ");
+	m_mapKeyName[NTL_KEY_HELP] = NTL_W("HELP");
+	m_mapKeyName[NTL_KEY_LEFTWINDOW] = NTL_W("LEFT WIN");
+	m_mapKeyName[NTL_KEY_RIGHTWINDOW] = NTL_W("RIGHT WIN");
 
-	m_mapKeyName[NTL_KEY_CAPITAL] = L"CAPS LOCK";
-	m_mapKeyName[NTL_KEY_NUMLOCK] = L"NUMS LOCK";
-	m_mapKeyName[NTL_KEY_SCROLL] = L"SCR LOCK";
+	m_mapKeyName[NTL_KEY_CAPITAL] = NTL_W("CAPS LOCK");
+	m_mapKeyName[NTL_KEY_NUMLOCK] = NTL_W("NUMS LOCK");
+	m_mapKeyName[NTL_KEY_SCROLL] = NTL_W("SCR LOCK");
 
-	m_mapKeyName[NTL_KEY_DASH] = L"-";
-	m_mapKeyName[NTL_KEY_EQUAL] = L"=";
-	m_mapKeyName[NTL_KEY_WAVE] = L"~";
+	m_mapKeyName[NTL_KEY_DASH] = NTL_W("-");
+	m_mapKeyName[NTL_KEY_EQUAL] = NTL_W("=");
+	m_mapKeyName[NTL_KEY_WAVE] = NTL_W("~");
 
-	m_mapKeyName[NTL_KEY_LBRACKET] = L"[";
-	m_mapKeyName[NTL_KEY_RBRACKET] = L"]";
+	m_mapKeyName[NTL_KEY_LBRACKET] = NTL_W("[");
+	m_mapKeyName[NTL_KEY_RBRACKET] = NTL_W("]");
 
-	m_mapKeyName[NTL_KEY_PERIOD] = L".";
-	m_mapKeyName[NTL_KEY_COMMA] = L",";
-	m_mapKeyName[NTL_KEY_OEM_2] = L"/";
+	m_mapKeyName[NTL_KEY_PERIOD] = NTL_W(".");
+	m_mapKeyName[NTL_KEY_COMMA] = NTL_W(",");
+	m_mapKeyName[NTL_KEY_OEM_2] = NTL_W("/");
 
 	// 일반키 A~Z , 0 ~ 9
 	WCHAR awcBuffer[32] = {0,};
 	for( unsigned short uiChar = 0x41 ; uiChar <= 0x5A; ++uiChar)
 	{
-		swprintf_s( awcBuffer, 32, L"%c", uiChar);
+		swprintf_s( awcBuffer, 32, NTL_W("%c"), uiChar);
 		m_mapKeyName[uiChar] = awcBuffer;
 	}
 
 	for( unsigned short uiChar = 0x30 ; uiChar <= 0x39; ++uiChar )
 	{
-		swprintf_s( awcBuffer, 32, L"%c", uiChar);
+		swprintf_s( awcBuffer, 32, NTL_W("%c"), uiChar);
 		m_mapKeyName[uiChar] = awcBuffer;
 	}
 
 	// 지정안됨
-	m_mapKeyName[NTL_KEY_EMPTY] = L" ";	
+	m_mapKeyName[NTL_KEY_EMPTY] = NTL_W(" ");	
 	
 }
 

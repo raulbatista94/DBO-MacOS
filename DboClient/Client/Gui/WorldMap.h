@@ -14,6 +14,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // share
 #include "WorldMapTable.h"
@@ -210,7 +211,7 @@ public:
 		RwBool				bShow;
 		RwV3d				v3Pos;
 		CPos				position;
-		std::wstring		wstrName;
+		NtlWString		wstrName;
 	};
 
 	struct sSCRAMBLE_VISIBLE

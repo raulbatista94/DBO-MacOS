@@ -1,5 +1,6 @@
 #include "precomp_dboclient.h"
 #include "ChatDisplayGui.h"
+#include "gui_scale.h"
 
 // core
 #include "NtlDebug.h"
@@ -473,10 +474,12 @@ RwInt32	CChatDisplayGui::MouseMoveHandler(uintptr_t uiMouseData)
 		return 1;
 
 	SMouseData* pMouseData = (SMouseData*)uiMouseData;
+	const int mouseX = gui::PixelToGui(pMouseData->iPosX);
+	const int mouseY = gui::PixelToGui(pMouseData->iPosY);
 
-	if( m_pThis->PosInRect( pMouseData->iPosX, pMouseData->iPosY ) == gui::CComponent::INRECT )
+	if( m_pThis->PosInRect(mouseX, mouseY) == gui::CComponent::INRECT )
 	{
-		gui::CComponent* pFocusComponent = m_pThis->GetParent()->GetChildComponentReverseAt( pMouseData->iPosX, pMouseData->iPosY );
+		gui::CComponent* pFocusComponent = m_pThis->GetParent()->GetChildComponentReverseAt(mouseX, mouseY);
 		if( pFocusComponent != NULL )
 		{
 			if( pFocusComponent != m_pThis )

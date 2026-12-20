@@ -134,7 +134,7 @@ RwBool CSubGaugeGui::Create(VOID)
 
 	// Guard Gauge 초기세팅
 	m_ppnlGuardMark->Show( false );
-	m_surGuardGauge.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "RPCGauge.srf", "srfGuardGauge" ) );
+	m_surGuardGauge.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "RPCGauge.srf", "srfGuardGauge" )) );
 	m_surGuardGauge.SetPositionfromParent( SUBGAUGE_GUARD_OFFSET_GAUGE_X, SUBGAUGE_GUARD_OFFSET_GAUGE_Y );
 	SetGuardMark( "srfGuardUp" );
 	SetGuardValue( 0, 300 );

@@ -9,6 +9,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboPacketHandler.h"
 
 // Shared
@@ -1302,7 +1303,7 @@ void PacketHandler_GSDojo_ScrambleShiftStateNfy(void* pPacket)
 	if( pOBJECT_TBLDAT )
 	{
 		CTextTable* pObjectTextTable	= API_GetTableContainer()->GetTextAllTable()->GetObjectTbl();
-		std::wstring wstrText			= pObjectTextTable->GetText(pOBJECT_TBLDAT->dwName);
+		NtlWString wstrText			= pObjectTextTable->GetText(pOBJECT_TBLDAT->dwName);
 		const WCHAR* pwcText			= GetDisplayStringManager()->GetString("DST_DOJO_SCRAMBLE_CHANGE_SEAL_OWNER");
 		if( pwcText )
 		{

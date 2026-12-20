@@ -15,6 +15,7 @@
 
 // shared
 #include "NtlSharedDef.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 #include "ceventhandler.h"
 #include "DboDef.h"
@@ -503,7 +504,7 @@ struct SDboEventLoadingEnable
 
 struct SDboEventMsgBoxShow	// Stage transition event data structer.
 {
-	std::wstring	wstrString;
+	NtlWString	wstrString;
 	std::string		strKey;
 	RwBool			bPopup;
 	RwReal			fShowTime;
@@ -643,7 +644,7 @@ struct SDboEventShop
 
 	RwUInt32		uiSerial;		///< NPC or Item
 	unsigned long	ulPrice;		///< Item Price
-	wchar_t*		pcItemName;		///< Item name
+	WCHAR*		pcItemName;		///< Item name
 	RwUInt32		needItemCount;
 
 	// for Server
@@ -1339,7 +1340,7 @@ struct SDboEventNetPyShopEvent
 
 	RwUInt32		uiSerial;		///< NPC or Item
 	unsigned long	ulPrice;		///< 아이템 가격
-	wchar_t*		pcItemName;		///< 아이템 이름
+	WCHAR*		pcItemName;		///< 아이템 이름
 
 	RwInt32			nPlace;			///< 상점의 탭, 혹은 가방의 번호
 	RwInt32			nPosition;		///< 탭안 등록된 아이템의 위치, 가방 안의 슬롯 번호
@@ -1364,7 +1365,7 @@ struct SDboEventGiftShopEvent
 
 	RwUInt32		uiSerial;		///< Item
 	unsigned long	ulPrice;		///< 아이템 가격
-	wchar_t*		pcItemName;		///< 아이템 이름
+	WCHAR*		pcItemName;		///< 아이템 이름
 
 	RwInt32			nPlace;			///< 상점의 탭
 	RwInt32			nPosition;		///< 탭안 등록된 아이템의 위치
@@ -1512,7 +1513,7 @@ struct SDboEventWaguExcuteData
 struct SDboEventHLShopEventWaguInfo
 {
 	TBLIDX* pData;
-	std::wstring Name;
+	NtlWString Name;
 	TBLIDX index;
 };
 

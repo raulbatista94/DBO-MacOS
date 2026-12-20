@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "CommercialExtendGui.h"
 
 #include "NtlDebug.h"
@@ -119,12 +120,12 @@ void CCommercialExtendMode::SetCurrItemInfo(sITEM_TBLDAT* pITEM_TBLDAT)
 
 		if( TimeRes.uiDay > 0 )
 		{
-			swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%d%s %d%s", TimeRes.uiDay, GetDisplayStringManager()->GetString( "DST_DAY" ),
+			swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%d%s %d%s"), TimeRes.uiDay, GetDisplayStringManager()->GetString( "DST_DAY" ),
 				TimeRes.uiHour, GetDisplayStringManager()->GetString( "DST_TIME" ) );
 		}
 		else
 		{
-			swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%d%s", TimeRes.uiHour, GetDisplayStringManager()->GetString( "DST_TIME" ) );
+			swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%d%s"), TimeRes.uiHour, GetDisplayStringManager()->GetString( "DST_TIME" ) );
 		}
 		text[GUI_TEXT_BUFFER_SIZE - 1] = NULL;
 
@@ -136,12 +137,12 @@ void CCommercialExtendMode::SetCurrItemInfo(sITEM_TBLDAT* pITEM_TBLDAT)
 
 	if( TimeRes.uiDay > 0 )
 	{
-		swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%d%s %d%s", TimeRes.uiDay, GetDisplayStringManager()->GetString( "DST_DAY" ),
+		swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%d%s %d%s"), TimeRes.uiDay, GetDisplayStringManager()->GetString( "DST_DAY" ),
 			TimeRes.uiHour, GetDisplayStringManager()->GetString( "DST_TIME" ) );
 	}
 	else
 	{
-		swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%d%s", TimeRes.uiHour, GetDisplayStringManager()->GetString( "DST_TIME" ) );
+		swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%d%s"), TimeRes.uiHour, GetDisplayStringManager()->GetString( "DST_TIME" ) );
 	}
 	text[GUI_TEXT_BUFFER_SIZE - 1] = NULL;
 	m_AttributeControlSet.pStatic_stbAddableTime->SetText( text );
@@ -165,7 +166,7 @@ void CCommercialExtendZennyMode::SetCurrItemInfo(sITEM_TBLDAT* pITEM_TBLDAT)
 
 	/// 소모 제니
 	WCHAR text[GUI_TEXT_BUFFER_SIZE];
-	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%s%s", Logic_FormatZeni(pITEM_TBLDAT->dwCost), GetDisplayStringManager()->GetString( "DST_ZENNY" ) );
+	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%s%s"), Logic_FormatZeni(pITEM_TBLDAT->dwCost), GetDisplayStringManager()->GetString( "DST_ZENNY" ) );
 	text[GUI_TEXT_BUFFER_SIZE - 1] = NULL;
 
 	m_AttributeControlSet.pStatic_stbConsumeGold->SetText( text );
@@ -174,17 +175,17 @@ void CCommercialExtendZennyMode::SetCurrItemInfo(sITEM_TBLDAT* pITEM_TBLDAT)
 	CNtlSobAvatar* pSobAvatar = GetNtlSLGlobal()->GetSobAvatar();
 	CNtlSobAvatarAttr* pAvatarAttr = reinterpret_cast<CNtlSobAvatarAttr*>( pSobAvatar->GetSobAttr() );
 
-	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%s%s", Logic_FormatZeni((DWORD)pAvatarAttr->m_uiZenny), GetDisplayStringManager()->GetString( "DST_ZENNY" ) );
+	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%s%s"), Logic_FormatZeni((DWORD)pAvatarAttr->m_uiZenny), GetDisplayStringManager()->GetString( "DST_ZENNY" ) );
 	text[GUI_TEXT_BUFFER_SIZE - 1] = NULL;
 
 	m_AttributeControlSet.pStatic_stbMyGold->SetText( text );
 
 	/// icon skin 변경
 	m_AttributeControlSet.pSurConsumeGoldIcon->SetSurface( 
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfImageZenny" ) );
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfImageZenny" )) );
 	/// icon skin 변경
 	m_AttributeControlSet.pSurMyGoldIcon->SetSurface( 
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfImageZenny" ) );
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfImageZenny" )) );
 
 	m_uiConsumeGold = pITEM_TBLDAT->dwCost;
 	m_uiMyGold = pAvatarAttr->m_uiZenny;
@@ -248,7 +249,7 @@ void CCommercialExtendNetphyMode::SetCurrItemInfo(sITEM_TBLDAT* pITEM_TBLDAT)
 
 	/// 소모 넷피
 	WCHAR text[GUI_TEXT_BUFFER_SIZE];
-	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%s%s", Logic_FormatZeni(pITEM_TBLDAT->CommonPoint), GetDisplayStringManager()->GetString( "DST_NETPY" ) );
+	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%s%s"), Logic_FormatZeni(pITEM_TBLDAT->CommonPoint), GetDisplayStringManager()->GetString( "DST_NETPY" ) );
 	text[GUI_TEXT_BUFFER_SIZE - 1] = NULL;
 
 	m_AttributeControlSet.pStatic_stbConsumeGold->SetText( text );
@@ -257,17 +258,17 @@ void CCommercialExtendNetphyMode::SetCurrItemInfo(sITEM_TBLDAT* pITEM_TBLDAT)
 	CNtlSobAvatar* pSobAvatar = GetNtlSLGlobal()->GetSobAvatar();
 	CNtlSobAvatarAttr* pAvatarAttr = reinterpret_cast<CNtlSobAvatarAttr*>( pSobAvatar->GetSobAttr() );
 
-	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%s%s", Logic_FormatZeni(pAvatarAttr->m_dwNetPy), GetDisplayStringManager()->GetString( "DST_NETPY" ) );
+	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%s%s"), Logic_FormatZeni(pAvatarAttr->m_dwNetPy), GetDisplayStringManager()->GetString( "DST_NETPY" ) );
 	text[GUI_TEXT_BUFFER_SIZE - 1] = NULL;
 
 	m_AttributeControlSet.pStatic_stbMyGold->SetText( text );
 
 	/// icon skin 변경
 	m_AttributeControlSet.pSurConsumeGoldIcon->SetSurface( 
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfPannelNetpy" ) );
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfPannelNetpy" )) );
 	/// icon skin 변경
 	m_AttributeControlSet.pSurMyGoldIcon->SetSurface( 
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfPannelNetpy" ) );
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfPannelNetpy" )) );
 
 	m_uiConsumeGold = pITEM_TBLDAT->CommonPoint;
 	m_uiMyGold = pAvatarAttr->m_dwNetPy;
@@ -326,7 +327,7 @@ void CCommercialExtendCashMode::Init()
 	const WCHAR* pStr = GetDisplayStringManager()->GetString( "DST_COMMERCIAL_USE_TERM_LIMETED_ITEM_CASH_EXTEND_Q ");
 	/// Consumption
 	WCHAR text[41];
-	swprintf_s( text, 41, L"%s", pStr );
+	swprintf_s( text, 41, NTL_W("%s"), pStr );
 	m_AttributeControlSet.pStatic_stbDescript1->SetText( text );
 
 	m_AttributeControlSet.pInput_opbDescriptDetail->Clear();
@@ -345,7 +346,7 @@ void CCommercialExtendCashMode::SetCurrItemInfo(sITEM_TBLDAT* pITEM_TBLDAT)
 
 	/// 소모 Cash
 	WCHAR text[GUI_TEXT_BUFFER_SIZE];
-	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, L"%d%s", pITEM_TBLDAT->CommonPoint, GetDisplayStringManager()->GetString( "DST_CASH" ) );
+	swprintf_s( text, GUI_TEXT_BUFFER_SIZE, NTL_W("%d%s"), pITEM_TBLDAT->CommonPoint, GetDisplayStringManager()->GetString( "DST_CASH" ) );
 	text[GUI_TEXT_BUFFER_SIZE - 1] = NULL;
 
 	m_AttributeControlSet.pStatic_stbConsumeGold->SetText( text );
@@ -362,10 +363,10 @@ void CCommercialExtendCashMode::SetCurrItemInfo(sITEM_TBLDAT* pITEM_TBLDAT)
 
 	/// icon skin 변경
 	m_AttributeControlSet.pSurConsumeGoldIcon->SetSurface( 
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfPannelCash" ) );
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfPannelCash" )) );
 	/// icon skin 변경
 	m_AttributeControlSet.pSurMyGoldIcon->SetSurface( 
-		GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfPannelCash" ) );
+		NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfPannelCash" )) );
 
 }
 
@@ -576,11 +577,11 @@ RwBool CCommercialExtendGui::Create(VOID)
 
 	ChangeExtendMode( CASH_EXTEND );
 
-	m_surEnterSlot.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_surEnterSlot.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_DialogSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_DialogSurface.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfDialogTop" ) );
-	m_DialogSurface.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfDialogBoddy" ) );
-	m_DialogSurface.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfDialogBottom" ) );
+	m_DialogSurface.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfDialogTop" )) );
+	m_DialogSurface.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfDialogBoddy" )) );
+	m_DialogSurface.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommercialExtend.srf", "srfDialogBottom" )) );
 
 	m_pButt_btnConfirm->SetText( GetDisplayStringManager()->GetString( "DST_MSG_BTN_OK" ) );
 	m_pButt_btnCancel->SetText( GetDisplayStringManager()->GetString( "DST_MSG_BTN_CANCEL" ) );

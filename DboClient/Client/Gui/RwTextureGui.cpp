@@ -1,5 +1,7 @@
 #include "precomp_dboclient.h"
 #include "RwTextureGui.h"
+#include "gui_scale.h"
+#include <algorithm>
 
 CRwTextureGui::CRwTextureGui()
 :m_pTexture(NULL)
@@ -156,6 +158,16 @@ VOID CRwTextureGui::Render()
 	}
 
 	RwD3D9SetTexture( m_pTexture, 0 );
+#ifdef __APPLE__
+	if (gui::GetGuiScale() != 1.0f)
+	{
+		RwIm2DVertex scaled[4];
+		std::copy_n(v2dVertices, 4, scaled);
+		gui::ScaleGuiVertices(scaled, 4);
+		RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, scaled, 4);
+		return;
+	}
+#endif
 	RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, v2dVertices, 4);
 }
 

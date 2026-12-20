@@ -14,7 +14,7 @@ class CSignal_v0
 {
 public:
 	typedef CSlot_v0 *Slot;
-	typedef std::list<Slot>::iterator SlotIterator;
+	typedef typename std::list<Slot>::iterator SlotIterator;
 
 //! Construction:
 public:
@@ -65,7 +65,7 @@ public:
 		}
 
 		// remove all slots no longer connected to any CL_Slot.
-		std::list<SlotIterator>::iterator RemoveIt;
+		typename std::list<SlotIterator>::iterator RemoveIt;
 		for (RemoveIt = RemoveSlot.begin(); RemoveIt != RemoveSlot.end(); RemoveIt++)
 		{
 			Slot slot = **RemoveIt;

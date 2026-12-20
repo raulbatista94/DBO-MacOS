@@ -61,16 +61,16 @@ RwBool CTBTournamentMatchInfoGui::Create(VOID)
 		m_stTeam[i].m_ppnlDojoEmblem = reinterpret_cast<gui::CStaticBox*>( GetComponent( buf ) );
 
 		m_stTeam[i].m_numScore.Create( ND_RIGHT );
-		m_stTeam[i].m_numScore.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_0" ) );
-		m_stTeam[i].m_numScore.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_1" ) );
-		m_stTeam[i].m_numScore.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_2" ) );
-		m_stTeam[i].m_numScore.SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_3" ) );
-		m_stTeam[i].m_numScore.SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_4" ) );
-		m_stTeam[i].m_numScore.SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_5" ) );
-		m_stTeam[i].m_numScore.SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_6" ) );
-		m_stTeam[i].m_numScore.SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_7" ) );
-		m_stTeam[i].m_numScore.SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_8" ) );
-		m_stTeam[i].m_numScore.SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_9" ) );
+		m_stTeam[i].m_numScore.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_0" )) );
+		m_stTeam[i].m_numScore.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_1" )) );
+		m_stTeam[i].m_numScore.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_2" )) );
+		m_stTeam[i].m_numScore.SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_3" )) );
+		m_stTeam[i].m_numScore.SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_4" )) );
+		m_stTeam[i].m_numScore.SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_5" )) );
+		m_stTeam[i].m_numScore.SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_6" )) );
+		m_stTeam[i].m_numScore.SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_7" )) );
+		m_stTeam[i].m_numScore.SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_8" )) );
+		m_stTeam[i].m_numScore.SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfMinuteNumber_9" )) );
 		m_stTeam[i].m_numScore.SetParentPos( 25 + i * 230, 104 );
 		m_stTeam[i].m_numScore.SetPosition( rtScreen.left, rtScreen.top );
 		m_stTeam[i].m_numScore.SetRate( 0.8f );

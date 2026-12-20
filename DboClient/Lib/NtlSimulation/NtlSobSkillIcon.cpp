@@ -247,7 +247,7 @@ RwBool CNtlSobSkillIcon::Use(SERIAL_HANDLE hTargetSerialId, RwUInt32 uiRPBonusTy
 					NTL_RETURN(FALSE);
 				}
 
-				float fRange = Logic_GetRange(pOwnerSobObj->GetPosition(), pTargetActor->GetPosition());
+				float fRange = Logic_GetRange(NtlAsLvalue(pOwnerSobObj->GetPosition()), NtlAsLvalue(pTargetActor->GetPosition()));
 				if (fRange > pSkillTbl->fUse_Range_Max)
 				{
 					CNtlSLEventGenerator::SysMsg(m_pSobObj->GetOwnerID(), "GAME_SKILL_CANT_CAST_NOW");

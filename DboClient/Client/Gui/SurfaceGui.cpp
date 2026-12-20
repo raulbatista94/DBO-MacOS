@@ -4,6 +4,7 @@
 #include "gui_texturemanager.h"
 #include "gui_texture.h"
 #include "gui_renderer.h"
+#include "gui_scale.h"
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CSurfaceGui
@@ -295,6 +296,7 @@ VOID CFilteredSurfaceGui::Render( bool bRenderTop /* = false */ )
 		RwIm2DVertexSetIntRGBA(&m_2dVertices[i], pSnapShot->uRed, pSnapShot->uGreen, pSnapShot->uBlue, pSnapShot->uAlpha);
 	}
 
+	gui::ScaleGuiVertices(m_2dVertices, 4);
 	if( pTexture && pFilterTexture )
 	{
 		BeginFilterRenderState();
@@ -418,5 +420,6 @@ VOID CCameraRenderTargetSurface::Render( bool bRenderTop /* = false */ )
 		RwD3D9SetTexture(NULL, 0);
 	}
 
+	gui::ScaleGuiVertices(m_2dVertices, 4);
 	RwIm2DRenderPrimitive(rwPRIMTYPETRISTRIP, m_2dVertices, 4);
 }

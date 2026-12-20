@@ -103,17 +103,17 @@ RwBool CTBAwardResultGui::Create()
 		m_stAwardItem[i].m_pName->Show( false );
 
 		m_stAwardItem[i].m_numPoint.Create( ND_CENTER, NVD_TOP, 0, dNCFLAG_PLUS );
-		m_stAwardItem[i].m_numPoint.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_0" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_1" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_2" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_3" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_4" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_5" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_6" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_7" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_8" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_9" ) );
-		m_stAwardItem[i].m_numPoint.SetSurface( NC_PLUS, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_Plus" ) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_0" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_1" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_2" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_3" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_4" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_5" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_6" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_7" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_8" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_9" )) );
+		m_stAwardItem[i].m_numPoint.SetSurface( NC_PLUS, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfTB_Plus" )) );
 		m_stAwardItem[i].m_numPoint.SetParentPos( BUDOKAI_AWARD_POINT_ORIGIN_X, BUDOKAI_AWARD_POINT_ORIGIN_Y + BUDOKAI_AWARD_OFFSET_Y * i );
 		m_stAwardItem[i].m_numPoint.SetPosition( rtScreen.left, rtScreen.top );
 		m_stAwardItem[i].m_numPoint.Show( FALSE );
@@ -122,7 +122,7 @@ RwBool CTBAwardResultGui::Create()
 		m_stAwardItem[i].m_surIcon.SetRect( m_stAwardItem[i].m_rtRewardItem );
 	}
 	
-	m_surFocusSlot.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_surFocusSlot.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_surFocusSlot.SetSize( DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE );
 	m_surFocusSlot.Show( FALSE );
 

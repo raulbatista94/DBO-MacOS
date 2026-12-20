@@ -598,7 +598,7 @@ VOID CNtlPLProfilerGui::CreateProfilerItems(RwUInt32 uiItemsCount)
 	m_pProfileItem = NTL_NEW CNtlPLProfilerItem[uiItemsCount+1];
 	for( RwUInt32 i = 0; i < uiItemsCount+1; ++i )
 	{
-		m_pProfileItem[i].Create( m_pDlgDataField, CRectangle( 0, i*dPROFILER_GUI_ITEM_HEIGHT, dPROFILER_GUI_ITEM_WIDTH, (i*dPROFILER_GUI_ITEM_HEIGHT) + dPROFILER_GUI_ITEM_HEIGHT ) );
+		m_pProfileItem[i].Create( m_pDlgDataField, NtlAsLvalue(CRectangle( 0, i*dPROFILER_GUI_ITEM_HEIGHT, dPROFILER_GUI_ITEM_WIDTH, (i*dPROFILER_GUI_ITEM_HEIGHT) + dPROFILER_GUI_ITEM_HEIGHT )) );
 	}
 }
 

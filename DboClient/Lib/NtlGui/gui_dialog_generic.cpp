@@ -112,7 +112,7 @@ VOID CDialog_Generic::OnSetOptions( const CComponentOptions& options )
 		{
 			CreateDynamicOutline();
 			m_pOutline->SetSurfaces( options );		
-			m_pOutline->SetOutScreenRect( m_pDialog->GetScreenRect() );
+			m_pOutline->SetOutScreenRect( NtlAsLvalue(m_pDialog->GetScreenRect()) );
 		}
 	}	
 }

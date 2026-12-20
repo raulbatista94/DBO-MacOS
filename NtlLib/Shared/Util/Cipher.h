@@ -14,7 +14,7 @@ class CCipher
 {
 public:
 	CCipher(void);
-	~CCipher(void);
+	virtual ~CCipher(void);	// ciphers are deleted through this base class
 	virtual	int SetKey(unsigned char * cipherKey, int cipherKeyLength ) = 0;
 	virtual int Encrypt( char* originalData, int originalDataLength, char* encData,int encDataSize) {return 0;};
 	virtual int Decrypt( char* originalData, int originalDataLength, char* decData,int decDataSize) {return 0;};

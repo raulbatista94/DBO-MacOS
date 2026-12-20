@@ -27,6 +27,8 @@ typedef struct _D3DXPASS_DESC { int _dummy; } D3DXPASS_DESC;
 typedef struct _D3DXFUNCTION_DESC { int _dummy; } D3DXFUNCTION_DESC;
 
 // ID3DXBuffer - COM interface
+#undef INTERFACE
+#define INTERFACE ID3DXBuffer
 DECLARE_INTERFACE_(ID3DXBuffer, IUnknown)
 {
     STDMETHOD(QueryInterface)(THIS_ REFIID, LPVOID*) PURE;
@@ -37,6 +39,8 @@ DECLARE_INTERFACE_(ID3DXBuffer, IUnknown)
 };
 
 // ID3DXInclude
+#undef INTERFACE
+#define INTERFACE ID3DXInclude
 DECLARE_INTERFACE(ID3DXInclude)
 {
     STDMETHOD(Open)(THIS_ D3DXINCLUDE_TYPE, LPCSTR, LPCVOID, LPCVOID*, UINT*) PURE;
@@ -45,6 +49,8 @@ DECLARE_INTERFACE(ID3DXInclude)
 
 // ID3DXEffect - COM interface with full correct vtable order
 // All 79 methods listed in exact SDK vtable order
+#undef INTERFACE
+#define INTERFACE ID3DXEffect
 DECLARE_INTERFACE_(ID3DXEffect, IUnknown)
 {
     // --- IUnknown (3) ---

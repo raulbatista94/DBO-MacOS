@@ -17,6 +17,7 @@
 
 
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLServerDeclear.h"
 #include "NtlBehaviorData.h"
 #include "NtlTriggerDirectSync.h"
@@ -3752,7 +3753,7 @@ struct SNtlEventToolTip
 	RwBool          bShow;      ///< 툴팁 표시 유무
 	RwInt32         nX;         ///< 표시할 X 좌표
 	RwInt32         nY;         ///< 표시할 Y 좌표
-	std::wstring    wstrText;    ///< 표시할 텍스트
+	NtlWString    wstrText;    ///< 표시할 텍스트
 };
 
 struct SNtlEventBind
@@ -3833,7 +3834,7 @@ struct SNtlEventTeleCastBegNfy
 	BYTE					byTelecastType;			// ¹æ¼Û Å¸ÀÔ eTELECAST_MESSAGE_TYPE
 	ETelecastTextTable      eTextTable;             // 대사를 담고 있는 텍스트 테이블 종류
 	TBLIDX					speechTblidx;			// 방송내용을 담은 Speech 테이블 인덱스
-	std::wstring            wstrNotifyMsg;           // 서버에서 내려오는 알림 메시지 (Notify 타입일때만 유효)
+	NtlWString            wstrNotifyMsg;           // 서버에서 내려오는 알림 메시지 (Notify 타입일때만 유효)
 	DWORD					dwDisplayTime;			// 방송시간을 나타내는 millisec ( INVALID_DWORD 이면 telecast를 계속 띄우고, 아니면 이 시간이 지나면 없앨 것 )    
 };
 

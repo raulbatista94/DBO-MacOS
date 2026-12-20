@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_component.h"
 #include "gui_component_generic.h"
 #include "gui_guimanager.h"
@@ -78,7 +79,7 @@ const std::string& CComponent::GetID(VOID) const
 	return m_pImpl->m_strID; 
 }
 
-const std::wstring& CComponent::GetToolTip(VOID) const
+const NtlWString& CComponent::GetToolTip(VOID) const
 {
 	return m_pImpl->m_wstrToolTip;	
 }
@@ -413,7 +414,7 @@ WORD CComponent::GetPriority(VOID) const
 
 CComponent::POSITIONSTATE CComponent::PosInRect( INT nX, INT nY )
 {
-	CRectangle& rtScreen = GetScreenRect();
+	CRectangle rtScreen = GetScreenRect();
 	DWORD retval = INRECT;
 
 	if( rtScreen.left > nX )
@@ -480,10 +481,10 @@ VOID CComponent::SetToolTip( const std::string& strToolTip )
 	WCHAR pBuffer[GUI_TEXT_BUFFER_SIZE];
 	::MultiByteToWideChar( GetACP(), 0, strToolTip.c_str(), -1, pBuffer, nLen+1 );
 	
-	m_pImpl->SetToolTip( std::wstring( pBuffer ) );	
+	m_pImpl->SetToolTip( NtlWString( pBuffer ) );	
 }
 
-VOID CComponent::SetToolTip( const std::wstring& wstrToolTip )
+VOID CComponent::SetToolTip( const NtlWString& wstrToolTip )
 {
 	m_pImpl->SetToolTip( wstrToolTip );	
 }

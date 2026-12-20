@@ -6,6 +6,12 @@
 
 const DWORD		DBO_MAX_LENGTH_VEHICLE_MODEL_NAME = 32;
 
+// Vehicles that fly like a character does (air jump, up/down, air dash and accel) instead of driving on the
+// ground. The rider needs no air skill: the vehicle is what flies. The driver is hidden in these (bySRPType 0):
+// in the air the client lets the driver's own flight states move it, and the vehicle follows the driver.
+const TBLIDX	VEHICLE_TBLIDX_PROTOTYPE_SAIYAN_POD = 65;
+inline bool		IsFlyingVehicle(TBLIDX vehicleTblidx) { return vehicleTblidx == VEHICLE_TBLIDX_PROTOTYPE_SAIYAN_POD; }
+
 #pragma pack(push, 4)
 struct sVEHICLE_TBLDAT : public sTBLDAT
 {

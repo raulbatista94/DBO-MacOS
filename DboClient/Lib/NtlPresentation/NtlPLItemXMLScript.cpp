@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLCharacterParser.h"
 #include <atlbase.h>
 #include "comutil.h"
@@ -8,12 +9,12 @@
 #include "NtlPLXMLScriptHelper.h"
 
 // Header
-#define NODE_ITEM_HEADER             L"ITEM_SCRIPT/HEADER/"
-#define NODE_ITEM_HEADER_VER         L"ITEM_SCRIPT/HEADER/VERSION"
-#define NODE_ITEM_HEADER_NAME        L"ITEM_SCRIPT/HEADER/NAME"
-#define NODE_ITEM_HEADER_MESH_PATH   L"ITEM_SCRIPT/HEADER/MESH_PATH"
-#define NODE_ITEM_HEADER_MESH        L"ITEM_SCRIPT/HEADER/MESH_FILE_NAME"
-#define NODE_ITEM_HEADER_FLAG        L"ITEM_SCRIPT/HEADER/FLAG"
+#define NODE_ITEM_HEADER             NTL_W("ITEM_SCRIPT/HEADER/")
+#define NODE_ITEM_HEADER_VER         NTL_W("ITEM_SCRIPT/HEADER/VERSION")
+#define NODE_ITEM_HEADER_NAME        NTL_W("ITEM_SCRIPT/HEADER/NAME")
+#define NODE_ITEM_HEADER_MESH_PATH   NTL_W("ITEM_SCRIPT/HEADER/MESH_PATH")
+#define NODE_ITEM_HEADER_MESH        NTL_W("ITEM_SCRIPT/HEADER/MESH_FILE_NAME")
+#define NODE_ITEM_HEADER_FLAG        NTL_W("ITEM_SCRIPT/HEADER/FLAG")
 
 CNtlPLItemXMLScript::CNtlPLItemXMLScript(void)
 {
@@ -36,12 +37,12 @@ RwBool CNtlPLItemXMLScript::SaveItemScript( const char* strFileName, CNtlPLItemP
 
     IXMLDOMProcessingInstruction* pPI    = NULL;        
 
-    m_pXMLDocument->createProcessingInstruction(L"xml", L"version=\"1.0\" encoding = \"UTF-8\"", &pPI);
+    m_pXMLDocument->createProcessingInstruction(NTL_W("xml"), NTL_W("version=\"1.0\" encoding = \"UTF-8\""), &pPI);
     if(!pPI)
         NTL_RETURN(FALSE);
     m_pXMLDocument->appendChild(pPI, NULL);
 
-    m_pXMLDocument->createElement(L"ITEM_SCRIPT", &m_pElemRoot);
+    m_pXMLDocument->createElement(NTL_W("ITEM_SCRIPT"), &m_pElemRoot);
     if(!m_pElemRoot)
         NTL_RETURN(FALSE);
 
@@ -64,7 +65,7 @@ RwBool CNtlPLItemXMLScript::SaveItemScript( const char* strFileName, CNtlPLItemP
     if(!SaveUpgradeEffect(pProperty))
         NTL_RETURN(FALSE);
 
-    SetIndent(L"indent.xsl");
+    SetIndent(NTL_W("indent.xsl"));
 
     HRESULT hr = m_pXMLDocument->save((_variant_t)strFileName);
     if(hr != S_OK)
@@ -144,19 +145,19 @@ RwBool CNtlPLItemXMLScript::SaveHeader( CNtlPLItemProperty* pProperty )
     IXMLDOMText*    pTextMeshFileName       = NULL;    
     WCHAR           wstrFlag[32]            = {0,};
 
-    m_pXMLDocument->createElement(L"HEADER", &pElemHeader);
-    m_pXMLDocument->createElement(L"VERSION", &pElemVersion);
-    m_pXMLDocument->createElement(L"NAME",  &pElemName);
-    m_pXMLDocument->createElement(L"MESH_PATH", &pElemMeshPath);    
-    m_pXMLDocument->createElement(L"MESH_FILE_NAME", &pElemMeshFileName);
-    m_pXMLDocument->createElement(L"FLAG", &pElemFlag);
+    m_pXMLDocument->createElement(NTL_W("HEADER"), &pElemHeader);
+    m_pXMLDocument->createElement(NTL_W("VERSION"), &pElemVersion);
+    m_pXMLDocument->createElement(NTL_W("NAME"),  &pElemName);
+    m_pXMLDocument->createElement(NTL_W("MESH_PATH"), &pElemMeshPath);    
+    m_pXMLDocument->createElement(NTL_W("MESH_FILE_NAME"), &pElemMeshFileName);
+    m_pXMLDocument->createElement(NTL_W("FLAG"), &pElemFlag);
 
     m_pXMLDocument->createTextNode(ITEM_XML_SCRIPT_VER, &pTextVersion);
     m_pXMLDocument->createTextNode(A2W(pProperty->GetName()), &pTextName);
     m_pXMLDocument->createTextNode(A2W(pProperty->GetMeshPath().c_str()), &pTextMeshPath);    
     m_pXMLDocument->createTextNode(A2W(pProperty->GetMeshFileName().c_str()), &pTextMeshFileName);
     
-    swprintf_s(wstrFlag, L"%d", pProperty->GetFlag());
+    swprintf_s(wstrFlag, NTL_W("%d"), pProperty->GetFlag());
     pElemFlag->put_text(wstrFlag);
 
 
@@ -218,24 +219,24 @@ RwBool CNtlPLItemXMLScript::SaveBody( CNtlPLItemProperty* pProperty )
     IXMLDOMElement* pElemAttachOffset       = NULL;
     IXMLDOMElement* pElemTraceEnableDefault = NULL;
 
-    m_pXMLDocument->createElement(L"BODY", &pElemBody);
-    m_pXMLDocument->createElement(L"ATTACH_TYPE", &pElemAttachType);
-    m_pXMLDocument->createElement(L"SLOT_TYPE", &pElemAttachSlotType);
-    m_pXMLDocument->createElement(L"ATTACH_OFFSET", &pElemAttachOffset);
-    m_pXMLDocument->createElement(L"TRACE_ENABLE", &pElemTraceEnableDefault);
+    m_pXMLDocument->createElement(NTL_W("BODY"), &pElemBody);
+    m_pXMLDocument->createElement(NTL_W("ATTACH_TYPE"), &pElemAttachType);
+    m_pXMLDocument->createElement(NTL_W("SLOT_TYPE"), &pElemAttachSlotType);
+    m_pXMLDocument->createElement(NTL_W("ATTACH_OFFSET"), &pElemAttachOffset);
+    m_pXMLDocument->createElement(NTL_W("TRACE_ENABLE"), &pElemTraceEnableDefault);
 
     WCHAR buf[SIZE_PROP_BUF] = {0,};
 
-    swprintf_s(buf, SIZE_PROP_BUF, L"%d", pProperty->GetResType());    
+    swprintf_s(buf, SIZE_PROP_BUF, NTL_W("%d"), pProperty->GetResType());    
     pElemAttachType->put_text(buf);
 
-    swprintf_s(buf, SIZE_PROP_BUF, L"%d", pProperty->GetEquipSlotType());    
+    swprintf_s(buf, SIZE_PROP_BUF, NTL_W("%d"), pProperty->GetEquipSlotType());    
     pElemAttachSlotType->put_text(buf);
 
     Helper_V3D2StringU(buf, pProperty->GetAttachOffset());
     pElemAttachOffset->put_text(buf);
 
-    swprintf_s(buf, SIZE_PROP_BUF, L"%d", pProperty->GetTraceEnableDefault());
+    swprintf_s(buf, SIZE_PROP_BUF, NTL_W("%d"), pProperty->GetTraceEnableDefault());
     pElemTraceEnableDefault->put_text(buf);
 
     pElemBody->appendChild(pElemAttachType, NULL);
@@ -284,7 +285,7 @@ RwBool CNtlPLItemXMLScript::SaveLinkEffect( CNtlPLItemProperty* pProperty )
 
     IXMLDOMElement* pElemLinkEffect;
 
-    m_pXMLDocument->createElement(L"LINK_EFFECT", &pElemLinkEffect);
+    m_pXMLDocument->createElement(NTL_W("LINK_EFFECT"), &pElemLinkEffect);
 
     for(UINT i = 0; i < pProperty->m_vLinkEffect.size(); ++i)
     {
@@ -296,16 +297,16 @@ RwBool CNtlPLItemXMLScript::SaveLinkEffect( CNtlPLItemProperty* pProperty )
 
         WCHAR buf[64] = {0,};
 
-        m_pXMLDocument->createElement(L"EFFECT", &pElemEffect);
+        m_pXMLDocument->createElement(NTL_W("EFFECT"), &pElemEffect);
 
-        pElemEffect->setAttribute(L"NAME", (_variant_t)A2W(pLinkEffect->chEffectName));
-        pElemEffect->setAttribute(L"BONE", (_variant_t)A2W(pLinkEffect->chBoneName));
+        pElemEffect->setAttribute(NTL_W("NAME"), (_variant_t)A2W(pLinkEffect->chEffectName));
+        pElemEffect->setAttribute(NTL_W("BONE"), (_variant_t)A2W(pLinkEffect->chBoneName));
 
-        swprintf_s(buf, L"%d", pLinkEffect->bAttachBone);
-        pElemEffect->setAttribute(L"ATTACH_BONE", (_variant_t)buf);
+        swprintf_s(buf, NTL_W("%d"), pLinkEffect->bAttachBone);
+        pElemEffect->setAttribute(NTL_W("ATTACH_BONE"), (_variant_t)buf);
 
-        swprintf_s(buf, L"%.2f;%.2f;%.2f", pLinkEffect->vOffsetPos.x, pLinkEffect->vOffsetPos.y, pLinkEffect->vOffsetPos.z);
-        pElemEffect->setAttribute(L"OFFSET_POS", (_variant_t)buf);
+        swprintf_s(buf, NTL_W("%.2f;%.2f;%.2f"), pLinkEffect->vOffsetPos.x, pLinkEffect->vOffsetPos.y, pLinkEffect->vOffsetPos.z);
+        pElemEffect->setAttribute(NTL_W("OFFSET_POS"), (_variant_t)buf);
 
         pElemLinkEffect->appendChild(pElemEffect, NULL);
     }
@@ -364,49 +365,49 @@ void CNtlPLItemXMLScript::SaveTraceEvent(const SEventTrace* pEventTrace)
 
     IXMLDOMElement* pElemTraceEvent;
 
-    m_pXMLDocument->createElement(L"TRACE_EVENT", &pElemTraceEvent);
+    m_pXMLDocument->createElement(NTL_W("TRACE_EVENT"), &pElemTraceEvent);
 
     WCHAR buf[256] = {0,};
 
-    pElemTraceEvent->setAttribute(L"START_BONE", (_variant_t)A2W(pEventTrace->strStartBoneName));
-    pElemTraceEvent->setAttribute(L"END_BONE", (_variant_t)A2W(pEventTrace->strEndBoneName));
-    pElemTraceEvent->setAttribute(L"TEXTURE", (_variant_t)A2W(pEventTrace->strTexture));
+    pElemTraceEvent->setAttribute(NTL_W("START_BONE"), (_variant_t)A2W(pEventTrace->strStartBoneName));
+    pElemTraceEvent->setAttribute(NTL_W("END_BONE"), (_variant_t)A2W(pEventTrace->strEndBoneName));
+    pElemTraceEvent->setAttribute(NTL_W("TEXTURE"), (_variant_t)A2W(pEventTrace->strTexture));
 
     Helper_V3D2StringU(buf, pEventTrace->v3dStartBoneOffset);
-    pElemTraceEvent->setAttribute(L"START_OFFSET", (_variant_t)buf);
+    pElemTraceEvent->setAttribute(NTL_W("START_OFFSET"), (_variant_t)buf);
 
     Helper_V3D2StringU(buf, pEventTrace->v3dEndBoneOffset);
-    pElemTraceEvent->setAttribute(L"END_OFFSET", (_variant_t)buf);
+    pElemTraceEvent->setAttribute(NTL_W("END_OFFSET"), (_variant_t)buf);
 
-    swprintf(buf, L"%.2f", pEventTrace->fEdgeGap);
-    pElemTraceEvent->setAttribute(L"EDGE_GAP", (_variant_t)buf);
+    swprintf(buf, NTL_W("%.2f"), pEventTrace->fEdgeGap);
+    pElemTraceEvent->setAttribute(NTL_W("EDGE_GAP"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->nSplinePointCount);
-    pElemTraceEvent->setAttribute(L"SPLINE_COUNT", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->nSplinePointCount);
+    pElemTraceEvent->setAttribute(NTL_W("SPLINE_COUNT"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->nMaxEdgeCount);
-    pElemTraceEvent->setAttribute(L"MAX_EDGE", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->nMaxEdgeCount);
+    pElemTraceEvent->setAttribute(NTL_W("MAX_EDGE"), (_variant_t)buf);
 
-    swprintf(buf, L"%.2f", pEventTrace->fMaxLength);
-    pElemTraceEvent->setAttribute(L"MAX_LENGTH", (_variant_t)buf);
+    swprintf(buf, NTL_W("%.2f"), pEventTrace->fMaxLength);
+    pElemTraceEvent->setAttribute(NTL_W("MAX_LENGTH"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->eSrcBlend);
-    pElemTraceEvent->setAttribute(L"SRC_BLEND", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->eSrcBlend);
+    pElemTraceEvent->setAttribute(NTL_W("SRC_BLEND"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->eDestBlend);
-    pElemTraceEvent->setAttribute(L"DEST_BLEND", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->eDestBlend);
+    pElemTraceEvent->setAttribute(NTL_W("DEST_BLEND"), (_variant_t)buf);
 
-    swprintf(buf, L"%d;%d;%d;%d", pEventTrace->colStartColor.red,
+    swprintf(buf, NTL_W("%d;%d;%d;%d"), pEventTrace->colStartColor.red,
         pEventTrace->colStartColor.green,
         pEventTrace->colStartColor.blue,
         pEventTrace->colStartColor.alpha);
-    pElemTraceEvent->setAttribute(L"START_COLOR", (_variant_t)buf);
+    pElemTraceEvent->setAttribute(NTL_W("START_COLOR"), (_variant_t)buf);
 
-    swprintf(buf, L"%d;%d;%d;%d", pEventTrace->colEndColor.red,
+    swprintf(buf, NTL_W("%d;%d;%d;%d"), pEventTrace->colEndColor.red,
         pEventTrace->colEndColor.green,
         pEventTrace->colEndColor.blue,
         pEventTrace->colEndColor.alpha);
-    pElemTraceEvent->setAttribute(L"END_COLOR", (_variant_t)buf);   
+    pElemTraceEvent->setAttribute(NTL_W("END_COLOR"), (_variant_t)buf);   
 
     m_pElemRoot->appendChild(pElemTraceEvent, NULL);
 }
@@ -497,9 +498,9 @@ RwBool CNtlPLItemXMLScript::SaveAnimTable( CNtlPLItemProperty* pProperty )
         return FALSE;
 
     IXMLDOMElement* pElemAnimTable;
-    m_pXMLDocument->createElement(L"ANIM_TABLE", &pElemAnimTable);
+    m_pXMLDocument->createElement(NTL_W("ANIM_TABLE"), &pElemAnimTable);
 
-    pElemAnimTable->setAttribute(L"ANIM_PATH", (_variant_t)A2W(pProperty->GetAnimTable()->GetAnimPath().c_str()));
+    pElemAnimTable->setAttribute(NTL_W("ANIM_PATH"), (_variant_t)A2W(pProperty->GetAnimTable()->GetAnimPath().c_str()));
 
     TYPE_ANIM_MAP* pMapAnim = pProperty->GetAnimTable()->GetTypeAnimMap();
     TYPE_ANIM_MAP_ITER it;
@@ -510,14 +511,14 @@ RwBool CNtlPLItemXMLScript::SaveAnimTable( CNtlPLItemProperty* pProperty )
             continue;
 
         IXMLDOMElement* pElemAnimData = NULL;
-        m_pXMLDocument->createElement(L"ANIM_DATA", &pElemAnimData);
+        m_pXMLDocument->createElement(NTL_W("ANIM_DATA"), &pElemAnimData);
 
         WCHAR buf[256] = {0,};
 
         std::string* pStrAnimKey = CNtlPLItemParser::GetInstance().GetItemMatchTable()->GetString(pAnimData->uiAnimKey);
         if(pStrAnimKey)
         {
-            pElemAnimData->setAttribute(L"KEY", (_variant_t)A2W(pStrAnimKey->c_str()));
+            pElemAnimData->setAttribute(NTL_W("KEY"), (_variant_t)A2W(pStrAnimKey->c_str()));
         }
 
         m_XMLScriptHelper.SaveAnimData(pElemAnimData, pAnimData);        
@@ -600,17 +601,17 @@ RwBool CNtlPLItemXMLScript::SaveUpgradeEffect( CNtlPLItemProperty* pProperty )
     USES_CONVERSION;
 
     IXMLDOMElement* pElemUpgradeEffect;
-    m_pXMLDocument->createElement(L"UPGRADE_EFFECT", &pElemUpgradeEffect);
+    m_pXMLDocument->createElement(NTL_W("UPGRADE_EFFECT"), &pElemUpgradeEffect);
 
-	CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, L"BONE_1", pUpgradeProp->szBone1);
-	CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, L"BONE_2", pUpgradeProp->szBone2);
-	CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, L"OFFSET_1", pUpgradeProp->vOffset1);
-	CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, L"OFFSET_2", pUpgradeProp->vOffset2);
+	CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, NTL_W("BONE_1"), pUpgradeProp->szBone1);
+	CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, NTL_W("BONE_2"), pUpgradeProp->szBone2);
+	CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, NTL_W("OFFSET_1"), pUpgradeProp->vOffset1);
+	CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, NTL_W("OFFSET_2"), pUpgradeProp->vOffset2);
 
 	for (int i = 0; i < MAX_UPGRADE_EFFECT_COUNT; i++)
 	{
 		WCHAR buf[64] = { 0, };
-		swprintf_s(buf, 64, L"EFFECT_NAME_%u", i);
+		swprintf_s(buf, 64, NTL_W("EFFECT_NAME_%u"), i);
 		CNtlPLXMLScriptHelper::SaveAttribute(pElemUpgradeEffect, buf, pUpgradeProp->szEffect[i]);
 	}
     

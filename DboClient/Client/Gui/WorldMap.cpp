@@ -1,5 +1,6 @@
 ﻿#include "precomp_dboclient.h"
 #include "WorldMap.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "NtlMath.h"
@@ -278,7 +279,7 @@ RwBool CWorldMapGui::Create()
 	m_pExitButton = (gui::CButton*)GetComponent( "ExitButton" );
 	m_slotCloseButton = m_pExitButton->SigClicked().Connect(this, &CWorldMapGui::OnClicked_CloseButton);
 
-	std::wstring wstrText;
+	NtlWString wstrText;
 
 	// "우리 유파 보기 버튼"
 	wstrText = GetDisplayStringManager()->GetString("DST_WORLDMAP_SHOW_OUR_GUILD");
@@ -328,16 +329,16 @@ RwBool CWorldMapGui::Create()
 	m_pTransparency->SetText( GetDisplayStringManager()->GetString("DST_WORLDMAP_TRANSPARENCY") );	
 
 	// 월드맵의 틀
-	m_MapFrameUp.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameUL" ) );	
-	m_MapFrameUp.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameUC" ) );	
-	m_MapFrameUp.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameUR" ) );		
+	m_MapFrameUp.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameUL" )) );	
+	m_MapFrameUp.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameUC" )) );	
+	m_MapFrameUp.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameUR" )) );		
 
-	m_MapFrameLC.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameLC" ) );
-	m_MapFrameRC.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameRC" ) );
+	m_MapFrameLC.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameLC" )) );
+	m_MapFrameRC.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameRC" )) );
 
-	m_MapFrameDown.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameBL" ) );	
-	m_MapFrameDown.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameBC" ) );	
-	m_MapFrameDown.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameBR" ) );	
+	m_MapFrameDown.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameBL" )) );	
+	m_MapFrameDown.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameBC" )) );	
+	m_MapFrameDown.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfFrameBR" )) );	
 
 	// DBO 지도간 비율
 	/*m_surDboRate[MAP_DBO_1].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfMapRate1" ) );
@@ -347,17 +348,17 @@ RwBool CWorldMapGui::Create()
 	m_surDboRate[MAP_DBO_4].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfMapRate2"));*/
 
 	// (피아구분)팀을 나누어서 싸우는 경우의 사람들
-	m_surCamp[CAMP_PEOPLE_MY_PARTY]		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfCampParty" ) );
-	m_surCamp[CAMP_PEOPLE_MY_TEAM]		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfCampMyTeam" ) );
-	m_surCamp[CAMP_PEOPLE_EMENY_TEAM]	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfCampEnemy" ) );
+	m_surCamp[CAMP_PEOPLE_MY_PARTY]		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfCampParty" )) );
+	m_surCamp[CAMP_PEOPLE_MY_TEAM]		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfCampMyTeam" )) );
+	m_surCamp[CAMP_PEOPLE_EMENY_TEAM]	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfCampEnemy" )) );
 
 	// 도장전 인장
-	m_surScrambleSeal[DBO_TEAM_MY_TEAM]		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfSeal_MyTeam" ) );
-	m_surScrambleSeal[DBO_TEAM_ENEMY]		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfSeal_Enemy" ) );
-	m_surScrambleSeal[DBO_TEAM_NEUTRAILITY]	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfSeal_NoTeam" ) );
+	m_surScrambleSeal[DBO_TEAM_MY_TEAM]		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfSeal_MyTeam" )) );
+	m_surScrambleSeal[DBO_TEAM_ENEMY]		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfSeal_Enemy" )) );
+	m_surScrambleSeal[DBO_TEAM_NEUTRAILITY]	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfSeal_NoTeam" )) );
 
 	// map surface
-	m_surBack.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBack" ) );	
+	m_surBack.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBack" )) );	
 
 	//// map surface
 	//m_srfMap.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "MapSurface" ) );
@@ -368,71 +369,71 @@ RwBool CWorldMapGui::Create()
 	m_srfBusRoute.SetRectWH(0, 0, 1024, 1024);
 
 	// Avatar Mark
-	m_surMarkAvatar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkAvatar" ) );
+	m_surMarkAvatar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkAvatar" )) );
 
 	// Bus Mark Human
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_North" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_NorthEast" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_EAST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_East" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_SouthEast" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_South" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_South_West" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_WEST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_West" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_NorthWest" ) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_North" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_NorthEast" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_EAST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_East" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_SouthEast" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_South" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_South_West" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_WEST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_West" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_Normal_NorthWest" )) );
 
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_North" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_NorthEast" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_EAST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_East" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_SouthEast" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_South" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_South_West" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_WEST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_West" ) );
-	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_NorthWest" ) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_North" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_NorthEast" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_EAST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_East" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_SouthEast" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_South" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_South_West" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_WEST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_West" )) );
+	m_surMarkBus[BUS_SHAPE_HUMAN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusHuman_GetOn_NorthWest" )) );
 
 	// Bus mark namek
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_North" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_NorthEast" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_EAST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_East" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_SouthEast" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_South" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_South_West" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_WEST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_West" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_NorthWest" ) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_North" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_NorthEast" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_EAST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_East" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_SouthEast" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_South" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_South_West" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_WEST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_West" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_Normal_NorthWest" )) );
 
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_North" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_NorthEast" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_EAST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_East" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_SouthEast" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_South" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_South_West" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_WEST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_West" ) );
-	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_NorthWest" ) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_North" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_NorthEast" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_EAST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_East" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_SouthEast" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_South" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_South_West" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_WEST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_West" )) );
+	m_surMarkBus[BUS_SHAPE_NAMEK][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusNamek_GetOn_NorthWest" )) );
 
 	// bus mark majin
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_North" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_NorthEast" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_EAST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_East" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_SouthEast" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_South" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_South_West" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_WEST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_West" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_NorthWest" ) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_North" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_NorthEast" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_EAST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_East" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_SouthEast" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_South" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_South_West" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_WEST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_West" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_NORMAL][BUS_DIRECTION_NORTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_Normal_NorthWest" )) );
 
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_North" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_NorthEast" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_EAST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_East" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_SouthEast" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_South" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_South_West" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_WEST]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_West" ) );
-	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_WEST]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_NorthWest" ) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_North" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_NorthEast" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_EAST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_East" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_EAST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_SouthEast" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_South" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_SOUTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_South_West" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_WEST]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_West" )) );
+	m_surMarkBus[BUS_SHAPE_MAJIN][BUS_MARK_GET_ON][BUS_DIRECTION_NORTH_WEST]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBusMajin_GetOn_NorthWest" )) );
 
 
 	// battle dragonballs (dragonball scramble)
-	m_surMarkDBScrambleBall.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBattleDragonBallIconWorld" ) );
+	m_surMarkDBScrambleBall.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBattleDragonBallIconWorld" )) );
 
 	// party member mark
-	m_surMarkPartryMember.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkPartyMember" ) );
+	m_surMarkPartryMember.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkPartyMember" )) );
 
 
 	// field boss mark (Dynamic Field event)
@@ -442,36 +443,36 @@ RwBool CWorldMapGui::Create()
 
 
 	// land mark
-	m_surLandMark[LMS_TYPE_1].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "LandMarkSurface_1" ) );
-	m_surLandMark[LMS_TYPE_2].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "LandMarkSurface_2" ) );
-	m_surLandMark[LMS_TYPE_3].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "LandMarkSurface_3" ) );
-	m_surLandMark[LMS_TYPE_4].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "LandMarkSurface_4"));
+	m_surLandMark[LMS_TYPE_1].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "LandMarkSurface_1" )) );
+	m_surLandMark[LMS_TYPE_2].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "LandMarkSurface_2" )) );
+	m_surLandMark[LMS_TYPE_3].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "LandMarkSurface_3" )) );
+	m_surLandMark[LMS_TYPE_4].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "LandMarkSurface_4")));
 
 	// Next proceeding quest mark
-	m_surNextQuestMark[eQMI_TARGET_TYPE_NPC].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest" ) );
-	m_surNextQuestMark[eQMI_TARGET_TYPE_OBJECT].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srsNextQuestCheck" ) );
-	m_surNextQuestMark[eQMI_TARGET_TYPE_POSITION].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest_Position" ) );
+	m_surNextQuestMark[eQMI_TARGET_TYPE_NPC].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest" )) );
+	m_surNextQuestMark[eQMI_TARGET_TYPE_OBJECT].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srsNextQuestCheck" )) );
+	m_surNextQuestMark[eQMI_TARGET_TYPE_POSITION].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest_Position" )) );
 
 	// Binding mark
-	m_surBindMark.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBindPopoStone" ) );
+	m_surBindMark.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBindPopoStone" )) );
 
 
-	m_srfQTSlotIcon[0].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon1"));
-	m_srfQTSlotIcon[1].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon2"));
-	m_srfQTSlotIcon[2].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon3"));
-	m_srfQTSlotIcon[3].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon4"));
-	m_srfQTSlotIcon[4].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon5"));
-	m_srfQTSlotIcon[5].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon6"));
-	m_srfQTSlotIcon[6].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon7"));
-	m_srfQTSlotIcon[7].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon8"));
-	m_srfQTSlotIcon[8].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon9"));
-	m_srfQTSlotIcon[9].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon10"));
+	m_srfQTSlotIcon[0].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon1")));
+	m_srfQTSlotIcon[1].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon2")));
+	m_srfQTSlotIcon[2].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon3")));
+	m_srfQTSlotIcon[3].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon4")));
+	m_srfQTSlotIcon[4].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon5")));
+	m_srfQTSlotIcon[5].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon6")));
+	m_srfQTSlotIcon[6].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon7")));
+	m_srfQTSlotIcon[7].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon8")));
+	m_srfQTSlotIcon[8].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon9")));
+	m_srfQTSlotIcon[9].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIcon10")));
 
-	m_srfQTSlotIconWorld.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIconWorld"));
+	m_srfQTSlotIconWorld.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfQTSlotIconWorld")));
 
 
-	m_srfPortal_Man.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfPortal_Man"));
-	m_srfPortalUnRegMark.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfPortalUnRegMark"));
+	m_srfPortal_Man.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfPortal_Man")));
+	m_srfPortalUnRegMark.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMap.srf", "srfPortalUnRegMark")));
 
 	m_pflaScanQuest = (gui::CFlash*)GetComponent("flaScanQuest");
 	m_pflaScanNpc = (gui::CFlash*)GetComponent("flaScanNpc");
@@ -772,7 +773,7 @@ RwBool CWorldMapGui::UpdateChangeZoneMap(RwReal fElapsed)
 		return FALSE;
 	}
 
-	TBLIDX idxAreaInfoIndex = pWorldEntity->GetMapNameCode(pAvatar->GetPosition());
+	TBLIDX idxAreaInfoIndex = pWorldEntity->GetMapNameCode(NtlAsLvalue(pAvatar->GetPosition()));
 
 	if( idxAreaInfoIndex == 0xffffffff )
 	{
@@ -886,7 +887,7 @@ VOID CWorldMapGui::UpdateAvatarMark(CNtlSobAvatar* pAvatar)
 	m_surMarkAvatar.SetCenterPosition(iAvatarMarkX, iAvatarMarkY);
 
 	// Direction
-	RwV3d& v3AvatarDir = pAvatar->GetDirection();
+	RwV3d v3AvatarDir = pAvatar->GetDirection();
 	m_surMarkAvatar.SetZRot( GetAngle(v3AvatarDir) );
 }
 
@@ -1024,7 +1025,7 @@ VOID CWorldMapGui::UpdateBusPosition()
 
 
 			sBusPosition tBusPos;
-			RwV3d& v3BusPos = pSobNPC->GetPosition();
+			RwV3d v3BusPos = pSobNPC->GetPosition();
 
 			const sBusRoute* pBusRoute = pOtherParam->GetBusRoute(pSobNPC->GetSerialID());
 
@@ -1204,8 +1205,8 @@ VOID CWorldMapGui::UpdateWarFog()
 					if( Logic_IsUIDevInfoVisible() )
 					{
 						// 테이블 상의 워포그의 텍스처 리소스가 존재하지 않는다
-						WCHAR awcBuffer[128] = L"";
-						wprintf(awcBuffer, 128, L"Not exist warfog file : fog_%05d.dds", pWORLD_MAP_TBLDAT->wWarfog[i]);
+						WCHAR awcBuffer[128] = NTL_W("");
+						wprintf(awcBuffer, 128, NTL_W("Not exist warfog file : fog_%05d.dds"), pWORLD_MAP_TBLDAT->wWarfog[i]);
 						GetAlarmManager()->AlarmMessage(awcBuffer, CAlarmManager::ALARM_TYPE_CHAT_WARN);
 					}
 				}
@@ -1298,7 +1299,7 @@ RwBool CWorldMapGui::LoadingMapSurface(RwUInt8 byMapMode)
 				return FALSE;
 
 			CMapNameTextTable* pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-			std::wstring wsWorldName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
+			NtlWString wsWorldName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
 			m_pRegionName->SetText(wsWorldName.c_str());
 
 			m_pstbRecommendedLevel->Clear();
@@ -1324,7 +1325,7 @@ RwBool CWorldMapGui::LoadingMapSurface(RwUInt8 byMapMode)
 				return FALSE;
 
 			CMapNameTextTable* pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-			std::wstring wsZoneName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
+			NtlWString wsZoneName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
 			m_pRegionName->SetText(wsZoneName.c_str());
 
 			m_pstbRecommendedLevel->Format(GetDisplayStringManager()->GetString("DST_WORLDMAP_RECOMMENDED_LEVEL"), pWORLD_MAP_TBLDAT->byRecomm_Min_Level, pWORLD_MAP_TBLDAT->byRecomm_Max_Level);
@@ -1349,7 +1350,7 @@ RwBool CWorldMapGui::LoadingMapSurface(RwUInt8 byMapMode)
 				return FALSE;
 
 			CMapNameTextTable* pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-			std::wstring wsAreaName = pMapNameTable->GetSectorName(pWORLD_MAP_TBLDAT->Worldmap_Name);
+			NtlWString wsAreaName = pMapNameTable->GetSectorName(pWORLD_MAP_TBLDAT->Worldmap_Name);
 			m_pRegionName->SetText(wsAreaName.c_str());
 
 			m_pstbRecommendedLevel->Clear();
@@ -1382,8 +1383,8 @@ RwBool CWorldMapGui::LoadingMapSurface(RwUInt8 byMapMode)
 				sSCRAMBLE_TEAM*	pSCRAMBLE_TEAM	= pDojo->GetTeam(SCRAMBLE_TEAM_DEFENCE);
 				if( pSCRAMBLE_TEAM )
 				{
-					std::wstring wstrDojoName = pSCRAMBLE_TEAM->awcGuildName;
-					wstrDojoName += L" ";
+					NtlWString wstrDojoName = pSCRAMBLE_TEAM->awcGuildName;
+					wstrDojoName += NTL_W(" ");
 					wstrDojoName += GetDisplayStringManager()->GetString("DST_DOJO");
 					m_pRegionName->SetText( wstrDojoName.c_str() );					
 				}
@@ -1486,63 +1487,63 @@ VOID CWorldMapGui::LoadingWorldFocus()
 
 	// The reference coordinates are the upper left corner of the world map frame.
 
-	m_aMainWorldFocus[MWFT_YAHOI_WEST].surface.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfYahoiWest" ) );
+	m_aMainWorldFocus[MWFT_YAHOI_WEST].surface.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfYahoiWest" )) );
 	m_aMainWorldFocus[MWFT_YAHOI_WEST].surface.SetPositionfromParent(159, 105);	
 	m_aMainWorldFocus[MWFT_YAHOI_WEST].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_YAHOI_WEST].surface.GetRect(m_aMainWorldFocus[MWFT_YAHOI_WEST].rtClick);
 	m_aMainWorldFocus[MWFT_YAHOI_WEST].mapID = 1;
 	m_aMainWorldFocus[MWFT_YAHOI_WEST].zoneID = 1;
 
-	m_aMainWorldFocus[MWFT_YAHOI_EAST].surface.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfYahoiEast" ) );
+	m_aMainWorldFocus[MWFT_YAHOI_EAST].surface.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfYahoiEast" )) );
 	m_aMainWorldFocus[MWFT_YAHOI_EAST].surface.SetPositionfromParent(263, 69);
 	m_aMainWorldFocus[MWFT_YAHOI_EAST].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_YAHOI_EAST].surface.GetRect(m_aMainWorldFocus[MWFT_YAHOI_EAST].rtClick);
 	m_aMainWorldFocus[MWFT_YAHOI_EAST].mapID = 1;
 	m_aMainWorldFocus[MWFT_YAHOI_EAST].zoneID = 2;
 
-	m_aMainWorldFocus[MWFT_KARIN].surface.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfKarin" ) );
+	m_aMainWorldFocus[MWFT_KARIN].surface.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfKarin" )) );
 	m_aMainWorldFocus[MWFT_KARIN].surface.SetPositionfromParent(145, 173);
 	m_aMainWorldFocus[MWFT_KARIN].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_KARIN].surface.GetRect(m_aMainWorldFocus[MWFT_KARIN].rtClick);
 	m_aMainWorldFocus[MWFT_KARIN].mapID = 1;
 	m_aMainWorldFocus[MWFT_KARIN].zoneID = 7;
 
-	m_aMainWorldFocus[MWFT_PORUNGAROCKS].surface.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfPorungarocks" ) );
+	m_aMainWorldFocus[MWFT_PORUNGAROCKS].surface.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfPorungarocks" )) );
 	m_aMainWorldFocus[MWFT_PORUNGAROCKS].surface.SetPositionfromParent(219, 291);
 	m_aMainWorldFocus[MWFT_PORUNGAROCKS].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_PORUNGAROCKS].surface.GetRect(m_aMainWorldFocus[MWFT_PORUNGAROCKS].rtClick);
 	m_aMainWorldFocus[MWFT_PORUNGAROCKS].mapID = 1;
 	m_aMainWorldFocus[MWFT_PORUNGAROCKS].zoneID = 5;
 
-	m_aMainWorldFocus[MWFT_FRANGFRANG].surface.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfFrangFrang" ) );
+	m_aMainWorldFocus[MWFT_FRANGFRANG].surface.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfFrangFrang" )) );
 	m_aMainWorldFocus[MWFT_FRANGFRANG].surface.SetPositionfromParent(161, 292);	
 	m_aMainWorldFocus[MWFT_FRANGFRANG].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_FRANGFRANG].surface.GetRect(m_aMainWorldFocus[MWFT_FRANGFRANG].rtClick);
 	m_aMainWorldFocus[MWFT_FRANGFRANG].mapID = 1;
 	m_aMainWorldFocus[MWFT_FRANGFRANG].zoneID = 3;
 
-	m_aMainWorldFocus[MWFT_MUSH_NORTH].surface.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfMushNorth" ) );
+	m_aMainWorldFocus[MWFT_MUSH_NORTH].surface.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfMushNorth" )) );
 	m_aMainWorldFocus[MWFT_MUSH_NORTH].surface.SetPositionfromParent(395, 176);	
 	m_aMainWorldFocus[MWFT_MUSH_NORTH].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_MUSH_NORTH].surface.GetRect(m_aMainWorldFocus[MWFT_MUSH_NORTH].rtClick);
 	m_aMainWorldFocus[MWFT_MUSH_NORTH].mapID = 1;
 	m_aMainWorldFocus[MWFT_MUSH_NORTH].zoneID = 9;
 
-	m_aMainWorldFocus[MWFT_WESTLAND].surface.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfWestland" ) );
+	m_aMainWorldFocus[MWFT_WESTLAND].surface.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMapFocus.srf", "srfWestland" )) );
 	m_aMainWorldFocus[MWFT_WESTLAND].surface.SetPositionfromParent(255, 153);	
 	m_aMainWorldFocus[MWFT_WESTLAND].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_WESTLAND].surface.GetRect(m_aMainWorldFocus[MWFT_WESTLAND].rtClick);
 	m_aMainWorldFocus[MWFT_WESTLAND].mapID = 1;
 	m_aMainWorldFocus[MWFT_WESTLAND].zoneID = 8;
 
-	m_aMainWorldFocus[MWFT_MUSH_SOUTH].surface.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMapFocus.srf", "srfMushSouth"));
+	m_aMainWorldFocus[MWFT_MUSH_SOUTH].surface.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMapFocus.srf", "srfMushSouth")));
 	m_aMainWorldFocus[MWFT_MUSH_SOUTH].surface.SetPositionfromParent(348, 300);
 	m_aMainWorldFocus[MWFT_MUSH_SOUTH].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_MUSH_SOUTH].surface.GetRect(m_aMainWorldFocus[MWFT_MUSH_SOUTH].rtClick);
 	m_aMainWorldFocus[MWFT_MUSH_SOUTH].mapID = 1;
 	m_aMainWorldFocus[MWFT_MUSH_SOUTH].zoneID = 10;
 
-	m_aMainWorldFocus[MWFT_PORUNGAROCKS_SOUTH].surface.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMapFocus.srf", "srfPorungarocksSouth"));
+	m_aMainWorldFocus[MWFT_PORUNGAROCKS_SOUTH].surface.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMapFocus.srf", "srfPorungarocksSouth")));
 	m_aMainWorldFocus[MWFT_PORUNGAROCKS_SOUTH].surface.SetPositionfromParent(230, 318);
 	m_aMainWorldFocus[MWFT_PORUNGAROCKS_SOUTH].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_PORUNGAROCKS_SOUTH].surface.GetRect(m_aMainWorldFocus[MWFT_PORUNGAROCKS_SOUTH].rtClick);
@@ -1556,7 +1557,7 @@ VOID CWorldMapGui::LoadingWorldFocus()
 	m_aMainWorldFocus[MWFT_FRANGFRANG_SOUTH].mapID = 1;
 	m_aMainWorldFocus[MWFT_FRANGFRANG_SOUTH].zoneID = 4;*/
 
-	m_aMainWorldFocus[MWFT_PAPAYA].surface.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMapFocus.srf", "srfPaPaYa"));
+	m_aMainWorldFocus[MWFT_PAPAYA].surface.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("WorldMapFocus.srf", "srfPaPaYa")));
 	m_aMainWorldFocus[MWFT_PAPAYA].surface.SetPositionfromParent(437, 458);
 	m_aMainWorldFocus[MWFT_PAPAYA].surface.SetPositionbyParent(rtScreen.left + m_iMapStartX, rtScreen.top + m_iMapStartY);
 	m_aMainWorldFocus[MWFT_PAPAYA].surface.GetRect(m_aMainWorldFocus[MWFT_PAPAYA].rtClick);
@@ -1668,7 +1669,7 @@ VOID CWorldMapGui::LoadingLandMark()
 
 
 		// Show landmark name
-		std::wstring wstr;
+		NtlWString wstr;
 		byBitFlag = MAKE_BIT_FLAG(pLAND_MARK_TBLDAT->byLandmarkDisplayBitFlag);
 		if( BIT_FLAG_TEST(byBitFlag, (LDBF_NAME | LDBF_NAMEICON ) ) )
 		{
@@ -1689,8 +1690,8 @@ VOID CWorldMapGui::LoadingLandMark()
 						if( Logic_IsUIDevInfoVisible() )
 						{
 							// Text table does not exist
-							WCHAR awcBuffer[256] = L"";
-							swprintf_s(awcBuffer, 256, L"Not Exist Textall_table : %u", pLAND_MARK_TBLDAT->LandmarkName);
+							WCHAR awcBuffer[256] = NTL_W("");
+							swprintf_s(awcBuffer, 256, NTL_W("Not Exist Textall_table : %u"), pLAND_MARK_TBLDAT->LandmarkName);
 							wstr = awcBuffer;
 						}
 						else
@@ -2314,7 +2315,7 @@ VOID CWorldMapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 				info.iType = MMIT_QUEST;
 
 				// ex) [metatag =5]재배맨 ==> 재배맨
-				const WCHAR* pwcText = wcschr(nextQuest.pwcText, L']');
+				const WCHAR* pwcText = wcschr(nextQuest.pwcText, NTL_W(']'));
 				if( pwcText )
 				{
 					info.wcsString = pwcText + 1;
@@ -2431,7 +2432,7 @@ VOID CWorldMapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 			if( pwcJobName )
 			{
 				info.wcsString = pwcJobName;
-				info.wcsString += L" : ";
+				info.wcsString += NTL_W(" : ");
 			}
 
 			info.wcsString += API_GetTableContainer()->GetTextAllTable()->GetNPCTbl()->GetText(pNPC_TBLDAT->Name);
@@ -2471,7 +2472,7 @@ VOID CWorldMapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 					if( pWORLD_MAP_TBLDAT )
 					{
 						CMapNameTextTable* pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-						std::wstring wsWorldName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
+						NtlWString wsWorldName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
 						m_pRegionName->SetText(wsWorldName.c_str());
 						m_pstbRecommendedLevel->Format(GetDisplayStringManager()->GetString("DST_WORLDMAP_RECOMMENDED_LEVEL"), pWORLD_MAP_TBLDAT->byRecomm_Min_Level, pWORLD_MAP_TBLDAT->byRecomm_Max_Level);
 					}
@@ -2488,7 +2489,7 @@ VOID CWorldMapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 		{
 			sWORLD_MAP_TBLDAT* pWORLD_MAP_TBLDAT = GetWorldMapTable(m_uiRenderingWorldID, m_uiRenderingZoneID);
 			CMapNameTextTable* pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-			std::wstring wsWorldName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
+			NtlWString wsWorldName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
 
 			m_pRegionName->SetText(wsWorldName.c_str());
 			m_pstbRecommendedLevel->Clear();
@@ -2522,7 +2523,7 @@ VOID CWorldMapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 				{
 					sWORLD_MAP_TBLDAT* pWORLD_MAP_TBLDAT = GetWorldMapTable(landMapID, landMarkZoneID);
 					CMapNameTextTable* pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-					std::wstring wsAreaName = pMapNameTable->GetSectorName(pWORLD_MAP_TBLDAT->Worldmap_Name);
+					NtlWString wsAreaName = pMapNameTable->GetSectorName(pWORLD_MAP_TBLDAT->Worldmap_Name);
 					m_pRegionName->SetText(wsAreaName.c_str());
 					m_pstbRecommendedLevel->Clear();
 				}
@@ -2535,7 +2536,7 @@ VOID CWorldMapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 		{
 			sWORLD_MAP_TBLDAT* pWORLD_MAP_TBLDAT = GetWorldMapTable(m_uiRenderingWorldID, m_uiRenderingZoneID);
 			CMapNameTextTable* pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-			std::wstring wsZoneName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
+			NtlWString wsZoneName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
 			m_pRegionName->SetText(wsZoneName.c_str());
 			m_pstbRecommendedLevel->Format(GetDisplayStringManager()->GetString("DST_WORLDMAP_RECOMMENDED_LEVEL"), pWORLD_MAP_TBLDAT->byRecomm_Min_Level, pWORLD_MAP_TBLDAT->byRecomm_Max_Level);
 		}
@@ -2554,7 +2555,7 @@ VOID CWorldMapGui::OnMouseLeave(gui::CComponent* pComponent)
 			return;
 
 		CMapNameTextTable* pMapNameTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
-		std::wstring wsWorldName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
+		NtlWString wsWorldName = pMapNameTable->GetZoneName(pWORLD_MAP_TBLDAT->Worldmap_Name);
 
 		m_pRegionName->SetText(wsWorldName.c_str());
 		
@@ -3155,7 +3156,7 @@ VOID CWorldMapGui::LoadSearchData()
 				category.iSearchType = atoi(acBuffer);
 
 			IXMLDOMNodeList* pChildList = NULL;
-			pCategoryNode->selectNodes(L"ChildData", &pChildList);
+			pCategoryNode->selectNodes(NTL_W("ChildData"), &pChildList);
 			if (pChildList)
 			{
 				long lChildCount = 0;
@@ -3498,7 +3499,7 @@ RwInt32 CWorldMapGui::SwitchDialog(bool bOpen)
 			return -1;
 		}
 
-		TBLIDX idxAreaInfoIndex = pWorldEntity->GetMapNameCode(pAvatar->GetPosition());
+		TBLIDX idxAreaInfoIndex = pWorldEntity->GetMapNameCode(NtlAsLvalue(pAvatar->GetPosition()));
 
 		if( idxAreaInfoIndex == 0xffffffff )
 		{
@@ -3872,7 +3873,7 @@ VOID CWorldMapGui::HandleEvents( RWS::CMsg &msg )
 			else
 			{
 				WCHAR awcBuffer[128];
-				swprintf_s(awcBuffer, 128, L"Not exist sOBJECT_TBLDAT of index : %d", idxObject);
+				swprintf_s(awcBuffer, 128, NTL_W("Not exist sOBJECT_TBLDAT of index : %d"), idxObject);
 				DBO_FAIL(awcBuffer);
 				pSCRAMBLE_SEAL_MARK->wstrName		= awcBuffer;
 			}

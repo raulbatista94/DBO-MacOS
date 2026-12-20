@@ -9,6 +9,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboPacketHandler.h"
 
 // core
@@ -762,7 +763,7 @@ void PacketHandler_GSItemRepair(void *pPacket)
 	if( pITEM_TBLDAT )
 	{
 		CTextTable*		pItemTextTable	= API_GetTableContainer()->GetTextAllTable()->GetItemTbl();
-		std::wstring&	strItemName		= pItemTextTable->GetText(pITEM_TBLDAT->Name);		
+		NtlWString&	strItemName		= pItemTextTable->GetText(pITEM_TBLDAT->Name);		
 
 		GetAlarmManager()->FormattedAlarmMessage("DST_REPAIR_ITEM", FALSE, NULL, Logic_FormatZeni(pResult->dwSpendedZenny), strItemName.c_str());
 	}
@@ -1363,7 +1364,7 @@ void PacketHandler_GSQuestItemCreate(void *pPacket)
 	CNtlSLEventGenerator::SobQuestItemAdd( GetNtlSLGlobal()->GetSobAvatar()->GetSerialID(), pCreate->qItemTblidx, pCreate->byPos, pCreate->byCurCount );
 
 	// 메세지 출력
-	std::wstring wstrName;	
+	NtlWString wstrName;	
 	CTextTable* pQuestItemTextTable = API_GetTableContainer()->GetTextAllTable()->GetQuestItemTbl();
 	sQUESTITEM_TBLDAT* pQuestItemData = reinterpret_cast<sQUESTITEM_TBLDAT*>( API_GetTableContainer()->GetQuestItemTable()->FindData( pCreate->qItemTblidx ) );
 	pQuestItemTextTable->GetText( pQuestItemData->ItemName, &wstrName );
@@ -1377,7 +1378,7 @@ void PacketHandler_GSQuestItemUpdateNfy(void *pPacket)
 	sGU_QUEST_ITEM_UPDATE_NFY* pUpdate = (sGU_QUEST_ITEM_UPDATE_NFY*)pPacket;
 
 	// 메세지 출력
-	std::wstring wstrName;
+	NtlWString wstrName;
 	CTextTable* pQuestItemTextTable = API_GetTableContainer()->GetTextAllTable()->GetQuestItemTbl();
 	CNtlSobQuestItemAttr* pQuestItemAttr = reinterpret_cast<CNtlSobQuestItemAttr*>( GetNtlSLGlobal()->GetSobAvatar()->GetQuestInventory()->GetQuestItemFromIdx( pUpdate->byPos )->GetSobAttr() );
 	if( pQuestItemAttr->GetStackNum() < pUpdate->byCurCount )
@@ -1867,7 +1868,7 @@ void PacketHandler_GSCharSkillAction(void *pPacket)
 		sSKILL_TBLDAT *pSkillTblData = reinterpret_cast<sSKILL_TBLDAT*>(pSkillTbl->FindData(pSkillAction->skillId));
 
 		CTextTable* pSkillText = API_GetTableContainer()->GetTextAllTable()->GetSkillTbl();
-		std::wstring wstrSkillName = pSkillText->GetText(pSkillTblData->Skill_Name);
+		NtlWString wstrSkillName = pSkillText->GetText(pSkillTblData->Skill_Name);
 
 		if (Logic_GetAvatarHandle() == pSkillAction->handle)
 		{
@@ -2171,7 +2172,7 @@ void PacketHandler_GSBuffActivate(void * pPacket)
 		return;
 
 	const WCHAR* pwcItemName = Logic_GetItemName(pRes->sBuffInfo.sourceTblidx);
-	if (pwcItemName == NULL || pwcItemName[0] == L'\0')
+	if (pwcItemName == NULL || pwcItemName[0] == NTL_W('\0'))
 		return;
 
 	WCHAR awcBuffer[256];
@@ -2665,7 +2666,7 @@ void PacketHandler_GSCharStateWrong(void *pPacket)
 		memset((char*)wMsg, 0, sizeof(WCHAR) * (1024));
 		::MultiByteToWideChar(GetACP(), 0, chBuffer, -1, wMsg, 1024);
 		RwInt32 nLen = (int)wcslen(wMsg);
-		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, L"", nLen, wMsg );	
+		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, NTL_W(""), nLen, wMsg );	
 	}
 
 #else
@@ -2680,7 +2681,7 @@ void PacketHandler_GSCharStateWrong(void *pPacket)
 	memset((char*)wMsg, 0, sizeof(WCHAR) * (1024));
 	::MultiByteToWideChar(GetACP(), 0, chBuffer, -1, wMsg, 1024);
 	RwUInt16 nLen = (RwUInt16)wcslen(wMsg);
-	CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, L"", nLen, wMsg );	
+	CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, NTL_W(""), nLen, wMsg );	
 
 #endif
 }
@@ -2717,7 +2718,7 @@ void PacketHandler_GSEffectAffected(void *pPacket)
 		NTL_ASSERT(pSkillTblData, "PacketHandler_GSEffectAffected => find not skill table id ( " << pEffAffected->effectTblidx << ")");
 
 		CTextTable* pSkillText = API_GetTableContainer()->GetTextAllTable()->GetSkillTbl();
-		std::wstring wstrSkillName = pSkillText->GetText(pSkillTblData->Skill_Name);
+		NtlWString wstrSkillName = pSkillText->GetText(pSkillTblData->Skill_Name);
 
 		/*sub_6209D0(*(_DWORD *)(v37 + 8));
 		sub_404DA0((int)&v177, v36, v48);
@@ -2793,7 +2794,7 @@ void PacketHandler_GSEffectAffected(void *pPacket)
 			NTL_ASSERT(pSkillTblData, "PacketHandler_GSEffectAffected => find not skill table id ( " << pEffAffected->effectTblidx << ")");
 
 			CTextTable* pSkillText = API_GetTableContainer()->GetTextAllTable()->GetSkillTbl();
-			std::wstring wstrSkillName = pSkillText->GetText(pSkillTblData->Skill_Name);
+			NtlWString wstrSkillName = pSkillText->GetText(pSkillTblData->Skill_Name);
 
 			if (pSystemEffTblData->effectCode == ACTIVE_HEAL_OVER_TIME)
 			{
@@ -2844,7 +2845,7 @@ void PacketHandler_GSEffectAffected(void *pPacket)
 				goto LABEL_138;*/
 
 			CTextTable* pItemText = API_GetTableContainer()->GetTextAllTable()->GetItemTbl();
-			std::wstring wstrItemName = pItemText->GetText(pItemTblData->Name);
+			NtlWString wstrItemName = pItemText->GetText(pItemTblData->Name);
 
 			if (pSystemEffTblData->effectCode == ACTIVE_HEAL_OVER_TIME)
 			{
@@ -2879,7 +2880,7 @@ void PacketHandler_GSEffectAffected(void *pPacket)
 	CTextTable* pSystemEffectText = API_GetTableContainer()->GetTextAllTable()->GetSystemEffectTbl();
 	if(pSystemEffTblData->Keep_Effect_Name != INVALID_TBLIDX)
 	{
-		std::wstring wstrKeepEffectName = pSystemEffectText->GetText( pSystemEffTblData->Keep_Effect_Name );
+		NtlWString wstrKeepEffectName = pSystemEffectText->GetText( pSystemEffTblData->Keep_Effect_Name );
 
 		if( wstrKeepEffectName.size() > 0)
 		{
@@ -2941,7 +2942,7 @@ void PacketHandler_GSAutoRecoverNfy(void * pPacket)
 
 
 	CTextTable* pItemText = API_GetTableContainer()->GetTextAllTable()->GetItemTbl();
-	std::wstring wstrItemName = pItemText->GetText(pItemTbl->Name);
+	NtlWString wstrItemName = pItemText->GetText(pItemTbl->Name);
 
 	CNtlSobProxy *pSobProxy = pSobObj->GetSobProxy();
 	NTL_ASSERT(pSobProxy, "PacketHandler_GSAutoRecoverNfy => sob proxy instance is null" << "sob class id( " << pSobObj->GetClassID() << " )");
@@ -2984,7 +2985,7 @@ void PacketHandler_GSAutoRecoverNfy(void * pPacket)
 	CTextTable* pSystemEffectText = API_GetTableContainer()->GetTextAllTable()->GetSystemEffectTbl();
 	if (pSystemEffTblData->Keep_Effect_Name != INVALID_TBLIDX)
 	{
-		std::wstring wstrKeepEffectName = pSystemEffectText->GetText(pSystemEffTblData->Keep_Effect_Name);
+		NtlWString wstrKeepEffectName = pSystemEffectText->GetText(pSystemEffTblData->Keep_Effect_Name);
 
 		if (wstrKeepEffectName.size() > 0)
 		{
@@ -3014,9 +3015,9 @@ void PacketHandler_DisplayNotice(void *pPacket)
 		
 	if( pDisplayText->byDisplayType == SERVER_TEXT_SYSTEM )
 	{
-		std::wstring wstrMessage = pBuffer;
+		NtlWString wstrMessage = pBuffer;
 		/*gui::RemoveLineFeed( wstrMessage );*/
-		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, L"", (RwUInt16)wstrMessage.size(), wstrMessage.c_str() );	
+		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, NTL_W(""), (RwUInt16)wstrMessage.size(), wstrMessage.c_str() );	
 	}
 	else if( pDisplayText->byDisplayType == SERVER_TEXT_NOTICE )
 	{
@@ -3024,15 +3025,15 @@ void PacketHandler_DisplayNotice(void *pPacket)
 	}
 	else if( pDisplayText->byDisplayType == SERVER_TEXT_SYSNOTICE )
 	{
-		std::wstring wstrMessage = pBuffer;
+		NtlWString wstrMessage = pBuffer;
 		CDboEventGenerator::NotifyMessage( SDboEventNotify::PUBLIC, pBuffer );
 
 		gui::RemoveLineFeed( wstrMessage );
-		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, L"", (RwUInt16)wstrMessage.size(), wstrMessage.c_str() );	
+		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, NTL_W(""), (RwUInt16)wstrMessage.size(), wstrMessage.c_str() );	
 	}
 	else if( pDisplayText->byDisplayType == SERVER_TEXT_EMERGENCY )
 	{
-		std::wstring wstrMessage = pBuffer;
+		NtlWString wstrMessage = pBuffer;
 		CNtlSLEventGenerator::BroadMsgNfy_Emergency( wstrMessage );
 	}
 
@@ -4370,7 +4371,7 @@ void PacketHandler_SystemDisplayResultCode(void* pPacket)
 	const WCHAR* szText = GetDisplayStringManager()->GetString(Logic_GetResultCodeString(pResult->wResultCode, "GU_SYSTEM_DISPLAY_RESULTCODE"), CDisplayStringManager::SERVER_SYNC_RESULT_MSG );
 	if ( NULL == szText ) return;
 
-	std::wstring wstrMessage = szText;
+	NtlWString wstrMessage = szText;
 
 	int nMsgLen = wstrMessage.size();
     nMsgLen = (nMsgLen < NTL_MAX_LENGTH_OF_CHAT_MESSAGE ? nMsgLen : NTL_MAX_LENGTH_OF_CHAT_MESSAGE);
@@ -4382,7 +4383,7 @@ void PacketHandler_SystemDisplayResultCode(void* pPacket)
 	if ( pResult->byDisplayType == SERVER_TEXT_SYSTEM )
 	{
 		gui::RemoveLineFeed( wstrMessage );
-		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, L"", (RwUInt16)wstrMessage.size(), wstrMessage.c_str() );	
+		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, NTL_W(""), (RwUInt16)wstrMessage.size(), wstrMessage.c_str() );	
 	}
 	else if ( pResult->byDisplayType == SERVER_TEXT_NOTICE )
 	{
@@ -4391,7 +4392,7 @@ void PacketHandler_SystemDisplayResultCode(void* pPacket)
 	else if ( pResult->byDisplayType == SERVER_TEXT_SYSNOTICE )
 	{
 		gui::RemoveLineFeed( wstrMessage );
-		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, L"", (RwUInt16)wstrMessage.size(), wstrMessage.c_str() );	
+		CDboEventGenerator::SayMessage( CHAT_TYPE_SYSTEM, NTL_W(""), (RwUInt16)wstrMessage.size(), wstrMessage.c_str() );	
 
 		CDboEventGenerator::NotifyMessage( SDboEventNotify::PUBLIC, pBuffer );
 	}

@@ -1,5 +1,8 @@
 #include "precomp_ntlsimulation.h"
 #include "InputHandler.h"
+#ifdef __APPLE__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlMouseMac.h"
+#endif
 
 SKeyData CInputHandler::g_LastKeyData;
 SMouseData CInputHandler::g_LastMouseData;
@@ -238,15 +241,22 @@ void CInputHandler::MouseUpHandler(unsigned int uiFlags, int nPosX, int nPosY, c
 	NTL_RETURNVOID();
 }
 
-void CInputHandler::MouseMoveHandler(unsigned int uiFlags, int nPosX, int nPosY)
+void CInputHandler::MouseMoveHandler(unsigned int uiFlags, int nPosX, int nPosY, LPARAM nativeMotion)
 {
 	NTL_FUNCTION("CInputHandler::MouseMoveHandler");
 
 	if ( !m_bActive ) return;
 
-	// while captured the cursor stays in the middle of the window, the listeners get the virtual position
+	// Listeners use an unbounded virtual position while the mouse is captured.
 	if (m_bMouseCaptureEnable && IsMouseCaptured())
 	{
+#ifdef __APPLE__
+		const POINT delta = NtlMacRelativeMouseDelta(nativeMotion);
+		if (!delta.x && !delta.y)
+			return;
+		m_sMouseCapture.ptVirtual.x += delta.x;
+		m_sMouseCapture.ptVirtual.y += delta.y;
+#else
 		POINT ptCur;
 		if (GetCursorPos(&ptCur))
 		{
@@ -257,6 +267,7 @@ void CInputHandler::MouseMoveHandler(unsigned int uiFlags, int nPosX, int nPosY)
 			m_sMouseCapture.ptVirtual.y += iDeltaY;
 			m_sMouseCapture.ptLast = ptCur;
 		}
+#endif
 
 		nPosX = m_sMouseCapture.ptVirtual.x;
 		nPosY = m_sMouseCapture.ptVirtual.y;
@@ -354,17 +365,23 @@ void CInputHandler::BeginMouseCapture(char chBtnType, int& nPosX, int& nPosY, bo
 	if (!IsMouseCaptureWndForeground())
 		return;
 
+#ifdef __APPLE__
+	if (!NtlMacBeginRelativeMouse(m_hMouseCaptureWnd))
+		return;
+#else
 	POINT ptCenter;
 	if (!GetMouseCaptureCenter(ptCenter))
 		return;
 
 	if (!::GetCursorPos(&m_sMouseCapture.ptRestore))
 		return;
+#endif
 
 	m_sMouseCapture.uiButtonMask = uiButtonBit;
 	m_sMouseCapture.ptPress.x = m_sMouseCapture.ptVirtual.x = nPosX;
 	m_sMouseCapture.ptPress.y = m_sMouseCapture.ptVirtual.y = nPosY;
 
+#ifndef __APPLE__
 	::SetCursorPos(ptCenter.x, ptCenter.y);
 	m_sMouseCapture.ptLast = ptCenter;
 
@@ -373,6 +390,7 @@ void CInputHandler::BeginMouseCapture(char chBtnType, int& nPosX, int& nPosY, bo
 		::ShowCursor(FALSE);
 		m_sMouseCapture.bCursorHidden = true;
 	}
+#endif
 }
 
 void CInputHandler::EndMouseCapture(char chBtnType, int& nPosX, int& nPosY)
@@ -394,6 +412,9 @@ void CInputHandler::EndMouseCapture(char chBtnType, int& nPosX, int& nPosY)
 
 void CInputHandler::RestoreMouseCursor(void)
 {
+#ifdef __APPLE__
+	NtlMacEndRelativeMouse(m_hMouseCaptureWnd, m_sMouseCapture.ptPress);
+#else
 	::SetCursorPos(m_sMouseCapture.ptRestore.x, m_sMouseCapture.ptRestore.y);
 
 	if (m_sMouseCapture.bCursorHidden)
@@ -401,6 +422,7 @@ void CInputHandler::RestoreMouseCursor(void)
 		::ShowCursor(TRUE);
 		m_sMouseCapture.bCursorHidden = false;
 	}
+#endif
 }
 
 void CInputHandler::UpdateMouseCapture(void)
@@ -416,12 +438,14 @@ void CInputHandler::UpdateMouseCapture(void)
 		return;
 	}
 
+#ifndef __APPLE__
 	POINT ptCenter;
 	if (!GetMouseCaptureCenter(ptCenter))
 		return;
 
 	::SetCursorPos(ptCenter.x, ptCenter.y);
 	m_sMouseCapture.ptLast = ptCenter;
+#endif
 }
 
 bool CInputHandler::IsMouseCaptureWndForeground(void)
@@ -437,6 +461,19 @@ void CInputHandler::ReleaseMouseCapture(void)
 	if (!IsMouseCaptured())
 		return;
 
+#ifdef __APPLE__
+	const unsigned int buttons = m_sMouseCapture.uiButtonMask;
+	const POINT pressPosition = m_sMouseCapture.ptPress;
+#endif
 	m_sMouseCapture.uiButtonMask = 0;
 	RestoreMouseCursor();
+#ifdef __APPLE__
+	// SDL can drop the button-up events on focus loss. End the avatar's drag
+	// without treating the cancellation as a click.
+	constexpr unsigned int cancelledPressDuration = 301;
+	if (buttons & (1u << MOUSE_LBTN))
+		MouseUpHandler(0, pressPosition.x, pressPosition.y, MOUSE_LBTN, cancelledPressDuration);
+	if (buttons & (1u << MOUSE_RBTN))
+		MouseUpHandler(0, pressPosition.x, pressPosition.y, MOUSE_RBTN, cancelledPressDuration);
+#endif
 }

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ChatSender.h"
 
 // core
@@ -123,7 +124,7 @@ VOID CChatSender::InputText( const WCHAR* pwcText )
 	if( !pwcText )
 		return;
 
-	if( pwcText[0] == L'@' )
+	if( pwcText[0] == NTL_W('@') )
 	{
 		// server command
 		GetDboGlobal()->GetGamePacketGenerator()->SendServerCommand( pwcText );
@@ -148,7 +149,7 @@ VOID CChatSender::Process_Send( const WCHAR* pText )
 		return;
 
 	// 명령어 해석
-	std::wstring strParseText;
+	NtlWString strParseText;
 	eChatType ePostType = m_pChatGui->GetChatType();
 	RwUInt8  bySendWorkType = SEND_WORK_NORMAL;
 	eChatType eChangedType = Process_Parsing( strParseText, pText, bySendWorkType );
@@ -157,7 +158,7 @@ VOID CChatSender::Process_Send( const WCHAR* pText )
 		return;
 
 	// chat filter
-	std::wstring strFilterText = GetChattingFilter()->Filtering( strParseText.c_str() );
+	NtlWString strFilterText = GetChattingFilter()->Filtering( strParseText.c_str() );
 
 
 	if( eChangedType == INVALID_CHAT_TYPE )
@@ -228,19 +229,19 @@ VOID CChatSender::Process_Send( const WCHAR* pText )
 	GetAlarmManager()->ResetRepeatCheck();
 }
 
-eChatType CChatSender::Process_Parsing( std::wstring& wstrOutputText, const WCHAR* pInputText, RwUInt8& bySendWorkType )
+eChatType CChatSender::Process_Parsing( NtlWString& wstrOutputText, const WCHAR* pInputText, RwUInt8& bySendWorkType )
 {
 	if( !pInputText )
 		return INVALID_CHAT_TYPE;
 
-	if( pInputText[0] != L'/' )
+	if( pInputText[0] != NTL_W('/') )
 	{
 		wstrOutputText = pInputText;
 		return INVALID_CHAT_TYPE;
 	}
 
 
-	std::wstring wstrOriginal = pInputText;
+	NtlWString wstrOriginal = pInputText;
 
 	// Social Action
 	SERIAL_HANDLE hHanle = GetSocialActionHandle(wstrOriginal);
@@ -278,7 +279,7 @@ eChatType CChatSender::Process_Parsing( std::wstring& wstrOutputText, const WCHA
 	return INVALID_CHAT_TYPE;
 }
 
-RwBool CChatSender::HaveShortCut(std::wstring& wstrOutput, std::wstring& wstrOriginal,
+RwBool CChatSender::HaveShortCut(NtlWString& wstrOutput, NtlWString& wstrOriginal,
 									std::string strShortcutStringIndex, std::string strLocalShortcutStringIndex)
 {
 	const WCHAR* pwcShortcut = NULL;
@@ -302,8 +303,8 @@ RwBool CChatSender::HaveShortCut(std::wstring& wstrOutput, std::wstring& wstrOri
 				}
 
 				// 대문자 비교
-				static WCHAR awcBuffer[64] = L"";
-				swprintf_s(awcBuffer, 64, L"%s", pwcShortcut);
+				static WCHAR awcBuffer[64] = NTL_W("");
+				swprintf_s(awcBuffer, 64, NTL_W("%s"), pwcShortcut);
 				wcsupr( awcBuffer );
 
 				if( wstrOriginal.compare(0, stringSize, awcBuffer) == 0 )
@@ -337,11 +338,11 @@ RwBool CChatSender::HaveShortCut(std::wstring& wstrOutput, std::wstring& wstrOri
 	return FALSE;
 }
 
-SERIAL_HANDLE CChatSender::GetSocialActionHandle(std::wstring& wstrOriginal)
+SERIAL_HANDLE CChatSender::GetSocialActionHandle(NtlWString& wstrOriginal)
 {
 	CTextTable* pChatCommandText = API_GetTableContainer()->GetTextAllTable()->GetChatCommandTbl();
 	size_t stringSize = wstrOriginal.length();
-	std::wstring wstrSocialActionCommand;
+	NtlWString wstrSocialActionCommand;
 
 	if( stringSize <= 1 )
 		return INVALID_SERIAL_ID;

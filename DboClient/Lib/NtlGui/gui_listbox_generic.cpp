@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_listbox_generic.h"
 #include "gui_listbox.h"
 #include "gui_listbox_item.h"
@@ -114,10 +115,10 @@ std::vector<CListBox_Item*> CListBox_Generic::GetSelectedItems(VOID)
 	return retval;
 }
 
-std::vector<std::wstring> CListBox_Generic::GetSelectedItemsText(VOID)
+std::vector<NtlWString> CListBox_Generic::GetSelectedItemsText(VOID)
 {
-	std::wstring buf;
-	std::vector<std::wstring> retval;
+	NtlWString buf;
+	std::vector<NtlWString> retval;
 	std::vector<CListBox_Item*>::iterator it;
 	
 	for( it = m_vecItems.begin() ; it != m_vecItems.end() ; ++it )
@@ -166,9 +167,9 @@ CListBox_Item* CListBox_Generic::GetSelectedItem(VOID)
 	return retval;
 }
 
-std::wstring CListBox_Generic::GetSelectedItemText(VOID)
+NtlWString CListBox_Generic::GetSelectedItemText(VOID)
 {
-	std::wstring retval;
+	NtlWString retval;
 	std::vector<CListBox_Item*>::iterator it;
 
 	for( it = m_vecItems.begin() ; it != m_vecItems.end() ; ++it )
@@ -211,9 +212,9 @@ CListBox_Item* CListBox_Generic::GetItem( INT nIndex )
 	return retval;
 }
 
-std::wstring CListBox_Generic::GetItemText( INT nIndex )
+NtlWString CListBox_Generic::GetItemText( INT nIndex )
 {
-	std::wstring retval;
+	NtlWString retval;
 		
 	if( nIndex >= 0 && nIndex < GetItemCount() )
 		retval = m_vecItems[nIndex]->m_pBuf->GetBuffer();
@@ -248,7 +249,7 @@ INT CListBox_Generic::AddItem( const CHAR* szText, DWORD dwData )
 
 INT CListBox_Generic::AddItem( const WCHAR* szText, DWORD dwData )
 {
-	std::wstring strText = szText;
+	NtlWString strText = szText;
 
 	if( strText.empty() )
 		return (INT)m_vecItems.size() - 1;
@@ -277,7 +278,7 @@ INT CListBox_Generic::InsertItem( const CHAR* szText, INT nIndex, DWORD dwData )
 
 INT CListBox_Generic::InsertItem( const WCHAR* szText, INT nIndex, DWORD dwData )
 {
-	std::wstring strText = szText;
+	NtlWString strText = szText;
 
 	if( strText.empty() )
 		return (INT)m_vecItems.size() - 1;
@@ -950,7 +951,7 @@ VOID CListBox_Generic::OnSetOptions( const CComponentOptions& options )
 				AddSurface( pSurfaceManager->GetSurface( file, options.GetValue( "surface", i ) ) ); 
 
 			if( options.Exists( "masksurface" ) )
-				AddMaskSurface( pSurfaceManager->GetSurface( file, options.GetValue( "masksurface" ) ) );				
+				AddMaskSurface( NtlAsLvalue(pSurfaceManager->GetSurface( file, options.GetValue( "masksurface" ) )) );				
 		}
 	}
 
@@ -1172,7 +1173,7 @@ VOID CListBox_Generic::OnMouseMove( INT nkey, INT xPos, INT yPos )
 	pItem->m_pBuf->CPtoX( nTextLength, FALSE, &nTextWidth );
 	if( nTextWidth > m_nRowWidth )
 	{
-		m_pListBox->SetToolTip( std::wstring( pItem->m_pBuf->GetBuffer() ) );
+		m_pListBox->SetToolTip( NtlWString( pItem->m_pBuf->GetBuffer() ) );
 		m_pListBox->ShowToolTip( true );
 	}
 	else

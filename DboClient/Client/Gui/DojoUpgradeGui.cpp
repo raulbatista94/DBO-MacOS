@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DojoUpgradeGui.h"
 
 
@@ -93,58 +94,58 @@ RwBool CDojoUpradeGui::Create()
 	m_pNeedItem				= (gui::CStaticBox*)GetComponent( "stbNeedItem" );
 
 
-	m_srfDojo[DOJO_VISUAL_LEVEL_1].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoLevel1" ) );
-	m_srfDojo[DOJO_VISUAL_LEVEL_2].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoLevel2" ) );
-	m_srfDojo[DOJO_VISUAL_LEVEL_3].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoLevel3" ) );
-	m_srfDojo[DOJO_VISUAL_LEVEL_4].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoLevel4" ) );
+	m_srfDojo[DOJO_VISUAL_LEVEL_1].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoLevel1" )) );
+	m_srfDojo[DOJO_VISUAL_LEVEL_2].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoLevel2" )) );
+	m_srfDojo[DOJO_VISUAL_LEVEL_3].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoLevel3" )) );
+	m_srfDojo[DOJO_VISUAL_LEVEL_4].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoLevel4" )) );
 
-	m_srfNextArrowBar	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNextArrow" ) );
+	m_srfNextArrowBar	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNextArrow" )) );
 	m_srfNextArrowBar	.SetPositionfromParent(147, 103);
 
-	m_srfNeedGuildPoint	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfGuildPoint" ) );
+	m_srfNeedGuildPoint	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfGuildPoint" )) );
 	m_srfNeedGuildPoint	.SetPositionfromParent(289, 185);
 
-	m_srfMyGuildPoint	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfGuildPoint" ) );
+	m_srfMyGuildPoint	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfGuildPoint" )) );
 	m_srfMyGuildPoint	.SetPositionfromParent(289, 209);
 
-	m_srfNeedZenny		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfZennyMark" ) );
+	m_srfNeedZenny		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfZennyMark" )) );
 	m_srfNeedZenny		.SetPositionfromParent(289, 241);
 
-	m_srfCumptionZenny	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfZennyMark" ) );
+	m_srfCumptionZenny	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfZennyMark" )) );
 	m_srfCumptionZenny	.SetPositionfromParent(289, 265);
 
-	m_srfSlot			.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlot" ) );
+	m_srfSlot			.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlot" )) );
 	m_srfSlot			.SetPositionfromParent(266, 299);
 
-	m_srfSlotFocus		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_srfSlotFocus		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_srfSlotFocus		.SetPositionfromParent(266, 299);
 
 
 	m_DojoNameBackground.SetType(CWindowby3::WT_VERTICAL);
-	m_DojoNameBackground.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoNameLeft" ) );
-	m_DojoNameBackground.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoNameCenter" ) );
-	m_DojoNameBackground.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoNameRight" ) );
+	m_DojoNameBackground.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoNameLeft" )) );
+	m_DojoNameBackground.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoNameCenter" )) );
+	m_DojoNameBackground.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfDojoNameRight" )) );
 	m_DojoNameBackground.SetSize(298, 21);
 	m_DojoNameBackground.SetPositionfromParent(11, 38);
 
 	m_NeedGuildPointBackground.SetType(CWindowby3::WT_VERTICAL);
-	m_NeedGuildPointBackground.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointLeft" ) );
-	m_NeedGuildPointBackground.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointCenter" ) );
-	m_NeedGuildPointBackground.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointRight" ) );
+	m_NeedGuildPointBackground.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointLeft" )) );
+	m_NeedGuildPointBackground.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointCenter" )) );
+	m_NeedGuildPointBackground.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointRight" )) );
 	m_NeedGuildPointBackground.SetSize(298, 50);
 	m_NeedGuildPointBackground.SetPositionfromParent(11, 180);
 
 	m_NeedZennyBackground.SetType(CWindowby3::WT_VERTICAL);
-	m_NeedZennyBackground.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointLeft" ) );
-	m_NeedZennyBackground.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointCenter" ) );
-	m_NeedZennyBackground.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointRight" ) );
+	m_NeedZennyBackground.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointLeft" )) );
+	m_NeedZennyBackground.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointCenter" )) );
+	m_NeedZennyBackground.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointRight" )) );
 	m_NeedZennyBackground.SetSize(298, 50);
 	m_NeedZennyBackground.SetPositionfromParent(11, 236);
 
 	m_NeedItemBackground.SetType(CWindowby3::WT_VERTICAL);
-	m_NeedItemBackground.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointLeft" ) );
-	m_NeedItemBackground.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointCenter" ) );
-	m_NeedItemBackground.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointRight" ) );
+	m_NeedItemBackground.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointLeft" )) );
+	m_NeedItemBackground.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointCenter" )) );
+	m_NeedItemBackground.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoUpgrade.srf", "srfNeedGuildPointRight" )) );
 	m_NeedItemBackground.SetSize(298, 50);
 	m_NeedItemBackground.SetPositionfromParent(11, 292);
 
@@ -293,8 +294,8 @@ VOID CDojoUpradeGui::SetDojoName(WCHAR* pwcGuildName)
 {
 	if( pwcGuildName && wcslen(pwcGuildName) > 0 )
 	{
-		std::wstring wstrDojoName = pwcGuildName;
-		wstrDojoName += L" ";
+		NtlWString wstrDojoName = pwcGuildName;
+		wstrDojoName += NTL_W(" ");
 		wstrDojoName += GetDisplayStringManager()->GetString("DST_DOJO");
 		m_pDojoName->SetText( wstrDojoName.c_str() );
 	}
@@ -308,9 +309,9 @@ VOID CDojoUpradeGui::SetDojoName(WCHAR* pwcGuildName)
 		}
 
 		CTextTable* pTextTable = API_GetTableContainer()->GetTextAllTable()->GetTextTbl(CTextAllTable::MAP_NAME);
-		std::wstring wstrRegionName = pTextTable->GetText(pDOJO_TBLDAT->mapName);
+		NtlWString wstrRegionName = pTextTable->GetText(pDOJO_TBLDAT->mapName);
 
-		wstrRegionName += L" ";
+		wstrRegionName += NTL_W(" ");
 		wstrRegionName += GetDisplayStringManager()->GetString("DST_DOJO");
 		m_pDojoName->SetText( wstrRegionName.c_str() );
 	}
@@ -450,7 +451,7 @@ VOID CDojoUpradeGui::SetNeedItem(sDOJO_INFO* pDOJO_INFO)
 		return;
 	}
 
-	m_pNeedItem->Format(L"%s X %d", GetDisplayStringManager()->GetString("DST_DOJO_UPGRADE_NEED_ITEM"),
+	m_pNeedItem->Format(NTL_W("%s X %d"), GetDisplayStringManager()->GetString("DST_DOJO_UPGRADE_NEED_ITEM"),
 									g_aGuildFunctionInfo[byGuildFunction].byRequiredRock);
 }
 
@@ -547,7 +548,7 @@ VOID CDojoUpradeGui::SetDojoLevel(sDOJO_INFO* pDOJO_INFO)
 	m_pDojoCurLevel->Format("Lv %d", pDOJO_INFO->byLevel);
 
 	if( pDOJO_INFO->byLevel < DBO_MAX_LEVEL_DOJO_IN_WORLD )
-		m_pDojoNextLevel->Format(L"Lv %d", pDOJO_INFO->byLevel + 1);
+		m_pDojoNextLevel->Format(NTL_W("Lv %d"), pDOJO_INFO->byLevel + 1);
 	else
 		m_pDojoNextLevel->Clear();
 }

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "MascotGui.h"
 
 // core
@@ -521,7 +522,7 @@ RwBool CMascotGui::Create()
 		m_SkillSlot[i].Create(m_pThis, DIALOG_MASCOT, REGULAR_SLOT_SKILL_TABLE);
 		m_SkillSlot[i].SetPosition_fromParent(SKILL_SLOT_X, iY);
 
-		m_surSkillLock[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect"));
+		m_surSkillLock[i].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")));
 		m_surSkillLock[i].SetPositionfromParent(SKILL_SLOT_X, iY);
 
 		m_SkillCoolTime[i].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotGrayedEffect"));
@@ -540,9 +541,9 @@ RwBool CMascotGui::Create()
 		m_slotSkillBtn[i] = m_pbtnSkill[i]->SigClicked().Connect(this, &CMascotGui::OnSkillBtnClicked);
 	}
 
-	m_surFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_surFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	// srfSlotPitchEffect does not exist and drew a white box, the yellow slot frame marks the selection
-	m_surSelect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_surSelect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_surFocus.Show(FALSE);
 	m_surSelect.Show(FALSE);
 
@@ -1375,7 +1376,7 @@ VOID CMascotGui::RefreshInfo(VOID)
 		m_psttbSummoned->Clear();
 
 	// vp
-	m_psttbVp->Format(L"%u / %u", pData->dwCurVP, pData->dwMaxVP);
+	m_psttbVp->Format(NTL_W("%u / %u"), pData->dwCurVP, pData->dwMaxVP);
 	m_ppgbVp->SetRange(0, max((RwInt32)pData->dwMaxVP, 1));
 	m_ppgbVp->SetPos(pData->dwCurVP);
 
@@ -1389,7 +1390,7 @@ VOID CMascotGui::RefreshInfo(VOID)
 	}
 	else
 	{
-		m_psttbExp->Format(L"%u / %u", pData->dwCurExp, dwNeedExp);
+		m_psttbExp->Format(NTL_W("%u / %u"), pData->dwCurExp, dwNeedExp);
 		m_ppgbExp->SetRange(0, (RwInt32)dwNeedExp);
 		m_ppgbExp->SetPos(pData->dwCurExp);
 	}
@@ -1413,7 +1414,7 @@ VOID CMascotGui::RefreshSkills(VOID)
 			m_SkillSlot[i].Clear();
 			m_surSkillLock[i].Show(TRUE);
 			m_pbtnSkill[i]->Enable(false);
-			m_pbtnSkill[i]->SetToolTip(L"");
+			m_pbtnSkill[i]->SetToolTip(NTL_W(""));
 			continue;
 		}
 

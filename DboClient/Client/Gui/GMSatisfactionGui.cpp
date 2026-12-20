@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "GMChatGui.h"
 
 // core
@@ -42,8 +43,8 @@ RwBool CGMChatGui::Create()
 	// 다이얼로그 제목
 	m_pDialogName	= (gui::CStaticBox*)GetComponent( "stbDialogName" );
 	m_pDialogName->SetPosition(DBOGUI_DIALOG_TITLE_X, DBOGUI_DIALOG_TITLE_Y);
-	WCHAR awcBuffer[256] = L"";
-	swprintf_s(awcBuffer, 256, L"GM 대화창 : ", GetPetitionManager()->GetChattingGMName() );
+	WCHAR awcBuffer[256] = NTL_W("");
+	swprintf_s(awcBuffer, 256, NTL_W("GM 대화창 : "), GetPetitionManager()->GetChattingGMName() );
 	m_pDialogName->SetText( awcBuffer );
 
 	// 대화내용

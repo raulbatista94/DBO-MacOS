@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboVirtualServer.h"
 
 // shared
@@ -454,7 +455,7 @@ void CDboVirtualServer::SendServerListRes(void *pPacket)
 	sCU_SERVER_FARM_INFO sPackeFarmInfo;
 	sPackeFarmInfo.wOpCode = CU_SERVER_FARM_INFO;
 	sPackeFarmInfo.serverFarmInfo.serverFarmId = 0;
-	wcscpy_s(sPackeFarmInfo.serverFarmInfo.wszGameServerFarmName, NTL_MAX_SIZE_SERVER_FARM_NAME_UNICODE, L"바보서버");
+	wcscpy_s(sPackeFarmInfo.serverFarmInfo.wszGameServerFarmName, NTL_MAX_SIZE_SERVER_FARM_NAME_UNICODE, NTL_W("바보서버"));
 
 	SendEvent(sizeof(sPackeFarmInfo), &sPackeFarmInfo);
 
@@ -472,7 +473,7 @@ void CDboVirtualServer::SendOneServerRes(void *pPacket)
 	sCU_SERVER_FARM_INFO sPackeFarmInfo;
 	sPackeFarmInfo.wOpCode = CU_SERVER_FARM_INFO;
 	sPackeFarmInfo.serverFarmInfo.serverFarmId = 0;
-	wcscpy_s(sPackeFarmInfo.serverFarmInfo.wszGameServerFarmName, NTL_MAX_SIZE_SERVER_FARM_NAME_UNICODE, L"바보서버");
+	wcscpy_s(sPackeFarmInfo.serverFarmInfo.wszGameServerFarmName, NTL_MAX_SIZE_SERVER_FARM_NAME_UNICODE, NTL_W("바보서버"));
 
 	SendEvent(sizeof(sPackeFarmInfo), &sPackeFarmInfo);
 
@@ -532,7 +533,7 @@ void CDboVirtualServer::SendCharAddRes(void *pPacket)
 	sPacket.wOpCode = CU_CHARACTER_ADD_RES;
 	sPacket.wResultCode = CHARACTER_SUCCESS;
 	sPacket.sPcDataSummary.charId = uiCharId;
-	memcpy(sPacket.sPcDataSummary.awchName, pRecv->awchCharName, sizeof(wchar_t)* NTL_MAX_SIZE_CHAR_NAME);
+	memcpy(sPacket.sPcDataSummary.awchName, pRecv->awchCharName, sizeof(WCHAR)* NTL_MAX_SIZE_CHAR_NAME);
 	sPacket.sPcDataSummary.byRace = pRecv->byRace;
 	sPacket.sPcDataSummary.byClass = pRecv->byClass;
 	sPacket.sPcDataSummary.byGender = pRecv->byGender;
@@ -820,7 +821,7 @@ void CDboVirtualServer::SendPlayerCreate(void)
 	sPacket.sObjectInfo.objType = OBJTYPE_PC;
 	sPacket.sObjectInfo.pcBrief.byLevel = 1;
 	sPacket.sObjectInfo.pcBrief.tblidx = 1;
-	wcscpy_s(sPacket.sObjectInfo.pcBrief.awchName, NTL_MAX_SIZE_CHAR_NAME, L"하하하");
+	wcscpy_s(sPacket.sObjectInfo.pcBrief.awchName, NTL_MAX_SIZE_CHAR_NAME, NTL_W("하하하"));
 	sPacket.sObjectInfo.pcBrief.wCurLP = 100;
 	sPacket.sObjectInfo.pcBrief.wMaxLP = 100;
 	sPacket.sObjectInfo.pcBrief.fSpeed = 7.0f;

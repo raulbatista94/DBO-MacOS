@@ -40,9 +40,9 @@ typedef std::list<sCommunityMember*>::iterator			COMMUNITY_ITER;
 #define dCOMMUNITY_GROUP_SORT(bAscentValue, function_Ascent, function_Decent) \
 {	\
 	if( bAscentValue )	\
-	std::stable_sort(m_listMember.begin(), m_listMember.end(), function_Ascent);	\
+	m_listMember.sort(function_Ascent);	\
 	else	\
-	std::stable_sort(m_listMember.begin(), m_listMember.end(), function_Decent);	\
+	m_listMember.sort(function_Decent);	\
 	break;	\
 }
 

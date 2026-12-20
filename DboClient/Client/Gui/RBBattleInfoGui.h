@@ -9,6 +9,7 @@
 #define __RB_BATTLE_ENEMY_PARTY_INFO_GUI_H__
 
 #include "NtlParty.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLGui.h"
 #include "ceventhandler.h"
 #include "SurfaceGui.h"
@@ -25,7 +26,7 @@ public:
 
 	//! Operation
 	VOID	SetUI( gui::CStaticBox* pName );
-	VOID	SetData( RwUInt32 hSerial, RwUInt8 byClass, std::wstring& wstrName );
+	VOID	SetData( RwUInt32 hSerial, RwUInt8 byClass, NtlWString& wstrName );
 	VOID	SetState( RwUInt8 byState );
 	VOID	SetEnable( RwBool bEnable );
 	VOID	InitData(VOID);

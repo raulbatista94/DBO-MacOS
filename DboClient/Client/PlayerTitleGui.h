@@ -2,6 +2,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // presentation
 #include "NtlPLGui.h"
@@ -25,7 +26,7 @@ class CPlayerTitleGui : public CNtlPLGui, public RWS::CEventHandler
 
 		RwUInt32		titleIdx;		//< Title table index
 		bool			bRegistered;	//< Is title available flag
-		std::wstring	wstrEffect[3];	// NTL_MAX_CHAR_TITLE_EFFECT effect text
+		NtlWString	wstrEffect[3];	// NTL_MAX_CHAR_TITLE_EFFECT effect text
 		int				nEffectCount;
 	};
 

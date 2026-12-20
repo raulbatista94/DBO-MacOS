@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "MrPoPoHandler.h"
 #include "DboGlobal.h"
 #include "TableContainer.h"
@@ -138,7 +139,7 @@ void CMrPoPoHandler::HandleEvent( RwInt32 nMsg, DWORD param )
 RwBool CMrPoPoHandler::SendServerCommand( const WCHAR* pwszCommand )
 {
     // the game server takes "@" commands, and only in the game
-    if(pwszCommand == NULL || pwszCommand[0] != L'@' || GetNtlSLGlobal()->GetSobAvatar() == NULL)
+    if(pwszCommand == NULL || pwszCommand[0] != NTL_W('@') || GetNtlSLGlobal()->GetSobAvatar() == NULL)
         return FALSE;
 
     // the packet copies it with wcscpy_s, a longer one would hit the invalid parameter handler
@@ -161,7 +162,7 @@ void CMrPoPoHandler::OnCollectDragonBall( RwUInt8 byBallType )
         WCHAR wBuf[64];
         for(RwInt32 i = 0; i < NTL_ITEM_MAX_DRAGONBALL; ++i)
         {
-            swprintf_s(wBuf, L"@additem %u", pData->aBallTblidx[i]);
+            swprintf_s(wBuf, NTL_W("@additem %u"), pData->aBallTblidx[i]);
             SendServerCommand(wBuf);
         }
         return;
@@ -190,7 +191,7 @@ void CMrPoPoHandler::OnLearnAllSkill()
         if(pSkillContainer->GetSkillFromTableId(pData->tblidx))
             continue;
 
-        swprintf_s(wBuf, L"@addskill %u", pData->tblidx);
+        swprintf_s(wBuf, NTL_W("@addskill %u"), pData->tblidx);
         SendServerCommand(wBuf);
     }
 }

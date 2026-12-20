@@ -16,7 +16,7 @@ CNtlPLRefractionEffect::~CNtlPLRefractionEffect(void)
 
     m_pVertices = NULL;           
 
-    for each(WaveElement* pWave in m_listWaveElement)
+    for (WaveElement* pWave : m_listWaveElement)
     {
         NTL_DELETE(pWave);
     }

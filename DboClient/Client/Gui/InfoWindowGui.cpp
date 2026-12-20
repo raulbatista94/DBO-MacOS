@@ -1,5 +1,6 @@
 ﻿#include "precomp_dboclient.h"
 #include "InfoWindowGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // Presentation
 #include "NtlPLDef.h"
@@ -763,7 +764,7 @@ VOID CInfoWindowGui::SetRecipeInfo( sITEM_RECIPE_TBLDAT* pRecipeTblData )
 		else
 		{
 			WCHAR awcBuffer[128];
-			swprintf_s(awcBuffer, 128, L"Not exist ITEM_TEXT_TABLE of index : %d", pRecipeTblData->dwName );
+			swprintf_s(awcBuffer, 128, NTL_W("Not exist ITEM_TEXT_TABLE of index : %d"), pRecipeTblData->dwName );
 			m_pmdBox->SetItem( awcBuffer, "RecipeName", FONT_TITLE, COMP_TEXT_LEFT, INFOCOLOR_0 );
 		}
 
@@ -792,7 +793,7 @@ VOID CInfoWindowGui::SetRecipeInfo( sITEM_RECIPE_TBLDAT* pRecipeTblData )
 				sITEM_TBLDAT* pItemData = (sITEM_TBLDAT*)API_GetTableContainer()->GetItemTable()->FindData( pRecipeTblData->asMaterial[i].materialTblidx );
 				if( pItemData )
 				{
-					std::wstring strItem = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( pItemData->Name );
+					NtlWString strItem = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( pItemData->Name );
 
 					CHAR acBuffer[16];
 					sprintf_s( acBuffer, 16, "Material%d", i );
@@ -813,13 +814,13 @@ VOID CInfoWindowGui::SetRecipeInfo( sITEM_RECIPE_TBLDAT* pRecipeTblData )
 				// The item text comes out.
 				sITEM_TBLDAT* pItemData = (sITEM_TBLDAT*)API_GetTableContainer()->GetItemTable()->FindData( pRecipeTblData->asCreateItemTblidx[i].itemTblidx );
 
-				std::wstring strItem = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( pItemData->Name );
+				NtlWString strItem = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( pItemData->Name );
 
 				CHAR acBuffer[16];
 				sprintf_s( acBuffer, 16, "Create%d", i );
 
 				WCHAR awcBuffer[128];
-				swprintf_s(awcBuffer, 128, L"%s(%s, %d%%)", strItem.c_str(), Logic_GetItemRankName(pItemData->byRank), pRecipeTblData->asCreateItemTblidx[i].itemRate);
+				swprintf_s(awcBuffer, 128, NTL_W("%s(%s, %d%%)"), strItem.c_str(), Logic_GetItemRankName(pItemData->byRank), pRecipeTblData->asCreateItemTblidx[i].itemRate);
 
 				m_pmdBox->SetItem( awcBuffer, acBuffer, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_7);
 			}
@@ -1185,19 +1186,19 @@ VOID CInfoWindowGui::SetActionSkillInfo( CNtlSobActionSkill* pActionSkill )
 		sCHAT_COMMAND_TBLDAT* pChatCommandData = reinterpret_cast<sCHAT_COMMAND_TBLDAT*>( pChatCommandTable->FindData( pActionData->chat_Command_Index ) );
 		CTextTable* pChatCommandText = API_GetTableContainer()->GetTextAllTable()->GetChatCommandTbl();
 
-		std::wstring strBuf;
+		NtlWString strBuf;
 		RwInt32 i;
 		for( i = 0 ; i < NTL_MAX_CHAT_COMMAND ; ++i )	
 		{
 			if( pChatCommandData->aChat_Command[i] == INVALID_TBLIDX )
 				break;
 
-			std::wstring wstrChatCommand = pChatCommandText->GetText( pChatCommandData->aChat_Command[i] );
+			NtlWString wstrChatCommand = pChatCommandText->GetText( pChatCommandData->aChat_Command[i] );
 
 			if( i > 0 ) 
-				strBuf += L", ";
+				strBuf += NTL_W(", ");
 
-			strBuf += L"/";
+			strBuf += NTL_W("/");
 			strBuf += wstrChatCommand;
 		}	
 
@@ -1309,7 +1310,7 @@ VOID CInfoWindowGui::SetJustWTextInfo( WCHAR* szText )
 	m_pmdBox->DrawItem();
 }
 
-VOID CInfoWindowGui::SetCharTitleEffectInfo( const std::wstring* pEffectText )
+VOID CInfoWindowGui::SetCharTitleEffectInfo( const NtlWString* pEffectText )
 {
 	m_pmdBox->Clear();
 
@@ -1323,11 +1324,11 @@ VOID CInfoWindowGui::SetCharTitleEffectInfo( const std::wstring* pEffectText )
 		size_t nStart = 0;
 		while( nStart <= pEffectText->size() )
 		{
-			size_t nEnd = pEffectText->find( L'\n', nStart );
-			if( nEnd == std::wstring::npos )
+			size_t nEnd = pEffectText->find( NTL_W('\n'), nStart );
+			if( nEnd == NtlWString::npos )
 				nEnd = pEffectText->size();
 
-			std::wstring wstrLine = pEffectText->substr( nStart, nEnd - nStart );
+			NtlWString wstrLine = pEffectText->substr( nStart, nEnd - nStart );
 
 			sprintf_s( szName, "charTitleEffect%d", nLine++ );
 			m_pmdBox->SetItem( wstrLine.c_str(), szName, FONT_TEXT, COMP_TEXT_CENTER, RANKBATTLE_COLOR_GREEN );
@@ -1357,7 +1358,7 @@ VOID CInfoWindowGui::SetWeightInfo(VOID)
 
 	m_pmdBox->Format( "weightCurrent", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString( "DST_LIMIT_CURRENTWEIGHT" ), uiWeight );
 	m_pmdBox->Format( "weightMax", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString( "DST_LIMIT_MAXWEIGHT" ), uiWeightLimit );
-	m_pmdBox->Format( "weightRate", FONT_TEXT, COMP_TEXT_LEFT, s_auiLevelColor[byColorIdx], 0, FALSE, L"%.1f%%", Dbo_GetWeightRateInPercent( uiWeight, uiWeightLimit ) );
+	m_pmdBox->Format( "weightRate", FONT_TEXT, COMP_TEXT_LEFT, s_auiLevelColor[byColorIdx], 0, FALSE, NTL_W("%.1f%%"), Dbo_GetWeightRateInPercent( uiWeight, uiWeightLimit ) );
 
 	// effects of the current overweight level
 	sCOMMONCONFIG_VALUE_DATA* pEffectData = API_GetTableContainer()->GetCommonConfigTable()->GetOverweightEffect( byLevel );
@@ -1379,13 +1380,13 @@ VOID CInfoWindowGui::SetWeightInfo(VOID)
 
 			for( RwInt32 j = 0; j < NTL_MAX_EFFECT_IN_SKILL; ++j )
 			{
-				std::wstring wstrText;
+				NtlWString wstrText;
 				if( !Logic_GetSystemEffectText( pSkillData->skill_Effect[j], (RwReal)pSkillData->aSkill_Effect_Value[j], wstrText, pSkillData->bySkill_Effect_Type[j] ) )
 					continue;
 
 				// penalties are the curse / *_DOWN effects
 				sSYSTEM_EFFECT_TBLDAT* pEffect = reinterpret_cast<sSYSTEM_EFFECT_TBLDAT*>( pSystemEffectTable->FindData( pSkillData->skill_Effect[j] ) );
-				RwBool bPenalty = pEffect && ( Dbo_IsCurseType( pEffect->byActive_Effect_Type ) || wcsstr( pEffect->wszName, L"_DOWN" ) != NULL );
+				RwBool bPenalty = pEffect && ( Dbo_IsCurseType( pEffect->byActive_Effect_Type ) || wcsstr( pEffect->wszName, NTL_W("_DOWN") ) != NULL );
 
 				sprintf_s( szName, "weightEffect%d", nLine++ );
 				m_pmdBox->SetItem( wstrText.c_str(), szName, FONT_TEXT, COMP_TEXT_LEFT, bPenalty ? INFOCOLOR_5 : RANKBATTLE_COLOR_GREEN );
@@ -1408,7 +1409,7 @@ VOID CInfoWindowGui::SetQuestIndicateInfo( RwUInt32 uiQuestTitle, RwUInt32 uiQue
 		if( pQuestTitle )
 			m_pmdBox->SetItem( gui::GetHtmlFromMemoryString( pQuestTitle->wstrText.c_str(), pQuestTitle->wstrText.size() ).c_str(), "QuestInfoTitle", FONT_TITLE, COMP_TEXT_CENTER, INFOCOLOR_0 );
 		else
-			m_pmdBox->Format( "QuestInfoTitle", FONT_TITLE, COMP_TEXT_CENTER, INFOCOLOR_0, 0, FALSE, L"CInfoWndowGui::SetQuestIndicateInfo : QuestTextData (%u) index is invalid", uiQuestTitle );
+			m_pmdBox->Format( "QuestInfoTitle", FONT_TITLE, COMP_TEXT_CENTER, INFOCOLOR_0, 0, FALSE, NTL_W("CInfoWndowGui::SetQuestIndicateInfo : QuestTextData (%u) index is invalid"), uiQuestTitle );
 	}
 
 	m_pmdBox->SetBlankLine( INFOWND_BLANKLINE_HEIGHT );
@@ -1419,7 +1420,7 @@ VOID CInfoWindowGui::SetQuestIndicateInfo( RwUInt32 uiQuestTitle, RwUInt32 uiQue
 		if( pQuestGoal )
 			m_pmdBox->SetItem( gui::GetHtmlFromMemoryString( pQuestGoal->wstrText.c_str(), pQuestGoal->wstrText.size(), TRUE ).c_str(), "QuestInfoGoal", FONT_TEXT, COMP_TEXT_CENTER, INFOCOLOR_0 );
 		else
-			m_pmdBox->Format( "QuestInfoTitle", FONT_TITLE, COMP_TEXT_CENTER, INFOCOLOR_0, 0, FALSE, L"CInfoWndowGui::SetQuestIndicateInfo : QuestTextData (%u) index is invalid", uiQuestGoal );
+			m_pmdBox->Format( "QuestInfoTitle", FONT_TITLE, COMP_TEXT_CENTER, INFOCOLOR_0, 0, FALSE, NTL_W("CInfoWndowGui::SetQuestIndicateInfo : QuestTextData (%u) index is invalid"), uiQuestGoal );
 	}	
 
 	m_pmdBox->DrawItem();
@@ -1552,13 +1553,13 @@ VOID CInfoWindowGui::SetItemInfo_Name(gui::CMDStaticBox* pmdBox, sITEM_TBLDAT* p
 	RwUInt32 uiColor = Logic_GetItemRankColor(ucRank);
 
 	// Retrieve the item name from the item table using its ID and store it in a string
-	std::wstring strBuf = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText(pData->Name);
+	NtlWString strBuf = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText(pData->Name);
 
 	// If the item is not a Dragon Ball type and has a grade (upgrade level), append the grade level to the name
 	if (pData->byItem_Type != ITEM_TYPE_DRAGONBALL && ucGrade > 0)
 	{
 		WCHAR buf[16];
-		swprintf_s(buf, 16, L" + %u", ucGrade);  // Format the grade and append it to the item name
+		swprintf_s(buf, 16, NTL_W(" + %u"), ucGrade);  // Format the grade and append it to the item name
 		strBuf += buf;
 	}
 
@@ -1704,7 +1705,7 @@ VOID CInfoWindowGui::SetItemInfo_EquipLimit( gui::CMDStaticBox* pmdBox, sITEM_TB
 		else
 			uiColor = INFOCOLOR_5;
 
-		std::wstring strBuf;
+		NtlWString strBuf;
 		RwUInt32 flagGenderType = pData->dwNeed_Gender_Bit_Flag;
 
 		if (flagGenderType == GENDER_ALL_FLAG)
@@ -1716,19 +1717,19 @@ VOID CInfoWindowGui::SetItemInfo_EquipLimit( gui::CMDStaticBox* pmdBox, sITEM_TB
 			if (flagGenderType & GENDER_MALE_FLAG)
 			{
 				strBuf += GetDisplayStringManager()->GetString("DST_AVATAR_SEX_MALE");
-				strBuf += L", ";
+				strBuf += NTL_W(", ");
 			}
 			if (flagGenderType & GENDER_FEMALE_FLAG)
 			{
 				strBuf += GetDisplayStringManager()->GetString("DST_AVATAR_SEX_FEMALE");
-				strBuf += L", ";
+				strBuf += NTL_W(", ");
 			}
 			if (flagGenderType & GENDER_ONE_SEX_FLAG)
 			{
 				strBuf += GetDisplayStringManager()->GetString("DST_AVATAR_SEX_NOT_EXIST");
 			}
 
-			std::wstring::size_type sizeT = strBuf.find_last_of(',');
+			NtlWString::size_type sizeT = strBuf.find_last_of(',');
 			strBuf.erase(sizeT);
 		}
 
@@ -1739,7 +1740,7 @@ VOID CInfoWindowGui::SetItemInfo_EquipLimit( gui::CMDStaticBox* pmdBox, sITEM_TB
 	// Class wear restriction
 	if( pData->dwNeed_Class_Bit_Flag != NTL_ITEM_ALL_USE_FLAG )
 	{
-		std::wstring strBuf;
+		NtlWString strBuf;
 
 		if( pData->dwNeed_Class_Bit_Flag == 0x7F )
 			strBuf = GetDisplayStringManager()->GetString("DST_ITEM_ALL_RACE");
@@ -1822,86 +1823,86 @@ VOID CInfoWindowGui::SetItemInfo_EquipLimit( gui::CMDStaticBox* pmdBox, sITEM_TB
 
 	if( pData->dwEquip_Slot_Type_Bit_Flag != INVALID_WORD )
 	{
-		std::wstring strBuf;
+		NtlWString strBuf;
 		RwUInt32 flagSlotType = pData->dwEquip_Slot_Type_Bit_Flag;
 
 		if( flagSlotType & EQUIP_SLOT_FLAG_HAND	)
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_HAND" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_SUB_WEAPON )
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_SUB_WEAPON" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_JACKET )
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_JACKET" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_PANTS )
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_PANTS" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_BOOTS )
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_BOOTS" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_SCOUTER )
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_SCOUTER" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_QUEST)
 		{
 			strBuf += GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_QUEST");
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_NECKLACE	)
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_NECKLACE" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_EARRING_1 || flagSlotType & EQUIP_SLOT_FLAG_EARRING_2 )
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_EARRING" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if( flagSlotType & EQUIP_SLOT_FLAG_RING_1 || flagSlotType & EQUIP_SLOT_FLAG_RING_2 )
 		{
 			strBuf += GetDisplayStringManager()->GetString( "DST_EQUIP_SLOT_TYPE_RING" );
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if (flagSlotType & EQUIP_SLOT_FLAG_COSTUME_SET)
 		{
 			strBuf += GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_DOGI");
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if (flagSlotType & EQUIP_SLOT_FLAG_COSTUME_HAIR_STYLE)
 		{
 			strBuf += GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_HAIR");
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if (flagSlotType & EQUIP_SLOT_FLAG_COSTUME_MASK)
 		{
 			strBuf += GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_ACCESSORY1");
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if (flagSlotType & EQUIP_SLOT_FLAG_COSTUME_HAIR_ACCESSORY)
 		{
 			strBuf += GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_ACCESSORY2");
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 		if (flagSlotType & EQUIP_SLOT_FLAG_COSTUME_BACK_ACCESSORY)
 		{
 			strBuf += GetDisplayStringManager()->GetString("DST_EQUIP_SLOT_TYPE_ACCESSORY3");
-			strBuf += L", ";
+			strBuf += NTL_W(", ");
 		}
 
-		std::wstring::size_type sizeT = strBuf.find_last_of( ',' );
+		NtlWString::size_type sizeT = strBuf.find_last_of( ',' );
 		strBuf.erase( sizeT );
 
 		const WCHAR* pString = GetDisplayStringManager()->GetString( "DST_ITEM_EQUIP_SLOT_TEXT" );
@@ -1937,7 +1938,7 @@ void CInfoWindowGui::SetItemInfo_DogiBallEffect(gui::CMDStaticBox * pmdBox, sITE
 		RwChar buf[32];
 		for (DWORD i = 0; i < NTL_MAX_EFFECT_IN_ITEM; i++)
 		{
-			std::wstring wstrText;
+			NtlWString wstrText;
 
 			sITEM_ENCHANT_TBLDAT* pItemEnchantData = reinterpret_cast<sITEM_ENCHANT_TBLDAT*>(pItemEnchantTable->FindData((TBLIDX)pItemAttr->GetOptionSet()->GetRandomOptionIndex(6+i)));
 			if (pItemEnchantData)
@@ -1984,7 +1985,7 @@ RwBool CInfoWindowGui::SetItemInfo_SpecialClass( gui::CMDStaticBox* pmdBox, sITE
 {
 	RwUInt32 uiColor = 0;
 	WCHAR* pString = NULL;
-	std::wstring wstrBuf;
+	NtlWString wstrBuf;
 	RwBool bSpecialEffect = FALSE;
 
 	if( pData->byClass_Special != INVALID_BYTE || pData->byRace_Special != INVALID_BYTE )
@@ -2009,110 +2010,110 @@ RwBool CInfoWindowGui::SetItemInfo_SpecialClass( gui::CMDStaticBox* pmdBox, sITE
 		if( FlagClassSpecial & PC_CLASS_FLAG_HUMAN_FIGHTER )
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_HUMAN_FIGHTER" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_HUMAN_MYSTIC )
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_HUMAN_MYSTIC" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_HUMAN_ENGINEER )		 
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_ENGINEER" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_STREET_FIGHTER )
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_STREET_FIGHTER" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_SWORD_MASTER )  
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_SWORD_MASTER" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_CRANE_ROSHI )   
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_CRANE_ROSHI" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_TURTLE_ROSHI )  
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_TURTLE_ROSHI" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_GUN_MANIA )     
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_GUN_MANIA" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_MECH_MANIA )    
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_MECH_MANIA" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_NAMEK_FIGHTER ) 
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_NAMEK_FIGHTER" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_NAMEK_MYSTIC )  
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_NAMEK_MYSTIC" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_DARK_WARRIOR )  
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_DARK_WARRIOR" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_SHADOW_KNIGHT )
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_SHADOW_KNIGHT" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_POCO_SUMMONER ) 
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_POCO_SUMMONER" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_DENDEN_HEALER )
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_DENDEN_HEALER" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_MIGHTY_MAJIN )  
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_MIGHTY_MAJIN" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_WONDER_MAJIN )  
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_WONDER_MAJIN" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_GRAND_MA )      
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_GRAND_MA" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_ULTI_MA )       
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_ULTI_MA" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_PLAS_MA )      
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_PLAS_MA" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 		if( FlagClassSpecial & PC_CLASS_FLAG_KAR_MA )        
 		{
 			wstrBuf += GetDisplayStringManager()->GetString( "DST_KAR_MA" );
-			wstrBuf += L", ";
+			wstrBuf += NTL_W(", ");
 		}
 
-		std::wstring::size_type sizeT = wstrBuf.find_last_of( ',' );
+		NtlWString::size_type sizeT = wstrBuf.find_last_of( ',' );
 		wstrBuf.erase( sizeT );
 		pString = const_cast<WCHAR*>( wstrBuf.c_str() );
 		pmdBox->SetItem( pString, "SpacialClassValue", FONT_TEXT, COMP_TEXT_LEFT, uiColor );
@@ -2181,7 +2182,7 @@ VOID CInfoWindowGui::SetItemInfo_Parameter( gui::CMDStaticBox* pmdBox, sITEM_TBL
 	// Item Parameter
 	WCHAR* pString = NULL;	
 	const WCHAR* pDiffString = GetDisplayStringManager()->GetString( "DST_ITEM_DIFF_STATUS" );
-	const WCHAR* pTotalString = L"(%u)";
+	const WCHAR* pTotalString = NTL_W("(%u)");
 
 	if( pData->wPhysical_Offence != INVALID_WORD )
 	{
@@ -2275,14 +2276,14 @@ VOID CInfoWindowGui::SetItemInfo_Parameter( gui::CMDStaticBox* pmdBox, sITEM_TBL
 			if( Logic_IsUIDevInfoVisible() )
 			{
 				sprintf_s( buf, 32, "UserItemTableId %u Error", pData->Use_Item_Tblidx );
-				pmdBox->Format( buf, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5, 0, FALSE, L"There's no UsetItemTblID %u", pData->Use_Item_Tblidx );
+				pmdBox->Format( buf, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5, 0, FALSE, NTL_W("There's no UsetItemTblID %u"), pData->Use_Item_Tblidx );
 			}
 			return;
 		}
 
 		for( RwInt32 i = 0 ; i < NTL_MAX_EFFECT_IN_ITEM ; ++i )
 		{
-			std::wstring wstrText;
+			NtlWString wstrText;
 
 			if( GetSystemEffectData( pUseItemData->aSystem_Effect[i], (float)pUseItemData->aSystem_Effect_Value[i], wstrText, pUseItemData->abySystem_Effect_Type[i] ) )
 			{
@@ -2326,7 +2327,7 @@ RwBool CInfoWindowGui::SetItemInfo_Option( gui::CMDStaticBox* pmdBox, sITEM_TBLD
 		if( Logic_IsUIDevInfoVisible() )
 		{
 			sprintf_s( buf, 32, "OptionIdError%d", nOrder );
-			pmdBox->Format( buf, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5, 0, FALSE, L"Invalid OptionTbl Index ( %u )", uiOptionTblIdx );
+			pmdBox->Format( buf, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5, 0, FALSE, NTL_W("Invalid OptionTbl Index ( %u )"), uiOptionTblIdx );
 		}		
 		return TRUE;
 	}
@@ -2346,7 +2347,7 @@ RwBool CInfoWindowGui::SetItemInfo_Option( gui::CMDStaticBox* pmdBox, sITEM_TBLD
 	
 	for( RwInt32 i = 0 ; i < NTL_MAX_SYSTEM_EFFECT_COUNT ; ++i )
 	{
-		std::wstring wstrText;
+		NtlWString wstrText;
 
 		if( GetSystemEffectData( pItemOptionData->system_Effect[i], (RwReal)pItemOptionData->nValue[i], wstrText, pItemOptionData->bAppliedInPercent[i] ) )
 		{
@@ -2410,7 +2411,7 @@ RwBool CInfoWindowGui::SetItemInfo_RandomOption(gui::CMDStaticBox* pmdBox, sITEM
 			sITEM_ENCHANT_TBLDAT* pItemEnchantData = reinterpret_cast<sITEM_ENCHANT_TBLDAT*>(pItemEnchantTable->FindData(pItemOptionSet->GetRandomOptionIndex(i)));
 			if (pItemEnchantData)
 			{
-				std::wstring wstrText;
+				NtlWString wstrText;
 
 				if (GetSystemEffectData(pItemEnchantData->seTblidx, (RwReal)pItemOptionSet->GetRandomOptionValue(i), wstrText, (RwUInt8)pItemEnchantData->bSeType))
 				{
@@ -2496,7 +2497,7 @@ VOID CInfoWindowGui::SetItemInfo_SetItem( gui::CMDStaticBox* pmdBox, sITEM_TBLDA
 	if( !pSetItemData)
 	{
 		if( Logic_IsUIDevInfoVisible() )
-			pmdBox->Format( "SetItemInfoError", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5, 0, FALSE, L"There is no SetItemTblID %u", pData->set_Item_Tblidx );			
+			pmdBox->Format( "SetItemInfoError", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5, 0, FALSE, NTL_W("There is no SetItemTblID %u"), pData->set_Item_Tblidx );			
 
 		return;
 	}
@@ -2680,7 +2681,7 @@ BOOL CInfoWindowGui::SetItemInfo_LimitState( gui::CMDStaticBox* pmdBox, sITEM_TB
 
 		if (byRestrictState == ITEM_RESTRICT_STATE_TYPE_SEAL) // check if item is sealed
 		{
-			swprintf_s(wchRestriction, L"%s%s%s",
+			swprintf_s(wchRestriction, NTL_W("%s%s%s"),
 				Logic_GetItemRestrictionString(byRestrictState),
 				GetDisplayStringManager()->GetString("DST_REVERTED_ACTIVATE"),
 				GetDisplayStringManager()->GetString("DST_SEALING_MODE"));
@@ -2689,7 +2690,7 @@ BOOL CInfoWindowGui::SetItemInfo_LimitState( gui::CMDStaticBox* pmdBox, sITEM_TB
 		}
 		else if (byRestrictState != ITEM_RESTRICT_STATE_TYPE_NONE) // check if restriction active
 		{
-			swprintf_s(wchRestriction, L"%s%s",
+			swprintf_s(wchRestriction, NTL_W("%s%s"),
 				Logic_GetItemRestrictionString(byRestrictState),
 				GetDisplayStringManager()->GetString("DST_REVERTED_ACTIVATE"));
 
@@ -2810,7 +2811,7 @@ VOID CInfoWindowGui::SetSkillInfo_NameGradeClass( sSKILL_TBLDAT* pData, RwBool b
 	m_pmdBox->Format( "SkillGrade", FONT_TEXT, COMP_TEXT_RIGHT, uiColor, 10, TRUE, pString, pData->bySkill_Grade );
 
 	m_pmdBox->SetBlankLine(INFOWND_BLANKLINE_HEIGHT);
-	m_pmdBox->Format("Tblidx", FONT_TEXT, COMP_TEXT_LEFT, RGB(255, 218, 75), 0, FALSE,  L"tblidx:%u", pData->tblidx);
+	m_pmdBox->Format("Tblidx", FONT_TEXT, COMP_TEXT_LEFT, RGB(255, 218, 75), 0, FALSE,  NTL_W("tblidx:%u"), pData->tblidx);
 
 	// 종류
 	m_pmdBox->SetBlankLine( INFOWND_BLANKLINE_HEIGHT );
@@ -3034,7 +3035,7 @@ VOID CInfoWindowGui::SetSkillInfo_EffectData( sSKILL_TBLDAT* pData, RwUInt32 uiC
 
 	for( RwInt32 i = 0 ; i < NTL_MAX_EFFECT_IN_SKILL ; ++ i )
 	{
-		std::wstring wstrText;
+		NtlWString wstrText;
 		RwReal fSkillEffectValue = (RwReal)pData->aSkill_Effect_Value[i];
 
 		if( pSkill )
@@ -3293,7 +3294,7 @@ VOID CInfoWindowGui::SetSkillInfo_AppointApplySetString(std::string stringKey, R
 		{
 			RwChar buf[256];
 			sprintf_s( buf, 256, "ApplyError %d", i );
-			m_pmdBox->SetItem( L"Invalid UI String Table ID", buf, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5 );
+			m_pmdBox->SetItem( NTL_W("Invalid UI String Table ID"), buf, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5 );
 		}
 	}
 }
@@ -3343,7 +3344,7 @@ VOID CInfoWindowGui::SetSkillInfo_Parameter( CNtlSobSkill* pSkill, sSKILL_TBLDAT
 
 			for( RwInt32 i = 0 ; i < NTL_MAX_EFFECT_IN_SKILL ; ++ i )
 			{
-				std::wstring wstrText;
+				NtlWString wstrText;
 				RwUInt8 bySkillEffectType = pData->bySkill_Effect_Type[i];
 
 				if( pData->bySkill_Effect_Type[i] == SKILL_ACTIVE_TYPE_DOT )
@@ -3559,7 +3560,7 @@ VOID CInfoWindowGui::SetHTBInfo_EffectData( sHTB_SET_TBLDAT* pData )
 			if( Logic_IsUIDevInfoVisible() )
 			{
 				sprintf_s( buf, 32, "SkillTblId%dError", i );
-				m_pmdBox->Format( buf, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5, 0, FALSE, L"There is no %d field SkillSetID %u", i, pData->aHTBAction[i].skillTblidx );
+				m_pmdBox->Format( buf, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_5, 0, FALSE, NTL_W("There is no %d field SkillSetID %u"), i, pData->aHTBAction[i].skillTblidx );
 			}		
 		}
 		else
@@ -3618,7 +3619,7 @@ VOID CInfoWindowGui::SetBuffInfo_Common( sSKILL_TBLDAT* pData, RwReal fKeepTime,
 
 	for( RwInt32 i = 0 ; i < NTL_MAX_EFFECT_IN_SKILL ; ++ i )
 	{
-		std::wstring wstrText;
+		NtlWString wstrText;
 		RwReal fEffectValue;
 		RwBool bBuffShow = TRUE;
 
@@ -3660,7 +3661,7 @@ VOID CInfoWindowGui::SetBuffInfo_Common( sITEM_TBLDAT* pData )
 
 	for( RwInt32 i = 0 ; i < NTL_MAX_EFFECT_IN_ITEM ; ++ i )
 	{
-		std::wstring wstrText;
+		NtlWString wstrText;
 		RwBool bBuffShow = TRUE;
 
 		if( GetSystemEffectData( pUseItemData->aSystem_Effect[i], (RwReal)pUseItemData->aSystem_Effect_Value[i], wstrText, pUseItemData->abySystem_Effect_Type[i], NULL, NULL, &bBuffShow ) )
@@ -3733,15 +3734,15 @@ void CInfoWindowGui::SetBuffInfo_AutoRecover(CNtlSobBuffAttr * pAttr)
 
 	if (pSystemEffectData->effectCode == ACTIVE_LP_AUTO_RECOVER)
 	{
-		m_pmdBox->Format("ExtendBuffComment", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString("DST_AUTO_RECOVER_COMMENT"), L"LP", pCommonConfig->adwValue[0], pCommonConfig->adwValue[1]);
+		m_pmdBox->Format("ExtendBuffComment", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString("DST_AUTO_RECOVER_COMMENT"), NTL_W("LP"), pCommonConfig->adwValue[0], pCommonConfig->adwValue[1]);
 	}
 	else if (pSystemEffectData->effectCode == ACTIVE_EP_AUTO_RECOVER)
 	{
-		m_pmdBox->Format("ExtendBuffComment", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString("DST_AUTO_RECOVER_COMMENT"), L"EP", pCommonConfig->adwValue[0], pCommonConfig->adwValue[1]);
+		m_pmdBox->Format("ExtendBuffComment", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString("DST_AUTO_RECOVER_COMMENT"), NTL_W("EP"), pCommonConfig->adwValue[0], pCommonConfig->adwValue[1]);
 	}
 	else if (pSystemEffectData->effectCode == ACTIVE_MASCOT_VP_AUTO_RECOVERY)
 	{
-		m_pmdBox->Format("ExtendBuffComment", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString("DST_AUTO_RECOVER_COMMENT"), L"VP", pCommonConfig->adwValue[0], pCommonConfig->adwValue[1]);
+		m_pmdBox->Format("ExtendBuffComment", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString("DST_AUTO_RECOVER_COMMENT"), NTL_W("VP"), pCommonConfig->adwValue[0], pCommonConfig->adwValue[1]);
 	}
 	else if (pSystemEffectData->effectCode == ACTIVE_MASCOT_EXP_AUTO_PORTION)
 	{
@@ -3751,9 +3752,9 @@ void CInfoWindowGui::SetBuffInfo_AutoRecover(CNtlSobBuffAttr * pAttr)
 	WCHAR buf[64] = { 0, };
 
 	if (pBuffParam_0->buffParameter.dwRemainValue < pBuffParam_1->buffParameter.dwRemainValue)
-		swprintf_s(buf, L"%u / %u", pBuffParam_0->buffParameter.dwRemainValue, pBuffParam_1->buffParameter.dwRemainValue);
+		swprintf_s(buf, NTL_W("%u / %u"), pBuffParam_0->buffParameter.dwRemainValue, pBuffParam_1->buffParameter.dwRemainValue);
 	else
-		swprintf_s(buf, L"%u", pBuffParam_1->buffParameter.dwRemainValue);
+		swprintf_s(buf, NTL_W("%u"), pBuffParam_1->buffParameter.dwRemainValue);
 
 	m_pmdBox->Format("ExtendBuffRemainArray", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, GetDisplayStringManager()->GetString("DST_AUTO_RECOVER_ARRAY"), buf);
 	
@@ -3807,7 +3808,7 @@ VOID CInfoWindowGui::SetPortalInfo(RwUInt32 nPortalID, RwInt32 ePortalIconType, 
 
 	m_pmdBox->Clear();
 
-	std::wstring wstrMapName = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl()->GetText(pPortalData->dwPointName);                
+	NtlWString wstrMapName = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl()->GetText(pPortalData->dwPointName);                
 	m_pmdBox->SetItem(wstrMapName.c_str(), "PortalName", FONT_TEXT, COMP_TEXT_CENTER, INFOCOLOR_0);
 
 
@@ -3821,7 +3822,7 @@ VOID CInfoWindowGui::SetPortalInfo(RwUInt32 nPortalID, RwInt32 ePortalIconType, 
 		case E_PORTAL_ICON_TOWN_ENABLE_FOCUS:
 		{
 			WCHAR buf[64] = {0,};
-			swprintf_s(buf, L"%s:%u", GetDisplayStringManager()->GetString("DST_PORTAL_ZENNY"), dwZenny);
+			swprintf_s(buf, NTL_W("%s:%u"), GetDisplayStringManager()->GetString("DST_PORTAL_ZENNY"), dwZenny);
 			m_pmdBox->SetItem(buf, "PortalZenny", FONT_TEXT, COMP_TEXT_CENTER, INFOCOLOR_1);
 		}        
 		break;    
@@ -3843,25 +3844,25 @@ VOID CInfoWindowGui::SetFriendInfo( sFriendMember* pMember )
 	WCHAR buf[128] = {0,};
 
 	// 이름
-	swprintf_s(buf, L"%s : %s", GetDisplayStringManager()->GetString("DST_STATUS_NAME"), pMember->wszMemberName);
+	swprintf_s(buf, NTL_W("%s : %s"), GetDisplayStringManager()->GetString("DST_STATUS_NAME"), pMember->wszMemberName);
 	m_pmdBox->SetItem(buf, "FriendName", FONT_TITLE, COMP_TEXT_LEFT, INFOCOLOR_6);
 
 	// 직업
-	swprintf_s(buf, L"%s : %s", GetDisplayStringManager()->GetString("DST_STATUS_JOB"), Logic_GetClassName(pMember->byClass));
+	swprintf_s(buf, NTL_W("%s : %s"), GetDisplayStringManager()->GetString("DST_STATUS_JOB"), Logic_GetClassName(pMember->byClass));
 	m_pmdBox->SetItem(buf, "FriendJob", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_6);
 
 	// 레벨
-	swprintf_s(buf, L"%s : %u", GetDisplayStringManager()->GetString("DST_STATUS_LEVEL"), pMember->byLevel);
+	swprintf_s(buf, NTL_W("%s : %u"), GetDisplayStringManager()->GetString("DST_STATUS_LEVEL"), pMember->byLevel);
 	m_pmdBox->SetItem(buf, "FriendLevel", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0);
 
 	// 채널
-	swprintf_s(buf, L"%s : %u", GetDisplayStringManager()->GetString("DST_FRIEND_SUBJECT_CHANNEL"), pMember->byChannel);
+	swprintf_s(buf, NTL_W("%s : %u"), GetDisplayStringManager()->GetString("DST_FRIEND_SUBJECT_CHANNEL"), pMember->byChannel);
 	m_pmdBox->SetItem(buf, "FriendChannel", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0);
 
 	// 위치
-	std::wstring strAreaName;
+	NtlWString strAreaName;
 	Logic_GetAreaNameFromTblIDX(pMember->mapTblIdx, &strAreaName);
-	swprintf_s(buf, L"%s : %s", GetDisplayStringManager()->GetString("DST_FRIEND_SUBJECT_LOC"), strAreaName.c_str());
+	swprintf_s(buf, NTL_W("%s : %s"), GetDisplayStringManager()->GetString("DST_FRIEND_SUBJECT_LOC"), strAreaName.c_str());
 	m_pmdBox->SetItem(buf, "FriendLoc", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_6);
 
 	m_pmdBox->DrawItem();
@@ -3974,8 +3975,8 @@ VOID CInfoWindowGui::SetQuestSearch( QUEST_SEARCH_LIST* pQuestInfo )
 		m_pmdBox->SetItem( it->pwstrNPCName->c_str(), acBuffer, FONT_TITLE, COMP_TEXT_LEFT, NTL_PARTY_NAME_COLOR );
 
 		// 퀘스트 이름
-		std::list<std::wstring>* pListQuestTitle = it->pListQuestTitle;
-		std::list<std::wstring>::iterator it_QuestInfo = pListQuestTitle->begin();
+		std::list<NtlWString>* pListQuestTitle = it->pListQuestTitle;
+		std::list<NtlWString>::iterator it_QuestInfo = pListQuestTitle->begin();
 		for( ; it_QuestInfo != pListQuestTitle->end() ; ++it_QuestInfo )
 		{
 			_itoa_s(byQuestCount, acBuffer, 10);
@@ -4140,7 +4141,7 @@ VOID CInfoWindowGui::SetBattleAttrInfo_Upgrade(stINFOWND_BATTLEATTR* pAttr)
 }
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-RwBool CInfoWindowGui::GetSystemEffectData( RwUInt32 uiSystemEffectIdx, RwReal fValue, std::wstring& wstrText, RwUInt8 byPercentType, sSKILL_TBLDAT* pSkillData /* = NULL */, RwUInt32* pColor /* = NULL */, RwBool* pBuffShow /* = NULL  */ )
+RwBool CInfoWindowGui::GetSystemEffectData( RwUInt32 uiSystemEffectIdx, RwReal fValue, NtlWString& wstrText, RwUInt8 byPercentType, sSKILL_TBLDAT* pSkillData /* = NULL */, RwUInt32* pColor /* = NULL */, RwBool* pBuffShow /* = NULL  */ )
 {
 	if( uiSystemEffectIdx == INVALID_TBLIDX )
 		return FALSE;
@@ -4266,7 +4267,7 @@ VOID CInfoWindowGui::SetItemInfo_RecipeInfo( gui::CMDStaticBox* pmdBox, sITEM_TB
 	if( pTblDat == NULL )
 	{
 		WCHAR awcBuffer[128];
-		swprintf_s( awcBuffer, 128, L"Not exist USE_ITEM_TABLEDAT of index : %d", pData->Use_Item_Tblidx );
+		swprintf_s( awcBuffer, 128, NTL_W("Not exist USE_ITEM_TABLEDAT of index : %d"), pData->Use_Item_Tblidx );
 		m_pmdBox->SetItem( awcBuffer, "ErrorUseItem", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0 );
 	}
 	else
@@ -4277,7 +4278,7 @@ VOID CInfoWindowGui::SetItemInfo_RecipeInfo( gui::CMDStaticBox* pmdBox, sITEM_TB
 		if( pRecipeDat == NULL )
 		{
 			WCHAR awcBuffer[128];
-			swprintf_s( awcBuffer, 128, L"Not exist ITEM_RECIPE_TBLDAT of index : %d", (TBLIDX)pTblDat->aSystem_Effect_Value[0] );
+			swprintf_s( awcBuffer, 128, NTL_W("Not exist ITEM_RECIPE_TBLDAT of index : %d"), (TBLIDX)pTblDat->aSystem_Effect_Value[0] );
 			m_pmdBox->SetItem( awcBuffer, "ErrorUseItem", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0 );
 			return;
 		}
@@ -4304,7 +4305,7 @@ VOID CInfoWindowGui::SetItemInfo_RecipeInfo( gui::CMDStaticBox* pmdBox, sITEM_TB
 				sITEM_TBLDAT* pItemData = (sITEM_TBLDAT*)API_GetTableContainer()->GetItemTable()->FindData( pRecipeDat->asMaterial[i].materialTblidx );
 				if( pItemData )
 				{
-					std::wstring strItem = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( pItemData->Name );
+					NtlWString strItem = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( pItemData->Name );
 
 					CHAR acBuffer[16];
 					sprintf_s( acBuffer, 16, "Material%d", i );
@@ -4325,13 +4326,13 @@ VOID CInfoWindowGui::SetItemInfo_RecipeInfo( gui::CMDStaticBox* pmdBox, sITEM_TB
 				// 아이템 텍스트를 꺼내온다.
 				sITEM_TBLDAT* pItemData = (sITEM_TBLDAT*)API_GetTableContainer()->GetItemTable()->FindData( pRecipeDat->asCreateItemTblidx[i].itemTblidx );
 
-				std::wstring strItem = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( pItemData->Name );
+				NtlWString strItem = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText( pItemData->Name );
 
 				CHAR acBuffer[16];
 				sprintf_s( acBuffer, 16, "Create%d", i );
 
 				WCHAR awcBuffer[128];
-				swprintf_s( awcBuffer, 128, L"%s(%s, %d%%)", strItem.c_str(), Logic_GetItemRankName(pItemData->byRank), pRecipeDat->asCreateItemTblidx[i].itemRate );
+				swprintf_s( awcBuffer, 128, NTL_W("%s(%s, %d%%)"), strItem.c_str(), Logic_GetItemRankName(pItemData->byRank), pRecipeDat->asCreateItemTblidx[i].itemRate );
 
 				pmdBox->SetItem( awcBuffer, acBuffer, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_7);
 			}
@@ -4373,15 +4374,15 @@ VOID CInfoWindowGui::SetItemInfo_SealedMascot(gui::CMDStaticBox* pmdBox, sITEM_O
 		return;
 
 	pmdBox->SetBlankLine(INFOWND_BLANKLINE_HEIGHT);
-	pmdBox->Format("SealedMascotName", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, L"%s", Logic_GetMascotName(sMascot.tblidx));
-	pmdBox->Format("SealedMascotRank", FONT_TEXT, COMP_TEXT_RIGHT, INFOCOLOR_0, 10, TRUE, L"%s", Logic_GetMascotRankName(sMascot.byItemRank));
+	pmdBox->Format("SealedMascotName", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, NTL_W("%s"), Logic_GetMascotName(sMascot.tblidx));
+	pmdBox->Format("SealedMascotRank", FONT_TEXT, COMP_TEXT_RIGHT, INFOCOLOR_0, 10, TRUE, NTL_W("%s"), Logic_GetMascotRankName(sMascot.byItemRank));
 
 	// sealing keeps the max VP only, the mascot comes back full
-	pmdBox->Format("SealedMascotVP", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_7, 0, FALSE, L"VP  : %u", sMascot.dwMaxVP);
+	pmdBox->Format("SealedMascotVP", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_7, 0, FALSE, NTL_W("VP  : %u"), sMascot.dwMaxVP);
 
 	DWORD dwNeedExp = Logic_GetMascotNeedExp(&sMascot);
 	int nExpPercent = dwNeedExp > 0 ? (int)min(100.0f, (float)sMascot.dwCurExp / (float)dwNeedExp * 100.0f) : 100;
-	pmdBox->Format("SealedMascotExp", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_7, 0, FALSE, L"Exp : %d%%", nExpPercent);
+	pmdBox->Format("SealedMascotExp", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_7, 0, FALSE, NTL_W("Exp : %d%%"), nExpPercent);
 
 	for (BYTE i = 0; i < DBO_MASCOT_MAX_SKILL_COUNT; ++i)
 	{
@@ -4395,7 +4396,7 @@ VOID CInfoWindowGui::SetItemInfo_SealedMascot(gui::CMDStaticBox* pmdBox, sITEM_O
 
 		RwChar acName[32];
 		sprintf_s(acName, sizeof(acName), "SealedMascotSkill%u", static_cast<unsigned int>(i));
-		pmdBox->Format(acName, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_7, 0, FALSE, L"- %s", pwcSkillName);
+		pmdBox->Format(acName, FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_7, 0, FALSE, NTL_W("- %s"), pwcSkillName);
 	}
 }
 
@@ -4416,7 +4417,7 @@ VOID CInfoWindowGui::SetMascotInfo(stMACOT_INFO* pData)
 		SetItemInfo_Attr_Info(m_pmdBox, itemData, itemData->byBattle_Attribute);
 	}
 	else
-		m_pmdBox->Format("Name", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, L"%s", Logic_GetMascotName(pData->tblidx));
+		m_pmdBox->Format("Name", FONT_TEXT, COMP_TEXT_LEFT, INFOCOLOR_0, 0, FALSE, NTL_W("%s"), Logic_GetMascotName(pData->tblidx));
 
 	// Add a blank line for visual separation in the info window
 	m_pmdBox->SetBlankLine(INFOWND_BLANKLINE_HEIGHT);

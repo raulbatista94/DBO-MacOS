@@ -2,6 +2,7 @@
 #define __GUI_MDSTATICBOX_ITEM_H__
 
 #include "gui_define.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 START_GUI
 
@@ -9,7 +10,7 @@ class CMDStaticBox_Item
 {
 public:
 //! Variables
-	std::wstring m_wstrText;		// Item의 Text, 실제 Data
+	NtlWString m_wstrText;		// Item의 Text, 실제 Data
 	std::string	 m_strName;			// Item의 ID
 
 	INT			m_nPosX;
@@ -33,7 +34,7 @@ public:
 //! Constructor & Destructor
 	CMDStaticBox_Item()
 	{
-		m_wstrText = L"";		
+		m_wstrText = NTL_W("");		
 		m_nPosX = m_nPosY = m_nCX = m_nCY = 0;
 		m_colorText = DEFAULT_TEXTCOLOR;
 		m_dwStyle = COMP_TEXT_LEFT;

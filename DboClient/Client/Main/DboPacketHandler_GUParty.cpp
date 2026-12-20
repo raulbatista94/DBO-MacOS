@@ -9,6 +9,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboPacketHandler.h"
 
 // shared
@@ -461,7 +462,7 @@ void PacketHandler_GSPartyMemberGainedItemNfy(void *pPacket)
 		memset((char*)awcPacketMessageBuffer, 0, sizeof(WCHAR) * dPACKET_MEESAGE_LENGTH);
 
 		CTextTable* pItemTextTable = API_GetTableContainer()->GetTextAllTable()->GetItemTbl();
-		std::wstring& strItemName = pItemTextTable->GetText(pITEM_TBLDAT->Name);		
+		NtlWString& strItemName = pItemTextTable->GetText(pITEM_TBLDAT->Name);		
 
 		GetAlarmManager()->FormattedAlarmMessage("DST_PARTY_GET_ITEM", FALSE, NULL, pwcText, strItemName.c_str());
 	}

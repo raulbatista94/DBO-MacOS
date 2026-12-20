@@ -86,19 +86,19 @@ RwBool CDojoInfo_Battle::Create(CNtlPLGui* pParent)
 
 
 	m_srf3DuelListBack.SetType(CWindowby3::WT_VERTICAL);
-	m_srf3DuelListBack.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfDuelPlayerBackLineLeft" ) );
-	m_srf3DuelListBack.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfDuelPlayerBackLineCenter" ) );
-	m_srf3DuelListBack.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfDuelPlayerBackLineRight" ) );
+	m_srf3DuelListBack.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfDuelPlayerBackLineLeft" )) );
+	m_srf3DuelListBack.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfDuelPlayerBackLineCenter" )) );
+	m_srf3DuelListBack.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DojoInfo.srf", "srfDuelPlayerBackLineRight" )) );
 	m_srf3DuelListBack.SetSize(281, 111);
 	m_srf3DuelListBack.SetPositionfromParent(24, 109);
 
-	m_srfDuelDefencePlayerBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" ) );
+	m_srfDuelDefencePlayerBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" )) );
 	m_srfDuelDefencePlayerBar.SetPositionfromParent(10, 63);
 
-	m_srfDuelOffenceGuildBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" ) );
+	m_srfDuelOffenceGuildBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" )) );
 	m_srfDuelOffenceGuildBar.SetPositionfromParent(10, 264);
 
-	m_srfScrambleOffenceGuildBar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" ) );
+	m_srfScrambleOffenceGuildBar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBar" )) );
 	m_srfScrambleOffenceGuildBar.SetPositionfromParent(10, 361);
 
 

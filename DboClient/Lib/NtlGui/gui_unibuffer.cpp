@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_unibuffer.h"
 #include "gui_font.h"
 
@@ -21,6 +22,17 @@ const int* (WINAPI *CUniBuffer::_ScriptString_pcOutChars)( SCRIPT_STRING_ANALYSI
 
 VOID CUniBuffer::Initialize()
 {
+#ifndef _WIN32
+    // No usp10.dll: the Uniscribe calls are implemented by the platform layer (NtlUniscribeMac.cpp).
+    _ScriptApplyDigitSubstitution = ScriptApplyDigitSubstitution;
+    _ScriptStringAnalyse = ScriptStringAnalyse;
+    _ScriptStringCPtoX = ScriptStringCPtoX;
+    _ScriptStringXtoCP = ScriptStringXtoCP;
+    _ScriptStringFree = ScriptStringFree;
+    _ScriptString_pLogAttr = ScriptString_pLogAttr;
+    _ScriptString_pcOutChars = ScriptString_pcOutChars;
+    return;
+#else
     if( m_hDll ) // Only need to do once
         return;
 
@@ -50,6 +62,7 @@ VOID CUniBuffer::Initialize()
     GETPROCADDRESS( m_hDll, ScriptStringFree, Temp );
     GETPROCADDRESS( m_hDll, ScriptString_pLogAttr, Temp );
     GETPROCADDRESS( m_hDll, ScriptString_pcOutChars, Temp );
+#endif
 }
 
 
@@ -291,7 +304,7 @@ VOID CUniBuffer::Clear()
 	if(m_pwszBuffer == NULL)
 		return;
 
-    *m_pwszBuffer = L'\0';
+    *m_pwszBuffer = NTL_W('\0');
 	
 	if(m_pSize) 
 		memset( m_pSize, 0, sizeof(WORD) * m_nBufferSize );

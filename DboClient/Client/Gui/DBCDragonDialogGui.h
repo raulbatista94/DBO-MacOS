@@ -1,6 +1,7 @@
 #pragma once
 
 #include "NtlDebug.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLGui.h"
 #include "ceventhandler.h"
 
@@ -71,7 +72,7 @@ public:
 	VOID		HandleEvents(RWS::CMsg &pMsg);
 
 	VOID		SetText(RwInt32 nTblIdx, EDialogType eDialogType = E_DIALOG_NORMAL);					///< 용신 대화 테이블 인덱스의 대화를 표시한다.
-	VOID		SetText(std::wstring& strWString, EDialogType eDialogType = E_DIALOG_NORMAL);		///< 텍스트를 표시한다.	
+	VOID		SetText(NtlWString& strWString, EDialogType eDialogType = E_DIALOG_NORMAL);		///< 텍스트를 표시한다.	
 	VOID		ShowNormalDialog(RwBool bShow);				///< 일반 대사창 표시 유무를 설정한다.
 
 	static		CDBCDragonDialogGUI* GetInstance();			///< 싱글톤 Instance를 반환한다.

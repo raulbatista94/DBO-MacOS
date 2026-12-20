@@ -167,7 +167,7 @@ VOID CInputBox::SetText(int number)
 	char temp[10];
 	memset(temp,0,10);
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(temp,10, "%d",number);
 #else
 	sprintf(temp,"%d",number);

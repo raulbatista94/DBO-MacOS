@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "MinimapGui.h"
 
 #include <algorithm>
@@ -215,7 +216,7 @@ RwBool CMapItem::ReadyMakeTexture(RwReal fElapsed)
 		return false;
 
 	CNtlPLWorldEntity* pWorldEntity = reinterpret_cast<CNtlPLVisualManager*>( GetSceneManager() )->GetWorld();
-	RwInt32 iFieldIndex = pWorldEntity->GetWorldFieldIdx( pAvatar->GetPosition(), vFieldPos );	
+	RwInt32 iFieldIndex = pWorldEntity->GetWorldFieldIdx( NtlAsLvalue(pAvatar->GetPosition()), vFieldPos );	
 
 	if( iFieldIndex == -1 )
 		return false;
@@ -601,72 +602,72 @@ RwBool CMinimapGui::Create(VOID)
 	m_pReductionBtn		->SetToolTip(GetDisplayStringManager()->GetString("DST_MINIMAP_ZOOM_OUT"));
 
 	CRectangle rtScreen = m_pThis->GetScreenRect();
-	m_surBack.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfMiniMapBack" ) ); 
+	m_surBack.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfMiniMapBack" )) ); 
 	m_surBack.SetPositionfromParent(9, 31);
-	m_surFrame.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfMiniMapTitleBar" ) ); 
+	m_surFrame.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfMiniMapTitleBar" )) ); 
 	m_surFrame.SetPosition( rtScreen.left, rtScreen.top + MINIMAP_BAR_Y );
 
-	m_surMarkAvatar.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfMarkAvatarMinimap" ) );
+	m_surMarkAvatar.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfMarkAvatarMinimap" )) );
 
 	// Create mini-map items
 	m_MapItem.Create();
 
 	// Mob mark
-	m_surMarkMob[MMT_STRONG]					.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkMobStrong" ) );
-	m_surMarkMob[MMT_NORMAL]					.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkMobNormal" ) );
-	m_surMarkMob[MMT_WEAK]						.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkMobWeak" ) );
-	m_surMarkMob[MMT_HAVE_DRAGONBALL]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkMobHaveDragonBall" ) );
-	m_surMarkMob[MMT_HAVE_QUEST].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfMarkMobQuest"));
+	m_surMarkMob[MMT_STRONG]					.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkMobStrong" )) );
+	m_surMarkMob[MMT_NORMAL]					.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkMobNormal" )) );
+	m_surMarkMob[MMT_WEAK]						.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkMobWeak" )) );
+	m_surMarkMob[MMT_HAVE_DRAGONBALL]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkMobHaveDragonBall" )) );
+	m_surMarkMob[MMT_HAVE_QUEST].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfMarkMobQuest")));
 
 	// Quest Mark
-	m_surMarkQuest[QMT_NEW]						.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfNewQuest" ) );
-	m_surMarkQuest[QMT_PROGRESS]				.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfProgressQuest" ) );
-	m_surMarkQuest[QMT_REWARD]					.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRewardQuest" ) );
+	m_surMarkQuest[QMT_NEW]						.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfNewQuest" )) );
+	m_surMarkQuest[QMT_PROGRESS]				.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfProgressQuest" )) );
+	m_surMarkQuest[QMT_REWARD]					.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRewardQuest" )) );
 
 	// Next Quest Mark
-	m_surMarkNextQuest[NQMT_INSIGHT]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest" ) );
-	m_surMarkNextQuest[NQMT_INSIGHT_POSITION]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest_Position" ) );
-	m_surMarkNextQuest[NQMT_CHECK].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Minimap.srf", "srsNextQuestCheck"));
-	m_surMarkNextQuest[NQMT_OUTSIGHT]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuestArrow" ) );
+	m_surMarkNextQuest[NQMT_INSIGHT]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest" )) );
+	m_surMarkNextQuest[NQMT_INSIGHT_POSITION]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest_Position" )) );
+	m_surMarkNextQuest[NQMT_CHECK].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Minimap.srf", "srsNextQuestCheck")));
+	m_surMarkNextQuest[NQMT_OUTSIGHT]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuestArrow" )) );
 
 	// Checkpoint mark
-	m_surMarkCheckPoint[MMP_INSIGHT]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest" ) );
-	m_surMarkCheckPoint[MMP_OUTSIGHT]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuestArrow" ) );
+	m_surMarkCheckPoint[MMP_INSIGHT]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuest" )) );
+	m_surMarkCheckPoint[MMP_OUTSIGHT]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfNextQuestArrow" )) );
 
 	// Party member mark
-	m_surMarkPartyMember[MMP_INSIGHT]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkPartyMember" ) );
-	m_surMarkPartyMember[MMP_OUTSIGHT]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkPartyMemberArrow" ) );
+	m_surMarkPartyMember[MMP_INSIGHT]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkPartyMember" )) );
+	m_surMarkPartyMember[MMP_OUTSIGHT]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfMarkPartyMemberArrow" )) );
 
 	// Battle dragonball mark (dragonball scramble)
-	m_surMarkDBScrambleBall.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBattleDragonBallIconWorld" ) );
+	m_surMarkDBScrambleBall.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "WorldMap.srf", "srfBattleDragonBallIconWorld" )) );
 
 	//Hidden Objects
-	m_surHiddenObject.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfHiddenObject" ) );
+	m_surHiddenObject.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfHiddenObject" )) );
 
 	// 포포스톤
-	m_surPopoStone.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfPopoStone" ) );
-	m_surPopoStoneActive.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfBindPopoStone"));
+	m_surPopoStone.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfPopoStone" )) );
+	m_surPopoStoneActive.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfBindPopoStone")));
 
 	// 공유 타겟
 	for( RwUInt8 i = 0 ; i < NTL_MAX_SHARETARGET_COUNT ; ++i )
 	{
 		sprintf_s(acBuffer, 64, "srfCommonTargetMark_%d", i+1);
-		m_surMarkCommonTarget[i].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", acBuffer ) );
+		m_surMarkCommonTarget[i].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", acBuffer )) );
 	}
 
 	// 도장 인장
-	m_surMarkDojoSeal[DBO_TEAM_MY_TEAM]		.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfSealMyTeamTeam" ) );
-	m_surMarkDojoSeal[DBO_TEAM_ENEMY]		.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfSealEnemyTeam" ) );
-	m_surMarkDojoSeal[DBO_TEAM_NEUTRAILITY]	.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfSealNoTeam" ) );
+	m_surMarkDojoSeal[DBO_TEAM_MY_TEAM]		.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfSealMyTeamTeam" )) );
+	m_surMarkDojoSeal[DBO_TEAM_ENEMY]		.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfSealEnemyTeam" )) );
+	m_surMarkDojoSeal[DBO_TEAM_NEUTRAILITY]	.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfSealNoTeam" )) );
 
 	// (피아구분)팀을 나누어서 싸우는 경우의 사람들
-	m_surCamp[CAMP_PEOPLE_MY_PARTY]				.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfScrambleCampPartyTeam" ) );
-	m_surCamp[CAMP_PEOPLE_MY_TEAM]				.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfScrambleCampMyTeam" ) );
-	m_surCamp[CAMP_PEOPLE_EMENY_TEAM]			.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfScrambleCampEnemyTeam" ) );
+	m_surCamp[CAMP_PEOPLE_MY_PARTY]				.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfScrambleCampPartyTeam" )) );
+	m_surCamp[CAMP_PEOPLE_MY_TEAM]				.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfScrambleCampMyTeam" )) );
+	m_surCamp[CAMP_PEOPLE_EMENY_TEAM]			.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Minimap.srf", "srfScrambleCampEnemyTeam" )) );
 
 
 	// default value
-	m_pRegionTitle->SetText(L"");
+	m_pRegionTitle->SetText(NTL_W(""));
 
 	m_slotMapShowButtonClicked = m_pMapShowBtn->SigClicked().Connect( this, &CMinimapGui::OnClicked_MapShowButton );
 	m_slotMapHideButtonClicked = m_pMapHideBtn->SigClicked().Connect( this, &CMinimapGui::OnClicked_MapHideButton );
@@ -701,7 +702,7 @@ void CMinimapGui::Destroy(VOID)
 {
 	NTL_FUNCTION("CMinimapGui::Destroy");
 
-	//for each( sLANKMARK* pLandMark in m_listLandMark )
+	//for (sLANKMARK* pLandMark : m_listLandMark)
 	//	NTL_DELETE(pLandMark);
 
 	ClearSeal();
@@ -1216,7 +1217,7 @@ VOID CMinimapGui::Update( RwReal fElapsed )
 					pWorldMng->FindEntity( v3Avatar.x, v3Avatar.z, fLimitedDistance, FindEntityList );
 
 					// avooo's commnet : Will be modified by finding data in this partial preprocessed file
-					for each( sTSEntity* pTSEntity in FindEntityList )
+					for (sTSEntity* pTSEntity : FindEntityList)
 					{
 						RwBool bExist = false;
 
@@ -1424,7 +1425,7 @@ VOID CMinimapGui::Update( RwReal fElapsed )
 	}
 
 	// 랜드마크
-	/*for each( sLANKMARK* pLandMark in m_listLandMark )
+	/*for (sLANKMARK* pLandMark : m_listLandMark)
 	{
 		if( IsV2MoreLength(&pLandMark->v2Pos, &v2Avatar, fLimitedDistance) )
 		{
@@ -1545,9 +1546,9 @@ VOID CMinimapGui::Update( RwReal fElapsed )
 
 VOID CMinimapGui::UpdateRegionTitle()
 {
-	std::wstring wstrText;
+	NtlWString wstrText;
 	CNtlPLWorldEntity* pWorldEntity = reinterpret_cast<CNtlPLVisualManager*>( GetSceneManager() )->GetWorld();
-	TBLIDX idxAreaInfoIndex = pWorldEntity->GetMapNameCode( GetNtlSLGlobal()->GetSobAvatar()->GetPosition() );
+	TBLIDX idxAreaInfoIndex = pWorldEntity->GetMapNameCode( NtlAsLvalue(GetNtlSLGlobal()->GetSobAvatar()->GetPosition()) );
 
 	if( m_idxAreaInfoIndex != idxAreaInfoIndex )
 	{		
@@ -1597,7 +1598,7 @@ VOID CMinimapGui::UpdateBeforeCamera(RwReal fElapsed)
 				/ (RwReal)dRENDER_TARGET_MAP_SIZE;
 
 			// 랜드마크
-			/*for each( sLANKMARK* pLandMark in m_listLandMark )
+			/*for (sLANKMARK* pLandMark : m_listLandMark)
 			{
 				if( !pLandMark->bShow )
 					continue;
@@ -1691,7 +1692,7 @@ VOID CMinimapGui::UpdateBeforeCamera(RwReal fElapsed)
 					continue;
 
 				if( pstNPC->bGetOnBus )
-					m_surMarkNPC.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRideOnBus" ) );
+					m_surMarkNPC.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRideOnBus" )) );
 				else
 					m_surMarkNPC.SetSurface( Logic_GetNPCClassIconSurface(pstNPC->ucJob, false) );
 
@@ -2363,7 +2364,7 @@ VOID CMinimapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 			const WCHAR* wchJobName = Logic_GetNPCJobName(sNPC.ucJob);
 			if (wchJobName)
 			{
-				info.wcsString += L" : ";
+				info.wcsString += NTL_W(" : ");
 				info.wcsString += wchJobName;
 			}
 
@@ -2397,7 +2398,7 @@ VOID CMinimapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 			const WCHAR* wchJobName = Logic_GetNPCJobName(sQuest.pNPC_TBLDAT->byJob);
 			if (wchJobName)
 			{
-				info.wcsString += L" : ";
+				info.wcsString += NTL_W(" : ");
 				info.wcsString += wchJobName;
 			}
 
@@ -2440,7 +2441,7 @@ VOID CMinimapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 			sMINIMAPINFO info;
 
 			// ex) [metatag =5]재배맨 ==> 재배맨
-			const WCHAR* pwcText = wcschr(nextQuest.pwcText, L']');
+			const WCHAR* pwcText = wcschr(nextQuest.pwcText, NTL_W(']'));
 			if( pwcText )
 			{
 				info.wcsString = pwcText + 1;
@@ -2459,7 +2460,7 @@ VOID CMinimapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 				const WCHAR* wchJobName = Logic_GetNPCJobName(pNPC_TBLDAT->byJob);
 				if (wchJobName)
 				{
-					info.wcsString += L" : ";
+					info.wcsString += NTL_W(" : ");
 					info.wcsString += wchJobName;
 				}
 			}
@@ -2637,7 +2638,7 @@ VOID CMinimapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 				bInIcon = !bInIcon;
 			}
 
-			m_surMarkNPC.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRideOnBus" ) );
+			m_surMarkNPC.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRideOnBus" )) );
 
 			if( bInIcon )
 			{
@@ -2676,7 +2677,7 @@ VOID CMinimapGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 	}
 
 	// 랜드마크
-	/*for each( sLANKMARK* pLandMark in m_listLandMark )
+	/*for (sLANKMARK* pLandMark : m_listLandMark)
 	{
 		if( !pLandMark->bShow )
 			continue;
@@ -2763,7 +2764,7 @@ VOID CMinimapGui::OnRegionTitleMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 		return;
 
 
-	std::wstring& wstrText = m_pRegionTitle->GetText();
+	NtlWString wstrText = m_pRegionTitle->GetText();
 	if( wstrText.empty() )
 		return;
 
@@ -3096,7 +3097,7 @@ VOID CMinimapGui::HandleEvents( RWS::CMsg& msg )
 			else
 			{
 				WCHAR awcBuffer[128];
-				swprintf_s(awcBuffer, 128, L"Not exist sOBJECT_TBLDAT of index : %d", idxObject);
+				swprintf_s(awcBuffer, 128, NTL_W("Not exist sOBJECT_TBLDAT of index : %d"), idxObject);
 				DBO_FAIL(awcBuffer);
 				pSCRAMBLE_SEAL->wstrName		= awcBuffer;
 			}

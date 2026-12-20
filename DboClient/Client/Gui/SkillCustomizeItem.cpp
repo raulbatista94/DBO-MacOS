@@ -55,14 +55,14 @@ CSkillCustomizeItem::CSkillCustomizeItem( CSkillCustomizeSkillItem* pParsedItem 
 	// Effect
 	CRectangle rtIcon = m_pItem->GetSkillIcon()->GetScreenRect();
 	m_CoolTimeEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
-	m_surFocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );	
-	m_surPickedUp.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
+	m_surFocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );	
+	m_surPickedUp.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" )) );
 
-	m_surLearnAbleEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\SkillCustomize.srf", "srfLearnableSkillBack"));
+	m_surLearnAbleEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("gui\\SkillCustomize.srf", "srfLearnableSkillBack")));
 	m_surLearnAbleEffect.SetClippingMode(TRUE);
 	m_surLearnAbleEffect.Show(FALSE);
 
-	m_surNotResetSkillEffect.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotRed"));
+	m_surNotResetSkillEffect.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotRed")));
 	m_surNotResetSkillEffect.SetClippingMode(TRUE);
 	m_surNotResetSkillEffect.Show(TRUE);
 

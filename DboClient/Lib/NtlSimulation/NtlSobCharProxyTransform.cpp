@@ -640,7 +640,7 @@ void CNtlSobCharProxyTransform::DetachEffect()
     if(m_vecEffect.empty())
         return;
 
-    for each(CNtlInstanceEffect* pEffect in m_vecEffect)
+    for (CNtlInstanceEffect* pEffect : m_vecEffect)
     {
         pEffect->Finish();
     }

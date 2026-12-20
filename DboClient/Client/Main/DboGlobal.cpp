@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboGlobal.h"
 
 // shared
@@ -274,6 +275,27 @@ void CDboGlobal::Reset(void)
 }
 
 
+extern char g_szServerOverride[256];
+
+// "<host>" or "<host>:<port>" replaces the login server address of ConfigOptions.xml (the port stays when omitted)
+static void ApplyServerOverride(const char* server, std::string& address, DWORD& port)
+{
+	std::string text = server;
+	size_t colon = text.rfind(':');
+	if (colon != std::string::npos && colon + 1 < text.size()
+		&& text.find_first_not_of("0123456789", colon + 1) == std::string::npos)
+	{
+		port = (DWORD)atoi(text.c_str() + colon + 1);
+		text.resize(colon);
+	}
+	if (!text.empty())
+		address = text;
+
+	char message[512];
+	sprintf_s(message, "[OpenDBO] login server %s:%u (override)\n", address.c_str(), (unsigned)port);
+	OutputDebugStringA(message);
+}
+
 RwBool CDboGlobal::LoadConfigOptions(const RwChar *pFileName)
 {
 	NTL_FUNCTION("CDboGlobal::LoadConfigOptions");
@@ -311,6 +333,11 @@ RwBool CDboGlobal::LoadConfigOptions(const RwChar *pFileName)
 	}
 
 	m_sConfig.dwPort = (DWORD)atoi(chBuffer);
+
+	// --server=<host>[:<port>] on the command line, else $OPENDBO_SERVER: pick a server without editing the file
+	const char* serverOverride = g_szServerOverride[0] ? g_szServerOverride : getenv("OPENDBO_SERVER");
+	if (serverOverride && serverOverride[0])
+		ApplyServerOverride(serverOverride, m_sConfig.strAddr, m_sConfig.dwPort);
 
     pNode->Release();
 
@@ -408,14 +435,14 @@ void CDboGlobal::LoadingContractInfo()
 		fclose(fp);
 	}
 
-	m_pContractInfo->pwcContract = NTL_NEW wchar_t[iSize + 1];
-	ZeroMemory(m_pContractInfo->pwcContract, sizeof(wchar_t) * (iSize + 1));
+	m_pContractInfo->pwcContract = NTL_NEW WCHAR[iSize + 1];
+	ZeroMemory(m_pContractInfo->pwcContract, sizeof(WCHAR) * (iSize + 1));
 	::MultiByteToWideChar(GetACP(), 0, m_pContractInfo->pcContract, -1, m_pContractInfo->pwcContract, iSize);
 
 	// The version information is a 4-digit number
 	WCHAR awcVersionBuffer[4];
 	ZeroMemory(awcVersionBuffer, sizeof(awcVersionBuffer));
-	memcpy(awcVersionBuffer, m_pContractInfo->pwcContract, 4 * sizeof(wchar_t));
+	memcpy(awcVersionBuffer, m_pContractInfo->pwcContract, 4 * sizeof(WCHAR));
 
 	m_pContractInfo->uiContractVersion	= _wtoi(awcVersionBuffer);
 	m_pContractInfo->pwcRealContract	= m_pContractInfo->pwcContract + 4;

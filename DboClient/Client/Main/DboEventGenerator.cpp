@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboEventGenerator.h"
 #include "NtlEventQueue.h"
 #include "NtlSysEvent.h"
@@ -515,7 +516,7 @@ void CDboEventGenerator::PickedUpHide(RwInt32 nSrcPlace)
 
 void CDboEventGenerator::ShopEvent(RwInt32 iType, RwUInt32 uiSerial,
 										  unsigned long ulPrice /* = 0 */,
-										  wchar_t* pcName /* = NULL */, 
+										  WCHAR* pcName /* = NULL */, 
 										  int iPlace /* = 0 */,
 										  int iPosition /* = 0 */,
 										  int iOverlapCount /* = 0 */, 
@@ -897,7 +898,7 @@ void CDboEventGenerator::PrivateShopBusinessStart( RwUInt8 uiType, RwUInt32 uiSh
 	SDboEventPrivateShopBusinessStart sPrivateShopBusinessStart;
 	sPrivateShopBusinessStart.uiType = uiType;
 	sPrivateShopBusinessStart.uiShopOwner = uiShopOwner;
-	swprintf_s(sPrivateShopBusinessStart.awcTargetName, NTL_MAX_SIZE_CHAR_NAME+1, L"%s", pwcTargetName);
+	swprintf_s(sPrivateShopBusinessStart.awcTargetName, NTL_MAX_SIZE_CHAR_NAME+1, NTL_W("%s"), pwcTargetName);
 	sPrivateShopBusinessStart.pPrivateShopItemData = pPrivateShopItemData;
 	sPrivateShopBusinessStart.pGui = pGui;
 
@@ -1562,7 +1563,7 @@ void CDboEventGenerator::NetMarbleMemberShipNfy()
 }
 
 void CDboEventGenerator::NetPyShopEvent( RwUInt8 byType, RwUInt32 uiSerial, 
-										unsigned long ulPrice /*= 0*/, wchar_t* pcName /*= NULL*/, 
+										unsigned long ulPrice /*= 0*/, WCHAR* pcName /*= NULL*/, 
 										int iPlace /*= 0*/, int iPosition/*= 0 */, 
 										int iOverlapCount /*= 0*/ )
 {
@@ -1579,7 +1580,7 @@ void CDboEventGenerator::NetPyShopEvent( RwUInt8 byType, RwUInt32 uiSerial,
 }
 
 void CDboEventGenerator::GiftShopEvent( RwUInt8 byType, RwUInt32 uiSerial,
-										unsigned long ulPrice /*= 0*/, wchar_t* pcName /*= NULL*/,
+										unsigned long ulPrice /*= 0*/, WCHAR* pcName /*= NULL*/,
 										int iPlace /*= 0*/, int iPosition/*= 0 */,
 										int iOverlapCount /*= 0*/ )
 {
@@ -1770,7 +1771,7 @@ void CDboEventGenerator::HLShopSelectCategory(int iCategory)
 	SEND_MSG(g_EventHLShopEventSelect, &sData);
 }
 
-void CDboEventGenerator::HLShopWaguEventInfo(TBLIDX* pData, std::wstring Name, TBLIDX Index)
+void CDboEventGenerator::HLShopWaguEventInfo(TBLIDX* pData, NtlWString Name, TBLIDX Index)
 {
 	SDboEventHLShopEventWaguInfo sData;
 	sData.pData = pData;

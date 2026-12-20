@@ -1601,10 +1601,10 @@ VOID CQuickSlotGui::SetSlotRectHardCode(VOID)
 			RwInt32 nBottom = rtScreen.top + m_artQuickSlot[j][i].bottom;
 			m_asurIcon[j][i].SetRect( nLeft, nTop, nRight, nBottom  );
 
-			m_asurFocusSlot[j][i].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+			m_asurFocusSlot[j][i].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 			m_asurFocusSlot[j][i].SetRect( nLeft, nTop, nRight, nBottom );
 
-			m_asurSlot[j][i].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuickSlot.srf", "srfQuickSlotBack" ) );
+			m_asurSlot[j][i].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuickSlot.srf", "srfQuickSlotBack" )) );
 			m_asurSlot[j][i].SetRect( nLeft, nTop, nRight + 2, nBottom + 4 );
 
 			//m_asurKeyImage[j][i].SetPosition( nLeft, nTop );
@@ -1612,9 +1612,9 @@ VOID CQuickSlotGui::SetSlotRectHardCode(VOID)
 			m_CoolTimeEffect[j][i].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
 			m_CoolTimeEffect[j][i].SetPosition( nLeft, nTop );		
 
-			m_asurDisableSlot[j][i].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotDisableEffect" ) );
+			m_asurDisableSlot[j][i].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotDisableEffect" )) );
 
-			m_asurDisableSkill[j][i].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
+			m_asurDisableSkill[j][i].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" )) );
 
 			m_asurRPType[j][i].SetPositionfromParent( m_artQuickSlot[j][i].left + QUICK_RPTYPE_OFFSET, m_artQuickSlot[j][i].top + QUICK_RPTYPE_OFFSET );		
 

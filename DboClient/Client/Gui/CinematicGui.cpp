@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "CinematicGui.h"
 
 // core
@@ -106,7 +107,7 @@ VOID CCinematicGui::SetCinematicBalloon( void* pData )
 			if( pTextData )
 				m_pCinematicObject->SetHtmlText( pTextData->wstrText.c_str(), pTextData->wstrText.size() );
 			else if( Logic_IsUIDevInfoVisible() )
-				GetAlarmManager()->FormattedAlarmMessage( L"CCinematicGui::SetCinematicBalloon : QuestTextTable (%u) idx is missing", pBalloonData->uiQuestTextTblId );				
+				GetAlarmManager()->FormattedAlarmMessage( NTL_W("CCinematicGui::SetCinematicBalloon : QuestTextTable (%u) idx is missing"), pBalloonData->uiQuestTextTblId );				
 		}		
 	}
 	else

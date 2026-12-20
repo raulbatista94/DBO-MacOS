@@ -15,6 +15,7 @@
 #define __NTL_SOBITEM_ATTR_H__
 
 #include "NtlItem.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSobAttr.h"
 
 class CNtlSobItemAttr : public CNtlSobAttr
@@ -34,7 +35,7 @@ private:
 	RwUInt8 m_ucBattleAttribute;
 
 	RwUInt8	m_ucRestrictState;	/** 귀속상태 eITEM_RESTRICT_STATE_TYPE **/
-	std::wstring m_wstrMaker;	/** 제작자 **/
+	NtlWString m_wstrMaker;	/** 제작자 **/
 
 	RwUInt8		m_ucDurationType;	/** 사용기간 eDURATIONTYPE **/
 	DBOTIME		m_StartTime;		/** 인벤토리에 들어온 날짜 **/

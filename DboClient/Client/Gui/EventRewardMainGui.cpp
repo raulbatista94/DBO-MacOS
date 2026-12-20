@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "EventRewardMainGui.h"
 
 // core
@@ -245,7 +246,7 @@ VOID CEventRewardMainGui::EnableList(bool bEnable)
 	for (RwInt32 i = 0; i < dEVENTREWARD_PAGE_COUNT; ++i)
 	{
 		if (!bEnable)
-			m_apbtnEvent[i]->SetText(L"");
+			m_apbtnEvent[i]->SetText(NTL_W(""));
 
 		m_apbtnEvent[i]->ClickEnable(bEnable);
 	}
@@ -254,7 +255,7 @@ VOID CEventRewardMainGui::EnableList(bool bEnable)
 	m_pbtnPageRight->ClickEnable(bEnable);
 
 	if (!bEnable)
-		m_pstbPage->SetText(L"");
+		m_pstbPage->SetText(NTL_W(""));
 }
 
 VOID CEventRewardMainGui::SetPage(RwInt32 iPage)
@@ -265,7 +266,7 @@ VOID CEventRewardMainGui::SetPage(RwInt32 iPage)
 	m_iCurPage = iPage;
 
 	WCHAR awcBuffer[32];
-	swprintf_s(awcBuffer, 32, L"%d / %d", m_iCurPage, m_iPageCount);
+	swprintf_s(awcBuffer, 32, NTL_W("%d / %d"), m_iCurPage, m_iPageCount);
 	m_pstbPage->SetText(awcBuffer);
 
 	UpdatePage();
@@ -280,7 +281,7 @@ VOID CEventRewardMainGui::UpdatePage(VOID)
 		RwInt32 iIndex = (m_iCurPage - 1) * dEVENTREWARD_PAGE_COUNT + i;
 		if (iIndex >= (RwInt32)m_vecReward.size())
 		{
-			m_apbtnEvent[i]->SetText(L"");
+			m_apbtnEvent[i]->SetText(NTL_W(""));
 			m_apbtnEvent[i]->ClickEnable(false);
 			continue;
 		}
@@ -302,7 +303,7 @@ VOID CEventRewardMainGui::UpdatePage(VOID)
 			continue;
 		}
 
-		std::wstring wstrName;
+		NtlWString wstrName;
 		if (pTextTable)
 			pTextTable->GetText(dEVENTREWARD_TEXT_NAME(pEventTbldat->tblidx), &wstrName);
 
@@ -336,11 +337,11 @@ VOID CEventRewardMainGui::OnClickEvent(gui::CComponent* pComponent)
 			// a reward of the whole account, any character takes it once. tw refuses one of a character reward
 			// (DST_REWARD_NOT_CHAR_CHARID), but the gm commands give every reward to the whole account
 			GetDialogManager()->OpenDialog(DIALOG_EVENTREWARD_SUB, m_hNPCSerial);
-			CDboEventGenerator::NpcReward(NPC_REWARD_EVENT_DATA, NULL, rReward.eventTblidx, INVALID_CHARACTERID, L"");
+			CDboEventGenerator::NpcReward(NPC_REWARD_EVENT_DATA, NULL, rReward.eventTblidx, INVALID_CHARACTERID, NTL_W(""));
 			return;
 		}
 
-		std::map<CHARACTERID, std::wstring>::iterator itName = m_mapName.find(rReward.charId);
+		std::map<CHARACTERID, NtlWString>::iterator itName = m_mapName.find(rReward.charId);
 		if (itName == m_mapName.end())
 		{
 			GetAlarmManager()->AlarmMessage("DST_REWARD_NOT_CHARID");

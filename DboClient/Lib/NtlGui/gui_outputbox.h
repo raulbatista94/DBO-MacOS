@@ -84,9 +84,9 @@ public:
 	VOID Format( COLORREF textcolor, CHAR* format, ... );
 	VOID Format( COLORREF textcolor, INT nEffectMode, COLORREF effectcolor, INT nEffectValue, CHAR* format, ... );
 
-	VOID Format( WCHAR* format, ... );
-	VOID Format( COLORREF textcolor, WCHAR* format, ... );
-	VOID Format( COLORREF textcolor, INT nEffectMode, COLORREF effectcolor, INT nEffectValue, WCHAR* format, ... );
+	VOID Format( const WCHAR* format, ... );
+	VOID Format( COLORREF textcolor, const WCHAR* format, ... );
+	VOID Format( COLORREF textcolor, INT nEffectMode, COLORREF effectcolor, INT nEffectValue, const WCHAR* format, ... );
 
 	//: Set the maximum length of the text in the editor.
 	VOID SetMaxLine( INT nLine );

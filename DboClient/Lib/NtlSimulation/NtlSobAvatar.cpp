@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSobAvatar.h"
 
 // shared
@@ -825,7 +826,7 @@ void CNtlSobAvatar::HandleEvents(RWS::CMsg &pMsg)
     {
         // 툴팁을 보이고 있는 경우 해제한다.
         // 클占쏙옙占싱억옙트 占쏙옙占싱억옙占쏙옙 UI占쏙옙占쏙옙占쏙옙 占쌨쏙옙占쏙옙占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙 占쏙옙占쏙옙
-        CNtlSLEventGenerator::ShowToolTip(FALSE, 0, 0, L"");
+        CNtlSLEventGenerator::ShowToolTip(FALSE, 0, 0, NTL_W(""));
 
         // ����ī�޶��� ��� �����Ѵ�
         CNtlSLEventGenerator::CameraControlDelete(CAMERA_CONTROL_FREE);

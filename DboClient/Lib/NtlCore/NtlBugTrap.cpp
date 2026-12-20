@@ -1,11 +1,12 @@
 ﻿#include "precomp_ntlcore.h"
 #include "NtlBugTrap.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlDebug.h"
 #include "new.h"
 
-void InvalidParameterHandler(const wchar_t* expression,
-                             const wchar_t* function,
-                             const wchar_t* file,
+void InvalidParameterHandler(const WCHAR* expression,
+                             const WCHAR* function,
+                             const WCHAR* file,
                              unsigned int line,
                              uintptr_t pReserved)
 {

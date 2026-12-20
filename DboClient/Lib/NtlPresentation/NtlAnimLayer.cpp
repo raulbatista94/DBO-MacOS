@@ -331,7 +331,7 @@ void CNtlAnimLayer::OnAfterAnimEventRun()
     {
         SInstanceAnimData* pCurInstanceAnimData = m_AnimChannel[ANIM_CHANNEL_CURRENT].GetAnimData();        
         RwReal fAnimTime = GetCurrentAnimTime();
-        for each(SEventAnim* pEventAnim in pCurInstanceAnimData->pTypeAnimData->vecAnimEvent)
+        for (SEventAnim* pEventAnim : pCurInstanceAnimData->pTypeAnimData->vecAnimEvent)
         {
             if(pEventAnim->eEventID != EVENT_ANIM_VISUAL_EFFECT && 
                pEventAnim->eEventID != EVENT_ANIM_VISUAL_SOUND &&

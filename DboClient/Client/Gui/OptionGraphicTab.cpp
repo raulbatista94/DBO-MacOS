@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 // core
 #include "NtlDebug.h"
 #include "CEventHandler.h"
@@ -76,8 +77,8 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 
 
 	m_pStbFps = (gui::CStaticBox*)GetComponent("stbFpsTitle");
-	m_pStbFps->SetText(L"FPS Limit");
-	m_pStbFps->SetToolTip(L"FPS Limit");
+	m_pStbFps->SetText(NTL_W("FPS Limit"));
+	m_pStbFps->SetToolTip(NTL_W("FPS Limit"));
 	m_pScbFps = (gui::CScrollBar*)GetComponent("scbFps");
 	m_pScbFps->GetIncreaseButton()->SetClippingMode(TRUE);
 	m_pScbFps->GetDecreaseButton()->SetClippingMode(TRUE);
@@ -86,7 +87,7 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 	// FPS limiter checkbox: checked = limiter on (slider enabled),
 	// unchecked = unlocked (slider disabled and dimmed).
 	m_pChkFpsLimit = (gui::CButton*)GetComponent("chkUnlimitedFps");
-	m_pChkFpsLimit->SetToolTip(L"Enable FPS Limit");
+	m_pChkFpsLimit->SetToolTip(NTL_W("Enable FPS Limit"));
 	m_slotFpsLimitToggled = m_pChkFpsLimit->SigToggled().Connect(this, &COptionGraphic::OnFpsLimitToggled);
 
 	m_slotFpsSliderMoved = m_pScbFps->SigSliderMoved().Connect(this, &COptionGraphic::OnFpsSliderMoved);
@@ -278,8 +279,8 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 	m_pBtnVSync = static_cast<gui::CButton*>(GetComponent("btnVSync"));
 	if (m_pBtnVSync)
 	{
-		m_pBtnVSync->SetText(L"VSync");
-		m_pBtnVSync->SetToolTip(L"Wait for the monitor refresh: removes tearing, caps the frame rate at the refresh rate");
+		m_pBtnVSync->SetText(NTL_W("VSync"));
+		m_pBtnVSync->SetToolTip(NTL_W("Wait for the monitor refresh: removes tearing, caps the frame rate at the refresh rate"));
 		m_pBtnVSync->SetTextStyle(COMP_TEXT_LEFT);
 		m_pBtnVSync->SetTextCoord(17, 0);
 	}
@@ -289,17 +290,17 @@ RwBool COptionGraphic::Create( COptionWindowGui* pOptionWindow )
 	m_pCbbAnisotropy = static_cast<gui::CComboBox*>(GetComponent("cbbAnisotropy"));
 	if (m_pStbAnisotropy && m_pCbbAnisotropy)
 	{
-		m_pStbAnisotropy->SetText(L"Anisotropic Filter");
+		m_pStbAnisotropy->SetText(NTL_W("Anisotropic Filter"));
 		m_pCbbAnisotropy->GetButton()->SetClippingMode(TRUE);
 		m_pCbbAnisotropy->GetStaticBox()->SetClippingMode(TRUE);
 		m_pCbbAnisotropy->GetListBox()->SetClippingMode(TRUE);
-		m_pCbbAnisotropy->AddItem(L"Off", 1);
-		m_pCbbAnisotropy->AddItem(L"2x", 2);
-		m_pCbbAnisotropy->AddItem(L"4x", 4);
-		m_pCbbAnisotropy->AddItem(L"8x", 8);
-		m_pCbbAnisotropy->AddItem(L"16x", 16);
+		m_pCbbAnisotropy->AddItem(NTL_W("Off"), 1);
+		m_pCbbAnisotropy->AddItem(NTL_W("2x"), 2);
+		m_pCbbAnisotropy->AddItem(NTL_W("4x"), 4);
+		m_pCbbAnisotropy->AddItem(NTL_W("8x"), 8);
+		m_pCbbAnisotropy->AddItem(NTL_W("16x"), 16);
 		m_pCbbAnisotropy->SetMaxVisibleItems(5);
-		m_pCbbAnisotropy->SetToolTip(L"Anisotropic filtering: keeps ground and wall textures sharp at an angle");
+		m_pCbbAnisotropy->SetToolTip(NTL_W("Anisotropic filtering: keeps ground and wall textures sharp at an angle"));
 		m_slotAnisotropyListToggled = m_pCbbAnisotropy->SigListToggled().Connect(this, &COptionGraphic::OnListToggled);
 	}
 	else
@@ -561,7 +562,7 @@ void COptionGraphic::SetComponentResolution( RwBool bDefault /*= FALSE*/ )
 	RwBool bFullScreen = CNtlApplication::GetInstance()->IsFullScreen();
 	ListVideoMode& listVideoMode = GetVideoModeList(bFullScreen);
 
-	wchar_t	buf[256];
+	WCHAR	buf[256];
 
 	// If the application is toggled to full-screen <-> window mode
 // Close the listbox if it is currently popped up.
@@ -707,18 +708,18 @@ void COptionGraphic::SetVideoMode( RwInt32 iIndex )
 	}
 }
 
-std::wstring COptionGraphic::GetVideoModeText()
+NtlWString COptionGraphic::GetVideoModeText()
 {
 	SVideoModeInfo	tempvideoModeInfo;
 	GetSelectVideoMode(tempvideoModeInfo);
 
-	wchar_t	buf[256];
+	WCHAR	buf[256];
 	swprintf_s(buf, 256, GetDisplayStringManager()->GetString("DST_OPTION_RESOLUTION_FORMAT"), tempvideoModeInfo.iWidth, tempvideoModeInfo.iHeight, tempvideoModeInfo.iColorDepth);
 
 	return buf;
 }
 
-void COptionGraphic::SetVideoModeText( const std::wstring& strText )
+void COptionGraphic::SetVideoModeText( const NtlWString& strText )
 {
 	SVideoModeInfo tempvideoModeInfo;
 	ZeroMemory(&tempvideoModeInfo, sizeof(tempvideoModeInfo));
@@ -909,7 +910,7 @@ ListVideoMode& COptionGraphic::GetVideoModeList( RwBool bFullMode )
 				sInfo.iColorDepth	= vidModemInfo.depth;
 
 				RwBool bUnique = TRUE;
-				for each( SVideoModeInfo sWinInfo in m_listWinVideo )
+				for (SVideoModeInfo sWinInfo : m_listWinVideo)
 				{
 					if( sWinInfo.iWidth == sInfo.iWidth &&
 						sWinInfo.iHeight == sInfo.iHeight )

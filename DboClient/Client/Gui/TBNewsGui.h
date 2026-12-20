@@ -10,11 +10,12 @@
 
 #ifndef __TBNEWSGUI_H__
 #define __TBNEWSGUI_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 #pragma once
 
 // 천하제일 무도회 GUI 스크립트 파일
-#define dTBNEWS_SCRIPT_FILE_FOLDER		L"script\\tenkaichibudokai\\"
+#define dTBNEWS_SCRIPT_FILE_FOLDER		NTL_W("script\\tenkaichibudokai\\")
 #define dTBNEWS_GUI_FRAMEWORK_FILE		"gui\\TBNewsGui.frm"
 #define dTBNEWS_GUI_SURFACE_FILE		"gui\\TBNewsGui.srf"
 

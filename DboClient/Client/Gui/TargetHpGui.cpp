@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "TargetHpGui.h"
@@ -386,7 +387,7 @@ void CTargetHpGui::HandleEvents(RWS::CMsg &pMsg)
 				}
 				else
 				{
-					m_psttTargetName->SetText(L"???");
+					m_psttTargetName->SetText(NTL_W("???"));
 				}
 			}
 
@@ -727,7 +728,7 @@ RwBool CTargetHpGui::TargetUpdateProc(VOID)
 			m_sttHp->SetText( szLPEP );
 			m_sttEp->SetText( szLPEP );
 
-			m_pstPlayerLevel->SetText(L"??");
+			m_pstPlayerLevel->SetText(NTL_W("??"));
 
 			m_pBuff->Show( false );
 		}
@@ -783,7 +784,7 @@ RwBool CTargetHpGui::TargetUpdateProc(VOID)
 			m_sttHp->SetText( szLPEP );
 			m_sttEp->SetText( szLPEP );
 
-			m_pstPlayerLevel->SetText(L"??");
+			m_pstPlayerLevel->SetText(NTL_W("??"));
 
 			// Mob grade
 			SetMobGrade( MOB_GRADE_NORMAL );
@@ -828,7 +829,7 @@ RwBool CTargetHpGui::TargetUpdateProc(VOID)
 		if (pJobText)
 		{
 			m_psttJobName->SetText(pJobText);
-			m_ppnlNpcJob->SetToolTip(std::wstring(pJobText));
+			m_ppnlNpcJob->SetToolTip(NtlWString(pJobText));
 		}
 
 		// 종족 아이콘
@@ -888,7 +889,7 @@ RwBool CTargetHpGui::TargetUpdateProc(VOID)
 			if( it_ScrambleSealInfo == pSCRAMBLE_INFO->mapScrambleSeal.end() )
 				return FALSE;
 
-			std::wstring			wstrObjectName			= Logic_GetName(m_pTargetSobObj);
+			NtlWString			wstrObjectName			= Logic_GetName(m_pTargetSobObj);
 			sSCRAMBLE_SEAL_INFO*	pSCRAMBLE_SEAL_INFO	= it_ScrambleSealInfo->second;
 
 			//const WCHAR* pwcText = GetDisplayStringManager()->GetString();
@@ -992,15 +993,15 @@ VOID CTargetHpGui::SetRaceIcon( RwUInt8 byRace )
 	{
 	case RACE_HUMAN : 
 		surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRaceHuman" ); 
-		m_ppnlRaceIcon->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_HUMAN" ) ) );
+		m_ppnlRaceIcon->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_HUMAN" ) ) );
 		break;
 	case RACE_NAMEK : 
 		surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRaceNamek" ); 
-		m_ppnlRaceIcon->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_NAMEK" ) ) );
+		m_ppnlRaceIcon->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_NAMEK" ) ) );
 		break;
 	case RACE_MAJIN :
 		surface = GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfRaceMajin" ); 
-		m_ppnlRaceIcon->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_MAJIN" ) ) );
+		m_ppnlRaceIcon->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_MAJIN" ) ) );
 		break;		
 	default : 
 		NTL_ASSERTFAIL( "CTargetHpGui::SetRaceIcon : Invalid Race type" );
@@ -1038,7 +1039,7 @@ VOID CTargetHpGui::SetTargetRaceIcon(RwUInt8 byRace)
 VOID CTargetHpGui::SetMobNpcTypeIcon( RwUInt8 byType )
 {
 	gui::CSurface surface;
-	std::wstring wstrToolTip = Logic_GetMobRaceName(byType );
+	NtlWString wstrToolTip = Logic_GetMobRaceName(byType );
 
 	switch( byType )
 	{
@@ -1128,7 +1129,7 @@ VOID CTargetHpGui::SetTargetMobNpcTypeIcon(RwUInt8 byType)
 VOID CTargetHpGui::SetMobGrade( RwUInt8 byMobGrade )
 { // Show 여부도 판단
 	gui::CSurface	surface;
-	std::wstring	wstrToolTip;
+	NtlWString	wstrToolTip;
 
 	switch( byMobGrade )
 	{

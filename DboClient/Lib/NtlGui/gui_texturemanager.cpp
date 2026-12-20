@@ -144,7 +144,7 @@ CTexture* CTextureManager::CreateTexture(int nWidth, int nHeight)
 	CNtlLoadingController::GetInstance()->Unlock();
 
 	char chBuff[rwTEXTUREBASENAMELENGTH];
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	sprintf_s(chBuff, rwTEXTUREBASENAMELENGTH, "%d", m_nImtexNum++);
 #else
 	sprintf(chBuff, "%d", m_nImtexNum++);

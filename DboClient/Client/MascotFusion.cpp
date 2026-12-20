@@ -120,7 +120,7 @@ RwBool CMascotFusion::Create()
 	m_pPanel[FUSION_SLOT_MAIN]->SetToolTip(GetDisplayStringManager()->GetString("DST_MASCOTEX_FUSION_TOOLTIP"));
 	m_pPanel[FUSION_SLOT_ITEM]->SetToolTip(GetDisplayStringManager()->GetString("DST_MASCOTEX_FUSION_DEFENCEITEM_LEFTCLICK"));
 
-	m_surFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_surFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_surFocus.Show(FALSE);
 
 	m_slotCloseButton = m_Btn_Close->SigClicked().Connect(this, &CMascotFusion::ClickedCloseButton);

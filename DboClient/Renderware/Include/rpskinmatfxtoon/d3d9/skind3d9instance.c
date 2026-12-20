@@ -36,6 +36,12 @@ static const D3DPRIMITIVETYPE _RwD3D9PrimConvTable[NUMPRIMTYPES] =
 
 int g_index = -1;
 
+#ifdef __APPLE__
+/* x86 hardware watchpoint debugging aid (debug registers): not available on Apple Silicon. */
+void __ClearAddress() {}
+void __SetBits(unsigned long* dw, int lowBit, int bits, int newValue) { int mask = (1 << bits) - 1; *dw = (*dw & ~(mask << lowBit)) | (newValue << lowBit); }
+void __SetAddress(void* address, int len, int when) {}
+#else
 void __ClearAddress()
 {
 	CONTEXT cxt;
@@ -129,6 +135,8 @@ void __SetAddress(void* address, int len, int when)
 	if (!SetThreadContext(thisThread, &cxt))
 		RWASSERT(FALSE);
 }
+
+#endif /* __APPLE__ */
 
 /*===========================================================================*
  *--- Functions -------------------------------------------------------*

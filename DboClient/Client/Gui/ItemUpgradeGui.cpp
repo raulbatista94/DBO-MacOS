@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ItemUpgradeGui.h"
 
 // core
@@ -373,25 +374,25 @@ VOID CItemUpgradeGui::SetSlotRectHardCode(VOID)
 	CRectangle rtUpgradeItemScreen = m_ppnlUpgradedItemSlot->GetScreenRect();
 
 	m_surSlot[SLOT_ITEM].SetRectWH(rtUpgradeItemScreen.left, rtUpgradeItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurFocus[SLOT_ITEM].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_asurFocus[SLOT_ITEM].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_asurFocus[SLOT_ITEM].SetRectWH(rtUpgradeItemScreen.left, rtUpgradeItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurDisableSlot[SLOT_ITEM].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect"));
+	m_asurDisableSlot[SLOT_ITEM].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")));
 	m_asurDisableSlot[SLOT_ITEM].SetRectWH(rtUpgradeItemScreen.left, rtUpgradeItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 
 	CRectangle rtStoneItemScreen = m_ppnlUpgradedStoneSlot->GetScreenRect();
 
 	m_surSlot[SLOT_STONE].SetRectWH(rtStoneItemScreen.left, rtStoneItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurFocus[SLOT_STONE].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_asurFocus[SLOT_STONE].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_asurFocus[SLOT_STONE].SetRectWH(rtStoneItemScreen.left, rtStoneItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurDisableSlot[SLOT_STONE].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect"));
+	m_asurDisableSlot[SLOT_STONE].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")));
 	m_asurDisableSlot[SLOT_STONE].SetRectWH(rtStoneItemScreen.left, rtStoneItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 
 	CRectangle rtGuardItemScreen = m_ppnlUpgradedGuardStoneSlot->GetScreenRect();
 
 	m_surSlot[SLOT_PROTECTION].SetRectWH(rtGuardItemScreen.left, rtGuardItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurFocus[SLOT_PROTECTION].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_asurFocus[SLOT_PROTECTION].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_asurFocus[SLOT_PROTECTION].SetRectWH(rtGuardItemScreen.left, rtGuardItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
-	m_asurDisableSlot[SLOT_PROTECTION].SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect"));
+	m_asurDisableSlot[SLOT_PROTECTION].SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotDisableEffect")));
 	m_asurDisableSlot[SLOT_PROTECTION].SetRectWH(rtGuardItemScreen.left, rtGuardItemScreen.top, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE);
 }
 
@@ -414,10 +415,10 @@ VOID CItemUpgradeGui::SetBasicUISetting(VOID)
 		WCHAR awcCouponInfo[512];
 		swprintf_s( awcCouponInfo, 512, GetDisplayStringManager()->GetString( pcCouponInfo ), (RwInt32)pCouponTbl->Charm_Tblidx );
 
-		std::wstring strCoupon = awcCouponInfo;
-		strCoupon += L"[br][br]";
+		NtlWString strCoupon = awcCouponInfo;
+		strCoupon += NTL_W("[br][br]");
 		strCoupon += GetDisplayStringManager()->GetString( "DST_ITEMUPGRADE_COUPON_COMMENT" );
-		strCoupon += L"[br]";
+		strCoupon += NTL_W("[br]");
 		strCoupon += GetDisplayStringManager()->GetString( "DST_ITEMUPGRADE_COUPON_LAST_COMMENT" );
 
 		m_phtmlInfoText->SetHtmlFromMemory( strCoupon.c_str(), strCoupon.size() );
@@ -425,16 +426,16 @@ VOID CItemUpgradeGui::SetBasicUISetting(VOID)
 	}
 
 
-	std::wstring strPrice = GetDisplayStringManager()->GetString("DST_ITEMUPGRADE_MAINTITLE");
-	strPrice += L"[br]";
+	NtlWString strPrice = GetDisplayStringManager()->GetString("DST_ITEMUPGRADE_MAINTITLE");
+	strPrice += NTL_W("[br]");
 	strPrice += GetDisplayStringManager()->GetString("DST_ITEMUPGRADE_INFO");
-	strPrice += L"[br][br]";
+	strPrice += NTL_W("[br][br]");
 	strPrice += GetDisplayStringManager()->GetString("DST_ITEMUPGRADE_SUBTITLE_01");
-	strPrice += L"[br]";
+	strPrice += NTL_W("[br]");
 	strPrice += GetDisplayStringManager()->GetString("DST_ITEMUPGRADE_ITEMDATAINFO");
-	strPrice += L"[br][br]";
+	strPrice += NTL_W("[br][br]");
 	strPrice += GetDisplayStringManager()->GetString("DST_ITEMUPGRADE_SUBTITLE_02");
-	strPrice += L"[br]";
+	strPrice += NTL_W("[br]");
 	strPrice += GetDisplayStringManager()->GetString("DST_ITEMUPGRADE_ITEMGUARDINFO");
 
 	m_phtmlInfoText->SetHtmlFromMemory(strPrice.c_str(), wcslen(strPrice.c_str()));
@@ -748,7 +749,7 @@ VOID CItemUpgradeGui::SetResult(WORD wResultcode, BYTE byGrade, WORD wResultMess
 	}
 
 	CNtlSobItemAttr* pItemAttr = reinterpret_cast<CNtlSobItemAttr*>(m_pUpgradeItem->GetSobAttr());
-	std::wstring wstrItemName = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText(pItemAttr->GetItemTbl()->Name);
+	NtlWString wstrItemName = API_GetTableContainer()->GetTextAllTable()->GetItemTbl()->GetText(pItemAttr->GetItemTbl()->Name);
 
 	const bool bCardResult = m_pCardGui && m_pCardGui->IsOpen();
 

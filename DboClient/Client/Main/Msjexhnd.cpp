@@ -80,7 +80,7 @@ void MSJExceptionHandler::SetApplicationFilter( APPLICATION_FILTER pApplicationF
 //==============================================================
 void MSJExceptionHandler::SetLogFileName( PTSTR pszLogFileName )
 {
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
     _tcscpy_s( m_szLogFileName, NTL_MAX_DIR_PATH, pszLogFileName );
 #else
 	_tcscpy( m_szLogFileName, pszLogFileName );
@@ -97,7 +97,7 @@ LONG WINAPI MSJExceptionHandler::MSJUnhandledExceptionFilter(PEXCEPTION_POINTERS
 	// This is the active filter on the x64 client: write the lines still queued by the dbolog thread first.
 	NtlLogFileFlush(2000);
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
     if(fopen_s(&m_pReportFile, m_szLogFileName, "w+") == 0)
 		bResult = TRUE;
 #else

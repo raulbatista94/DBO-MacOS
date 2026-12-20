@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "SkillAbilityUseGui.h"
 
 // core
@@ -62,7 +63,7 @@ VOID CSkillAbilityUseIcon::Create( CSkillAbilityUseGui* pGui, gui::CFlash* pComp
 	m_pStbNumber->SetTextStyle( COMP_TEXT_VERTICAL_CENTER | COMP_TEXT_CENTER );
 	m_pStbNumber->SetEffectMode(TE_SHADOW);
 	m_pStbNumber->SetEffectColor(DEFAULT_SHADOW_EFFECT_VALUE);
-	m_pStbNumber->SetText(L"");
+	m_pStbNumber->SetText(NTL_W(""));
 	m_pStbNumber->Enable( false );
 
 	// Callback

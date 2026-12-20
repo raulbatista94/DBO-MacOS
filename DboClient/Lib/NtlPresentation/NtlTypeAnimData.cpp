@@ -145,7 +145,7 @@ void CNtlTypeAnimTable::SaveSerialize(  CNtlSerializer& sOut )
         sOut<<pTypeAnimData->flagAnim;              // Anim Flag
 
 		sOut<<pTypeAnimData->vecAnimEvent.size();	// Event Size		
-		for each(SEventAnim* pEventAnim in pTypeAnimData->vecAnimEvent)
+		for (SEventAnim* pEventAnim : pTypeAnimData->vecAnimEvent)
 		{
 			if(pEventAnim)
 			{

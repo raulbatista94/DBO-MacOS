@@ -611,7 +611,7 @@ void CNtlInstanceEffect::SetApplyScale( RwBool bApply )
 
 void CNtlInstanceEffect::SetPostEffect_CenterFixEnable( RwBool bEnable ) 
 {
-    for each(CNtlInstanceComponentSystem* pSystem in m_svSystem)
+    for (CNtlInstanceComponentSystem* pSystem : m_svSystem)
     {
         if(pSystem && pSystem->GetSystemType() == CNtlResourceComponentSystem::RESOURCE_SYSTEMTYPE_POST_EFFECT)
         {
@@ -623,7 +623,7 @@ void CNtlInstanceEffect::SetPostEffect_CenterFixEnable( RwBool bEnable )
 
 void CNtlInstanceEffect::SetAttachParent( CNtlPLAttach *pPLAttachEntity ) 
 {
-    for each(CNtlInstanceComponentSystem* pSystem in m_svSystem)
+    for (CNtlInstanceComponentSystem* pSystem : m_svSystem)
     {
         if(pSystem)
         {
@@ -655,7 +655,7 @@ void CNtlInstanceEffect::CalcBoundingSphere()
         RwSphere* pBoundingSphere = NULL;        
         RwV3d vLength = ZeroAxis;    
 
-        for each(CNtlInstanceComponentSystem* pSystem in m_svSystem)
+        for (CNtlInstanceComponentSystem* pSystem : m_svSystem)
         {
             pBoundingSphere = pSystem->GetBoundingSphere();
             if(!pBoundingSphere)
@@ -720,7 +720,7 @@ RwUInt32 CNtlInstanceEffect::GetMemoryUseSize()
 {
     RwUInt32 uiMemoryUseSize = sizeof(CNtlInstanceEffect);
 
-    for each(CNtlInstanceComponentSystem* pSystem in m_svSystem)
+    for (CNtlInstanceComponentSystem* pSystem : m_svSystem)
     {
         if(pSystem)
         {

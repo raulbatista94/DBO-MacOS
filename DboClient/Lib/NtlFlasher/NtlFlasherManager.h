@@ -9,6 +9,11 @@
 #ifndef __NTL_FLASHER_MANAGER_H__
 #define __NTL_FLASHER_MANAGER_H__
 
+typedef void(*CallFlashResourcePack)(const char* pFileName, void** pData, int* iSize);
+void LinkFlashResourceLoad(CallFlashResourcePack fn);
+void UnLinkFlashResourceLoad(void);
+
+#ifndef DBO_GFX_STUB
 // GFx Includes
 #include "GFile.h"
 #include "GFxPlayer.h"
@@ -19,11 +24,8 @@
 #include "NtlDeviceRestoreHandler.h"
 
 
-typedef void(*CallFlashResourcePack)(const char* pFileName, void** pData, int* iSize);
 extern CallFlashResourcePack g_fnCallFlashPack;
 
-void LinkFlashResourceLoad(CallFlashResourcePack fn);
-void UnLinkFlashResourceLoad(void);
 
 
 class FlasherFileOpener : public GFxFileOpener
@@ -201,4 +203,5 @@ GFxLoader* CNtlFlasherManager::GetLoader(VOID)
 	return m_gfxLoader;
 }
 
+#endif // !DBO_GFX_STUB
 #endif//__NTL_FLASHER_MANAGER_H__

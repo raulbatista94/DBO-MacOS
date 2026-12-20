@@ -10,6 +10,7 @@
 
 #ifndef _OPTION_GRAPHIC_TAB_H_
 #define _OPTION_GRAPHIC_TAB_H_
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 #pragma once
 
@@ -66,8 +67,8 @@ public:
 
 	RwInt32				GetVideoMode(RwBool bDefault = FALSE);
 	void				SetVideoMode(RwInt32 iIndex);
-	std::wstring		GetVideoModeText();
-	void				SetVideoModeText(const std::wstring& strText);
+	NtlWString		GetVideoModeText();
+	void				SetVideoModeText(const NtlWString& strText);
 
 	RwInt32				GetGammaValue();
 	void				SetGammaValue(RwInt32 iValue);

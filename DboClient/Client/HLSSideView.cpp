@@ -36,9 +36,9 @@ RwBool CHLSSideViewGui::Create()
 
 	// background
 	m_BackPanel.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSSideView.srf", "srfDialogBackUp"));
-	m_BackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSSideView.srf", "srfDialogBackCenter"));
-	m_BackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSSideView.srf", "srfDialogBackDown"));
+	m_BackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSSideView.srf", "srfDialogBackUp")));
+	m_BackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSSideView.srf", "srfDialogBackCenter")));
+	m_BackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("HLSSideView.srf", "srfDialogBackDown")));
 
 	// sig	
 	m_slotPaint = m_pThis->SigPaint().Connect(this, &CHLSSideViewGui::OnPaint);

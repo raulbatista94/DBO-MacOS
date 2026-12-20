@@ -10,6 +10,7 @@
 #define __ITEM_UPGRADE_CARD_GUI_H__
 
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLGui.h"
 
 class CItemUpgradeGui;
@@ -101,7 +102,7 @@ private:
 	WORD				m_wResultMessageCode;
 	BYTE				m_byPrevGrade;
 	BYTE				m_byGrade;
-	std::wstring		m_wstrItemName;
+	NtlWString		m_wstrItemName;
 	RwBool				m_bGuardStoneUsed;
 
 	RwReal				m_fFinishTime;

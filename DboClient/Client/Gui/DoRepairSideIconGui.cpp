@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DoRepairSideIconGui.h"
 
 // core
@@ -230,7 +231,7 @@ VOID CDoRepairSideViewGui::OnSideViewOpen( const VOID* pData )
 	{
 		if( bNextLine )
 		{
-			wcscat_s( buf, GUI_TEXT_BUFFER_SIZE, L"\\n" );
+			wcscat_s( buf, GUI_TEXT_BUFFER_SIZE, NTL_W("\\n") );
 			bNextLine = FALSE;
 		}
 

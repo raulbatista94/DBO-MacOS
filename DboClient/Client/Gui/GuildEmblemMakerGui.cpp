@@ -120,10 +120,10 @@ RwBool CGuildEmblemMakerGui::Create()
 
 	// 셀렉트 & 포커스 서페이스
 	for(RwUInt8 i = 0 ; i < dSTUFF_TEXTURE_ROW ; ++i)
-		m_srfEmblemSelect[i].SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildEmblemMaker.srf", "srfSelectEmblem" ) );
+		m_srfEmblemSelect[i].SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildEmblemMaker.srf", "srfSelectEmblem" )) );
 
-	m_srfEmblemFocus.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildEmblemMaker.srf", "srfSelectEmblem" ) );
-	m_srfPaletteFocus.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildEmblemMaker.srf", "srfSelectColor" ) );
+	m_srfEmblemFocus.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildEmblemMaker.srf", "srfSelectEmblem" )) );
+	m_srfPaletteFocus.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GuildEmblemMaker.srf", "srfSelectColor" )) );
 
 	// Emblem 구성 요소
 	m_pEmblemFactor = NTL_NEW sEmblemFactor;

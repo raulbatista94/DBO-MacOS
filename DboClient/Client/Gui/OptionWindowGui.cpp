@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "NtlDebug.h"
@@ -131,12 +132,12 @@ RwBool COptionWindowGui::Create()
 	m_pCancelButton->SetText(GetDisplayStringManager()->GetString("DST_OPTION_CANCEL"));
 	m_pCancelButton->SetClickSound("System\\SYSTEM_CANCEL_LT.wav");
 
-	m_pTabButton->AddTab(std::string());
-	m_pTabButton->AddTab(std::string());
-	m_pTabButton->AddTab(std::string());
-	m_pTabButton->ChangeTabText(0, std::wstring(GetDisplayStringManager()->GetString("DST_OPTION_TAB_SYSTEM")));
-	m_pTabButton->ChangeTabText(1, std::wstring(GetDisplayStringManager()->GetString("DST_OPTION_TAB_GAME")));
-	m_pTabButton->ChangeTabText(2, std::wstring(GetDisplayStringManager()->GetString("DST_OPTION_TAB_EXTRA")));
+	m_pTabButton->AddTab(NtlAsLvalue(std::string()));
+	m_pTabButton->AddTab(NtlAsLvalue(std::string()));
+	m_pTabButton->AddTab(NtlAsLvalue(std::string()));
+	m_pTabButton->ChangeTabText(0, NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_OPTION_TAB_SYSTEM"))));
+	m_pTabButton->ChangeTabText(1, NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_OPTION_TAB_GAME"))));
+	m_pTabButton->ChangeTabText(2, NtlAsLvalue(NtlWString(GetDisplayStringManager()->GetString("DST_OPTION_TAB_EXTRA"))));
 
 	// OptionTab Setting
 	m_apOptionTab[SYSTEM_GRAPHIC]	= NTL_NEW COptionGraphic;
@@ -855,7 +856,7 @@ RwBool COptionETC::Create(COptionWindowGui* pOptionWindow)
 	SetComponentOnOff(&m_onoffWindowMove, m_pWindowMoveOn, m_pWindowMoveOff);
 
 	m_pWindowMoveDefault = (gui::CButton*)GetComponent("btnETCWindowMoveDefault");
-	SetComponentGroup(1, L"", L"", GetComponent("stbMiddle7"), m_pWindowMoveDefault, NULL );
+	SetComponentGroup(1, NTL_W(""), NTL_W(""), GetComponent("stbMiddle7"), m_pWindowMoveDefault, NULL );
 	m_pWindowMoveDefault->SetText( GetDisplayStringManager()->GetString( "DST_OPTION_ETC_WINDOWMOVE_DEFAULT" ) );
 	m_pWindowMoveDefault->SetToolTip( GetDisplayStringManager()->GetString( "DST_OPTION_TOOLTIP_WINDOW_DEFAULT" ));
 

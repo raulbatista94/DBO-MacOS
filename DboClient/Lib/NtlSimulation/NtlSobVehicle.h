@@ -39,6 +39,11 @@ protected:
 
 	CNtlSobProxySystemEffect* m_pSobProxySystemEffect; // required to make driver invisible
 
+	// A flying vehicle (IsFlyingVehicle, VehicleTable.h) in the air: the driver's own flight states move the
+	// driver (CNtlSobActor::HandleEvents sends them its events), and the vehicle follows the driver.
+	RwBool					m_bFlying;
+	RwReal					m_fFlightTime;
+
 public:
 
 	CNtlSobVehicle( void );
@@ -65,7 +70,13 @@ public:
 	void					SetRideOnHeight( RwReal fRideOnHeight );
 
 
+	RwBool					CanFly( void );
+	RwBool					IsFlying( void ) const;
+	void					StartFlight( void );
+	void					EndFlight( void );
+
 public:
+	void					UpdateFlight( RwReal fElapsed );
 	void					UpdateRideOnHeight( RwReal fElapsed );
 	void					UpdateAttachDriverAndVehicle( RwReal fElapsed );
 };
@@ -74,6 +85,11 @@ public:
 inline void* CNtlSobVehicle::GetBehaviorData( void )
 {
 	return m_pBeData;
+}
+
+inline RwBool CNtlSobVehicle::IsFlying( void ) const
+{
+	return m_bFlying;
 }
 
 inline RwReal CNtlSobVehicle::GetRideOnHeight( void )

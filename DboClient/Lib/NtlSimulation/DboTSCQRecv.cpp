@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboTSCQRecv.h"
 #include "DboTSCQCtrl.h"
 #include "DboTSCQAgency.h"
@@ -760,7 +761,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 				if ( pQParam->IsQuestShareOutMsg() )
 				{
-					const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+					const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_LEVEL", FALSE, pQuestText );
 				}
 			}
@@ -770,7 +771,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 				if ( pQParam->IsQuestShareOutMsg() )
 				{
-					const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+					const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_LEVEL", FALSE, pQuestText );
 				}
 			}
@@ -787,7 +788,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 				if ( pQParam->IsQuestShareOutMsg() )
 				{
-					const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+					const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_PC_CLASS", FALSE, pQuestText );
 				}
 			}
@@ -804,7 +805,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 				if ( pQParam->IsQuestShareOutMsg() )
 				{
-					const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+					const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_PC_RACE", FALSE, pQuestText );
 				}
 			}
@@ -841,7 +842,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 						if ( pQParam->IsQuestShareOutMsg() )
 						{
-							const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+							const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 							CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_QITEM", FALSE, pQuestText );
 						}
 					}
@@ -855,7 +856,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 						if ( pQParam->IsQuestShareOutMsg() )
 						{
-							const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+							const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 							CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_QITEM", FALSE, pQuestText );
 						}
 					}
@@ -869,7 +870,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 						if ( pQParam->IsQuestShareOutMsg() )
 						{
-							const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+							const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 							CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_QITEM", FALSE, pQuestText );
 						}
 					}
@@ -902,7 +903,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 					if ( pQParam->IsQuestShareOutMsg() )
 					{
-						const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+						const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 						CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_COMPLETE", FALSE, pQuestText );
 					}
 				}
@@ -923,7 +924,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 					if ( pQParam->IsQuestShareOutMsg() )
 					{
-						const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+						const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 						CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_COMPLETE", FALSE, pQuestText );
 					}
 				}
@@ -1153,7 +1154,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 				if ( pQParam->IsQuestShareOutMsg() )
 				{
-					const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+					const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_ITEM", FALSE, pQuestText );
 				}
 			}
@@ -1189,7 +1190,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 				if ( pQParam->IsQuestShareOutMsg() )
 				{
-					const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+					const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_EQUIP_ITEM", FALSE, pQuestText );
 				}
 			}
@@ -1273,7 +1274,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 					if ( pQParam->IsQuestShareOutMsg() )
 					{
-						const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+						const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 						CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_NPC_REGION", FALSE, pQuestText );
 					}
 				}
@@ -1284,7 +1285,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 				if ( pQParam->IsQuestShareOutMsg() )
 				{
-					const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+					const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_NPC_REGION", FALSE, pQuestText );
 				}
 			}
@@ -1313,7 +1314,7 @@ NTL_TSRESULT CDboTSCQRecv::Run( CNtlTSEntity* pEntity, void* pParam )
 
 				if ( pQParam->IsQuestShareOutMsg() )
 				{
-					const wchar_t* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
+					const WCHAR* pQuestText = pQParam->GetAgency()->GetQuestText( pQParam->GetCtrl()->GetTrigger()->GetID() );
 					CNtlSLEventGenerator::FormatSysMsg( INVALID_SERIAL_ID, "DST_QUEST_SHARE_COND_IN_WORLD", FALSE, pQuestText );
 				}
 			}

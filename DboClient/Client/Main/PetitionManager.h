@@ -12,6 +12,7 @@
 
 // share
 #include "NtlSharedType.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPetition.h"
 
 class CPetitionManager
@@ -22,13 +23,13 @@ public:
 		PETITIONID			petitionID;
 		RwInt32				iCategory;
 		RwInt32				iCategory2;
-		std::wstring		wstrPetitionContent;
+		NtlWString		wstrPetitionContent;
 	};
 
 	struct sGMChat
 	{
 		ACCOUNTID			GMID;
-		std::wstring		wstrGMName;
+		NtlWString		wstrGMName;
 		RwBool				bGMChatting;
 		RwBool				bNeedSatsifaction;
 	};

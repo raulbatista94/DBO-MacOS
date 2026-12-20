@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DojoSideIconGui.h"
 
 // shared
@@ -84,7 +85,7 @@ void CDojoSideIconGui::OnIconButtonClicked(gui::CComponent* pComponent)
 
 VOID CDojoSideIconGui::SetToolTip(const WCHAR* pwcText)
 {
-	m_pIconButton->SetToolTip(pwcText ? pwcText : L"");
+	m_pIconButton->SetToolTip(pwcText ? pwcText : NTL_W(""));
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -125,9 +126,9 @@ RwBool CDojoSideViewGui::Create()
 
 	// 배경
 	m_BackPanel.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackPanel.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DojoSideIcon.srf", "srfBackgroundTop"));
-	m_BackPanel.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DojoSideIcon.srf", "srfBackgroundCenter"));
-	m_BackPanel.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DojoSideIcon.srf", "srfBackgroundBottom"));
+	m_BackPanel.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DojoSideIcon.srf", "srfBackgroundTop")));
+	m_BackPanel.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DojoSideIcon.srf", "srfBackgroundCenter")));
+	m_BackPanel.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("DojoSideIcon.srf", "srfBackgroundBottom")));
 
 	GetNtlGuiManager()->AddUpdateFunc( this );
 
@@ -235,35 +236,35 @@ VOID CDojoSideViewGui::Refresh(RwBool bNotify)
 		case eDBO_DOJO_STATUS_READY:		pwcState = GetDisplayStringManager()->GetString("DST_DOJO_SCRAMBLE_STATE_READY"); break;
 		case eDBO_DOJO_STATUS_START:		pwcState = GetDisplayStringManager()->GetString("DST_DOJO_SCRAMBLE_STATE_START"); break;
 		case eDBO_DOJO_STATUS_END:			pwcState = GetDisplayStringManager()->GetString("DST_DOJO_SCRAMBLE_STATE_END"); break;
-		default:							pwcState = L""; break;
+		default:							pwcState = NTL_W(""); break;
 	}
 
 	// dojo name, state and the time left of the current step
-	std::wstring wstrMessage;
+	NtlWString wstrMessage;
 
 	sDOJO_TBLDAT* pDOJO_TBLDAT = reinterpret_cast<sDOJO_TBLDAT*>( API_GetTableContainer()->GetDojoTable()->FindData(uiShowDojo) );
 	if( pDOJO_TBLDAT && eDBO_DOJO_STATUS_RECEIVE != pShowState->byState )
 	{
 		CTextTable* pTextTable = API_GetTableContainer()->GetTextAllTable()->GetTextTbl(CTextAllTable::MAP_NAME);
-		std::wstring wstrRegionName = pTextTable->GetText(pDOJO_TBLDAT->mapName);
+		NtlWString wstrRegionName = pTextTable->GetText(pDOJO_TBLDAT->mapName);
 		if( !wstrRegionName.empty() )
 		{
 			wstrMessage += wstrRegionName;
-			wstrMessage += L" ";
+			wstrMessage += NTL_W(" ");
 
 			const WCHAR* pwcDojo = GetDisplayStringManager()->GetString("DST_DOJO");
 			if( pwcDojo )
 				wstrMessage += pwcDojo;
 
-			wstrMessage += L"\n";
+			wstrMessage += NTL_W("\n");
 		}
 	}
 
-	wstrMessage += pwcState ? pwcState : L"";
+	wstrMessage += pwcState ? pwcState : NTL_W("");
 
 	if( pShowState->tmNextStepTime > tmNow )
 	{
-		wstrMessage += L"\n";
+		wstrMessage += NTL_W("\n");
 		wstrMessage += Logic_GetTimeString( (RwReal)(pShowState->tmNextStepTime - tmNow) );
 	}
 

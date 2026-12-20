@@ -48,7 +48,11 @@ struct sNtlXmlDocState
 	long					cacheIndex;
 	pugi::xml_node_struct*	cacheNode;
 
-	sNtlXmlDocState( void ) : refs( 1 ), cacheIndex( -1 ), cacheNode( NULL ) {}
+	// Parking place of the nodes made by createElement() & co. until appendChild() moves them
+	// into the tree (pugixml has no free-standing nodes). Hidden from save().
+	pugi::xml_node_struct*	detachedHolder;
+
+	sNtlXmlDocState( void ) : refs( 1 ), cacheIndex( -1 ), cacheNode( NULL ), detachedHolder( NULL ) {}
 
 	void ResetCache( void ) { cacheKey.clear(); cacheIndex = -1; cacheNode = NULL; }
 };
@@ -670,6 +674,121 @@ static bool DecodeDocument( const std::string& raw, std::string& utf8, const cha
 // CNtlXMLDoc
 //=============================================================================
 DWORD CNtlXMLDoc::m_dwNumberOfCreatedInstances = 0;
+
+
+//=============================================================================
+// Writing: createElement / createTextNode / createProcessingInstruction / appendChild /
+// put_text / setAttribute / save (the tools and the extra error report write XML)
+//=============================================================================
+static pugi::xml_node DetachedHolder( sNtlXmlDocState* state )
+{
+	if ( !state->detachedHolder )
+		state->detachedHolder = state->doc.append_child( "ntl-detached" ).internal_object();
+	return pugi::xml_node( state->detachedHolder );
+}
+
+HRESULT IXMLDOMNode::appendChild( IXMLDOMNode* pNewChild, IXMLDOMNode** ppOutChild )
+{
+	if ( ppOutChild ) *ppOutChild = NULL;
+	if ( !pNewChild ) return E_INVALIDARG;
+	if ( pNewChild->m_pDoc != m_pDoc ) return E_FAIL;
+
+	pugi::xml_node parent( m_pNode );
+	pugi::xml_node child( pNewChild->m_pNode );
+	if ( !parent.append_move( child ) ) return E_FAIL;
+	m_pDoc->ResetCache();
+
+	if ( ppOutChild )
+	{
+		pNewChild->AddRef();
+		*ppOutChild = pNewChild;
+	}
+	return S_OK;
+}
+
+HRESULT IXMLDOMNode::put_text( const OLECHAR* pwszText )
+{
+	pugi::xml_node node( m_pNode );
+	if ( node.type() != pugi::node_element ) return E_FAIL;
+
+	while ( node.first_child() ) node.remove_child( node.first_child() );
+	std::string text = ToUtf8( pwszText );
+	if ( !text.empty() ) node.append_child( pugi::node_pcdata ).set_value( text.c_str() );
+	m_pDoc->ResetCache();
+	return S_OK;
+}
+
+HRESULT IXMLDOMElement::setAttribute( const OLECHAR* pwszName, const _variant_t& value )
+{
+	if ( !pwszName ) return E_INVALIDARG;
+	pugi::xml_node element( GetPugiNodeLinux() );
+	std::string name = ToUtf8( pwszName );
+	pugi::xml_attribute attribute = element.attribute( name.c_str() );
+	if ( !attribute ) attribute = element.append_attribute( name.c_str() );
+	return attribute.set_value( value.GetUtf8Linux().c_str() ) ? S_OK : E_FAIL;
+}
+
+HRESULT IXMLDOMDocument::createElement( const OLECHAR* pwszName, IXMLDOMElement** ppElement )
+{
+	if ( !ppElement ) return E_POINTER;
+	*ppElement = NULL;
+	if ( !pwszName || !*pwszName ) return E_INVALIDARG;
+
+	sNtlXmlDocState* state = GetDocStateLinux();
+	pugi::xml_node element = DetachedHolder( state ).append_child( ToUtf8( pwszName ).c_str() );
+	if ( !element ) return E_FAIL;
+	*ppElement = new IXMLDOMElement( state, element.internal_object() );
+	return S_OK;
+}
+
+HRESULT IXMLDOMDocument::createTextNode( const OLECHAR* pwszData, IXMLDOMText** ppText )
+{
+	if ( !ppText ) return E_POINTER;
+	*ppText = NULL;
+
+	sNtlXmlDocState* state = GetDocStateLinux();
+	pugi::xml_node text = DetachedHolder( state ).append_child( pugi::node_pcdata );
+	if ( !text ) return E_FAIL;
+	text.set_value( ToUtf8( pwszData ).c_str() );
+	*ppText = new IXMLDOMText( state, text.internal_object() );
+	return S_OK;
+}
+
+HRESULT IXMLDOMDocument::createProcessingInstruction( const OLECHAR* pwszTarget, const OLECHAR* pwszData, IXMLDOMProcessingInstruction** ppInstruction )
+{
+	if ( !ppInstruction ) return E_POINTER;
+	*ppInstruction = NULL;
+	if ( !pwszTarget || !*pwszTarget ) return E_INVALIDARG;
+
+	sNtlXmlDocState* state = GetDocStateLinux();
+	pugi::xml_node instruction = DetachedHolder( state ).append_child( pugi::node_pi );
+	if ( !instruction ) return E_FAIL;
+	instruction.set_name( ToUtf8( pwszTarget ).c_str() );
+	instruction.set_value( ToUtf8( pwszData ).c_str() );
+	*ppInstruction = new IXMLDOMProcessingInstruction( state, instruction.internal_object() );
+	return S_OK;
+}
+
+HRESULT IXMLDOMDocument::save( const _variant_t& destination )
+{
+	sNtlXmlDocState* state = GetDocStateLinux();
+	std::string path = ResolvePath( destination.GetUtf8Linux() );
+	FILE* file = fopen( path.c_str(), "wb" );
+	if ( !file ) return E_FAIL;
+
+	pugi::xml_writer_file writer( file );
+	for ( pugi::xml_node child = state->doc.first_child(); child; child = child.next_sibling() )
+	{
+		if ( child.internal_object() == state->detachedHolder ) continue;
+		child.print( writer, "\t", pugi::format_default | pugi::format_no_declaration, pugi::encoding_utf8 );
+	}
+	bool bWritten = fflush( file ) == 0 && !ferror( file );
+	fclose( file );
+	return bWritten ? S_OK : E_FAIL;
+}
+
+//=============================================================================
+
 
 CNtlXMLDoc::CNtlXMLDoc(void)
 {

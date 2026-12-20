@@ -1,6 +1,8 @@
 #include "gui_precomp.h"
 
 #include "gui_line_renderer.h"
+#include "gui_scale.h"
+#include <vector>
 
 START_GUI
 
@@ -91,7 +93,15 @@ VOID CGuiLine::Render( VOID )
 		return;
 	
 	RwD3D9SetTexture(NULL, 0);
-	
+#ifdef __APPLE__
+	if (GetGuiScale() != 1.0f)
+	{
+		std::vector<RwIm2DVertex> scaled(m_p2dVertices, m_p2dVertices + m_nVerticesNum);
+		ScaleGuiVertices(scaled.data(), m_nVerticesNum);
+		RwIm2DRenderPrimitiveMacro(rwPRIMTYPEPOLYLINE, scaled.data(), m_nVerticesNum);
+		return;
+	}
+#endif
 
 	RwIm2DRenderPrimitiveMacro(rwPRIMTYPEPOLYLINE, m_p2dVertices, m_nVerticesNum);
 

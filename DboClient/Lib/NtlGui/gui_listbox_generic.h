@@ -2,6 +2,7 @@
 #define __GUI_LISTBOX_GENERIC_H__
 
 #include "gui_define.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_signals.h"
 #include "gui_listbox_item.h"
 #include "key.h"
@@ -28,15 +29,15 @@ public:
 	const std::vector<CListBox_Item*>& GetAllItems(VOID) const;
 
 	std::vector<CListBox_Item*> GetSelectedItems(VOID);
-	std::vector<std::wstring>  GetSelectedItemsText(VOID);
+	std::vector<NtlWString>  GetSelectedItemsText(VOID);
 	std::vector<INT>		   GetSelectedItemsIndex(VOID);
 
 	CListBox_Item*	GetSelectedItem(VOID);
-	std::wstring	GetSelectedItemText(VOID);
+	NtlWString	GetSelectedItemText(VOID);
 	INT				GetSelectedItemIndex(VOID);
 
 	CListBox_Item*	GetItem( INT nIndex ); 
-	std::wstring	GetItemText( INT nIndex );
+	NtlWString	GetItemText( INT nIndex );
 
 	bool			IsSelected( INT nIndex );
 	

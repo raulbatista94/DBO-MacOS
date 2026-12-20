@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "CharSelecterGui.h"
 
 // core
@@ -52,13 +53,13 @@ RwBool CCharSelecterGui::Create()
 
 	// Background top
 	m_Background.SetType(CWindowby3::WT_HORIZONTAL);
-	m_Background.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharMakePart.srf", "srfBackgroundUp"));
-	m_Background.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharMakePart.srf", "srfBackgroundCenter"));
-	m_Background.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharMakePart.srf", "srfBackgroundBottom"));
+	m_Background.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharMakePart.srf", "srfBackgroundUp")));
+	m_Background.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharMakePart.srf", "srfBackgroundCenter")));
+	m_Background.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharMakePart.srf", "srfBackgroundBottom")));
 	m_Background.SetSize(233, 605);
 
 	// Title text surface
-	m_srfInfoBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBar"));
+	m_srfInfoBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelect_CharInfo.srf", "srfBar")));
 
 
 	rect.SetRect(52, 6, 172, 26);
@@ -119,10 +120,10 @@ RwBool CCharSelecterGui::Create()
 		m_CharSlot[i].pLevel->Enable(false);
 
 		// New Character 서페이스
-		m_CharSlot[i].srfNewCharacter.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfNewCharacter"));
+		m_CharSlot[i].srfNewCharacter.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfNewCharacter")));
 
 		// New Character 서페이스 포커스
-		m_CharSlot[i].srfNewCharacterFoc.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfNewCharacter_Foc"));
+		m_CharSlot[i].srfNewCharacterFoc.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfNewCharacter_Foc")));
 
 		iNameY += dHEIGHT_GAP;
 		iStartButtonY += dHEIGHT_GAP;
@@ -203,7 +204,7 @@ VOID CCharSelecterGui::Update(RwReal fElapsed)
 
 		if (fTime_util_Deletion < 60)
 		{
-			m_CharSlot[i].pLevel->Format(L"%s %d %s",
+			m_CharSlot[i].pLevel->Format(NTL_W("%s %d %s"),
 				GetDisplayStringManager()->GetString("DST_LOBBY_LEFT_DELETE_TIME"),
 				(RwUInt32)fTime_util_Deletion,
 				GetDisplayStringManager()->GetString("DST_TIME_SECOND"));
@@ -212,7 +213,7 @@ VOID CCharSelecterGui::Update(RwReal fElapsed)
 		{
 			fTime_util_Deletion /= 60;
 			fTime_util_Deletion += 1;
-			m_CharSlot[i].pLevel->Format(L"%s %d %s",
+			m_CharSlot[i].pLevel->Format(NTL_W("%s %d %s"),
 				GetDisplayStringManager()->GetString("DST_LOBBY_LEFT_DELETE_TIME"),
 				(RwUInt32)fTime_util_Deletion,
 				GetDisplayStringManager()->GetString("DST_TIME_MINUTE"));
@@ -221,7 +222,7 @@ VOID CCharSelecterGui::Update(RwReal fElapsed)
 		{
 			fTime_util_Deletion /= 60;
 			fTime_util_Deletion /= 60;
-			m_CharSlot[i].pLevel->Format(L"%s %d %s",
+			m_CharSlot[i].pLevel->Format(NTL_W("%s %d %s"),
 				GetDisplayStringManager()->GetString("DST_LOBBY_LEFT_DELETE_TIME"),
 				(RwUInt32)fTime_util_Deletion,
 				GetDisplayStringManager()->GetString("DST_TIME_AN_HOUR"));
@@ -231,7 +232,7 @@ VOID CCharSelecterGui::Update(RwReal fElapsed)
 			fTime_util_Deletion /= 60;
 			fTime_util_Deletion /= 60;
 			fTime_util_Deletion /= 24;
-			m_CharSlot[i].pLevel->Format(L"%s %d %s",
+			m_CharSlot[i].pLevel->Format(NTL_W("%s %d %s"),
 				GetDisplayStringManager()->GetString("DST_LOBBY_LEFT_DELETE_TIME"),
 				(RwUInt32)fTime_util_Deletion,
 				GetDisplayStringManager()->GetString("DST_TIME_DAY"));
@@ -458,7 +459,7 @@ VOID CCharSelecterGui::HandleEvents(RWS::CMsg &msg)
 		case LMT_RENAME_CHARACTER:
 		{
 			CRectangle		rect;
-			wchar_t			acBuffer[20] = L"";
+			WCHAR			acBuffer[20] = NTL_W("");
 			SERVER_HANDLE	hServer = GetLobbyManager()->GetSelectedServerHandle();
 			CLobby*			pLobby = GetLobbyManager()->GetLobby(hServer);
 			if (!pLobby)
@@ -492,7 +493,7 @@ VOID CCharSelecterGui::HandleEvents(RWS::CMsg &msg)
 					}
 					else
 					{
-						swprintf_s(acBuffer, 20, L"%d Lv", pLOBBY_CHARACTER->tSummary.byLevel);
+						swprintf_s(acBuffer, 20, NTL_W("%d Lv"), pLOBBY_CHARACTER->tSummary.byLevel);
 						m_CharSlot[i].pLevel->SetTextColor(RGB(255, 255, 255));
 						m_CharSlot[i].pLevel->SetText(acBuffer);
 						m_CharSlot[i].m_byState = CHAR_STATE_NORMAL;
@@ -509,25 +510,25 @@ VOID CCharSelecterGui::HandleEvents(RWS::CMsg &msg)
 					case RACE_HUMAN:
 					{
 						if (pLOBBY_CHARACTER->bReservatedDelete)
-							m_CharSlot[i].srfRace.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfHuman_Del"));
+							m_CharSlot[i].srfRace.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfHuman_Del")));
 						else
-							m_CharSlot[i].srfRace.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfHuman"));
+							m_CharSlot[i].srfRace.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfHuman")));
 						break;
 					}
 					case RACE_NAMEK:
 					{
 						if (pLOBBY_CHARACTER->bReservatedDelete)
-							m_CharSlot[i].srfRace.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfNamek_Del"));
+							m_CharSlot[i].srfRace.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfNamek_Del")));
 						else
-							m_CharSlot[i].srfRace.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfNamek"));
+							m_CharSlot[i].srfRace.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfNamek")));
 						break;
 					}
 					case RACE_MAJIN:
 					{
 						if (pLOBBY_CHARACTER->bReservatedDelete)
-							m_CharSlot[i].srfRace.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfMajin_Del"));
+							m_CharSlot[i].srfRace.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfMajin_Del")));
 						else
-							m_CharSlot[i].srfRace.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfMajin"));
+							m_CharSlot[i].srfRace.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CharSelecter.srf", "srfMajin")));
 						break;
 					}
 					default:

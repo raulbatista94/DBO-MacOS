@@ -15,6 +15,7 @@
 #define __NTL_SOBAVATAR_ATTR_H__
 
 #include "NtlSobPlayerAttr.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 class CNtlSobAvatarAttr : public CNtlSobPlayerAttr
 {
@@ -64,7 +65,7 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 
 	bool			m_bInvisibleTitleNameFlag;
-	std::wstring	m_wszTitleName;
+	NtlWString	m_wszTitleName;
 
 public:
 

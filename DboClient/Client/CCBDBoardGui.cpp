@@ -68,7 +68,7 @@ RwBool CCCBDBoardGui::Create()
 	m_phbxExplain->SetHtmlFromMemory(wchHtmlMsg, wcslen(wchHtmlMsg));
 
 
-	m_surNeedItem.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDBoardGui.srf", "srfNeedItem"));
+	m_surNeedItem.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("CCBDBoardGui.srf", "srfNeedItem")));
 	m_surNeedItem.SetSize(110, 90);
 	m_surNeedItem.SetPositionfromParent(77, 217);
 
@@ -93,7 +93,7 @@ RwBool CCCBDBoardGui::Create()
 	m_slotClickedBtnCancel = m_pbtnCancel->SigClicked().Connect(this, &CCCBDBoardGui::OnClickedBtnCancel);
 
 
-	m_EffectFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_EffectFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_EffectFocus.SetPositionbyParent(114, 245);
 
 

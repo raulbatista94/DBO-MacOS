@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DisplayStringManager.h"
 
 
@@ -8,11 +9,11 @@ CDisplayStringManager* CDisplayStringManager::GetInstance(void)
 	return &Instance;
 }
 
-void CDisplayStringManager::AddString(RwUInt32 eType, const std::string& wKey, const std::wstring& wstr )
+void CDisplayStringManager::AddString(RwUInt32 eType, const std::string& wKey, const NtlWString& wstr )
 {
 	if (eType == CLIENT_ONLY_MSG)
 	{
-		std::map<std::string, std::wstring, string_comparer>::iterator it = m_mapClientString.find(wKey);
+		std::map<std::string, NtlWString, string_comparer>::iterator it = m_mapClientString.find(wKey);
 		if (it != m_mapClientString.end())
 		{
 			NTL_ASSERT(false, "DisplayString Error: Duplicate ID - " << wKey.c_str());
@@ -23,7 +24,7 @@ void CDisplayStringManager::AddString(RwUInt32 eType, const std::string& wKey, c
 	}
 	else
 	{
-		std::map<std::string, std::wstring, string_comparer>::iterator it = m_mapServerString.find(wKey);
+		std::map<std::string, NtlWString, string_comparer>::iterator it = m_mapServerString.find(wKey);
 		if (it != m_mapServerString.end())
 		{
 			NTL_ASSERT(false, "DisplayString Error: Duplicate ID - " << wKey.c_str());
@@ -39,19 +40,19 @@ const WCHAR * CDisplayStringManager::GetString(std::string key, RwUInt32 eType)
 {
 	if (eType == CLIENT_ONLY_MSG)
 	{
-		std::map<std::string, std::wstring, string_comparer>::iterator it = m_mapClientString.find(key);
+		std::map<std::string, NtlWString, string_comparer>::iterator it = m_mapClientString.find(key);
 		if (it != m_mapClientString.end())
 			return it->second.c_str();
 	}
 	else
 	{
-		std::map<std::string, std::wstring, string_comparer>::iterator it = m_mapServerString.find(key);
+		std::map<std::string, NtlWString, string_comparer>::iterator it = m_mapServerString.find(key);
 		if (it != m_mapServerString.end())
 			return it->second.c_str();
 	}
 
 	DBO_WARNING_MESSAGE("Missing string with key: " << key);
-	static WCHAR awcBuffer[] = L"String not found";
+	static WCHAR awcBuffer[] = NTL_W("String not found");
 
 	return awcBuffer;
 }

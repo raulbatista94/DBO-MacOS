@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "PopupMenuGui.h"
 
 // Shared and Table
@@ -757,7 +758,7 @@ const WCHAR * CIconPopupGui::GetPopupMenuName(RwInt32 num)
 
 	DBO_ASSERT(true, "Not defined popup menu string : " << num);
 
-	return L"";
+	return NTL_W("");
 }
 
 const WCHAR * CIconPopupGui::GetPopupMenuTooltip(RwInt32 num)
@@ -770,7 +771,7 @@ const WCHAR * CIconPopupGui::GetPopupMenuTooltip(RwInt32 num)
 	}
 
 
-	return L"";
+	return NTL_W("");
 }
 
 VOID CIconPopupGui::CalcRect( RwInt32 nXPos, RwInt32 nYPos )

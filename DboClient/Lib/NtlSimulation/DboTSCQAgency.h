@@ -3,6 +3,7 @@
 
 
 #include "DboTSCore.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ceventhandler.h"
 
 
@@ -86,7 +87,7 @@ public:
 	const QM_KEY&						MakeQuestMarkKey( unsigned char byQProgType, NTL_TS_T_ID tId, NTL_TS_TC_ID tcId, unsigned char byType = 0xff, unsigned int uiUserData1 = 0xffffffff, unsigned int uiUserData2 = 0xffffffff );
 	void								SplitQuestMarkKey( const QM_KEY& Key, unsigned char& byQProgType, NTL_TS_T_ID& tId, NTL_TS_TC_ID& tcId, unsigned char& byType, unsigned int& uiUserData1, unsigned int& uiUserData2 );
 
-	const wchar_t*						GetQuestText( NTL_TS_T_ID tID );
+	const WCHAR*						GetQuestText( NTL_TS_T_ID tID );
 
 // Implementations
 protected:

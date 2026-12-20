@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlWorldConceptDBC.h"
 
 #include "NtlSlApi.h"
@@ -110,7 +111,7 @@ void CNtlWorldConceptDBC::Update( RwReal fElapsedTime )
 		if(m_fStateTime >= TIME_NARRATION)
 		{
 			// 나레이션을 끈다.
-			CNtlSLEventGenerator::DBCNarration("", L"", SNtlEventDBCNarration::DBC_NARRATION_END_ATONCE);
+			CNtlSLEventGenerator::DBCNarration("", NTL_W(""), SNtlEventDBCNarration::DBC_NARRATION_END_ATONCE);
 			ChangeState(WORLD_DBC_REWARD_UI);
 		}
 		break;
@@ -120,7 +121,7 @@ void CNtlWorldConceptDBC::Update( RwReal fElapsedTime )
 		if(m_fStateTime >= TIME_NARRATION)
 		{
 			// 나레이션을 끈다.
-			CNtlSLEventGenerator::DBCNarration("", L"", SNtlEventDBCNarration::DBC_NARRATION_END_ATONCE);
+			CNtlSLEventGenerator::DBCNarration("", NTL_W(""), SNtlEventDBCNarration::DBC_NARRATION_END_ATONCE);
 			ChangeState(WORLD_DBC_DESTROY_DRAGON);
 		}
 		break;
@@ -191,7 +192,7 @@ void CNtlWorldConceptDBC::ChangeState( RwInt32 iState )
                     strIllust = pDragonTable->szILLust;
                     strIllust += "_0";
                 }
-				std::wstring strDialog = API_GetTableContainer()->GetTextAllTable()->GetDragonTbl()->GetText(pData->startDialog);
+				NtlWString strDialog = API_GetTableContainer()->GetTextAllTable()->GetDragonTbl()->GetText(pData->startDialog);
 				CNtlSLEventGenerator::DBCNarration(strIllust.c_str(),strDialog.c_str(), SNtlEventDBCNarration::DBC_NARRATION_START);
 			}
 		}		
@@ -214,7 +215,7 @@ void CNtlWorldConceptDBC::ChangeState( RwInt32 iState )
                     strIllust = pDragonTable->szILLust;
                     strIllust += "_0";
                 }                
-				std::wstring strDialog = API_GetTableContainer()->GetTextAllTable()->GetDragonTbl()->GetText(pData->endDialog);
+				NtlWString strDialog = API_GetTableContainer()->GetTextAllTable()->GetDragonTbl()->GetText(pData->endDialog);
 				CNtlSLEventGenerator::DBCNarration(strIllust.c_str(),strDialog.c_str(), SNtlEventDBCNarration::DBC_NARRATION_START);
 			}
 		}		

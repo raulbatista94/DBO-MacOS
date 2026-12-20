@@ -268,7 +268,8 @@ public:
 
 public:
 
-	void			SetScreenSize(RwUInt32 uiWidth, RwUInt32 uiHeight) { m_uiScreenWidth = uiWidth, m_uiScreenHeight = uiHeight; } 
+	// GUI layout dimensions; CNtlApplication owns the framebuffer dimensions.
+	void			SetScreenSize(RwUInt32 uiWidth, RwUInt32 uiHeight) { m_uiScreenWidth = uiWidth, m_uiScreenHeight = uiHeight; }
 	RwUInt32		GetScreenWidth(void) { return m_uiScreenWidth; }
 	RwUInt32		GetScreenHeight(void) { return m_uiScreenHeight; }
 	

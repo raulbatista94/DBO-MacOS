@@ -12,6 +12,7 @@
 
 #ifndef __GUI_COMBOBOX_H__
 #define __GUI_COMBOBOX_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 START_GUI
 
@@ -34,11 +35,11 @@ public:
 	virtual ~CComboBox();
 
 //! Attributes:
-	std::wstring	GetSelectedItemText(VOID) const;
+	NtlWString	GetSelectedItemText(VOID) const;
 	DWORD			GetSelectedItemData(VOID) const;
 	INT				GetSelectedItemIndex(VOID) const;
 	DWORD			GetItemData( INT nIndex ) const;
-	std::wstring	GetItemText( INT nIndex ) const;
+	NtlWString	GetItemText( INT nIndex ) const;
 	bool			IsSelected( INT nIndex ) const;
 	
 	std::list<CSurface>* GetSurface(VOID) const;

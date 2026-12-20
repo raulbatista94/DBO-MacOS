@@ -260,6 +260,10 @@ private:
 	std::vector<void*>						m_vecTempFile;
 	std::mutex								m_mutexTempFile;
 
+	// the look-ups below build the path in member buffers (m_chFileBuffer, m_chFullBuffer ...): one thread at a time, or a
+	// loader thread overwrites the path of the main thread's look-up and it opens the wrong file or none
+	std::recursive_mutex					m_mutexLookup;
+
 private:
 
 	const std::string&	GetPackRoot(void);

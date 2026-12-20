@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 // core
 #include "NtlDebug.h"
 #include "CEventHandler.h"
@@ -35,7 +36,7 @@
 *
 * 생성자에 표시될 텍스트와 Action의 Group을 만드는 ID를 지정한다.
 */
-COptionControlCategoryNode::COptionControlCategoryNode(CGuiLineTree* pMgr, std::wstring strTitle, RwInt32 nID)
+COptionControlCategoryNode::COptionControlCategoryNode(CGuiLineTree* pMgr, NtlWString strTitle, RwInt32 nID)
 : CGuiLineTreeNode( pMgr, nID )
 , m_pStbTitle( NULL )
 , m_pBtnExpand( NULL )
@@ -145,7 +146,7 @@ void COptionControlCategoryNode::OnClickBtnReduce(gui::CComponent* pComponent)
 *
 * COptionControlCategoryNode의 자식들로 들어가게 될 Node, 행동의 str과 Action의 ID를 받아서 생성한다.
 */
-COptionControlActionNode::COptionControlActionNode(CGuiLineTree* pMgr, std::wstring wstrTitle, RwUInt32 nAction, RwBool bFixed)
+COptionControlActionNode::COptionControlActionNode(CGuiLineTree* pMgr, NtlWString wstrTitle, RwUInt32 nAction, RwBool bFixed)
 : CGuiLineTreeNode( pMgr, nAction )
 , m_pStbTitle( NULL )
 , m_pBtnSetKey( NULL )
@@ -179,7 +180,7 @@ COptionControlActionNode::COptionControlActionNode(CGuiLineTree* pMgr, std::wstr
 	m_pBtnSetKey->SetTextFont( DETAIL_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR );
 
 	// 액션 ID에 따른 문자열을 출력해준다.
-	std::wstring wstrKeyName = GetInputActionMap()->GetKeyName( nAction );
+	NtlWString wstrKeyName = GetInputActionMap()->GetKeyName( nAction );
 
 	// 비어 있다면 "지정안됨" 출력, 아니라면 키의 이름을 그대로 출력한다.
 	if( wstrKeyName.empty() )
@@ -255,7 +256,7 @@ void COptionControlActionNode::OnClickBtnSetKey(gui::CComponent* pComponent)
 	}
 	else
 	{
-		pMgr->GetParentTab()->SetGuideText(dOPTIONCONTROL_STATICBOX_COLOR, L"DST_OPTION_CONTROL_TEXT_READYGUIDE" );
+		pMgr->GetParentTab()->SetGuideText(dOPTIONCONTROL_STATICBOX_COLOR, NTL_W("DST_OPTION_CONTROL_TEXT_READYGUIDE") );
 		pMgr->UpdateNode();
 		GetInputActionMap()->SetInputMode( m_nAction );
 	
@@ -264,7 +265,7 @@ void COptionControlActionNode::OnClickBtnSetKey(gui::CComponent* pComponent)
 	}
 }
 
-void COptionControlActionNode::SetText( std::wstring& strTitle ) 
+void COptionControlActionNode::SetText( NtlWString& strTitle ) 
 {
 	m_pBtnSetKey->SetText( strTitle );
 }
@@ -274,7 +275,7 @@ void COptionControlActionNode::Update()
 	m_pBtnSetKey->Enable( true );
 
 	// 액션 ID에 따른 문자열을 출력해준다.
-	std::wstring wstrKeyName = GetInputActionMap()->GetKeyName( m_nID );
+	NtlWString wstrKeyName = GetInputActionMap()->GetKeyName( m_nID );
 
 	// 비어 있다면 "지정안됨" 출력, 아니라면 키의 이름을 그대로 출력한다.
 	if( wstrKeyName.empty() )
@@ -668,7 +669,7 @@ void COptionControl::OnOk()
 		SetGuideDefault();
 	}
 	else
-		SetGuideText(dOPTIONCONTROL_STATICBOX_WARNING_COLOR, L"DST_OPTION_CONTROL_TEXT_WAITGUIDE" );
+		SetGuideText(dOPTIONCONTROL_STATICBOX_WARNING_COLOR, NTL_W("DST_OPTION_CONTROL_TEXT_WAITGUIDE") );
 }
 
 void COptionControl::OnCancel()
@@ -697,13 +698,13 @@ void COptionControl::OnHandleEvents( RWS::CMsg &pMsg )
 			SetGuideChange( pData->wParam1 );
 			break;
 		case SNtlEventActionMapClientNotify::ACTIONMAP_FIXEDKEY:						// 키가 고정된 키라고 알림
-			SetGuideText( dOPTIONCONTROL_STATICBOX_GUIDE_COLOR, L"DST_OPTION_CONTROL_TEXT_FIXEDKEYGUIDE" );
+			SetGuideText( dOPTIONCONTROL_STATICBOX_GUIDE_COLOR, NTL_W("DST_OPTION_CONTROL_TEXT_FIXEDKEYGUIDE") );
 			break;
 		case SNtlEventActionMapClientNotify::ACTIONMAP_NOTCOMBINE:						// 조합키로는 지정못한다고 알림
-			SetGuideText( dOPTIONCONTROL_STATICBOX_GUIDE_COLOR, L"DST_OPTION_CONTROL_TEXT_NOTCOMBINEGUIDE" );
+			SetGuideText( dOPTIONCONTROL_STATICBOX_GUIDE_COLOR, NTL_W("DST_OPTION_CONTROL_TEXT_NOTCOMBINEGUIDE") );
 			break;
 		case SNtlEventActionMapClientNotify::ACTIONMAP_SAMEKEY:
-			SetGuideText( dOPTIONCONTROL_STATICBOX_GUIDE_COLOR, L"DST_OPTION_CONTROL_TEXT_SAMEKEYGUIDE" );
+			SetGuideText( dOPTIONCONTROL_STATICBOX_GUIDE_COLOR, NTL_W("DST_OPTION_CONTROL_TEXT_SAMEKEYGUIDE") );
 			break;
 		default:
 			break;

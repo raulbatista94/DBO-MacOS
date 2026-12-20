@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "GMChatGui.h"
 
 // core
@@ -42,9 +43,9 @@ RwBool CGMChatGui::Create()
 	// 다이얼로그 제목
 	m_pDialogName	= (gui::CStaticBox*)GetComponent( "stbDialogName" );
 	m_pDialogName->SetPosition(DBOGUI_DIALOG_TITLE_X, DBOGUI_DIALOG_TITLE_Y);
-	WCHAR awcBuffer[256] = L"";
+	WCHAR awcBuffer[256] = NTL_W("");
 	const WCHAR* pwcTitle = GetDisplayStringManager()->GetString("DST_PETITION_GM_CHAT_TITLE");
-	swprintf_s(awcBuffer, 256, L"%s : %s", pwcTitle, GetPetitionManager()->GetChattingGMName() );
+	swprintf_s(awcBuffer, 256, NTL_W("%s : %s"), pwcTitle, GetPetitionManager()->GetChattingGMName() );
 	m_pDialogName->SetText( awcBuffer );
 
 	// 대화내용
@@ -62,14 +63,14 @@ RwBool CGMChatGui::Create()
 
 	// 배경
 	m_BackPanel.SetType(CWindowby3::WT_VERTICAL);
-	m_BackPanel.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GMChat.srf", "srfBackPanelLeft" ) );
-	m_BackPanel.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GMChat.srf", "srfBackPanelCenter" ) );
-	m_BackPanel.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GMChat.srf", "srfBackPanelRight" ) );
+	m_BackPanel.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GMChat.srf", "srfBackPanelLeft" )) );
+	m_BackPanel.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GMChat.srf", "srfBackPanelCenter" )) );
+	m_BackPanel.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GMChat.srf", "srfBackPanelRight" )) );
 	m_BackPanel.SetSize(269, 305);
 	m_BackPanel.SetPositionfromParent(12, 45);
 
 	// 인풋 배경
-	m_InputBack.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GMChat.srf", "srfInputBack" ) );
+	m_InputBack.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GMChat.srf", "srfInputBack" )) );
 	m_InputBack.SetPositionfromParent(12, 359);
 
 	// sig
@@ -112,7 +113,7 @@ VOID CGMChatGui::SetGMText(const WCHAR* pwcText)
 	if( !pwcText )
 		return;
 	
-	m_pOutDisplay->Format(dGM_TEXT_COLOR, L"%s : %s", GetPetitionManager()->GetChattingGMName(), pwcText);
+	m_pOutDisplay->Format(dGM_TEXT_COLOR, NTL_W("%s : %s"), GetPetitionManager()->GetChattingGMName(), pwcText);
 }
 
 VOID CGMChatGui::OnGotFocus()
@@ -134,7 +135,7 @@ VOID CGMChatGui::OnInputReturn()
 
 	GetDboGlobal()->GetChatPacketGenerator()->SendPetitionChatUserSayReq(GMID, m_pInput->GetText() );
 	
-	m_pOutDisplay->Format(L"%s : %s", Logic_GetAvatarName(), m_pInput->GetText() );
+	m_pOutDisplay->Format(NTL_W("%s : %s"), Logic_GetAvatarName(), m_pInput->GetText() );
 
 	m_pInput->Clear();
 }

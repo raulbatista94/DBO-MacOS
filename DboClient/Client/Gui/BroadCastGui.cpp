@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "BroadCastGui.h"
 
 // core
@@ -75,7 +76,7 @@ RwBool CBroadCastGui::Create()
 	m_paFlaBalloonSmall[eBROAD_MSG_UI_BALLOON_SHAPE_TYPE_BC_THINK] = (gui::CFlash*)GetComponent( "flaBalloonSmallThink" );
 	m_pPnlIllust	= (gui::CPanel*)GetComponent( "pnlIllust" );
 
-	m_surIllust.SetRect( m_pThis->GetScreenRect() );
+	m_surIllust.SetRect( NtlAsLvalue(m_pThis->GetScreenRect()) );
 
 	// Signal
 	m_slotPaint	= m_pPnlIllust->SigPaint().Connect( this, &CBroadCastGui::OnPaint );
@@ -844,7 +845,7 @@ VOID CBroadCastGui::SetCurMsgData( CBroadCastUnit& unit )
 	m_sCurData.wstrSpeech				= pData->wstrSpeech;
 	m_sCurData.fDisplayTime				= pData->fDisplayTime;
 
-	m_pStbName->SetText( L"?" );
+	m_pStbName->SetText( NTL_W("?") );
 
 	// 이름 지정
 	if( m_sCurData.eOwnerType == eBROAD_MSG_OWNER_TYPE_NPC )
@@ -879,7 +880,7 @@ VOID CBroadCastGui::SetCurMsgData( CBroadCastUnit& unit )
 */
 VOID CBroadCastGui::SetHtmlString( const WCHAR* pString, RwInt32 nSize )
 {
-	std::wstring wstrOriginText = gui::GetHtmlFromMemoryString( pString, nSize );
+	NtlWString wstrOriginText = gui::GetHtmlFromMemoryString( pString, nSize );
 
 	// Large
 	if( wstrOriginText.length() > dBROAD_HTML_TEXT_STANDARD )
@@ -1056,7 +1057,7 @@ VOID CBroadCastGui::OnPaint()
 
 VOID CBroadCastGui::OnMove( RwInt32 nOldX, RwInt32 nOldY )
 {
-	m_surIllust.SetRect( m_pThis->GetScreenRect() );
+	m_surIllust.SetRect( NtlAsLvalue(m_pThis->GetScreenRect()) );
 }
 
 

@@ -79,7 +79,7 @@ public:
         struct 
         {
             RwV3d n;
-            RwReal d;
+            RwReal nd;	// overlays 'd' of the struct above (clang rejects a second member named d)
         };
 		RwV4d v4d;
 		RwReal m[4];

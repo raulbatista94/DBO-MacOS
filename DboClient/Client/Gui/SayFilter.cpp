@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "SayFilter.h"
 
 // core
@@ -27,7 +28,7 @@ CFilterManager::~CFilterManager()
 
 void CFilterManager::InitOnce() 
 {
-	m_defaultReplace = L"--";
+	m_defaultReplace = NTL_W("--");
 
 	m_pFilterWord = NTL_NEW CWFILTERWORD;
 }
@@ -62,7 +63,7 @@ void CFilterManager::Create(void)
 		m_bIsEmpty = FALSE;
 }
 
-void CFilterManager::AddFilter(int nIndex, wchar_t* pText, int nLink)
+void CFilterManager::AddFilter(int nIndex, WCHAR* pText, int nLink)
 {
 	m_pFilterWord->AddText( nIndex, pText, lstrlenW( pText ), nLink );
 }
@@ -75,7 +76,7 @@ void CFilterManager::AddFilter(int nIndex, wchar_t* pText, int nLink)
 * \ param pText (std :: wstring &) The wstring to filter
 * \ return (std :: wstring) Filtered wstring
 */
-std::wstring CFilterManager::Filtering(std::wstring& pText)
+NtlWString CFilterManager::Filtering(NtlWString& pText)
 {
 	// If the table is not loaded, it just returns.
 	if( m_bIsEmpty )
@@ -85,7 +86,7 @@ std::wstring CFilterManager::Filtering(std::wstring& pText)
 	}
 
 	// Copy the source string and filter it, then return the filtered string.
-	std::wstring		strText = pText;
+	NtlWString		strText = pText;
 
 	// It fills in the vecResult structure with the location and information values of the words to be filtered.
 	std::vector<CWFILTERWORD::SResult> vecResult;
@@ -137,10 +138,10 @@ std::string CFilterManager::Filtering(std::string& pText)
 	// Convert back to MULTIBYTE and return.
 	// replace with WinAPI.
 	
-	WCHAR awcBuffer[64] = L" ";
+	WCHAR awcBuffer[64] = NTL_W(" ");
 	::MultiByteToWideChar( GetACP(), 0, pText.c_str(), -1, awcBuffer, 64 );
 	
-	std::wstring wstrResult = Filtering( awcBuffer );
+	NtlWString wstrResult = Filtering( awcBuffer );
 	
 	CHAR acBuffer[64]= " ";
 	::WideCharToMultiByte( GetACP(), 0, wstrResult.c_str(), -1, acBuffer, 64, NULL, NULL );
@@ -155,9 +156,9 @@ std::string CFilterManager::Filtering(std::string& pText)
 * \ param pText (wchar_t *) UNICODE string pointer to filter
 * \ return (std :: wstring) Filtered wstring
 */
-std::wstring CFilterManager::Filtering(const wchar_t* pText)
+NtlWString CFilterManager::Filtering(const WCHAR* pText)
 {
-	std::wstring strText = pText;
+	NtlWString strText = pText;
 
 	return Filtering( strText );
 }
@@ -168,7 +169,7 @@ std::wstring CFilterManager::Filtering(const wchar_t* pText)
 * \ param pText (std :: wstring) String to check
 * \ return (BOOL) return TRUE if abusive, FALSE otherwise
 */
-RwBool CFilterManager::IsSlang(std::wstring& pText )
+RwBool CFilterManager::IsSlang(NtlWString& pText )
 {
 	// If the table is not loaded, it just returns.
 	if( m_bIsEmpty )
@@ -177,7 +178,7 @@ RwBool CFilterManager::IsSlang(std::wstring& pText )
 		return FALSE;
 	}
 
-	std::wstring strText = pText;
+	NtlWString strText = pText;
 
 	std::vector<CWFILTERWORD::SResult> vecResult;
 	m_pFilterWord->FindText(strText.c_str(), (int)strText.length(), vecResult);
@@ -191,25 +192,25 @@ RwBool CFilterManager::IsSlang(std::wstring& pText )
 
 RwBool CFilterManager::IsSlang(std::string& pText)
 {
-	WCHAR awcBuffer[64] = L" ";
+	WCHAR awcBuffer[64] = NTL_W(" ");
 	::MultiByteToWideChar( GetACP(), 0, pText.c_str(), -1, awcBuffer, 64 );
 
 
-	std::wstring buf = awcBuffer;
+	NtlWString buf = awcBuffer;
 
 	return IsSlang( buf );
 }
 
-RwBool CFilterManager::IsSlang( const wchar_t* pText )
+RwBool CFilterManager::IsSlang( const WCHAR* pText )
 {
-	std::wstring buf = pText;
+	NtlWString buf = pText;
 
 	return IsSlang( buf );
 }
 
 RwBool CFilterManager::IsAnyInvalidText( const WCHAR* pText )
 {
-	std::wstring buf = pText;
+	NtlWString buf = pText;
 
 	if( IsSlang( buf ) )
 		return TRUE;

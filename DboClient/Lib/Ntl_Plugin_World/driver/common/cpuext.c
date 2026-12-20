@@ -5,13 +5,25 @@
  */
 
 #include <string.h>
+#ifndef __APPLE__
 #include <intrin.h>
+#endif
 
 #include "batypes.h"
 #include "barwtyp.h"
 #include "badebug.h"
 
 #include "cpuext.h"
+
+#ifdef __APPLE__
+/* Apple Silicon: there is no x86 CPUID. The x86 vector paths are off; RenderWare falls back to its C code. */
+void _rwCPUGetCPUName(RwChar *cpuName)   { strcpy(cpuName, "Apple Silicon (arm64)"); }
+RwBool _rwCPUHaveMMX(void)               { return FALSE; }
+RwBool _rwCPUHaveSSE(void)               { return FALSE; }
+RwBool _rwCPUHaveSSE2(void)              { return FALSE; }
+RwBool _rwCPUHave3DNow(void)             { return FALSE; }
+RwBool _rwCPUGetOSName(RwChar *osName)   { strcpy(osName, "macOS"); return TRUE; }
+#else /* !__APPLE__: the Windows implementation */
 
 #ifdef WIN32
 #include <windows.h>
@@ -510,3 +522,4 @@ _rwCPUGetOSName(RwChar *osName)
     RWRETURN(TRUE);
 }
 #endif /* defined(WIN32) */
+#endif /* __APPLE__ */

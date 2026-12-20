@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // Core
 #include "CEventHandler.h"
@@ -465,7 +466,7 @@ void CTBNewsGui::UpdateInterface()
 			m_pStbHeadLine->SetText( GetDisplayStringManager()->GetString( "DST_BUDOKAI_NEWS_HEADLINE_OPENNOTICE" ) );
 			m_pPnlImage->ClearSurface();
 			m_pPnlImage->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TBNewsGui.srf", "srfTBNewsOpenNotice" ) );
-			std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
+			NtlWString wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 			wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.wszOpenNotice;
 			m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
 
@@ -508,7 +509,7 @@ void CTBNewsGui::UpdateInterface()
 			m_pStbHeadLine->SetText( GetDisplayStringManager()->GetString( "DST_BUDOKAI_NEWS_HEADLINE_DOJORECOMMEND" ) );
 			m_pPnlImage->ClearSurface();
 			m_pPnlImage->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TBNewsGui.srf", "srfTBNewsDojoRecommend" ) );
-			std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
+			NtlWString wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 			wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.wszDojoRecommend;
 			m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
 
@@ -741,14 +742,14 @@ void CTBNewsGui::InitInfoBox()
 */
 WCHAR* CTBNewsGui::GetNextStepString( RwUInt8 byMatchType )
 {
-	static WCHAR awcBuffer[256] = L"";
+	static WCHAR awcBuffer[256] = NTL_W("");
 
 	sBUDOKAI_UPDATE_STATE_INFO* pStateInfo = NULL;
 	sBUDOKAI_UPDATE_MATCH_STATE_INFO* pInfo = NULL;
 	
 	if( byMatchType == INVALID_BUDOKAI_MATCH_TYPE )
 	{
-		swprintf_s( awcBuffer, 256, L"%s", L"" );
+		swprintf_s( awcBuffer, 256, NTL_W("%s"), NTL_W("") );
 		return awcBuffer;
 	}
 
@@ -774,7 +775,7 @@ WCHAR* CTBNewsGui::GetNextStepString( RwUInt8 byMatchType )
 
 	if( !IsBudokaiOpen( pStateInfo->byState ) )
 	{
-		swprintf_s( awcBuffer, 256, L"%s", L"" );
+		swprintf_s( awcBuffer, 256, NTL_W("%s"), NTL_W("") );
 		return awcBuffer;
 	}
 	
@@ -972,7 +973,7 @@ void CTBNewsGui::SetNews( RwUInt8 byIndiMatchState, RwUInt8 byTeamMatchState )
 		m_pPnlImage->ClearSurface();
 		m_pPnlImage->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TBNewsGui.srf", "srfTBNewsAward" ) );
 
-		std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
+		NtlWString wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 		wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.wszAward;
 		m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
 	}
@@ -983,7 +984,7 @@ void CTBNewsGui::SetNews( RwUInt8 byIndiMatchState, RwUInt8 byTeamMatchState )
 			m_pStbHeadLine->SetText( GetDisplayStringManager()->GetString( "DST_BUDOKAI_NEWS_HEADLINE_REGISTER" ) );
 			m_pPnlImage->ClearSurface();
 			m_pPnlImage->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TBNewsGui.srf", "srfTBNewsRequest" ) );
-			std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
+			NtlWString wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 			wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.wszRequest;
 			m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
 		}
@@ -999,7 +1000,7 @@ void CTBNewsGui::SetNews( RwUInt8 byIndiMatchState, RwUInt8 byTeamMatchState )
 			sprintf_s( acBuffer, 256, "srfTBNewsRandom_%d", byRandomNews+1 );
 			m_pPnlImage->AddSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TBNewsGui.srf", acBuffer ) );
 
-			std::wstring wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
+			NtlWString wstrHtmlFile = dTBNEWS_SCRIPT_FILE_FOLDER;
 			wstrHtmlFile += pBudokaiTblInfo->sNoticeFile.awszNews[byRandomNews];
 			m_pHtmlNews->SetHtmlFromFile( wstrHtmlFile.c_str() );
 		}
@@ -1455,7 +1456,7 @@ void CTBNewsGui::SetPrizeText( eNoticeType eNitType, RwUInt8 byMatchType, gui::C
 			swprintf_s( awcSecondPrizeWinner, 128, GetDisplayStringManager()->GetString( uiStrPrizeSecondWinner ), awcSecondWinner );
 
 			WCHAR awcText[256];
-			swprintf_s( awcText, 256, L"%s, %s", awcPrizeWinner, awcSecondPrizeWinner );
+			swprintf_s( awcText, 256, NTL_W("%s, %s"), awcPrizeWinner, awcSecondPrizeWinner );
 			pComponent->SetText( awcText );
 
 		}
@@ -1499,7 +1500,7 @@ void CTBNewsGui::SetPrizeText( eNoticeType eNitType, RwUInt8 byMatchType, gui::C
 			swprintf_s( awcSecondPrizeWinner, 128, GetDisplayStringManager()->GetString( uiStrPrizeSecondWinner ), awcSecondWinner );
 
 			WCHAR awcNotice[256];
-			swprintf_s( awcNotice, L"%s : %s, %s", GetDisplayStringManager()->GetString( uiMatchType ), awcPrizeWinner, awcSecondPrizeWinner );
+			swprintf_s( awcNotice, NTL_W("%s : %s, %s"), GetDisplayStringManager()->GetString( uiMatchType ), awcPrizeWinner, awcSecondPrizeWinner );
 			pComponent->SetText( awcNotice );
 
 		}
@@ -1509,13 +1510,13 @@ void CTBNewsGui::SetPrizeText( eNoticeType eNitType, RwUInt8 byMatchType, gui::C
 			swprintf_s( awcPrizeWinner, 128, GetDisplayStringManager()->GetString( uiStrPrizeWinner ), awcWinner );
 
 			WCHAR awcNotice[256];
-			swprintf_s( awcNotice, L"%s : %s", GetDisplayStringManager()->GetString( uiMatchType ), awcPrizeWinner );
+			swprintf_s( awcNotice, NTL_W("%s : %s"), GetDisplayStringManager()->GetString( uiMatchType ), awcPrizeWinner );
 			pComponent->SetText( awcNotice );
 		}
 		else
 		{
 			WCHAR awcNotice[256];
-			swprintf_s( awcNotice, L"%s : %s", GetDisplayStringManager()->GetString( uiMatchType ), GetDisplayStringManager()->GetString( uiStrNotPrize ) );
+			swprintf_s( awcNotice, NTL_W("%s : %s"), GetDisplayStringManager()->GetString( uiMatchType ), GetDisplayStringManager()->GetString( uiStrNotPrize ) );
 			pComponent->SetText( awcNotice );
 		}
 	}

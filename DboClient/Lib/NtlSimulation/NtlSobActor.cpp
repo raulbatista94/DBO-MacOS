@@ -21,6 +21,7 @@
 #include "NtlFSMStateBase.h"
 #include "NtlSobInfluence.h"
 #include "NtlSobProxy.h"
+#include "NtlSobVehicle.h"
 
 
 CNtlSobActor::CNtlSobActor()
@@ -180,10 +181,76 @@ void CNtlSobActor::HandleEvents(RWS::CMsg &pMsg)
 			}
 		}
 	}
+	else if ( IsFlyingVehicleDriverEvent( pVehicleObj, pMsg ) )
+	{
+		if ( m_pFSMLayer )
+		{
+			m_pFSMLayer->HandleEvents( pMsg );
+		}
+	}
 	else
 	{
 		pVehicleObj->HandleEvents( pMsg );
 	}
+}
+
+// A flying vehicle (IsFlyingVehicle) in the air does not drive: its driver's own flight states move the driver,
+// exactly like a character flying on foot, and the vehicle follows the driver (CNtlSobVehicle::UpdateFlight).
+// So while it flies, the driver's events go to the driver, except those that are about the vehicle itself.
+RwBool CNtlSobActor::IsFlyingVehicleDriverEvent( CNtlSob* pVehicleObj, RWS::CMsg &pMsg )
+{
+	if ( pVehicleObj->GetClassID() != SLCLASS_VEHICLE )
+	{
+		return FALSE;
+	}
+
+	CNtlSobVehicle* pVehicle = reinterpret_cast<CNtlSobVehicle*>( pVehicleObj );
+	if ( !pVehicle->CanFly() )
+	{
+		return FALSE;
+	}
+
+	if ( pMsg.Id == g_EventActionMapAirJump )
+	{
+		// the avatar takes off (CAvatarController::ActionMapJump)
+		pVehicle->StartFlight();
+		return TRUE;
+	}
+
+	if ( pMsg.Id == g_EventSobServerUpdateState )
+	{
+		// a driver that the server says is flying: the avatar's take-off answer, or another player taking off
+		SNtlEventSobServerUpdateState* pUpdate = reinterpret_cast<SNtlEventSobServerUpdateState*>( pMsg.pData );
+		if ( pUpdate->pState->sCharStateBase.eAirState == AIR_STATE_ON )
+		{
+			pVehicle->StartFlight();
+		}
+	}
+
+	if ( !pVehicle->IsFlying() )
+	{
+		return FALSE;
+	}
+
+	if ( pMsg.Id == g_EventSobVehicleEngine || pMsg.Id == g_EventSobVehicleStunt )
+	{
+		return FALSE;
+	}
+
+	if ( pMsg.Id == g_EventSobServerUpdateAspect )
+	{
+		// off the vehicle in the air (fainting, a teleport...): the driver's states remove the vehicle
+		// (CNtlFSMCharRideOnOff) and the driver falls. Any other aspect update stays with the vehicle.
+		SNtlEventSobServerUpdateAspect* pAspect = reinterpret_cast<SNtlEventSobServerUpdateAspect*>( pMsg.pData );
+		if ( pAspect->sApectState.sAspectStateBase.byAspectStateId == ASPECTSTATE_VEHICLE )
+		{
+			return FALSE;
+		}
+
+		pVehicle->EndFlight();
+	}
+
+	return TRUE;
 }
 
 void CNtlSobActor::Dump(CNtlDumpTarget& dump)

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "TMQStatusGui.h"
 
 // core
@@ -75,7 +76,7 @@ RwBool CTMQStatusGui::Create()
 	m_pDialogName->SetText(GetDisplayStringManager()->GetString("DST_TMQ_STATUS_TITLE"));
 	m_pInfo->SetText(GetDisplayStringManager()->GetString("DST_TMQ_STATUS_INFO"));
 	m_pPoint->SetText(GetDisplayStringManager()->GetString("DST_TMQ_STATUS_POINT"));
-	m_pCurPoint->SetText(L"0%");
+	m_pCurPoint->SetText(NTL_W("0%"));
 	m_pQuest->SetText(GetDisplayStringManager()->GetString("DST_TMQ_STATUS_QUEST"));
 
 	// 스테이지 정보
@@ -113,7 +114,7 @@ RwBool CTMQStatusGui::Create()
 	m_pTMQGauge->SetToolTip(GetDisplayStringManager()->GetString("DST_TMQ_STATUS_EXPLAIN_POINT"));
 
 	// TMQ 포인트 배경
-	m_srfGaugeBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TMQStatus.srf", "srfGaugeBack" ));
+	m_srfGaugeBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TMQStatus.srf", "srfGaugeBack" )));
 	m_srfGaugeBack.SetPositionfromParent(8, 116);
 
 	// 쿠폰 슬롯
@@ -122,16 +123,16 @@ RwBool CTMQStatusGui::Create()
 	m_CouponSlot.SetPosition_fromParent(122, 93);
 
 	// 구분선
-	m_srfTMQContourLine_1.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSideContourLine" ));
-	m_srfTMQContourLine_2.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSideContourLine" ));
-	m_srfTMQContourLine_3.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSideContourLine" ));
+	m_srfTMQContourLine_1.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSideContourLine" )));
+	m_srfTMQContourLine_2.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSideContourLine" )));
+	m_srfTMQContourLine_3.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSideContourLine" )));
 
 	m_srfTMQContourLine_1.SetPositionfromParent(0, 30);
 	m_srfTMQContourLine_2.SetPositionfromParent(0, 72);
 	m_srfTMQContourLine_3.SetPositionfromParent(0, 135);
 
 	// 쿠폰 슬롯 배경
-	m_srfCouponSlot.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TMQStatus.srf", "srfCouponSlot" ));
+	m_srfCouponSlot.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "TMQStatus.srf", "srfCouponSlot" )));
 	m_srfCouponSlot.SetPositionfromParent(120, 91);
 
 	m_pTMQQuestContainer = NTL_NEW CLittleQuestContainer;
@@ -218,7 +219,7 @@ VOID CTMQStatusGui::SetTMQPoint(RwInt32 iPoint)
 	RwInt32 iCurPoint = iPoint % DBO_TIMEQUEST_COUNPON_CHANGE_POINT;
 
 	// m_pCurPoint (with a maximum value of 100) and m_pTMQGauge (with a maximum value of 1000) as a percentage
-	m_pCurPoint->Format(L"%i%%", iCurPoint/10);
+	m_pCurPoint->Format(NTL_W("%i%%"), iCurPoint/10);
 	m_pTMQGauge->SetPos(iCurPoint);
 }
 

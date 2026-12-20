@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // core
 #include "QuickTeleportGui.h"
@@ -227,9 +228,9 @@ void CQuickTeleportGui::HandleEvents(RWS::CMsg &pMsg)
 
 			WCHAR buf[128] = { 0, };
 
-			std::wstring strAreaName;
+			NtlWString strAreaName;
 			Logic_GetAreaNameFromTblIDX(pInfo->mapNameTblidx, &strAreaName);
-			swprintf_s(buf, L"%s : %s", GetDisplayStringManager()->GetString("DST_QUICK_TELEPORT_SAVE_POS"), strAreaName.c_str());
+			swprintf_s(buf, NTL_W("%s : %s"), GetDisplayStringManager()->GetString("DST_QUICK_TELEPORT_SAVE_POS"), strAreaName.c_str());
 			m_pButtons[pInfo->bySlotNum].stbPosition->Format(GetDisplayStringManager()->GetString("DST_QUICK_TELEPORT_SAVE_POS"), strAreaName.c_str());
 
 			m_pButtons[pInfo->bySlotNum].stbDate->Format(GetDisplayStringManager()->GetString("DST_QUICK_TELEPORT_SAVE_TIME"),
@@ -259,9 +260,9 @@ void CQuickTeleportGui::HandleEvents(RWS::CMsg &pMsg)
 
 		WCHAR buf[128] = { 0, };
 
-		std::wstring strAreaName;
+		NtlWString strAreaName;
 		Logic_GetAreaNameFromTblIDX(pInfo->mapNameTblidx, &strAreaName);
-		swprintf_s(buf, L"%s : %s", GetDisplayStringManager()->GetString("DST_QUICK_TELEPORT_SAVE_POS"), strAreaName.c_str());
+		swprintf_s(buf, NTL_W("%s : %s"), GetDisplayStringManager()->GetString("DST_QUICK_TELEPORT_SAVE_POS"), strAreaName.c_str());
 		m_pButtons[pInfo->bySlotNum].stbPosition->Format(GetDisplayStringManager()->GetString("DST_QUICK_TELEPORT_SAVE_POS"), strAreaName.c_str());
 
 		m_pButtons[pInfo->bySlotNum].stbDate->Format(GetDisplayStringManager()->GetString("DST_QUICK_TELEPORT_SAVE_TIME"), 

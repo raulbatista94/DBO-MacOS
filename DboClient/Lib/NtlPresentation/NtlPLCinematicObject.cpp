@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLCinematicObject.h"
 
 // gui
@@ -528,7 +529,7 @@ VOID CNtlPLCinematicObject::SetPCName( const WCHAR* pName )
 	m_pstbPCName->SetText( pName );
 }
 
-VOID CNtlPLCinematicObject::SetPCSelect( RwUInt8 byIndex, std::wstring strText )
+VOID CNtlPLCinematicObject::SetPCSelect( RwUInt8 byIndex, NtlWString strText )
 {
 	NTL_ASSERT( byIndex >= 0 && byIndex < CINEMATIC_MAX_PC_SELECT, "CNtlPLCinematicObject::SetPCSelect : Invalid Select Index" );
 

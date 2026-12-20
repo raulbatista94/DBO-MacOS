@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "MascotSkillReMake.h"
 
 // Core
@@ -38,7 +39,7 @@ namespace
 		if (pSkillTbl == NULL)
 			return GetDisplayStringManager()->GetString("DST_NOTTING");
 
-		static std::wstring s_wstrName;
+		static NtlWString s_wstrName;
 		s_wstrName = API_GetTableContainer()->GetTextAllTable()->GetSkillTbl()->GetText(pSkillTbl->Skill_Name);
 		return s_wstrName.c_str();
 	}
@@ -123,7 +124,7 @@ RwBool CMascotSkillReMake::Create()
 
 	m_pPanel[REMAKE_SLOT_ITEM]->SetToolTip(GetDisplayStringManager()->GetString("DST_MASCOTEX_SKILLROLL_LEFTCLICK"));
 
-	m_surFocus.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect"));
+	m_surFocus.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("GameCommon.srf", "srfSlotFocusEffect")));
 	m_surFocus.Show(FALSE);
 
 	m_slotCloseButton = m_Btn_Close->SigClicked().Connect(this, &CMascotSkillReMake::ClickedCloseButton);

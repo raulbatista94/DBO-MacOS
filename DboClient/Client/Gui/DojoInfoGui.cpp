@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DojoInfoGui.h"
 
 // shared
@@ -57,9 +58,9 @@ RwBool CDojoInfoGui::Create()
 
 	// 백라인
 	m_srf3BackLine.SetType(CWindowby3::WT_HORIZONTAL);
-	m_srf3BackLine.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineTop" ) );
-	m_srf3BackLine.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineCenter" ) );
-	m_srf3BackLine.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineBottom" ) );
+	m_srf3BackLine.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineTop" )) );
+	m_srf3BackLine.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineCenter" )) );
+	m_srf3BackLine.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfBackLineBottom" )) );
 	m_srf3BackLine.SetSize(303, 414);
 	m_srf3BackLine.SetPositionfromParent(9, 50);
 
@@ -77,7 +78,7 @@ RwBool CDojoInfoGui::Create()
 	// 스트링	
 	m_pDialogName->SetText(GetDisplayStringManager()->GetString("DST_DOJO_INFO"));
 
-	std::wstring wstrText = GetDisplayStringManager()->GetString("DST_DOJO_INFO_INFO");
+	NtlWString wstrText = GetDisplayStringManager()->GetString("DST_DOJO_INFO_INFO");
 	m_pTabButton->AddTab(wstrText);
 
 	wstrText = GetDisplayStringManager()->GetString("DST_DOJO_INFO_BATTLE");

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DBOTitleGui.h"
 
 // core
@@ -82,15 +83,15 @@ RwBool CDBOTitleGui::Create()
 
 	// Version
 	rect.SetRectWH(920, 750, 100, 20);
-	WCHAR awcBuffer[50] = L"";
-	swprintf_s(awcBuffer, L"Ver %d.%d", CLIENT_LVER, CLIENT_RVER);
+	WCHAR awcBuffer[50] = NTL_W("");
+	swprintf_s(awcBuffer, NTL_W("Ver %d.%d"), CLIENT_LVER, CLIENT_RVER);
 	m_pVersion = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_RIGHT);
 	m_pVersion->CreateFontStd(DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
 	m_pVersion->SetText(awcBuffer);
 	m_pVersion->Enable(false);
 
 	// 제목 서페이스
-	m_srfTitle.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DBOTitle.srf", "srfTitle" ));
+	m_srfTitle.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "DBOTitle.srf", "srfTitle" )));
 
 	// Locate Component
 	LocateComponent(GetDboGlobal()->GetScreenWidth(), GetDboGlobal()->GetScreenHeight());

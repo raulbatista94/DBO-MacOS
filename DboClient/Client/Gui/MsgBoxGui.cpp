@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "MsgBoxGui.h"
 
 // core
@@ -106,14 +107,14 @@ RwBool CMsgBoxGui::Create(const char* StringID)
 	m_rtCancel = m_pbtnCancel->GetPosition();
 
 	m_srfBack.SetType(CWindowby3::WT_HORIZONTAL);
-	m_srfBack.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MsgBox.srf", "srfMsgBackUp" ) );
-	m_srfBack.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MsgBox.srf", "srfMsgBackMid" ) );
-	m_srfBack.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MsgBox.srf", "srfMsgBackDown" ) );
+	m_srfBack.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MsgBox.srf", "srfMsgBackUp" )) );
+	m_srfBack.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MsgBox.srf", "srfMsgBackMid" )) );
+	m_srfBack.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MsgBox.srf", "srfMsgBackDown" )) );
 
-	m_srfBlackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MsgBox.srf", "srfBlackPanel" ) );
+	m_srfBlackPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "MsgBox.srf", "srfBlackPanel" )) );
 	m_srfBlackPanel.Show( FALSE );
 
-	m_srfSlotBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MsgBox.srf", "srfSlotBack"));
+	m_srfSlotBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("MsgBox.srf", "srfSlotBack")));
 	m_srfSlotBack.Show(FALSE);
 		
 	m_pstbTitle->SetText( GetDisplayStringManager()->GetString( "DST_MSG_BOX_TITLE" ) );
@@ -485,7 +486,7 @@ VOID CMsgBoxGui::SetText(VOID)
 		WCHAR buf[GUI_TEXT_BUFFER_SIZE] = { 0, };
 		WCHAR bufTime[GUI_TEXT_BUFFER_SIZE] = { 0, };
 		swprintf_s( bufTime, GUI_TEXT_BUFFER_SIZE, GetDisplayStringManager()->GetString( "DST_MSG_REMAIN_TIME" ), Logic_GetTimeString( m_fCurrentTime ) );
-		swprintf_s( buf, GUI_TEXT_BUFFER_SIZE, L"%s%s", m_wstrDisplayText.c_str(), bufTime );
+		swprintf_s( buf, GUI_TEXT_BUFFER_SIZE, NTL_W("%s%s"), m_wstrDisplayText.c_str(), bufTime );
 		m_phtmDisplay->SetHtmlFromMemory( buf, wcslen( buf ) );
 	}
 }

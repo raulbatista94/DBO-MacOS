@@ -8,6 +8,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestIndicatorGui.h"
 
 // presentation
@@ -202,9 +203,9 @@ RwBool CQuestIndicatorGui::Create(CQuestGui* pQuestGui)
 		m_IndicatorItem[i].m_pFrame->SetClippingMode(TRUE);
 
 		m_IndicatorItem[i].m_Background.SetType(CWindowby3::WT_HORIZONTAL);
-		m_IndicatorItem[i].m_Background.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("QuestIndicator.srf", "srfItemBackTop"));
-		m_IndicatorItem[i].m_Background.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("QuestIndicator.srf", "srfItemBackCenter"));
-		m_IndicatorItem[i].m_Background.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface("QuestIndicator.srf", "srfItemBackBottom"));
+		m_IndicatorItem[i].m_Background.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("QuestIndicator.srf", "srfItemBackTop")));
+		m_IndicatorItem[i].m_Background.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("QuestIndicator.srf", "srfItemBackCenter")));
+		m_IndicatorItem[i].m_Background.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("QuestIndicator.srf", "srfItemBackBottom")));
 		m_IndicatorItem[i].m_Background.SetAlpha(150);
 
 		rect.SetRect(30, 6, 200, 29);
@@ -521,7 +522,7 @@ VOID CQuestIndicatorGui::DrawData(RwInt32 nIdx, SNtlEventShowIndicator_Nfy* pInd
 	// Á¦¸ñ
 	CQuestTextDataTable* pTable = API_GetTableContainer()->GetQuestTextDataTable();
 	sQUEST_TEXT_DATA_TBLDAT* pData = reinterpret_cast<sQUEST_TEXT_DATA_TBLDAT*>(pTable->FindData(pIndicatorData->uiQuestTitle));
-	std::wstring wstrTitle;
+	NtlWString wstrTitle;
 
 	if (pData)
 		wstrTitle = gui::GetHtmlFromMemoryString(pData->wstrText.c_str(), pData->wstrText.size());
@@ -633,7 +634,7 @@ VOID CQuestIndicatorGui::DrawData(RwInt32 nIdx, SNtlEventShowIndicator_Nfy* pInd
 			if (!pQuestTextData)
 				continue;
 
-			std::wstring strQuestText = gui::GetHtmlFromMemoryString(pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size());
+			NtlWString strQuestText = gui::GetHtmlFromMemoryString(pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size());
 			UpdateResultItem(strQuestText.c_str(), pIndicatorData->uEvtInfoData.sCustomEvtCnt[i].nCurCnt, pIndicatorData->uEvtInfoData.sCustomEvtCnt[i].nMaxCnt, nIdx, i);
 			infoExists = true;
 		}
@@ -649,7 +650,7 @@ VOID CQuestIndicatorGui::DrawData(RwInt32 nIdx, SNtlEventShowIndicator_Nfy* pInd
 			if (!pQuestTextData)
 				continue;
 
-			std::wstring wstrText = gui::GetHtmlFromMemoryString(pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size());
+			NtlWString wstrText = gui::GetHtmlFromMemoryString(pQuestTextData->wstrText.c_str(), pQuestTextData->wstrText.size());
 			UpdateResultItem(wstrText.c_str(), pIndicatorData->uEvtInfoData.sVisitEvt[i].bCompleted, nIdx, i);
 			infoExists = true;
 		}
@@ -971,7 +972,7 @@ VOID CQuestIndicatorGui::UpdateResultItem(const WCHAR* pInfo, RwInt32 nCurVal, R
 	}
 
 	m_IndicatorItem[i].m_pGoalInfo[j]->SetText(pInfo);
-	m_IndicatorItem[i].m_pGoalResult[j]->Format(L" : %d / %d", nCurVal, nTargetVal);
+	m_IndicatorItem[i].m_pGoalResult[j]->Format(NTL_W(" : %d / %d"), nCurVal, nTargetVal);
 
 	RwInt32 nResultFitWidth = m_IndicatorItem[i].m_pGoalResult[j]->GetFitWidthToString();
 	m_IndicatorItem[i].m_pGoalResult[j]->SetWidth(nResultFitWidth);

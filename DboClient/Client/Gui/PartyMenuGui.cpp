@@ -115,7 +115,7 @@ RwBool CPartyMenu::Create()
 	m_slotFoldMenuButton = m_pFoldMenuButton->SigClicked().Connect(this, &CPartyMenu::OnClick_FoldMenuButton);
 
 	// 파티 이름 배경
-	m_srfPartyNameBackground.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMenu.srf", "srfPartyNameBackground" ) );
+	m_srfPartyNameBackground.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "PartyMenu.srf", "srfPartyNameBackground" )) );
 	m_srfPartyNameBackground.SetPositionfromParent(0, -(m_srfPartyNameBackground.GetHeight() + 2));	
 
 	// default value
@@ -167,7 +167,7 @@ VOID CPartyMenu::Clear()
 	CheckPopup();
 	GetNtlGuiManager()->RemoveUpdateFuncWithoutRefCheck( this );
 
-	for each( CPartyMemberGui* pPartyMemberGui in m_listPartyMember )
+	for (CPartyMemberGui* pPartyMemberGui : m_listPartyMember)
 	{
 		pPartyMemberGui->Destroy();
 		NTL_DELETE(pPartyMemberGui);

@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "SkillCustomizeGui.h"
 
 // core
@@ -90,10 +91,10 @@ RwBool CSkillCustomizeGui::Create(VOID)
 	m_pTitle->SetText( GetDisplayStringManager()->GetString( "DST_SKILL_WINDOW_TITLE" ) );
 
 	// 탭 세팅은 나중에....
-	m_pTabBtn->AddTab( std::wstring( L"Skill1" ) );// GetDisplayStringManager()->GetString( DST_SKILL_TAB_BATTLE_SKILL ) ) );
-	m_pTabBtn->AddTab( std::wstring( L"Skill2_1" ) );// GetDisplayStringManager()->GetString( DST_SKILL_TAB_SUB_SKILL ) ) );
-	m_pTabBtn->AddTab( std::wstring( L"Skill2_2" ) );// GetDisplayStringManager()->GetString( DST_SKILL_TAB_ACTION_SKILL ) ) );
-	m_pTabBtn->AddTab( std::wstring( GetDisplayStringManager()->GetString( "DST_SKILL_TAB_ACTION_SKILL" ) ) );
+	m_pTabBtn->AddTab( NtlAsLvalue(NtlWString( NTL_W("Skill1") )) );// GetDisplayStringManager()->GetString( DST_SKILL_TAB_BATTLE_SKILL ) ) );
+	m_pTabBtn->AddTab( NtlAsLvalue(NtlWString( NTL_W("Skill2_1") )) );// GetDisplayStringManager()->GetString( DST_SKILL_TAB_SUB_SKILL ) ) );
+	m_pTabBtn->AddTab( NtlAsLvalue(NtlWString( NTL_W("Skill2_2") )) );// GetDisplayStringManager()->GetString( DST_SKILL_TAB_ACTION_SKILL ) ) );
+	m_pTabBtn->AddTab( NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_SKILL_TAB_ACTION_SKILL" ) )) );
 
 	// Parser 
 	CTableContainer* pTableContainer = API_GetTableContainer();
@@ -392,18 +393,18 @@ VOID CSkillCustomizeGui::GenerateSkillItems(VOID)
 		m_pSkillGroup[FIRST_CLASS]->GenerateSkillItem( "HFI_SKILL.scr", PC_CLASS_FLAG_HUMAN_FIGHTER );
 		m_pSkillGroup[SECOND_CLASS_1]->GenerateSkillItem( "HSF_SKILL.scr", (0x01 << PC_CLASS_STREET_FIGHTER) );
 		m_pSkillGroup[SECOND_CLASS_2]->GenerateSkillItem( "HSM_SKILL.scr", (0x01 << PC_CLASS_SWORD_MASTER) );
-		m_pTabBtn->ChangeTabText( FIRST_CLASS, std::wstring( GetDisplayStringManager()->GetString( "DST_HUMAN_FIGHTER" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, std::wstring( GetDisplayStringManager()->GetString( "DST_STREET_FIGHTER" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, std::wstring( GetDisplayStringManager()->GetString( "DST_SWORD_MASTER" ) ) );
+		m_pTabBtn->ChangeTabText( FIRST_CLASS, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_HUMAN_FIGHTER" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_STREET_FIGHTER" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_SWORD_MASTER" ) )) );
 	}
 	else if( flagClass & PC_CLASS_FLAG_HUMAN_MYSTIC )
 	{
 		m_pSkillGroup[FIRST_CLASS]->GenerateSkillItem( "HMY_SKILL.scr", PC_CLASS_FLAG_HUMAN_MYSTIC );
 		m_pSkillGroup[SECOND_CLASS_1]->GenerateSkillItem( "HCR_SKILL.scr", (0x01 << PC_CLASS_CRANE_ROSHI) );
 		m_pSkillGroup[SECOND_CLASS_2]->GenerateSkillItem( "HTR_SKILL.scr", (0x01 << PC_CLASS_TURTLE_ROSHI) );
-		m_pTabBtn->ChangeTabText( FIRST_CLASS, std::wstring( GetDisplayStringManager()->GetString( "DST_HUMAN_MYSTIC" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, std::wstring( GetDisplayStringManager()->GetString( "DST_CRANE_ROSHI" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, std::wstring( GetDisplayStringManager()->GetString( "DST_TURTLE_ROSHI" ) ) );
+		m_pTabBtn->ChangeTabText( FIRST_CLASS, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_HUMAN_MYSTIC" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_CRANE_ROSHI" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_TURTLE_ROSHI" ) )) );
 	}
 	else if( flagClass & PC_CLASS_FLAG_HUMAN_ENGINEER )
 	{
@@ -414,36 +415,36 @@ VOID CSkillCustomizeGui::GenerateSkillItems(VOID)
 		m_pSkillGroup[FIRST_CLASS]->GenerateSkillItem( "NFI_SKILL.scr", PC_CLASS_FLAG_NAMEK_FIGHTER );
 		m_pSkillGroup[SECOND_CLASS_1]->GenerateSkillItem( "NDW_SKILL.scr", (0x01 << PC_CLASS_DARK_WARRIOR) );
 		m_pSkillGroup[SECOND_CLASS_2]->GenerateSkillItem( "NSK_SKILL.scr", (0x01 << PC_CLASS_SHADOW_KNIGHT) );			
-		m_pTabBtn->ChangeTabText( FIRST_CLASS, std::wstring( GetDisplayStringManager()->GetString( "DST_NAMEK_FIGHTER" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, std::wstring( GetDisplayStringManager()->GetString( "DST_DARK_WARRIOR" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, std::wstring( GetDisplayStringManager()->GetString( "DST_SHADOW_KNIGHT" ) ) );
+		m_pTabBtn->ChangeTabText( FIRST_CLASS, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_NAMEK_FIGHTER" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_DARK_WARRIOR" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_SHADOW_KNIGHT" ) )) );
 	}
 	else if( flagClass & PC_CLASS_FLAG_NAMEK_MYSTIC )
 	{
 		m_pSkillGroup[FIRST_CLASS]->GenerateSkillItem( "NMY_SKILL.scr", PC_CLASS_FLAG_NAMEK_MYSTIC );
 		m_pSkillGroup[SECOND_CLASS_1]->GenerateSkillItem( "NDH_SKILL.scr", (0x01 << PC_CLASS_DENDEN_HEALER) );
 		m_pSkillGroup[SECOND_CLASS_2]->GenerateSkillItem( "NPS_SKILL.scr", (0x01 << PC_CLASS_POCO_SUMMONER) );
-		m_pTabBtn->ChangeTabText( FIRST_CLASS, std::wstring( GetDisplayStringManager()->GetString( "DST_NAMEK_MYSTIC" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, std::wstring( GetDisplayStringManager()->GetString( "DST_DENDEN_HEALER" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, std::wstring( GetDisplayStringManager()->GetString( "DST_POCO_SUMMONER" ) ) );
+		m_pTabBtn->ChangeTabText( FIRST_CLASS, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_NAMEK_MYSTIC" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_DENDEN_HEALER" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_POCO_SUMMONER" ) )) );
 	}
 	else if( flagClass & PC_CLASS_FLAG_MIGHTY_MAJIN )
 	{
 		m_pSkillGroup[FIRST_CLASS]->GenerateSkillItem( "MMI_SKILL.scr", PC_CLASS_FLAG_MIGHTY_MAJIN );
 		m_pSkillGroup[SECOND_CLASS_1]->GenerateSkillItem( "MUL_SKILL.scr", (0x01 << PC_CLASS_ULTI_MA) );		
 		m_pSkillGroup[SECOND_CLASS_2]->GenerateSkillItem( "MGR_SKILL.scr", (0x01 << PC_CLASS_GRAND_MA)  );		
-		m_pTabBtn->ChangeTabText( FIRST_CLASS, std::wstring( GetDisplayStringManager()->GetString( "DST_MIGHTY_MAJIN" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, std::wstring( GetDisplayStringManager()->GetString( "DST_ULTI_MA" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, std::wstring( GetDisplayStringManager()->GetString( "DST_GRAND_MA" ) ) );		
+		m_pTabBtn->ChangeTabText( FIRST_CLASS, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_MIGHTY_MAJIN" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_ULTI_MA" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_GRAND_MA" ) )) );		
 	}
 	else if( flagClass & PC_CLASS_FLAG_WONDER_MAJIN )
 	{
 		m_pSkillGroup[FIRST_CLASS]->GenerateSkillItem( "MWO_SKILL.scr", PC_CLASS_FLAG_WONDER_MAJIN  );
 		m_pSkillGroup[SECOND_CLASS_1]->GenerateSkillItem( "MPL_SKILL.scr", (0x01 << PC_CLASS_PLAS_MA) );
 		m_pSkillGroup[SECOND_CLASS_2]->GenerateSkillItem( "MKR_SKILL.scr", (0x01 << PC_CLASS_KAR_MA) );
-		m_pTabBtn->ChangeTabText( FIRST_CLASS, std::wstring( GetDisplayStringManager()->GetString( "DST_WONDER_MAJIN" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, std::wstring( GetDisplayStringManager()->GetString( "DST_PLAS_MA" ) ) );
-		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, std::wstring( GetDisplayStringManager()->GetString( "DST_KAR_MA" ) ) );
+		m_pTabBtn->ChangeTabText( FIRST_CLASS, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_WONDER_MAJIN" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_1, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_PLAS_MA" ) )) );
+		m_pTabBtn->ChangeTabText( SECOND_CLASS_2, NtlAsLvalue(NtlWString( GetDisplayStringManager()->GetString( "DST_KAR_MA" ) )) );
 	}
 
 	m_pSkillGroup[SOCIAL_ACTION]->GenerateSkillItem( "ACTION_SKILL.scr", 0 );

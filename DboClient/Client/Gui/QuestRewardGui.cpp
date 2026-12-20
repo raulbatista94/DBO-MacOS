@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestRewardGui.h"
 
 // core
@@ -102,7 +103,7 @@ RwBool CQuestRewardGui::Create( CQuestGui* pQuestGui )
 	m_slotCaptureMouseDown = GetNtlGuiManager()->GetGuiManager()->SigCaptureMouseDown().Connect( this, &CQuestRewardGui::OnCaptureMouseDown );
 
 
-	m_surSelectEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_surSelectEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 	m_surSelectEffect.SetRectWH( 0, 0, DBOGUI_ICON_SIZE, DBOGUI_ICON_SIZE );
 
 	m_phbxConversation->SetLineSpace( 7 );
@@ -284,7 +285,7 @@ VOID CQuestRewardGui::SelectIndex( RwInt32 nIdx )
 {
 	if( !IsAvailableSelect( nIdx ) )
 	{
-		m_pstbRewardSelectAmountText->SetText(L"0 / 1");
+		m_pstbRewardSelectAmountText->SetText(NTL_W("0 / 1"));
 		m_surSelectEffect.Show( FALSE );
 		m_nSelectIndex = -1;
 		return;
@@ -296,7 +297,7 @@ VOID CQuestRewardGui::SelectIndex( RwInt32 nIdx )
 	m_surSelectEffect.SetPosition( m_rtReward[nIdx].left + rtScreen.left, m_rtReward[nIdx].top + rtScreen.top );
 	m_surSelectEffect.Show( TRUE );
 
-	m_pstbRewardSelectAmountText->SetText(L"1 / 1");
+	m_pstbRewardSelectAmountText->SetText(NTL_W("1 / 1"));
 }
 
 // CallBack Message

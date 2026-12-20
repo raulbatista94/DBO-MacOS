@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSLDojo.h"
 
 // core
@@ -398,7 +399,7 @@ void CNtlDojo::HandleEvents( RWS::CMsg &msg)
 		m_pScrambleTeam[SCRAMBLE_TEAM_OFFENCE]->uiScore			= 0;
 		m_pScrambleTeam[SCRAMBLE_TEAM_OFFENCE]->uiTotalPoint	= 0;		
 		
-		swprintf_s(m_pScrambleTeam[SCRAMBLE_TEAM_OFFENCE]->awcGuildName, NTL_MAX_SIZE_GUILD_NAME + 1, L"%s", pEvent->pwcOffenceGuildName);
+		swprintf_s(m_pScrambleTeam[SCRAMBLE_TEAM_OFFENCE]->awcGuildName, NTL_MAX_SIZE_GUILD_NAME + 1, NTL_W("%s"), pEvent->pwcOffenceGuildName);
 
 
 		sDBO_GUILD_MARK* pDBO_GUILD_MARK = (sDBO_GUILD_MARK*)pEvent->pOffenceGuildEmblem;
@@ -421,7 +422,7 @@ void CNtlDojo::HandleEvents( RWS::CMsg &msg)
 		m_pScrambleTeam[SCRAMBLE_TEAM_DEFENCE]->uiScore			= 0;
 		m_pScrambleTeam[SCRAMBLE_TEAM_DEFENCE]->uiTotalPoint	= 0;
 
-		swprintf_s(m_pScrambleTeam[SCRAMBLE_TEAM_DEFENCE]->awcGuildName, NTL_MAX_SIZE_GUILD_NAME + 1, L"%s", pEvent->pwcDefenceGuildName);
+		swprintf_s(m_pScrambleTeam[SCRAMBLE_TEAM_DEFENCE]->awcGuildName, NTL_MAX_SIZE_GUILD_NAME + 1, NTL_W("%s"), pEvent->pwcDefenceGuildName);
 
 
 		pDBO_GUILD_MARK = (sDBO_GUILD_MARK*)pEvent->pDefenceGuildEmblem;

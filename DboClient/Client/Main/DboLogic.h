@@ -15,6 +15,7 @@
 
 //resultcode
 #include "ResultCodeString.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // shared
 #include "NtlItem.h"
@@ -178,6 +179,7 @@ RwBool	Logic_IsAirMode();
 bool	Logic_IsAirPossible();
 RwBool	Logic_IsAirDashPossible(void);
 bool	Logic_IsPassiveAirPossible(); // check if we can start air-jump
+bool	Logic_IsVehicleAirPossible(); // check if the avatar's flying vehicle (IsFlyingVehicle) can take off
 bool	Logic_IsPassiveAirPossibleUi();
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -285,8 +287,8 @@ void Logic_SaveExtraOption(void);
 //	game의 각종 callback 함수.
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void Logic_CallbackHtmlUserTag(const WCHAR *pTag, RwUInt32 uiId, std::wstring& strOut);
-void Logic_CallbackHtmlLinkTag(gui::CComponent* pComponent, RwUInt8 byType, RwUInt32 uiIndex, std::wstring& strFilename);
+void Logic_CallbackHtmlUserTag(const WCHAR *pTag, RwUInt32 uiId, NtlWString& strOut);
+void Logic_CallbackHtmlLinkTag(gui::CComponent* pComponent, RwUInt8 byType, RwUInt32 uiIndex, NtlWString& strFilename);
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //	스트링 관련
@@ -315,7 +317,7 @@ const char* Logic_GetItemTypeName(BYTE byItemType);
 
 const WCHAR* Logic_GetItemWorldRuleRestrictionString(BYTE byWorldRule);
 
-RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, std::wstring& wstrText, RwUInt8 byPercentType, sSKILL_TBLDAT* pSkillData = NULL, RwUInt32* pColor = NULL, RwBool* pBuffShow = NULL );
+RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, NtlWString& wstrText, RwUInt8 byPercentType, sSKILL_TBLDAT* pSkillData = NULL, RwUInt32* pColor = NULL, RwBool* pBuffShow = NULL );
 
 void Logic_DialogModeMessage(eDialogMode eMode);
 std::string Logic_GetWarnningWorldConceptActionMessageIndex(RwUInt32 uiGrade);
@@ -335,7 +337,7 @@ WCHAR* Logic_GetTimeTotalString(DWORD timeSeconds);
 WCHAR* Logic_GetCoolTimeString(RwReal fSecond);
 
 ///< 테이블 인덱스로 해당 지역의 이름을 가져온다.
-RwBool Logic_GetAreaNameFromTblIDX(TBLIDX tblIdx, std::wstring* pstrString);
+RwBool Logic_GetAreaNameFromTblIDX(TBLIDX tblIdx, NtlWString* pstrString);
 
 ///< 반환되는 스트링은 반드시 다른 메모리 공간에 저장하도록 한다
 RwChar* Logic_GetFormatString(const RwChar* pcFormat, ...);
@@ -469,7 +471,7 @@ struct sDWC_TBLDAT;
 struct sDWCMISSION_TBLDAT;
 RwBool			Logic_IsDwcEnterable(sDWC_TBLDAT* pDwcTbldat);											///< tw: level and every admission condition of the dwc
 sDWC_TBLDAT*	Logic_GetAvatarDwc(void);														///< the dwc of the world the avatar is in, NULL outside
-std::wstring	Logic_GetDwcText(RwUInt32 uiTextTblidx);										///< DWC_DATA text table
+NtlWString	Logic_GetDwcText(RwUInt32 uiTextTblidx);										///< DWC_DATA text table
 std::string		Logic_GetDwcCardTexture(sDWCMISSION_TBLDAT* pMissionTbldat, RwUInt8 byGrade);					///< "DWC_card\dwc_crd_001_n.png"
 
 #endif

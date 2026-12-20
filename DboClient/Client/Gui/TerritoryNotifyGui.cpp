@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "TerritoryNotifyGui.h"
 
 // core
@@ -120,7 +121,7 @@ VOID CTerritoryNotifyGui::HandleEvents( RWS::CMsg& msg )
 	
 		CMapNameTextTable* pText = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
 
-		std::wstring strZoneName, strSectorName;
+		NtlWString strZoneName, strSectorName;
 		RwBool bShowZoneName, bShowSectorName;
 
 		if( pText->GetText( tblidx, &strZoneName ) )
@@ -195,7 +196,7 @@ VOID CTerritoryNotifyGui::HandleEvents( RWS::CMsg& msg )
 
 		Logic_PlayGUISound(GSD_FINISH_HERO_MOB);
 
-		WCHAR awcBuffer[256] = L"";
+		WCHAR awcBuffer[256] = NTL_W("");
 		swprintf_s(awcBuffer, 256 , GetDisplayStringManager()->GetString("DST_FINISHED_MONSTER"), pNameData->wstrText.c_str());
 
 		m_pmdbNotifyText->SetAlpha( TERRITORY_NOTIFY_MIN_ALPHA );

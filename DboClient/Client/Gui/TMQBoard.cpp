@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "TMQBoard.h"
 
 // core
@@ -130,8 +131,8 @@ VOID CTMQPartyListItem::SetItem( RwInt32 nRank, const WCHAR* pwcPartyName, RwUIn
 */
 VOID CTMQPartyListItem::ClearItem()
 {
-	m_pStbPartyName->SetText(L"---");
-	m_pStbClearTime->SetText(L"---");
+	m_pStbPartyName->SetText(NTL_W("---"));
+	m_pStbClearTime->SetText(NTL_W("---"));
 }
 
 /**
@@ -153,7 +154,7 @@ VOID CTMQPartyListItem::Enable( RwBool bEnable )
 VOID CTMQPartyListItem::OnMouseUp( const CKey& key )
 {
 	// 정보가 없다면 Mouse Up을 처리하지 않는다.
-	if( !m_pStbPartyName->GetText().compare( L"---" ) )
+	if( !m_pStbPartyName->GetText().compare( NTL_W("---") ) )
 		return;
 
 	if( m_bEnable )
@@ -243,8 +244,8 @@ VOID CTMQPartyMemberItem::SetItem( const WCHAR* pwcMemberName, RwInt32 nLevel, R
 */
 VOID CTMQPartyMemberItem::ClearItem()
 {
-	m_pStbPartyMemberName->SetText( L"---" );
-	m_pStbLevel->SetText( L"---" );
+	m_pStbPartyMemberName->SetText( NTL_W("---") );
+	m_pStbLevel->SetText( NTL_W("---") );
 	m_pPanClass->GetSurface()->clear();
 }
 
@@ -348,7 +349,7 @@ void CTMQBoard::Create( eBoardType eType, CRankBoardGui* pParentGui )
 				return;
 			}
 
-			std::wstring& wstrText = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
+			NtlWString wstrText = gui::GetHtmlFromMemoryString(pQUEST_TEXT_DATA_TBLDAT->wstrText.c_str(), pQUEST_TEXT_DATA_TBLDAT->wstrText.size());
 			m_pCbbTitle->AddItem( wstrText.c_str() );
 			m_vecTblIdx.push_back( (*itTable).first );
 			++byCount;

@@ -52,9 +52,9 @@ RwBool CCharMakePartGui::Create(CCharCreateGuiGui* pCreateGui)
 
 	// 배경 상단
 	m_Background.SetType(CWindowby3::WT_HORIZONTAL);
-	m_Background.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfBackgroundUp" ));
-	m_Background.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfBackgroundCenter" ));
-	m_Background.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfBackgroundBottom" ));
+	m_Background.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfBackgroundUp" )));
+	m_Background.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfBackgroundCenter" )));
+	m_Background.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfBackgroundBottom" )));
 	m_Background.SetSize(222, 605);
 
 
@@ -88,7 +88,7 @@ RwBool CCharMakePartGui::Create(CCharCreateGuiGui* pCreateGui)
 		= pRaceDisplay->pRaceButton[i]->SigClicked().Connect(this, &CCharMakePartGui::OnClick_RaceButton);
 	}
 
-	pRaceDisplay->srfSelect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfSelect" ));
+	pRaceDisplay->srfSelect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfSelect" )));
 
 
 	// 클래스 버튼
@@ -125,7 +125,7 @@ RwBool CCharMakePartGui::Create(CCharCreateGuiGui* pCreateGui)
 		pClassDisplay->slotButton[i] = pClassDisplay->pClassButton[i]->SigClicked().Connect(this, &CCharMakePartGui::OnClick_ClassButton);
 	}
 
-	pClassDisplay->srfSelect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfSelect" ));
+	pClassDisplay->srfSelect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfSelect" )));
 
 
 	// 성별 버튼
@@ -150,7 +150,7 @@ RwBool CCharMakePartGui::Create(CCharCreateGuiGui* pCreateGui)
 		= pSexDisplay->pSexButton[i]->SigClicked().Connect(this, &CCharMakePartGui::OnClick_SexButton);
 	}
 
-	pSexDisplay->srfSelect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfSelect" ));
+	pSexDisplay->srfSelect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfSelect" )));
 
 
 	// 머리, 머리색, 얼굴, 피부색
@@ -199,7 +199,7 @@ RwBool CCharMakePartGui::Create(CCharCreateGuiGui* pCreateGui)
 		pDisplayLR->pAttributeName->Enable(false);
 
 		// 배경바
-		pDisplayLR->srfBackground.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfLeftRightBackground" ));
+		pDisplayLR->srfBackground.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CharMakePart.srf", "srfLeftRightBackground" )));
 		pDisplayLR->srfBackground.SetPositionfromParent(49, iStartLeftRightY + 1);
 
 		iStartLeftRightY	+= 46;

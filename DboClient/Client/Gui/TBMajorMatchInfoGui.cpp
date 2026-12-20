@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "TBMajorMatchInfoGui.h"
 #
 // Shared
@@ -51,7 +52,7 @@ VOID CTBMajorMatchEnemyInfoItem::SetUI( gui::CStaticBox* pName )
 	m_pName = pName;	
 }
 
-VOID CTBMajorMatchEnemyInfoItem::SetData( RwUInt32 hSerial, RwUInt8 byClass, std::wstring& wstrName )
+VOID CTBMajorMatchEnemyInfoItem::SetData( RwUInt32 hSerial, RwUInt8 byClass, NtlWString& wstrName )
 {
 	m_hSerial = hSerial;
 
@@ -195,31 +196,31 @@ RwBool CTBMajorMatchInfoGui::Create(VOID)
 	m_pstbTitle->SetText( GetDisplayStringManager()->GetString( "DST_BUDOKAI_REQUEST_MAJOR" ) );
 
 	m_numBlueWinCount.Create( ND_CENTER );
-	m_numBlueWinCount.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_0" ) );
-	m_numBlueWinCount.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_1" ) );
-	m_numBlueWinCount.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_2" ) );
-	m_numBlueWinCount.SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_3" ) );
-	m_numBlueWinCount.SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_4" ) );
-	m_numBlueWinCount.SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_5" ) );
-	m_numBlueWinCount.SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_6" ) );
-	m_numBlueWinCount.SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_7" ) );
-	m_numBlueWinCount.SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_8" ) );
-	m_numBlueWinCount.SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_9" ) );
+	m_numBlueWinCount.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_0" )) );
+	m_numBlueWinCount.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_1" )) );
+	m_numBlueWinCount.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_2" )) );
+	m_numBlueWinCount.SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_3" )) );
+	m_numBlueWinCount.SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_4" )) );
+	m_numBlueWinCount.SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_5" )) );
+	m_numBlueWinCount.SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_6" )) );
+	m_numBlueWinCount.SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_7" )) );
+	m_numBlueWinCount.SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_8" )) );
+	m_numBlueWinCount.SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_9" )) );
 	m_numBlueWinCount.SetParentPos( TB_MAJOR_BATTLEINFO_BLUESCORE_X, TB_MAJOR_BATTLEINFO_SCORE_Y );
 	m_numBlueWinCount.SetPosition( rtScreen.left, rtScreen.top );
 	m_numBlueWinCount.SetNumGap(-5);
 
 	m_numRedWinCount.Create( ND_CENTER );
-	m_numRedWinCount.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_0" ) );
-	m_numRedWinCount.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_1" ) );
-	m_numRedWinCount.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_2" ) );
-	m_numRedWinCount.SetSurface( 3, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_3" ) );
-	m_numRedWinCount.SetSurface( 4, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_4" ) );
-	m_numRedWinCount.SetSurface( 5, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_5" ) );
-	m_numRedWinCount.SetSurface( 6, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_6" ) );
-	m_numRedWinCount.SetSurface( 7, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_7" ) );
-	m_numRedWinCount.SetSurface( 8, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_8" ) );
-	m_numRedWinCount.SetSurface( 9, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_9" ) );
+	m_numRedWinCount.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_0" )) );
+	m_numRedWinCount.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_1" )) );
+	m_numRedWinCount.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_2" )) );
+	m_numRedWinCount.SetSurface( 3, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_3" )) );
+	m_numRedWinCount.SetSurface( 4, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_4" )) );
+	m_numRedWinCount.SetSurface( 5, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_5" )) );
+	m_numRedWinCount.SetSurface( 6, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_6" )) );
+	m_numRedWinCount.SetSurface( 7, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_7" )) );
+	m_numRedWinCount.SetSurface( 8, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_8" )) );
+	m_numRedWinCount.SetSurface( 9, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "CommonNumber.srf", "srfSideNum_9" )) );
 	m_numRedWinCount.SetParentPos( TB_MAJOR_BATTLEINFO_REDSCORE_X, TB_MAJOR_BATTLEINFO_SCORE_Y );
 	m_numRedWinCount.SetPosition( rtScreen.left, rtScreen.top );
 	m_numRedWinCount.SetNumGap(-5);

@@ -67,7 +67,7 @@ void CNtlSobProxy::Destroy(void)
 
 	//-----------------------------------------------------
 	// Proxy system effect clear
-    for each(CNtlSobProxySystemEffect* pSystemEffect in m_listProxySystemEffect)
+    for (CNtlSobProxySystemEffect* pSystemEffect : m_listProxySystemEffect)
     {
         pSystemEffect->Exit();
         NTL_DELETE(pSystemEffect);
@@ -147,8 +147,9 @@ void CNtlSobProxy::UpdateSystemEffectColor(RwReal fElapsed)
     RwRGBAReal crAddColor;
     ZeroMemory(&crAddColor, sizeof(RwRGBAReal));
 
-	for each(CNtlSobProxySystemEffectColor *pSystemEffect in m_listProxySystemEffect)
+	for (CNtlSobProxySystemEffect *pSystemEffectBase : m_listProxySystemEffect)
 	{
+		CNtlSobProxySystemEffectColor *pSystemEffect = (CNtlSobProxySystemEffectColor*)pSystemEffectBase;	// MSVC converted the element implicitly
         if(pSystemEffect->GetType() != CNtlSobProxySystemEffect::PROXY_SYSTEM_EFFECT_COLOR &&
            pSystemEffect->GetType() != CNtlSobProxySystemEffect::PROXY_SYSTEM_EFFECT_COLOR_FLICKER)
             continue;
@@ -249,7 +250,7 @@ void CNtlSobProxy::UpdateSystemEffectScale( RwReal fElapsed )
     RwReal fScale = 1.0f;
     
     CNtlSobProxySystemEffectScale* pSystemEffectScale = NULL;
-    for each(CNtlSobProxySystemEffect* pSystemEffect in m_listProxySystemEffect)
+    for (CNtlSobProxySystemEffect* pSystemEffect : m_listProxySystemEffect)
     {
         if(pSystemEffect->GetType() == CNtlSobProxySystemEffect::PROXY_SYSTEM_EFFECT_SCALE)
         {
@@ -581,7 +582,7 @@ void CNtlSobProxy::RemoveVisualSystemEffectColorFlickering(CNtlSobProxySystemEff
 	}
 
     RwBool bEmpty = TRUE;
-    for each(CNtlSobProxySystemEffect* pProxySystemEffect in m_listProxySystemEffect)
+    for (CNtlSobProxySystemEffect* pProxySystemEffect : m_listProxySystemEffect)
     {
         if(pProxySystemEffect->GetType() == CNtlSobProxySystemEffect::PROXY_SYSTEM_EFFECT_COLOR_FLICKER)
         {

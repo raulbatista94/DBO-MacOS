@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "GuiUtil.h"
 #include "gui_html_doc.h"
 #include "gui_htmlbox_item.h"
@@ -82,7 +83,7 @@ UINT gui::_ttoh( const WCHAR *String )
 	return Value;
 }
 
-std::wstring GetHtmlFromFileString(const CHAR *pFileName)
+NtlWString GetHtmlFromFileString(const CHAR *pFileName)
 {
 	CHtmlDoc doc;
 	doc.SetHtmlFromFile(NULL, pFileName);
@@ -90,7 +91,7 @@ std::wstring GetHtmlFromFileString(const CHAR *pFileName)
 	CHtmlDoc::ListHtmlItem::iterator it;
 	CHtmlDoc::ListHtmlItem listItems = doc.GetItems();
 
-	std::wstring wstr;
+	NtlWString wstr;
 	const WCHAR *pText;
 	CHtml_Item *pItem;
 
@@ -110,15 +111,15 @@ std::wstring GetHtmlFromFileString(const CHAR *pFileName)
 	return wstr;
 }
 
-std::wstring GetHtmlFromMemoryString(const CHAR *pMemory, INT nSize, BOOL bNewLine /* = FALSE */)
+NtlWString GetHtmlFromMemoryString(const CHAR *pMemory, INT nSize, BOOL bNewLine /* = FALSE */)
 {
-	WCHAR awcBuffer[1024] = L" ";
+	WCHAR awcBuffer[1024] = NTL_W(" ");
 	MultiByteToWideChar( GetACP(), 0, pMemory, -1, awcBuffer, 1024 );
 
 	return gui::GetHtmlFromMemoryString( awcBuffer, (INT)wcslen(awcBuffer) );
 }
  
-std::wstring GetHtmlFromMemoryString(const WCHAR *pMemory, INT nSize, BOOL bNewLine /* = FALSE */)
+NtlWString GetHtmlFromMemoryString(const WCHAR *pMemory, INT nSize, BOOL bNewLine /* = FALSE */)
 {
 	CHtmlDoc doc;
 	doc.SetHtmlFromMemory(NULL, pMemory, nSize);
@@ -126,7 +127,7 @@ std::wstring GetHtmlFromMemoryString(const WCHAR *pMemory, INT nSize, BOOL bNewL
 	CHtmlDoc::ListHtmlItem::iterator it;
 	CHtmlDoc::ListHtmlItem listItems = doc.GetItems();
 
-	std::wstring wstr;
+	NtlWString wstr;
 	const WCHAR *pText;
 	CHtml_Item *pItem;
 
@@ -143,7 +144,7 @@ std::wstring GetHtmlFromMemoryString(const WCHAR *pMemory, INT nSize, BOOL bNewL
 		}
 		else if( bNewLine && pItem->GetType() == HTML_ITEM_NEWLINE )
 		{
-			wstr += L"\\n";
+			wstr += NTL_W("\\n");
 		}
 	}
 
@@ -288,43 +289,43 @@ VOID SetComponentColor(CComponent* pComopnent, DWORD dwColor )
 	pComopnent->SetColor( GetRValue( dwColor ), GetGValue( dwColor ), GetBValue( dwColor ) );
 }
 
-VOID RemoveLineFeed( std::wstring& wstr )
+VOID RemoveLineFeed( NtlWString& wstr )
 {
 	while( TRUE )
 	{
-		std::wstring::size_type nPos = wstr.find( L"\\n" );
+		NtlWString::size_type nPos = wstr.find( NTL_W("\\n") );
 
-		if( nPos == std::wstring::npos )
+		if( nPos == NtlWString::npos )
 			break;
 
 		wstr.erase( nPos, 2 );
 	}
 }
 
-VOID RemoveCStyleLineFeed( std::wstring& wstr )
+VOID RemoveCStyleLineFeed( NtlWString& wstr )
 {
 	while( TRUE )
 	{
-		std::wstring::size_type nPos = wstr.find( L"\n" );
+		NtlWString::size_type nPos = wstr.find( NTL_W("\n") );
 
-		if( nPos == std::wstring::npos )
+		if( nPos == NtlWString::npos )
 			break;
 
 		wstr.erase( nPos, 1 );		
 	}
 }
 
-VOID ChangeLineFeedToCStyle( std::wstring& wstr )
+VOID ChangeLineFeedToCStyle( NtlWString& wstr )
 {
 	while( TRUE )
 	{
-		std::wstring::size_type nPos = wstr.find( L"\\n" );
+		NtlWString::size_type nPos = wstr.find( NTL_W("\\n") );
 
-		if( nPos == std::wstring::npos )
+		if( nPos == NtlWString::npos )
 			break;
 
 		wstr.erase( nPos, 2 );
-		wstr.insert( nPos, L"\n" );
+		wstr.insert( nPos, NTL_W("\n") );
 	}
 }
 

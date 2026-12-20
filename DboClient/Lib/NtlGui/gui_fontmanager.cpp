@@ -47,7 +47,7 @@ CFontManager::~CFontManager()
 
 bool CFontManager::Initialize( const char* pFilename )
 {
-	if (!ParseFontData(std::string(pFilename)))
+	if (!ParseFontData(NtlAsLvalue(std::string(pFilename))))
 	{
 		DBO_ASSERT(FALSE, "Gui Font Parse Fail");
 		return false;
@@ -617,7 +617,7 @@ int CFontManager::GetBitmapDCHeight(VOID)
 
 std::string CFontManager::GetKey(const char *pFontName, int nWidth, int nHeight, int nAttribute)
 {
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	char chBuff[1024];
 	sprintf_s(chBuff, 1024, "%s%d%d%d", pFontName, nWidth, nHeight, nAttribute);
 #else

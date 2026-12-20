@@ -1,5 +1,6 @@
 #ifndef __GUI_TABBUTTON_ITEM_H__
 #define __GUI_TABBUTTON_ITEM_H__
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 START_GUI
 
@@ -13,7 +14,7 @@ public:
 
 	//! Constructor & Destructor
 	CTabButton_Item( CTabButton_Generic* pGeneric, INT nIndex, std::string& strTab );
-	CTabButton_Item( CTabButton_Generic* pGeneric, INT nIndex, std::wstring& wstrTab );
+	CTabButton_Item( CTabButton_Generic* pGeneric, INT nIndex, NtlWString& wstrTab );
 	~CTabButton_Item(VOID);
 
 	//! Attribute

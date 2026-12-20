@@ -11,12 +11,22 @@ CFileController::~CFileController(void)
 {
 }
 
+// MSVC std::string::_Copy_s(destination, destinationSize, count, offset): copies at most count characters from offset.
+static size_t NtlStringCopyS(const std::string& source, char* destination, size_t destinationSize, size_t count, size_t offset = 0)
+{
+	if (offset > source.size()) return 0;
+	size_t length = (std::min)(count, source.size() - offset);
+	if (length > destinationSize) length = destinationSize;
+	memcpy(destination, source.data() + offset, length);
+	return length;
+}
+
 VOID CFileController::ExtractFileName(string& FullPathFileName, string& FileName)
 {
 	char FileNameTemp[NTL_MAX_DIR_PATH] = {0,};
 	int CharCount = static_cast<int>(FullPathFileName.find_last_of("\\") + 1);
 	//FullPathFileName.copy(FileNameTemp, FullPathFileName.size() - CharCount, CharCount);
-	FullPathFileName._Copy_s(FileNameTemp, FullPathFileName.size() - CharCount, CharCount);    
+	NtlStringCopyS(FullPathFileName, FileNameTemp, FullPathFileName.size() - CharCount, CharCount);    
     
 	FileName = FileNameTemp;
 
@@ -29,7 +39,7 @@ VOID CFileController::ExtractFile2ExtName(string& FullPathFileName, string& File
 	char FileNameTemp[NTL_MAX_DIR_PATH] = {0,};
 	int CharCount = static_cast<int>(FullPathFileName.find_last_of("\\") + 1);
 	//FullPathFileName.copy(FileNameTemp, FullPathFileName.size() - CharCount, CharCount);
-    FullPathFileName._Copy_s(FileNameTemp, FullPathFileName.size() - CharCount, CharCount);
+    NtlStringCopyS(FullPathFileName, FileNameTemp, FullPathFileName.size() - CharCount, CharCount);
 	File2ExtName = FileNameTemp;
 }
 
@@ -39,7 +49,7 @@ VOID CFileController::ExtractFolderNameWithLastBSRemoved(string& FullPathFileNam
 	int TotCharCount	= FullPathFileName.size();
 	int CharCount		= static_cast<int>(FullPathFileName.find_last_of("\\") + 1);
 	//FullPathFileName.copy(FolderNameTemp, TotCharCount - 1, 0);
-    FullPathFileName._Copy_s(FolderNameTemp, TotCharCount - 1, 0);
+    NtlStringCopyS(FullPathFileName, FolderNameTemp, TotCharCount - 1, 0);
 	FolderName = FolderNameTemp;
 
 	string Result;
@@ -52,7 +62,7 @@ VOID CFileController::ExtractFolderName(string& FullPathFileName, string& Folder
 	char FolderNameTemp[NTL_MAX_DIR_PATH] = {0,};
 	int CharCount = static_cast<int>(FullPathFileName.find_last_of("\\") + 1);
 	//FullPathFileName.copy(FolderNameTemp, CharCount, 0);
-    FullPathFileName._Copy_s(FolderNameTemp, CharCount, 0);
+    NtlStringCopyS(FullPathFileName, FolderNameTemp, CharCount, 0);
 
 	FolderName = FolderNameTemp;
 }

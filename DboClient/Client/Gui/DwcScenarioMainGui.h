@@ -13,6 +13,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // presentation
 #include "NtlPLGui.h"
@@ -31,7 +32,7 @@ public:
 
 private:
 	VOID		Refresh(VOID);
-	VOID		SetHtml(gui::CHtmlBox* pHtmlBox, const std::wstring& wstrHtml);
+	VOID		SetHtml(gui::CHtmlBox* pHtmlBox, const NtlWString& wstrHtml);
 
 	VOID		OnClickClose(gui::CComponent* pComponent);
 

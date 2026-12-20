@@ -119,15 +119,15 @@ RwBool CServerSelectGui::Create()
 	m_slotCancelDown = m_pCancelButton->SigClicked().Connect( this, &CServerSelectGui::OnClickedCancleButton );
 
 	// 화살표
-	m_srfServerArrowUp		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfUpArrow" ));
-	m_srfServerArrowDown	.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfDownArrow" ));
-	m_srfCharArrowUp		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfUpArrow" ));
-	m_srfCharArrowDown		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfDownArrow" ));
-	m_srfStateArrowUp		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfUpArrow" ));
-	m_srfStateArrowDown		.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfDownArrow" ));
-	m_srfFocusBar			.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfFocusBar" ));
-	m_srfSelectBar			.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfSelectBar" ));
-	m_srfDownBar			.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfDownBar" ));
+	m_srfServerArrowUp		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfUpArrow" )));
+	m_srfServerArrowDown	.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfDownArrow" )));
+	m_srfCharArrowUp		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfUpArrow" )));
+	m_srfCharArrowDown		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfDownArrow" )));
+	m_srfStateArrowUp		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfUpArrow" )));
+	m_srfStateArrowDown		.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfDownArrow" )));
+	m_srfFocusBar			.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfFocusBar" )));
+	m_srfSelectBar			.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfSelectBar" )));
+	m_srfDownBar			.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "ServerSelect.srf", "srfDownBar" )));
 
 	Show(false);
 
@@ -554,9 +554,9 @@ VOID CServerSelectGui::OnClickedServerButton(gui::CComponent* pComponent)
 
 	// 접속자 수에 따라 정렬한다
 	if(m_bServerAscendingSort)
-		std::stable_sort(m_listServerItem.begin(), m_listServerItem.end(), CServerListSort::CompareAscentName);
+		m_listServerItem.sort(CServerListSort::CompareAscentName);
 	else
-		std::stable_sort(m_listServerItem.begin(), m_listServerItem.end(), CServerListSort::CompareDecentName);
+		m_listServerItem.sort(CServerListSort::CompareDecentName);
 
 	m_bServerAscendingSort = !m_bServerAscendingSort;
 
@@ -572,9 +572,9 @@ VOID CServerSelectGui::OnClickedCharacterButton(gui::CComponent* pComponent)
 	
 	// 접속자 수에 따라 정렬한다
 	if(m_bCharacterAscendingSort)
-		std::stable_sort(m_listServerItem.begin(), m_listServerItem.end(), CServerListSort::CompareAscentCharacter);
+		m_listServerItem.sort(CServerListSort::CompareAscentCharacter);
 	else
-		std::stable_sort(m_listServerItem.begin(), m_listServerItem.end(), CServerListSort::CompareDecentCharacter);
+		m_listServerItem.sort(CServerListSort::CompareDecentCharacter);
 
 	m_bCharacterAscendingSort = !m_bCharacterAscendingSort;
 
@@ -590,9 +590,9 @@ VOID CServerSelectGui::OnClickedServerStateButton(gui::CComponent* pComponent)
 
 	// 접속자 수에 따라 정렬한다
 	if(m_bChannelAscendingSort)
-		std::stable_sort(m_listServerItem.begin(), m_listServerItem.end(), CServerListSort::CompareAscentState);
+		m_listServerItem.sort(CServerListSort::CompareAscentState);
 	else
-		std::stable_sort(m_listServerItem.begin(), m_listServerItem.end(), CServerListSort::CompareDecentState);
+		m_listServerItem.sort(CServerListSort::CompareDecentState);
 
 	m_bChannelAscendingSort = !m_bChannelAscendingSort;
 

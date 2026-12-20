@@ -9,6 +9,7 @@
 #define __RB_BOARD_GUI_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ceventhandler.h"
 
 class CRBBoardGui;
@@ -18,7 +19,7 @@ struct sRANKBATTLE_ARENA_INFO;
 struct sRBBoardData
 {
 	UINT32			_uiFieldID;			// 데이터의 TableIndex;
-	std::wstring	_wstrFieldName;		
+	NtlWString	_wstrFieldName;		
 	UINT32			_uiAppliedCount;
 	UINT32			_infoIndex;		// tooltip
 };

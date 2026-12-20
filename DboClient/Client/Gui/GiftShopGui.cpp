@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "GiftShopGui.h"
 
 // Core
@@ -93,9 +94,9 @@ RwBool CGiftShopGui::Create()
 
 	// 백라인 (NetPy Shop의 공용 크롬 재사용)
 	m_BackLineSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackLineSurface.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "NetPyShopGui.srf", "srfBackLineTop" ) );
-	m_BackLineSurface.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "NetPyShopGui.srf", "srfBackLineCenter" ) );
-	m_BackLineSurface.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "NetPyShopGui.srf", "srfBackLineBottom" ) );
+	m_BackLineSurface.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "NetPyShopGui.srf", "srfBackLineTop" )) );
+	m_BackLineSurface.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "NetPyShopGui.srf", "srfBackLineCenter" )) );
+	m_BackLineSurface.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "NetPyShopGui.srf", "srfBackLineBottom" )) );
 	m_BackLineSurface.SetSize(303, 351);
 	m_BackLineSurface.SetPositionfromParent(9, 50);
 
@@ -104,14 +105,14 @@ RwBool CGiftShopGui::Create()
 	m_slotTab = m_pTabButton->SigSelectChanged().Connect( this, &CGiftShopGui::OnSelectChangeTabButton );
 
 	// 슬롯 포커스 이펙트
-	m_FocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_FocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 
 	// 소지금 배경 (Gift Shop 고유)
-	m_MoneyBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GiftShopMainGui.srf", "MoneyBackPanel" ) );
+	m_MoneyBackPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GiftShopMainGui.srf", "MoneyBackPanel" )) );
 	m_MoneyBackPanel.SetPositionfromParent(194, 439);
 
 	// 페이지 배경 (NetPy Shop의 공용 크롬 재사용)
-	m_PageBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "NetPyShopGui.srf", "PageBackPanel" ) );
+	m_PageBackPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "NetPyShopGui.srf", "PageBackPanel" )) );
 	m_PageBackPanel.SetPositionfromParent(203, 406);
 
 	// Exit Button
@@ -167,7 +168,7 @@ RwBool CGiftShopGui::Create()
 	rect.SetRectWH(135, 442, 63, 17);
 	m_pPocketMoneytitle = NTL_NEW gui::CStaticBox( rect, m_pThis, GetNtlGuiManager()->GetSurfaceManager(), COMP_TEXT_CENTER);
 	m_pPocketMoneytitle->CreateFontStd( DEFAULT_FONT, DEFAULT_FONT_SIZE, DEFAULT_FONT_ATTR);
-	m_pPocketMoneytitle->SetText(L"WP");
+	m_pPocketMoneytitle->SetText(NTL_W("WP"));
 	m_pPocketMoneytitle->Enable(false);
 
 	// 나의 WP 소지금
@@ -325,7 +326,7 @@ bool CGiftShopGui::SetPage(RwInt32 iPage)
 	}
 
 	RwUInt8 byPageCount = GetPageCount_of_CurTab();
-	m_pCurrentPage->Format(L"%d / %d", m_iCurPage+1, byPageCount);
+	m_pCurrentPage->Format(NTL_W("%d / %d"), m_iCurPage+1, byPageCount);
 	return true;
 }
 
@@ -531,7 +532,7 @@ VOID CGiftShopGui::OnMouseUp( const CKey& key )
 				CDboEventGenerator::GiftShopEvent(eGIFTSHOP_EVENT_REG_ITEM_MAX,
 					m_aShopItem[m_iCurTab][iItemIndex].hItem,
 					m_aShopItem[m_iCurTab][iItemIndex].uiPrice,
-					(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
+					(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
 					m_iCurTab, iItemIndex, m_aShopItem[m_iCurTab][iItemIndex].pITEM_DATA->byMax_Stack);
 			}
 			else
@@ -539,7 +540,7 @@ VOID CGiftShopGui::OnMouseUp( const CKey& key )
 				CDboEventGenerator::GiftShopEvent(eGIFTSHOP_EVENT_REG_ITEM,
 					m_aShopItem[m_iCurTab][iItemIndex].hItem,
 					m_aShopItem[m_iCurTab][iItemIndex].uiPrice,
-					(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
+					(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
 					m_iCurTab, iItemIndex, 1);
 			}
 		}
@@ -683,7 +684,7 @@ VOID CGiftShopGui::OpenShop()
 		if(!pMERCHANT_TBLDAT)
 			continue;
 
-		const wchar_t* pwcMerchantName = pMerchantTextTable->GetText(pMERCHANT_TBLDAT->Tab_Name).c_str();
+		const WCHAR* pwcMerchantName = pMerchantTextTable->GetText(pMERCHANT_TBLDAT->Tab_Name).c_str();
 		WideCharToMultiByte(GetACP(), 0, pwcMerchantName, -1, acBuffer, 256, NULL, NULL);
 		std::string str = acBuffer;
 		m_pTabButton->AddTab(str);

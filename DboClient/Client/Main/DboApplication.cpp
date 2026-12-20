@@ -1,10 +1,12 @@
 ﻿#include "precomp_dboclient.h"
 #include "resource.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include <psapi.h>
 #pragma comment(lib, "psapi.lib")
 
 //#include "toonmultiTex.h"
 #include "DboApplication.h"
+#include "gui_scale.h"
 
 // core
 #include "NtlAtomic.h"
@@ -99,7 +101,9 @@
 #include "DboExceptionHandler.h"
 #include "SayFilter.h"
 #ifndef _WIN64
+#ifndef _WIN64
 #include "NtlBugTrap.h"
+#endif
 #endif
 #include "MoviePlayer.h"
 #include "DboAddinManager.h"
@@ -275,7 +279,8 @@ RwBool CDboApplication::CreateSubSystem(RwUInt32 iWidth, RwUInt32 iHeight, RwBoo
 		NTL_RETURN(FALSE);
 	}
 
-	m_DboGlobal.SetScreenSize(GetScreenWidth(), GetScreenHeight()); 
+	const SIZE guiSize = gui::SetGuiLayoutSize(GetHWnd(), GetScreenWidth(), GetScreenHeight());
+	m_DboGlobal.SetScreenSize(guiSize.cx, guiSize.cy);
 
 	// Gamma Controller
 	m_pGamma = NTL_NEW CNtlGammaController();
@@ -433,7 +438,7 @@ RwBool CDboApplication::CreateSubSystem(RwUInt32 iWidth, RwUInt32 iHeight, RwBoo
 	CNtlPLSceneManagerFactory::ActiveSceneManager(m_pVisualManager);
 
 	// gui setup
-	if( !gui::CSetupGUI::Init( GetHWnd(), m_iScreenWidth, m_iScreenHeight, GetNtlGuiManager()->GetGuiManager(), 
+	if( !gui::CSetupGUI::Init( GetHWnd(), guiSize.cx, guiSize.cy, GetNtlGuiManager()->GetGuiManager(),
 							   ".\\gui\\Font\\GuiFont.def", ".\\script\\metatag.htm", ".\\gui\\Font\\FlashFont.def",
 							   ".\\gui\\particle\\DBO_2DParticle.2ps" ) )
 	{
@@ -713,9 +718,10 @@ RwBool CDboApplication::Resize(RwInt32 iWidth, RwInt32 iHeight, RwBool zBuffer, 
 				rt.x = 0; rt.y = 0; rt.w = iWidth; rt.h = iHeight;
 				m_pCamera->SetCameraSize(&rt);
 				
-				m_DboGlobal.SetScreenSize(iWidth, iHeight); 
-				gui::CSetupGUI::Resize(iWidth, iHeight);
-				CNtlPLEventGenerator::Resize(iWidth, iHeight, bRestore_from_Minimize);
+				const SIZE guiSize = gui::SetGuiLayoutSize(GetHWnd(), iWidth, iHeight);
+				m_DboGlobal.SetScreenSize(guiSize.cx, guiSize.cy);
+				gui::CSetupGUI::Resize(guiSize.cx, guiSize.cy);
+				CNtlPLEventGenerator::Resize(guiSize.cx, guiSize.cy, bRestore_from_Minimize);
 			}
 			NTL_RETURN(TRUE);
 		}
@@ -825,7 +831,7 @@ LRESULT CDboApplication::PreTranslateMessage(HWND window, UINT message, WPARAM w
 			if( pCDS && pCDS->dwData == MPP_COPYDATA_SERVER_COMMAND && pCDS->lpData && Logic_IsDevUser() )
 			{
 				// TRUE tells the tool the command went out
-				std::wstring wstrCommand((const WCHAR*)pCDS->lpData, pCDS->cbData / sizeof(WCHAR));
+				NtlWString wstrCommand((const WCHAR*)pCDS->lpData, pCDS->cbData / sizeof(WCHAR));
 				return GetMrPoPoHandler()->SendServerCommand(wstrCommand.c_str()) ? TRUE : FALSE;
 			}
 
@@ -904,6 +910,13 @@ LRESULT CDboApplication::PreTranslateMessage(HWND window, UINT message, WPARAM w
 				GetInputActionMap()->Reset();
 
 			CInputHandler::GetInstance()->ReleaseMouseCapture();
+#ifdef __APPLE__
+			if (m_bMouseBackgroundCapture)
+			{
+				ReleaseCapture();
+				m_bMouseBackgroundCapture = FALSE;
+			}
+#endif
 
 			if( m_pGamma )
 				m_pGamma->RestoreBackGroundGamma();
@@ -973,7 +986,7 @@ LRESULT CDboApplication::PreTranslateMessage(HWND window, UINT message, WPARAM w
 		case WM_MOUSEMOVE:
 			if(m_bMouseBackgroundCapture)
 			{
-				CInputHandler::GetInstance()->MouseMoveHandler((unsigned int)wParam, GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam));
+				CInputHandler::GetInstance()->MouseMoveHandler((unsigned int)wParam, GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), lParam);
 			}
 			break;
 		}
@@ -1044,13 +1057,19 @@ LRESULT CDboApplication::PreTranslateMessage(HWND window, UINT message, WPARAM w
 		case WM_MOUSEMOVE:
 			if (m_bMouseBackgroundCapture)
 			{
-				CInputHandler::GetInstance()->MouseMoveHandler((unsigned int)wParam, GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam));
+				CInputHandler::GetInstance()->MouseMoveHandler((unsigned int)wParam, GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), lParam);
 			}
 			break;
 		default:
 			break;
 		}
 	}
+
+#ifdef __APPLE__
+	// The relative drag stays active while either gameplay button is held.
+	if ((message == WM_LBUTTONUP || message == WM_RBUTTONUP) && CInputHandler::GetInstance()->IsMouseCaptured())
+		m_bMouseBackgroundCapture = TRUE;
+#endif
 
 	// chatting mode 검사.
 	if(!bChatMode && pGameData->bChatMode)
@@ -1163,8 +1182,95 @@ void CDboApplication::SetRenderEnable(RwBool bRender)
 	CNtlPostEffectCamera::FlushMSAALevel();
 }
 
+#ifdef __APPLE__
+// Development aid: writes the Direct3D back buffer (what DXVK is presenting) to a 24-bit BMP.
+static void NtlSaveBackBufferBmp(const char* pFileName)
+{
+	IDirect3DDevice9* pDevice = (IDirect3DDevice9*)RwD3D9GetCurrentD3DDevice();
+	if (!pDevice) return;
+	IDirect3DSurface9 *pBack = NULL, *pCopy = NULL;
+	if (FAILED(pDevice->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &pBack))) return;
+	D3DSURFACE_DESC desc;
+	pBack->GetDesc(&desc);
+	if (SUCCEEDED(pDevice->CreateOffscreenPlainSurface(desc.Width, desc.Height, desc.Format, D3DPOOL_SYSTEMMEM, &pCopy, NULL)) &&
+		SUCCEEDED(pDevice->GetRenderTargetData(pBack, pCopy)))
+	{
+		D3DLOCKED_RECT locked;
+		if (SUCCEEDED(pCopy->LockRect(&locked, NULL, D3DLOCK_READONLY)))
+		{
+			mkdir("./ScreenShot", 0755);
+			FILE* pFile = fopen(pFileName, "wb");
+			if (pFile)
+			{
+				int rowBytes = ((desc.Width * 3 + 3) / 4) * 4;
+				unsigned int size = 54 + rowBytes * desc.Height, offset = 54, info = 40;
+				int width = (int)desc.Width, height = (int)desc.Height;
+				unsigned char header[54] = { 'B', 'M' };
+				memcpy(header + 2, &size, 4); memcpy(header + 10, &offset, 4); memcpy(header + 14, &info, 4);
+				memcpy(header + 18, &width, 4); memcpy(header + 22, &height, 4); header[26] = 1; header[28] = 24;
+				fwrite(header, 1, 54, pFile);
+				std::vector<unsigned char> row(rowBytes, 0);
+				for (int y = height - 1; y >= 0; --y)
+				{
+					const unsigned char* pSource = (const unsigned char*)locked.pBits + (size_t)y * locked.Pitch;
+					for (int x = 0; x < width; ++x) { row[x * 3] = pSource[x * 4]; row[x * 3 + 1] = pSource[x * 4 + 1]; row[x * 3 + 2] = pSource[x * 4 + 2]; }
+					fwrite(row.data(), 1, rowBytes, pFile);
+				}
+				fclose(pFile);
+			}
+			pCopy->UnlockRect();
+		}
+	}
+	if (pCopy) pCopy->Release();
+	pBack->Release();
+}
+#endif
+
 RwBool CDboApplication::Update(RwReal fTime, RwReal fElapsedTime)
 {
+#ifdef __APPLE__
+	if (getenv("OPENDBO_FPS_TRACE"))
+	{
+		static DWORD intervalStart = GetTickCount();
+		static unsigned int frameCount = 0;
+		++frameCount;
+		DWORD elapsed = GetTickCount() - intervalStart;
+		if (elapsed >= 10000)
+		{
+			fprintf(stderr, "OpenDBO FPS: %.1f\n", frameCount * 1000.0 / elapsed);
+			frameCount = 0;
+			intervalStart = GetTickCount();
+		}
+	}
+	// Development aid of the macOS port: OPENDBO_AUTOSHOT=<seconds> takes one screenshot (./ScreenShot/*.bmp) after that
+	// time, to check what the native client draws without a screen-recording permission.
+	{
+		// a comma separated list takes several: OPENDBO_AUTOSHOT=60,120 writes autoshot_60.bmp and autoshot_120.bmp
+		static std::vector<int> s_secondsList;
+		static size_t s_nextShot = 0;
+		static bool s_bParsed = false;
+		static const DWORD s_dwStart = GetTickCount();
+		if (!s_bParsed)
+		{
+			s_bParsed = true;
+			if (const char* pList = getenv("OPENDBO_AUTOSHOT"))
+				for (const char* pCursor = pList; *pCursor; )
+				{
+					s_secondsList.push_back(atoi(pCursor));
+					while (*pCursor && *pCursor != ',') ++pCursor;
+					if (*pCursor == ',') ++pCursor;
+				}
+		}
+		if (s_nextShot < s_secondsList.size() && GetTickCount() - s_dwStart > (DWORD)s_secondsList[s_nextShot] * 1000)
+		{
+			char szPath[64];
+			snprintf(szPath, sizeof(szPath), "./ScreenShot/autoshot_%d.bmp", s_secondsList[s_nextShot]);
+			++s_nextShot;
+			NtlSaveBackBufferBmp(szPath);
+		}
+	}
+#endif
+
 	// network process
 	// Putting input later due to picking problems.
 	// Because of the fast picking process, the atomic that is culled in the rendering is put in the pick atomic container.

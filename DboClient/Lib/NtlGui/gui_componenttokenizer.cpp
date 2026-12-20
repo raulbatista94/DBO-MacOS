@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_componenttokenizer.h"
 
 CallComponentTokenPack g_fnCallPack = NULL;
@@ -67,7 +68,7 @@ bool CComponentTokenizer::Load(const char *pFileName, bool bUsePack)
 		{
 			FILE *fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 			if(fopen_s(&fp, pFileName, "rb") != 0)
 				return false;
 #else
@@ -288,7 +289,7 @@ CComponentTokenizerW::CComponentTokenizerW(const std::string &filename, bool bUs
 	Tokenize();
 }
 
-CComponentTokenizerW::CComponentTokenizerW(const wchar_t *pMemory, int nSize)
+CComponentTokenizerW::CComponentTokenizerW(const WCHAR *pMemory, int nSize)
 {
 	m_pData	= NULL;
 	m_nPeekPos = 0;
@@ -297,7 +298,7 @@ CComponentTokenizerW::CComponentTokenizerW(const wchar_t *pMemory, int nSize)
 	m_bSuccess = true;
 
 	m_nTotalSize = nSize;
-	m_pData = NTL_NEW wchar_t[nSize+1];
+	m_pData = NTL_NEW WCHAR[nSize+1];
 	m_pData[nSize] = '\0';
 
 	wcscpy_s( m_pData, nSize+1 , pMemory );
@@ -340,7 +341,7 @@ bool CComponentTokenizerW::Load(const char *pFileName, bool bUsePack)
 			m_nTotalSize = nStrLen;
 			m_pData = NTL_NEW WCHAR[m_nTotalSize+1];
 			memcpy( m_pData, pBuffer+2, iSize-2 );
-			m_pData[m_nTotalSize] = L'\0';
+			m_pData[m_nTotalSize] = NTL_W('\0');
 		}
 		// Ansi
 		else
@@ -349,7 +350,7 @@ bool CComponentTokenizerW::Load(const char *pFileName, bool bUsePack)
 			m_nTotalSize = nStrLen;
 			m_pData = NTL_NEW WCHAR[m_nTotalSize+1];
 			::MultiByteToWideChar( GetACP(), 0, pBuffer, -1, m_pData, m_nTotalSize );
-			m_pData[m_nTotalSize] = L'\0';
+			m_pData[m_nTotalSize] = NTL_W('\0');
 		}
 	
 		NTL_ARRAY_DELETE( pData );
@@ -359,7 +360,7 @@ bool CComponentTokenizerW::Load(const char *pFileName, bool bUsePack)
 	{
 		FILE *fp = NULL;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 		if(fopen_s(&fp, pFileName, "rb") != 0)
 			return false;
 #else
@@ -385,8 +386,8 @@ bool CComponentTokenizerW::Load(const char *pFileName, bool bUsePack)
 
 			// Unicode는 2byte당 1character를 사용한다.
 			int nStrLen = m_nTotalSize = (nSize/2);
-			m_pData = NTL_NEW wchar_t[nStrLen];
-			m_pData[nStrLen-1] = L'\0';
+			m_pData = NTL_NEW WCHAR[nStrLen];
+			m_pData[nStrLen-1] = NTL_W('\0');
 
 			fread(m_pData, nSize, 1, fp);
 		}
@@ -403,7 +404,7 @@ bool CComponentTokenizerW::Load(const char *pFileName, bool bUsePack)
 
 			fread(pData, nSize, 1, fp);
 
-			m_pData = NTL_NEW wchar_t[nSize];
+			m_pData = NTL_NEW WCHAR[nSize];
 
 			// Wide Character로 변환
 			::MultiByteToWideChar( GetACP(), 0,pData, -1, m_pData, nSize );
@@ -423,23 +424,23 @@ bool CComponentTokenizerW::IsSuccess(VOID)
 	return m_bSuccess;
 }
 
-bool CComponentTokenizerW::IsSpace(wchar_t c)
+bool CComponentTokenizerW::IsSpace(WCHAR c)
 {
-	const wchar_t *pSpace = L" \t\r\n";
+	const WCHAR *pSpace = NTL_W(" \t\r\n");
 
 	return wcschr(pSpace, c) != NULL;
 }
 
 
-bool CComponentTokenizerW::IsOperator(wchar_t c)
+bool CComponentTokenizerW::IsOperator(WCHAR c)
 {
-	const wchar_t *pOperators = L",=();{}<+-*/>";
+	const WCHAR *pOperators = NTL_W(",=();{}<+-*/>");
 
 	return wcschr(pOperators, c) != NULL;
 }
 
 
-bool CComponentTokenizerW::IsRemark(wchar_t c, int position)
+bool CComponentTokenizerW::IsRemark(WCHAR c, int position)
 {
 	if (m_bInRemark)
 	{
@@ -491,7 +492,7 @@ VOID CComponentTokenizerW::Tokenize(VOID)
 
 		if (IsOperator(m_pData[cur_pos]))
 		{
-			m_Tokens.push_back(CToken(std::wstring(&m_pData[cur_pos], 1), cur_pos, cur_line));
+			m_Tokens.push_back(CToken(NtlWString(&m_pData[cur_pos], 1), cur_pos, cur_line));
 			cur_pos++;
 		}
 		else
@@ -516,7 +517,7 @@ VOID CComponentTokenizerW::Tokenize(VOID)
 				}
 				if (temp_pos == m_nTotalSize)
 				{
-					WriteError(L"Missing L following L -begin");
+					WriteError(NTL_W("Missing L following L -begin"));
 					break;
 				}
 
@@ -534,7 +535,7 @@ VOID CComponentTokenizerW::Tokenize(VOID)
 				}
 				cur_pos = temp_pos+1;
 
-				m_Tokens.push_back(CToken(std::wstring(m_pTemp), cur_pos, cur_line));
+				m_Tokens.push_back(CToken(NtlWString(m_pTemp), cur_pos, cur_line));
 				//				delete temp;
 			}
 			else
@@ -547,29 +548,29 @@ VOID CComponentTokenizerW::Tokenize(VOID)
 					temp_pos++;
 				}
 				int tok_size = temp_pos-cur_pos;
-				m_Tokens.push_back(CToken(std::wstring(&m_pData[cur_pos], tok_size), cur_pos, cur_line));
+				m_Tokens.push_back(CToken(NtlWString(&m_pData[cur_pos], tok_size), cur_pos, cur_line));
 				cur_pos += tok_size;
 			}
 		}
 	}
 }
 
-std::wstring CComponentTokenizerW::PeekNextToken(int *offset/*=NULL*/)
+NtlWString CComponentTokenizerW::PeekNextToken(int *offset/*=NULL*/)
 {
 	if (m_nPeekPos >= (int) m_Tokens.size())
 	{
-		return L"";
+		return NTL_W("");
 	}
 	if (offset != NULL) *offset = m_Tokens[m_nPeekPos].offset;
 	return m_Tokens[m_nPeekPos++].token;
 }
 
 
-std::wstring CComponentTokenizerW::GetNextToken(int *offset/*=NULL*/)
+NtlWString CComponentTokenizerW::GetNextToken(int *offset/*=NULL*/)
 {
 	m_nPeekPos = 0;
 	m_nLastLine = m_Tokens[0].line;
-	std::wstring token = m_Tokens[0].token;
+	NtlWString token = m_Tokens[0].token;
 	if (offset != NULL) *offset = m_Tokens[0].offset;
 
 	m_Tokens.pop_front();
@@ -587,9 +588,9 @@ VOID CComponentTokenizerW::PopToPeek(VOID)
 }
 
 
-std::wstring CComponentTokenizerW::WriteError(std::wstring err_msg)
+NtlWString CComponentTokenizerW::WriteError(NtlWString err_msg)
 {
-	std::wstring str = L"component tokenizer Tokenize() error";
+	NtlWString str = NTL_W("component tokenizer Tokenize() error");
 	return str;
 }
 

@@ -184,7 +184,12 @@ int CNtlSocket::Create(int nSocketType)
 #else
 	// Blocking until associated with the network (NtlNetAssociate switches it to non-blocking),
 	// like an overlapped Winsock socket used with the synchronous calls (connect, bind, listen).
+#if defined(SOCK_CLOEXEC)
 	m_socket = socket(AF_INET, SOCK_STREAM | SOCK_CLOEXEC, IPPROTO_TCP);
+#else
+	m_socket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);	// macOS: no SOCK_CLOEXEC
+	if( m_socket >= 0 ) fcntl(m_socket, F_SETFD, FD_CLOEXEC);
+#endif
 #endif
 
 	if( INVALID_SOCKET == m_socket )
@@ -489,6 +494,9 @@ int CNtlSocket::SetKeepAlive(DWORD dwKeepAliveTime, DWORD dwKeepAliveInterval)
 	if( nIdle < 1 ) nIdle = 1;
 	if( nInterval < 1 ) nInterval = 1;
 
+#ifndef TCP_KEEPIDLE
+#define TCP_KEEPIDLE TCP_KEEPALIVE		// macOS name
+#endif
 	if( SOCKET_ERROR == setsockopt( m_socket, SOL_SOCKET, SO_KEEPALIVE, &nOn, sizeof(nOn) ) ||
 		SOCKET_ERROR == setsockopt( m_socket, IPPROTO_TCP, TCP_KEEPIDLE, &nIdle, sizeof(nIdle) ) ||
 		SOCKET_ERROR == setsockopt( m_socket, IPPROTO_TCP, TCP_KEEPINTVL, &nInterval, sizeof(nInterval) ) )
@@ -555,6 +563,12 @@ int CNtlSocket::Connect(struct sockaddr_in * sockaddr)
 	if( SOCKET_ERROR == rc )    
 	{
 		rc = WSAGetLastError();
+#if !defined(_WIN32)
+		// A non-blocking connect that has started reports EINPROGRESS; Winsock reports WSAEWOULDBLOCK, which is what
+		// the callers wait for.
+		if( EINPROGRESS == rc )
+			rc = WSAEWOULDBLOCK;
+#endif
 		return rc;
 	}
 

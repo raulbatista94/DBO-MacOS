@@ -540,6 +540,9 @@ DboClient/inc/*
 /.deps-cache/
 /build/
 cmake/generated/
+/cmake/macos/generated/
+.DS_Store
+__pycache__/
 # docker/bin holds the container entrypoint/healthcheck scripts (source, not build output)
 !docker/bin/
 

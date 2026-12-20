@@ -2,6 +2,7 @@
 #define __GUI_COMPONENTTOCKENIZER_H__
 
 #include "gui_define.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 
 typedef void (*CallComponentTokenPack)(const RwChar *pFileName, void **pData, unsigned int *uiSize);
@@ -68,25 +69,25 @@ class CComponentTokenizerW
 {
 public:
 	CComponentTokenizerW(const std::string &filename, bool bUsePack = true);
-	CComponentTokenizerW(const wchar_t *pMemory, int nSize);
+	CComponentTokenizerW(const WCHAR *pMemory, int nSize);
 	~CComponentTokenizerW();
 
 	bool Load(const char *pFileName, bool bUsePack);
 	bool IsSuccess(VOID);
-	bool IsSpace(wchar_t c);
-	bool IsOperator(wchar_t c);
-	bool IsRemark(wchar_t c, int position);
-	std::wstring GetNextToken(int *offset=NULL);
-	std::wstring PeekNextToken(int *offset=NULL);
+	bool IsSpace(WCHAR c);
+	bool IsOperator(WCHAR c);
+	bool IsRemark(WCHAR c, int position);
+	NtlWString GetNextToken(int *offset=NULL);
+	NtlWString PeekNextToken(int *offset=NULL);
 	VOID PopToPeek(VOID);
-	std::wstring WriteError(std::wstring err_msg);
+	NtlWString WriteError(NtlWString err_msg);
 
 private:
 	class CToken
 	{
 	public:
-		CToken(std::wstring t, int o, int l) : token(t), offset(o), line(l) { ; }
-		std::wstring token;
+		CToken(NtlWString t, int o, int l) : token(t), offset(o), line(l) { ; }
+		NtlWString token;
 		int offset;
 		int line;
 	};
@@ -98,11 +99,11 @@ private:
 	int			m_nLastLine;
 	bool		m_bInRemark;
 
-	wchar_t		*m_pData;
+	WCHAR		*m_pData;
 	int			m_nTotalSize;
 	std::string m_strFileName;
 
-	wchar_t		m_pTemp[TOKEN_BUFF_LEN];
+	WCHAR		m_pTemp[TOKEN_BUFF_LEN];
 
 	VOID Tokenize(VOID);
 };

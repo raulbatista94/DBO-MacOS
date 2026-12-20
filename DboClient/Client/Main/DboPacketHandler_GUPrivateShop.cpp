@@ -9,6 +9,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboPacketHandler.h"
 
 // simulation
@@ -70,7 +71,7 @@ void PacketHandler_GUPrivateShop_Create_Nfy(void *pPacket)
 	sShopData.waittimeCashShopEnd = 0;
 	sShopData.sSummaryPrivateShopData = pNotify->sSummaryPrivateShopData;
 
-	swprintf_s( sShopData.wcNotice, NTL_MAX_PRIVATESHOP_NOTICE_IN_UNICODE + 1, L"%s", L"Data Loading..." );
+	swprintf_s( sShopData.wcNotice, NTL_MAX_PRIVATESHOP_NOTICE_IN_UNICODE + 1, NTL_W("%s"), NTL_W("Data Loading...") );
 
 	CNtlSLEventGenerator::PrivateShopState(PRIVATESHOP_EVENT_CREATE, PRIVATESHOP_STATE_CLOSE, &sShopData, FALSE);
 }

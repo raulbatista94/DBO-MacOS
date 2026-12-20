@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DwcScenarioInfoGui.h"
 
 // core
@@ -246,17 +247,17 @@ VOID CDwcScenarioInfoGui::Refresh(VOID)
 		}
 
 		// the condition text is DWC_DATA 100000 + achievement
-		std::wstring wstrText = Logic_GetDwcText(dDWC_CONDITION_TEXT_BASE + conditionTblidx);
+		NtlWString wstrText = Logic_GetDwcText(dDWC_CONDITION_TEXT_BASE + conditionTblidx);
 
 		rRow.pmdbText->Clear();
 
-		std::wstring wstrRest = wstrText;
+		NtlWString wstrRest = wstrText;
 		RwInt32 iLine = 0;
 		char acName[32];
 
 		while (!wstrRest.empty())
 		{
-			std::wstring wstrLine;
+			NtlWString wstrLine;
 
 			if ((RwInt32)wstrRest.size() <= dDWC_CONDITION_LINE_LETTERS)
 			{
@@ -265,14 +266,14 @@ VOID CDwcScenarioInfoGui::Refresh(VOID)
 			}
 			else
 			{
-				std::wstring::size_type pos = wstrRest.rfind(L' ', dDWC_CONDITION_LINE_LETTERS);
-				if (pos == std::wstring::npos || pos == 0)
+				NtlWString::size_type pos = wstrRest.rfind(NTL_W(' '), dDWC_CONDITION_LINE_LETTERS);
+				if (pos == NtlWString::npos || pos == 0)
 					pos = dDWC_CONDITION_LINE_LETTERS;
 
 				wstrLine = wstrRest.substr(0, pos);
 				wstrRest = wstrRest.substr(pos);
 
-				while (!wstrRest.empty() && wstrRest[0] == L' ')
+				while (!wstrRest.empty() && wstrRest[0] == NTL_W(' '))
 					wstrRest.erase(0, 1);
 			}
 

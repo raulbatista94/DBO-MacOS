@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "LoginGui.h"
 
 // shared
@@ -33,7 +34,9 @@
 #include "DialogDefine.h"
 
 #include "VirtualKeyboardGui.h"
+#ifndef _WIN64
 #include "BugTrap.h"
+#endif
 
 CLogInGui::CLogInGui(const RwChar* pName)
 	:CNtlPLGui(pName)
@@ -129,14 +132,14 @@ RwBool CLogInGui::Create()
 
 	if (GetDboGlobal()->GetDBOUIConfig()->GetLoginTerrain()->bIsEnable)
 	{
-		m_srfTitle.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Login.srf", "srfTitle"));
+		m_srfTitle.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Login.srf", "srfTitle")));
 	}
 
 	// Input box 背景
-	m_srfInputDialogBack.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Login.srf", "srfTWInputDialogBack"));
+	m_srfInputDialogBack.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Login.srf", "srfTWInputDialogBack")));
 
 	// 未知 下划线?
-	m_NoticeUnderLine.SetSurface(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Login.srf", "underLine"));
+	m_NoticeUnderLine.SetSurface(NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface("Login.srf", "underLine")));
 
 	// 账号ID文本
 	rect.SetRectWH(417, 588, 60, 30);
@@ -253,10 +256,35 @@ VOID CLogInGui::Destroy()
 	NTL_RETURNVOID();
 }
 
+#ifdef __APPLE__
+extern char g_szAutoLoginID[256];
+extern char g_szAutoLoginPass[256];
+#endif
+
 VOID CLogInGui::Update(RwReal fElapsed)
 {
 	if (IsShow() == FALSE)
 		return;
+
+#ifdef __APPLE__
+	// Development aid of the macOS port: --id=<user> --pass=<password> on the command line fills in the form and presses
+	// "Start" once, a few seconds after the login screen is up (the server connection is made by then).
+	{
+		static float s_fWaited = 0.0f;
+		static bool s_bTried = false;
+		s_fWaited += fElapsed;
+		if (!s_bTried && g_szAutoLoginID[0] && g_szAutoLoginPass[0] && s_fWaited > 4.0f)
+		{
+			s_bTried = true;
+			WCHAR wszId[NTL_MAX_SIZE_USERID + 1] = {}, wszPassword[NTL_MAX_SIZE_USERPW + 1] = {};
+			for (int i = 0; i < NTL_MAX_SIZE_USERID && g_szAutoLoginID[i]; ++i) wszId[i] = (unsigned char)g_szAutoLoginID[i];
+			for (int i = 0; i < NTL_MAX_SIZE_USERPW && g_szAutoLoginPass[i]; ++i) wszPassword[i] = (unsigned char)g_szAutoLoginPass[i];
+			m_pAccountInput->SetText(wszId);
+			m_pPasswardInput->SetText(wszPassword);
+			ClickedLoginButton(NULL);
+		}
+	}
+#endif
 
 	if (m_pFlashCredit->IsVisible())
 		m_pFlashCredit->Update(fElapsed);
@@ -422,7 +450,7 @@ VOID CLogInGui::ClickedLoginButton(gui::CComponent* pComponent)
 	}
 	else
 	{
-		GetAlarmManager()->AlarmMessage(L"读取MAC地址失败", CAlarmManager::ALARM_TYPE_LOBBY_MSGBOX);
+		GetAlarmManager()->AlarmMessage(NTL_W("读取MAC地址失败"), CAlarmManager::ALARM_TYPE_LOBBY_MSGBOX);
 	}
 }
 

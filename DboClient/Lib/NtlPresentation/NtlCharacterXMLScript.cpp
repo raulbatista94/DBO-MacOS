@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlCharacterXMLScript.h"
 #include "NtlPLCharacterParser.h"
 #include <atlbase.h>
@@ -26,12 +27,12 @@ RwBool CNtlCharacterXMLScript::SaveCharacterScript(const char* strFileName, CNtl
 
     IXMLDOMProcessingInstruction* pPI    = NULL;        
 
-    m_pXMLDocument->createProcessingInstruction(L"xml", L"version=\"1.0\" encoding = \"UTF-8\"", &pPI);
+    m_pXMLDocument->createProcessingInstruction(NTL_W("xml"), NTL_W("version=\"1.0\" encoding = \"UTF-8\""), &pPI);
     if(!pPI)
         NTL_RETURN(FALSE);
     m_pXMLDocument->appendChild(pPI, NULL);
     
-    m_pXMLDocument->createElement(L"MODEL_SCRIPT", &m_pElemRoot);
+    m_pXMLDocument->createElement(NTL_W("MODEL_SCRIPT"), &m_pElemRoot);
     if(!m_pElemRoot)
         NTL_RETURN(FALSE);
 
@@ -49,7 +50,7 @@ RwBool CNtlCharacterXMLScript::SaveCharacterScript(const char* strFileName, CNtl
     if(!SaveAnimTable(pProperty))
         NTL_RETURN(FALSE);
     
-    SetIndent(L"indent.xsl");
+    SetIndent(NTL_W("indent.xsl"));
 
     HRESULT hr = m_pXMLDocument->save((_variant_t)strFileName);
     if(hr != S_OK)
@@ -108,19 +109,19 @@ RwBool CNtlCharacterXMLScript::SaveHeader(CNtlPLCharacterProperty* pProperty)
     IXMLDOMElement* pElemFlag           = NULL;
     IXMLDOMElement* pElemAlphaDist      = NULL;
 
-    m_pXMLDocument->createElement(L"HEADER", &pElemHeader);    
-    m_pXMLDocument->createElement(L"VERSION", &pElemVersion);
-    m_pXMLDocument->createElement(L"NAME", &pElemKeyName);
-    m_pXMLDocument->createElement(L"MESH_FILE_PATH", &pElemMeshFilePath);
-    m_pXMLDocument->createElement(L"MESH_FILE_NAME", &pElemMeshFileName);        
-    m_pXMLDocument->createElement(L"TEXTURE_PATH", &pElemTexturePath);
-    m_pXMLDocument->createElement(L"ANIM_PATH", &pElemAnimPath);
-    m_pXMLDocument->createElement(L"SOUND_PATH", &pElemSoundPath);
-    m_pXMLDocument->createElement(L"ANIM_BBOX", &pElemAnimBBox);
-	m_pXMLDocument->createElement(L"UNKNOWN", &pElemUnknown);
-    m_pXMLDocument->createElement(L"FACE_CAMERA", &pElemFaceCamera);
-    m_pXMLDocument->createElement(L"FLAG", &pElemFlag);
-    m_pXMLDocument->createElement(L"ALPHA_DIST", &pElemAlphaDist);
+    m_pXMLDocument->createElement(NTL_W("HEADER"), &pElemHeader);    
+    m_pXMLDocument->createElement(NTL_W("VERSION"), &pElemVersion);
+    m_pXMLDocument->createElement(NTL_W("NAME"), &pElemKeyName);
+    m_pXMLDocument->createElement(NTL_W("MESH_FILE_PATH"), &pElemMeshFilePath);
+    m_pXMLDocument->createElement(NTL_W("MESH_FILE_NAME"), &pElemMeshFileName);        
+    m_pXMLDocument->createElement(NTL_W("TEXTURE_PATH"), &pElemTexturePath);
+    m_pXMLDocument->createElement(NTL_W("ANIM_PATH"), &pElemAnimPath);
+    m_pXMLDocument->createElement(NTL_W("SOUND_PATH"), &pElemSoundPath);
+    m_pXMLDocument->createElement(NTL_W("ANIM_BBOX"), &pElemAnimBBox);
+	m_pXMLDocument->createElement(NTL_W("UNKNOWN"), &pElemUnknown);
+    m_pXMLDocument->createElement(NTL_W("FACE_CAMERA"), &pElemFaceCamera);
+    m_pXMLDocument->createElement(NTL_W("FLAG"), &pElemFlag);
+    m_pXMLDocument->createElement(NTL_W("ALPHA_DIST"), &pElemAlphaDist);
     
     pElemVersion->put_text(CHARACTER_XML_SCRIPT_VER);    
     pElemKeyName->put_text(A2W(pProperty->GetName()));
@@ -132,7 +133,7 @@ RwBool CNtlCharacterXMLScript::SaveHeader(CNtlPLCharacterProperty* pProperty)
 
     // Flag    
     WCHAR buf[32] = {0,};
-    swprintf_s(buf, L"%d", pProperty->GetFlag());
+    swprintf_s(buf, NTL_W("%d"), pProperty->GetFlag());
     pElemFlag->put_text(buf);
     
     // Anim BBox
@@ -141,7 +142,7 @@ RwBool CNtlCharacterXMLScript::SaveHeader(CNtlPLCharacterProperty* pProperty)
     RwReal fAnimBBoxX = bboxAnim->sup.x - bboxAnim->inf.x;
     RwReal fAnimBBoxY = bboxAnim->sup.y - bboxAnim->inf.y;
     RwReal fAnimBBoxZ = bboxAnim->sup.z - bboxAnim->inf.z;    
-    swprintf(buf, L"%.2f;%.2f;%.2f", fAnimBBoxX, fAnimBBoxY, fAnimBBoxZ);    
+    swprintf(buf, NTL_W("%.2f;%.2f;%.2f"), fAnimBBoxX, fAnimBBoxY, fAnimBBoxZ);    
     pElemAnimBBox->put_text(buf);    
 
 	// unknown data
@@ -155,10 +156,10 @@ RwBool CNtlCharacterXMLScript::SaveHeader(CNtlPLCharacterProperty* pProperty)
 
 		WCHAR buf[64] = { 0, };
 
-		m_pXMLDocument->createElement(L"IDK", &pSubElem);
-		m_XMLScriptHelper.SaveAttribute(pSubElem, L"COUNT", pUnknown->nUnknown);
-		m_XMLScriptHelper.SaveAttribute(pSubElem, L"POS", pUnknown->m_vUnknownPos);
-		m_XMLScriptHelper.SaveAttribute(pSubElem, L"POS_2", pUnknown->m_vUnknownPos2);
+		m_pXMLDocument->createElement(NTL_W("IDK"), &pSubElem);
+		m_XMLScriptHelper.SaveAttribute(pSubElem, NTL_W("COUNT"), pUnknown->nUnknown);
+		m_XMLScriptHelper.SaveAttribute(pSubElem, NTL_W("POS"), pUnknown->m_vUnknownPos);
+		m_XMLScriptHelper.SaveAttribute(pSubElem, NTL_W("POS_2"), pUnknown->m_vUnknownPos2);
 
 		pElemUnknown->appendChild(pSubElem, NULL);
 	}
@@ -166,11 +167,11 @@ RwBool CNtlCharacterXMLScript::SaveHeader(CNtlPLCharacterProperty* pProperty)
 	m_pElemRoot->appendChild(pElemUnknown, NULL);
 
     // Face Camera    
-    m_XMLScriptHelper.SaveAttribute(pElemFaceCamera, L"POS", pProperty->GetFaceCameraPos());
-    m_XMLScriptHelper.SaveAttribute(pElemFaceCamera, L"LOOKAT", pProperty->GetFaceCameraLookAt());
+    m_XMLScriptHelper.SaveAttribute(pElemFaceCamera, NTL_W("POS"), pProperty->GetFaceCameraPos());
+    m_XMLScriptHelper.SaveAttribute(pElemFaceCamera, NTL_W("LOOKAT"), pProperty->GetFaceCameraLookAt());
 
     // Alpha Distance
-    swprintf_s(buf, L"%.2f", pProperty->GetAlphaDistance());
+    swprintf_s(buf, NTL_W("%.2f"), pProperty->GetAlphaDistance());
     pElemAlphaDist->put_text(buf);
 
     pElemHeader->appendChild(pElemVersion, NULL);
@@ -205,28 +206,28 @@ RwBool CNtlCharacterXMLScript::SaveBoneData(CNtlPLCharacterProperty* pProperty)
     IXMLDOMElement* pElemBaseScale          = NULL;    
     IXMLDOMElement* pElemBoneScaleData      = NULL;
 
-    m_pXMLDocument->createElement(L"BONE_DATA", &pElemBoneData);
-    m_pXMLDocument->createElement(L"BONE_COUNT", &pElemBoneCount);
-    m_pXMLDocument->createElement(L"ENABLE_BONE_SCALE", &pElemEnableBoneScale);
-    m_pXMLDocument->createElement(L"ENABLE_BASE_SCALE", &pElemEnableBaseScale);
-    m_pXMLDocument->createElement(L"POS_OFFSET", &pElemPosOffset);
-    m_pXMLDocument->createElement(L"BASE_SCALE", &pElemBaseScale);
-    m_pXMLDocument->createElement(L"BONE_SCALE_DATA", &pElemBoneScaleData);
+    m_pXMLDocument->createElement(NTL_W("BONE_DATA"), &pElemBoneData);
+    m_pXMLDocument->createElement(NTL_W("BONE_COUNT"), &pElemBoneCount);
+    m_pXMLDocument->createElement(NTL_W("ENABLE_BONE_SCALE"), &pElemEnableBoneScale);
+    m_pXMLDocument->createElement(NTL_W("ENABLE_BASE_SCALE"), &pElemEnableBaseScale);
+    m_pXMLDocument->createElement(NTL_W("POS_OFFSET"), &pElemPosOffset);
+    m_pXMLDocument->createElement(NTL_W("BASE_SCALE"), &pElemBaseScale);
+    m_pXMLDocument->createElement(NTL_W("BONE_SCALE_DATA"), &pElemBoneScaleData);
     
     WCHAR buf[256] = {0,};    
-    swprintf(buf, L"%d", pProperty->GetBoneScaleData()->nBoneCount);
+    swprintf(buf, NTL_W("%d"), pProperty->GetBoneScaleData()->nBoneCount);
     pElemBoneCount->put_text(buf);    
 
-    swprintf(buf, L"%d", pProperty->GetBoneScaleData()->bBoneScale);
+    swprintf(buf, NTL_W("%d"), pProperty->GetBoneScaleData()->bBoneScale);
     pElemEnableBoneScale->put_text(buf);    
 
-    swprintf(buf, L"%d", pProperty->GetBoneScaleData()->bBaseScale);
+    swprintf(buf, NTL_W("%d"), pProperty->GetBoneScaleData()->bBaseScale);
     pElemEnableBaseScale->put_text(buf);    
 
-    swprintf(buf, L"%.2f", pProperty->GetBoneScaleData()->vPosOffset.y);
+    swprintf(buf, NTL_W("%.2f"), pProperty->GetBoneScaleData()->vPosOffset.y);
     pElemPosOffset->put_text(buf);    
 
-    swprintf(buf, L"%.2f", pProperty->GetBoneScaleData()->vBaseScale.x);
+    swprintf(buf, NTL_W("%.2f"), pProperty->GetBoneScaleData()->vBaseScale.x);
     pElemBaseScale->put_text(buf);    
 
 	// Bone Scale이 활성화 되어있을때만 저장한다.
@@ -235,10 +236,10 @@ RwBool CNtlCharacterXMLScript::SaveBoneData(CNtlPLCharacterProperty* pProperty)
 		for(int i = 0; i < pProperty->GetBoneScaleData()->nBoneCount; ++i)
 		{
 			IXMLDOMElement* pElemBoneScale = NULL;
-			m_pXMLDocument->createElement(L"BONE_SCALE", &pElemBoneScale);			
+			m_pXMLDocument->createElement(NTL_W("BONE_SCALE"), &pElemBoneScale);			
 	        
-            m_XMLScriptHelper.SaveAttribute(pElemBoneScale, L"LENGTH", pProperty->GetBoneScaleData()->BoneScale[i].fLength);
-            m_XMLScriptHelper.SaveAttribute(pElemBoneScale, L"WIDTH", pProperty->GetBoneScaleData()->BoneScale[i].fWidth);
+            m_XMLScriptHelper.SaveAttribute(pElemBoneScale, NTL_W("LENGTH"), pProperty->GetBoneScaleData()->BoneScale[i].fLength);
+            m_XMLScriptHelper.SaveAttribute(pElemBoneScale, NTL_W("WIDTH"), pProperty->GetBoneScaleData()->BoneScale[i].fWidth);
 			
 			pElemBoneScaleData->appendChild(pElemBoneScale, NULL);
 		}
@@ -260,7 +261,7 @@ RwBool CNtlCharacterXMLScript::SaveLinkEffect( CNtlPLCharacterProperty* pPropert
 {
     IXMLDOMElement* pElemLinkEffect;
     
-    m_pXMLDocument->createElement(L"LINK_EFFECT", &pElemLinkEffect);
+    m_pXMLDocument->createElement(NTL_W("LINK_EFFECT"), &pElemLinkEffect);
 
     for(UINT i = 0; i < pProperty->m_vLinkEffect.size(); ++i)
     {
@@ -272,12 +273,12 @@ RwBool CNtlCharacterXMLScript::SaveLinkEffect( CNtlPLCharacterProperty* pPropert
 
         WCHAR buf[64] = {0,};
 
-        m_pXMLDocument->createElement(L"EFFECT", &pElemEffect);
+        m_pXMLDocument->createElement(NTL_W("EFFECT"), &pElemEffect);
 
-        m_XMLScriptHelper.SaveAttribute(pElemEffect, L"NAME", pLinkEffect->chEffectName);
-        m_XMLScriptHelper.SaveAttribute(pElemEffect, L"BONE", pLinkEffect->chBoneName);
-        m_XMLScriptHelper.SaveAttribute(pElemEffect, L"ATTACH_BONE", pLinkEffect->bAttachBone);
-        m_XMLScriptHelper.SaveAttribute(pElemEffect, L"OFFSET_POS", pLinkEffect->vOffsetPos);
+        m_XMLScriptHelper.SaveAttribute(pElemEffect, NTL_W("NAME"), pLinkEffect->chEffectName);
+        m_XMLScriptHelper.SaveAttribute(pElemEffect, NTL_W("BONE"), pLinkEffect->chBoneName);
+        m_XMLScriptHelper.SaveAttribute(pElemEffect, NTL_W("ATTACH_BONE"), pLinkEffect->bAttachBone);
+        m_XMLScriptHelper.SaveAttribute(pElemEffect, NTL_W("OFFSET_POS"), pLinkEffect->vOffsetPos);
 
         pElemLinkEffect->appendChild(pElemEffect, NULL);
     }
@@ -299,11 +300,11 @@ RwBool CNtlCharacterXMLScript::SaveAnimTable(CNtlPLCharacterProperty* pProperty)
 	WCHAR buf[256] = {0,};             
 
     IXMLDOMElement* pElemAnimTable;    
-    m_pXMLDocument->createElement(L"ANIM_TABLE", &pElemAnimTable);
+    m_pXMLDocument->createElement(NTL_W("ANIM_TABLE"), &pElemAnimTable);
 
 	// Walk Speed	
-    m_XMLScriptHelper.SaveAttribute(pElemAnimTable, L"WALK", pProperty->GetInitWalkFrontAnimSpeed());
-    m_XMLScriptHelper.SaveAttribute(pElemAnimTable, L"RUN", pProperty->GetInitRunFrontAnimSpeed());
+    m_XMLScriptHelper.SaveAttribute(pElemAnimTable, NTL_W("WALK"), pProperty->GetInitWalkFrontAnimSpeed());
+    m_XMLScriptHelper.SaveAttribute(pElemAnimTable, NTL_W("RUN"), pProperty->GetInitRunFrontAnimSpeed());
 
     TYPE_ANIM_MAP* pMapAnim = pProperty->GetAnimTable()->GetTypeAnimMap();
     TYPE_ANIM_MAP_ITER it;
@@ -316,7 +317,7 @@ RwBool CNtlCharacterXMLScript::SaveAnimTable(CNtlPLCharacterProperty* pProperty)
 
 			IXMLDOMElement* pElemAnimData = NULL;
 
-            m_pXMLDocument->createElement(L"ANIM_DATA", &pElemAnimData);			
+            m_pXMLDocument->createElement(NTL_W("ANIM_DATA"), &pElemAnimData);			
 
             std::string* pstrAnimKey = CNtlPLCharacterParser::GetInstance().GetPCMatchTable()->GetString(pAnimData->uiAnimKey);
 
@@ -332,11 +333,11 @@ RwBool CNtlCharacterXMLScript::SaveAnimTable(CNtlPLCharacterProperty* pProperty)
 
             if(pstrAnimKey)
             {
-                m_XMLScriptHelper.SaveAttribute(pElemAnimData, L"KEY", pstrAnimKey->c_str());
+                m_XMLScriptHelper.SaveAttribute(pElemAnimData, NTL_W("KEY"), pstrAnimKey->c_str());
             }
             else
             {
-                m_XMLScriptHelper.SaveAttribute(pElemAnimData, L"KEY", "");
+                m_XMLScriptHelper.SaveAttribute(pElemAnimData, NTL_W("KEY"), "");
             }
 
             m_XMLScriptHelper.SaveAnimData(pElemAnimData, pAnimData);
@@ -349,10 +350,10 @@ RwBool CNtlCharacterXMLScript::SaveAnimTable(CNtlPLCharacterProperty* pProperty)
 
                 IXMLDOMElement* pElemEvent = NULL;
 
-                m_pXMLDocument->createElement(L"ANIM_EVENT", &pElemEvent);                
+                m_pXMLDocument->createElement(NTL_W("ANIM_EVENT"), &pElemEvent);                
 
-                m_XMLScriptHelper.SaveAttribute(pElemEvent, L"ID", pAnimData->vecAnimEvent[i]->eEventID);
-                m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TIME", pAnimData->vecAnimEvent[i]->fTime);
+                m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("ID"), pAnimData->vecAnimEvent[i]->eEventID);
+                m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TIME"), pAnimData->vecAnimEvent[i]->fTime);
 
                 switch(pAnimData->vecAnimEvent[i]->eEventID)
                 {
@@ -371,8 +372,8 @@ RwBool CNtlCharacterXMLScript::SaveAnimTable(CNtlPLCharacterProperty* pProperty)
                 case EVENT_ANIM_WEIGHT_TIME:                    
                     {
                         SEventWeightTime* pEventSlowTime = (SEventWeightTime*)pAnimData->vecAnimEvent[i];
-                        m_XMLScriptHelper.SaveAttribute(pElemEvent, L"LIFE", pEventSlowTime->fLifeTime);
-                        m_XMLScriptHelper.SaveAttribute(pElemEvent, L"WEIGHT", pEventSlowTime->fWeightValue);                        
+                        m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("LIFE"), pEventSlowTime->fLifeTime);
+                        m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("WEIGHT"), pEventSlowTime->fWeightValue);                        
                     }
                     break;
                 case EVENT_ANIM_TRACE_EFFECT:
@@ -686,7 +687,7 @@ RwBool CNtlCharacterXMLScript::LoadAnimTable(CNtlPLCharacterProperty* pProperty)
 
                 // 이벤트
                 IXMLDOMNodeList* pEventList = NULL;
-                pAnimData->selectNodes(L"ANIM_EVENT", &pEventList);
+                pAnimData->selectNodes(NTL_W("ANIM_EVENT"), &pEventList);
                 if(pEventList)
                 {
                     long eventCount = 0;
@@ -858,57 +859,57 @@ void CNtlCharacterXMLScript::SaveTraceEvent( IXMLDOMElement* pElemEvent, const S
 
     WCHAR buf[256] = {0,};
 
-    swprintf(buf, L"%.2f", pEventTrace->fLifeTime);
-    pElemEvent->setAttribute(L"LIFE", (_variant_t)buf);
+    swprintf(buf, NTL_W("%.2f"), pEventTrace->fLifeTime);
+    pElemEvent->setAttribute(NTL_W("LIFE"), (_variant_t)buf);
 
-    swprintf(buf, L"%.2f", pEventTrace->fEdgeLifeTime);
-    pElemEvent->setAttribute(L"EDGE_LIFE", (_variant_t)buf);
+    swprintf(buf, NTL_W("%.2f"), pEventTrace->fEdgeLifeTime);
+    pElemEvent->setAttribute(NTL_W("EDGE_LIFE"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->eAttachType);
-    pElemEvent->setAttribute(L"ATTACH_TYPE", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->eAttachType);
+    pElemEvent->setAttribute(NTL_W("ATTACH_TYPE"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->eTraceKind);
-    pElemEvent->setAttribute(L"TRACE_KIND", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->eTraceKind);
+    pElemEvent->setAttribute(NTL_W("TRACE_KIND"), (_variant_t)buf);
 
-    pElemEvent->setAttribute(L"START_BONE", (_variant_t)A2W(pEventTrace->strStartBoneName));
-    pElemEvent->setAttribute(L"END_BONE", (_variant_t)A2W(pEventTrace->strEndBoneName));
-    pElemEvent->setAttribute(L"TEXTURE", (_variant_t)A2W(pEventTrace->strTexture));
+    pElemEvent->setAttribute(NTL_W("START_BONE"), (_variant_t)A2W(pEventTrace->strStartBoneName));
+    pElemEvent->setAttribute(NTL_W("END_BONE"), (_variant_t)A2W(pEventTrace->strEndBoneName));
+    pElemEvent->setAttribute(NTL_W("TEXTURE"), (_variant_t)A2W(pEventTrace->strTexture));
 
     Helper_V3D2StringU(buf, pEventTrace->v3dStartBoneOffset);
-    pElemEvent->setAttribute(L"START_OFFSET", (_variant_t)buf);
+    pElemEvent->setAttribute(NTL_W("START_OFFSET"), (_variant_t)buf);
 
     Helper_V3D2StringU(buf, pEventTrace->v3dEndBoneOffset);
-    pElemEvent->setAttribute(L"END_OFFSET", (_variant_t)buf);
+    pElemEvent->setAttribute(NTL_W("END_OFFSET"), (_variant_t)buf);
 
-    swprintf(buf, L"%.2f", pEventTrace->fEdgeGap);
-    pElemEvent->setAttribute(L"EDGE_GAP", (_variant_t)buf);
+    swprintf(buf, NTL_W("%.2f"), pEventTrace->fEdgeGap);
+    pElemEvent->setAttribute(NTL_W("EDGE_GAP"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->nSplinePointCount);
-    pElemEvent->setAttribute(L"SPLINE_COUNT", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->nSplinePointCount);
+    pElemEvent->setAttribute(NTL_W("SPLINE_COUNT"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->nMaxEdgeCount);
-    pElemEvent->setAttribute(L"MAX_EDGE", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->nMaxEdgeCount);
+    pElemEvent->setAttribute(NTL_W("MAX_EDGE"), (_variant_t)buf);
 
-    swprintf(buf, L"%.2f", pEventTrace->fMaxLength);
-    pElemEvent->setAttribute(L"MAX_LENGTH", (_variant_t)buf);
+    swprintf(buf, NTL_W("%.2f"), pEventTrace->fMaxLength);
+    pElemEvent->setAttribute(NTL_W("MAX_LENGTH"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->eSrcBlend);
-    pElemEvent->setAttribute(L"SRC_BLEND", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->eSrcBlend);
+    pElemEvent->setAttribute(NTL_W("SRC_BLEND"), (_variant_t)buf);
 
-    swprintf(buf, L"%d", pEventTrace->eDestBlend);
-    pElemEvent->setAttribute(L"DEST_BLEND", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventTrace->eDestBlend);
+    pElemEvent->setAttribute(NTL_W("DEST_BLEND"), (_variant_t)buf);
 
-    swprintf(buf, L"%d;%d;%d;%d", pEventTrace->colStartColor.red,
+    swprintf(buf, NTL_W("%d;%d;%d;%d"), pEventTrace->colStartColor.red,
         pEventTrace->colStartColor.green,
         pEventTrace->colStartColor.blue,
         pEventTrace->colStartColor.alpha);
-    pElemEvent->setAttribute(L"START_COLOR", (_variant_t)buf);
+    pElemEvent->setAttribute(NTL_W("START_COLOR"), (_variant_t)buf);
 
-    swprintf(buf, L"%d;%d;%d;%d", pEventTrace->colEndColor.red,
+    swprintf(buf, NTL_W("%d;%d;%d;%d"), pEventTrace->colEndColor.red,
         pEventTrace->colEndColor.green,
         pEventTrace->colEndColor.blue,
         pEventTrace->colEndColor.alpha);
-    pElemEvent->setAttribute(L"END_COLOR", (_variant_t)buf);                    
+    pElemEvent->setAttribute(NTL_W("END_COLOR"), (_variant_t)buf);                    
 }
 
 void CNtlCharacterXMLScript::LoadTraceEvent(IXMLDOMNode* pNodeEvent, SEventTrace* pEventTrace)
@@ -1011,8 +1012,8 @@ void CNtlCharacterXMLScript::SaveSubWeaponEvent( IXMLDOMElement* pElemEvent, con
 
     WCHAR buf[256] = {0,};
 
-    swprintf(buf, L"%d", pEventSubWeapon->eSubWeaponActiveFlag);
-    pElemEvent->setAttribute(L"ACTIVE", (_variant_t)buf);
+    swprintf(buf, NTL_W("%d"), pEventSubWeapon->eSubWeaponActiveFlag);
+    pElemEvent->setAttribute(NTL_W("ACTIVE"), (_variant_t)buf);
     
 }
 
@@ -1035,12 +1036,12 @@ void CNtlCharacterXMLScript::SavePostEffectEvent( IXMLDOMElement* pElemEvent, co
 	if(!pElemEvent || !pEventPostEffect)
 		return;
 
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"NAME", pEventPostEffect->szPostEffectName);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TARGET", pEventPostEffect->eTarget);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"OFFSET", pEventPostEffect->v3dOffset);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"CENTER_FIX", pEventPostEffect->bCenterFixEnable);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TARGET_HEIGHT", pEventPostEffect->fTargetHeight);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"PC_BONE", pEventPostEffect->szPCBoneName);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("NAME"), pEventPostEffect->szPostEffectName);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TARGET"), pEventPostEffect->eTarget);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("OFFSET"), pEventPostEffect->v3dOffset);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("CENTER_FIX"), pEventPostEffect->bCenterFixEnable);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TARGET_HEIGHT"), pEventPostEffect->fTargetHeight);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("PC_BONE"), pEventPostEffect->szPCBoneName);
 }
 
 void CNtlCharacterXMLScript::LoadPostEffectEvent( IXMLDOMNode* pNodeEvent, SEventPostEffect* pPostEffect ) 
@@ -1078,28 +1079,28 @@ void CNtlCharacterXMLScript::SaveHitEvent(IXMLDOMElement* pElemEvent, const SEve
 
     WCHAR buf[256] = {0,};
 
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"BEHAVIOR", pEventHit->eTargetBehavior);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"KB2PUSH", pEventHit->bKB2Push);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"DAMAGE", pEventHit->uiDamage);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"POWER", pEventHit->bPowerEffect);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TYPE", pEventHit->eAttackType);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"HAND", pEventHit->eHandType);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"BONE", pEventHit->chBoneName);                       
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SUB_WEAPON_BONE", pEventHit->nSubWeaponFlag);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"EFFECT", pEventHit->uiProjectileEffectType);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SHOT", pEventHit->eProjectileShotType);                       
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"PROJ_NAME", pEventHit->chProjectileEffectName);                        
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"PROJ_SPEED", pEventHit->fProjectileSpeed);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TARGET_ATTACH_BONE", pEventHit->bTargetAttach);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TARGET_EFFECT", pEventHit->chTargetEffectName);    					
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TARGET_EFFECT_TYPE", pEventHit->eTargetEffectType);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SUBTARGET_EFFECT", pEventHit->chSubTargetEffect);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TARGET_SOUND", pEventHit->chTargetSoundName);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SOUND_TYPE", pEventHit->eSoundType);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"HIT_SOUND_ECHO", pEventHit->bHitSoundEcho);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TARGET_HEIGHT", pEventHit->fTargetHeight);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"WORD_EFFECT", pEventHit->chWordEffect);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SHAKE", pEventHit->bCameraShake);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("BEHAVIOR"), pEventHit->eTargetBehavior);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("KB2PUSH"), pEventHit->bKB2Push);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("DAMAGE"), pEventHit->uiDamage);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("POWER"), pEventHit->bPowerEffect);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TYPE"), pEventHit->eAttackType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("HAND"), pEventHit->eHandType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("BONE"), pEventHit->chBoneName);                       
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SUB_WEAPON_BONE"), pEventHit->nSubWeaponFlag);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("EFFECT"), pEventHit->uiProjectileEffectType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SHOT"), pEventHit->eProjectileShotType);                       
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("PROJ_NAME"), pEventHit->chProjectileEffectName);                        
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("PROJ_SPEED"), pEventHit->fProjectileSpeed);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TARGET_ATTACH_BONE"), pEventHit->bTargetAttach);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TARGET_EFFECT"), pEventHit->chTargetEffectName);    					
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TARGET_EFFECT_TYPE"), pEventHit->eTargetEffectType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SUBTARGET_EFFECT"), pEventHit->chSubTargetEffect);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TARGET_SOUND"), pEventHit->chTargetSoundName);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SOUND_TYPE"), pEventHit->eSoundType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("HIT_SOUND_ECHO"), pEventHit->bHitSoundEcho);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TARGET_HEIGHT"), pEventHit->fTargetHeight);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("WORD_EFFECT"), pEventHit->chWordEffect);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SHAKE"), pEventHit->bCameraShake);
 
     // 추가 데이터 저장
     if(pEventHit->eAttackType == ATTACK_TYPE_ENERGY)
@@ -1107,20 +1108,20 @@ void CNtlCharacterXMLScript::SaveHitEvent(IXMLDOMElement* pElemEvent, const SEve
         switch(pEventHit->uiProjectileEffectType)
         {
         case BEID_PROJ_HISSIDAN:                                         
-            m_XMLScriptHelper.SaveAttribute(pElemEvent, L"HISSIDAN_APPLY_ANGLE", pEventHit->uEffectTypeExtraData.hissidanData.bApplyAngle);
-            m_XMLScriptHelper.SaveAttribute(pElemEvent, L"HISSIDIAN_DIR", pEventHit->uEffectTypeExtraData.hissidanData.v2dAngle);
+            m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("HISSIDAN_APPLY_ANGLE"), pEventHit->uEffectTypeExtraData.hissidanData.bApplyAngle);
+            m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("HISSIDIAN_DIR"), pEventHit->uEffectTypeExtraData.hissidanData.v2dAngle);
             break;
 		case BEID_PROJ_HELLZONE:
-			m_XMLScriptHelper.SaveAttribute(pElemEvent, L"HOIDAN_OFFSET", pEventHit->uEffectTypeExtraData.hellZoneData.vTargetEffectOffset);
-			m_XMLScriptHelper.SaveAttribute(pElemEvent, L"HOIDAN_WAIT_TIME", pEventHit->uEffectTypeExtraData.hellZoneData.fTargetEffectStartWaitTime);
-			m_XMLScriptHelper.SaveAttribute(pElemEvent, L"HOIDAN_SPEED", pEventHit->uEffectTypeExtraData.hellZoneData.fTargetEffectSpeed);
+			m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("HOIDAN_OFFSET"), pEventHit->uEffectTypeExtraData.hellZoneData.vTargetEffectOffset);
+			m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("HOIDAN_WAIT_TIME"), pEventHit->uEffectTypeExtraData.hellZoneData.fTargetEffectStartWaitTime);
+			m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("HOIDAN_SPEED"), pEventHit->uEffectTypeExtraData.hellZoneData.fTargetEffectSpeed);
 			break;
         case BEID_PROJ_MULTI_HISSIDAN:
             // Hissidan의 개수만큼 저장한다. (count는 저장하지 않아도 된다. 로드할때 읽은만큼 count를 설정한다)
             for(int cnt = 0; cnt < pEventHit->uEffectTypeExtraData.multiHissidanData.nCount; ++cnt)
             {
                 IXMLDOMElement* pElemMultiHissidanDir = NULL;
-                m_pXMLDocument->createElement(L"MULTI_HISSIDAN_DIR", &pElemMultiHissidanDir);
+                m_pXMLDocument->createElement(NTL_W("MULTI_HISSIDAN_DIR"), &pElemMultiHissidanDir);
                 Helper_V2D2StringU(buf, pEventHit->uEffectTypeExtraData.multiHissidanData.pArrayAngle[cnt]);
                 pElemMultiHissidanDir->put_text(buf);
                 pElemEvent->appendChild(pElemMultiHissidanDir, NULL);
@@ -1132,8 +1133,8 @@ void CNtlCharacterXMLScript::SaveHitEvent(IXMLDOMElement* pElemEvent, const SEve
     // 카메라 셰이크
     if(pEventHit->bCameraShake)
     {
-        m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SHAKE_FACTOR", pEventHit->fCameraShakeFactor);
-        m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SHAKE_MAX_HEIGHT", pEventHit->fCameraShakeMaxHeight);
+        m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SHAKE_FACTOR"), pEventHit->fCameraShakeFactor);
+        m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SHAKE_MAX_HEIGHT"), pEventHit->fCameraShakeMaxHeight);
     }
 }
 
@@ -1235,7 +1236,7 @@ void CNtlCharacterXMLScript::LoadHitEvent(IXMLDOMNode* pNodeEvent, SEventAnimHit
             break;
         case BEID_PROJ_MULTI_HISSIDAN:
             IXMLDOMNodeList* pMultiHissidanList;
-            pNodeEvent->selectNodes(L"MULTI_HISSIDAN_DIR", &pMultiHissidanList);
+            pNodeEvent->selectNodes(NTL_W("MULTI_HISSIDAN_DIR"), &pMultiHissidanList);
             if(pMultiHissidanList)
             {
                 long lDirCount = 0;
@@ -1285,8 +1286,8 @@ void CNtlCharacterXMLScript::SaveFootStepEvent( IXMLDOMElement* pElemEvent, cons
     if(!pElemEvent || !pEventFootStep)
         return;
 
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TYPE", pEventFootStep->eFootStepType);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"MOB_TYPE", pEventFootStep->eFootStepMobType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TYPE"), pEventFootStep->eFootStepType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("MOB_TYPE"), pEventFootStep->eFootStepMobType);
 }
 
 void CNtlCharacterXMLScript::LoadFootStepEvent( IXMLDOMNode* pNodeEvent, SEventFootStep* pFootStep ) 
@@ -1305,7 +1306,7 @@ void CNtlCharacterXMLScript::LoadFootStepEvent( IXMLDOMNode* pNodeEvent, SEventF
 
 void CNtlCharacterXMLScript::SaveDirectEvent( IXMLDOMElement* pElemEvent, const SEventDirect* pEventDirect ) 
 {
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TYPE", pEventDirect->eType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TYPE"), pEventDirect->eType);
 }
 
 void CNtlCharacterXMLScript::LoadDirectEvent( IXMLDOMNode* pNodeEvent, SEventDirect* pEventDirect ) 
@@ -1317,10 +1318,10 @@ void CNtlCharacterXMLScript::LoadDirectEvent( IXMLDOMNode* pNodeEvent, SEventDir
 
 void CNtlCharacterXMLScript::SaveColorChangeEvent( IXMLDOMElement* pElemEvent, const SEventColorChange* pEvent ) 
 {
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TYPE", pEvent->eType);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"EDGE", pEvent->colorEdge);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"BODY", pEvent->colorBody);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"ADD", pEvent->colorAdd);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TYPE"), pEvent->eType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("EDGE"), pEvent->colorEdge);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("BODY"), pEvent->colorBody);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("ADD"), pEvent->colorAdd);
 }
 
 void CNtlCharacterXMLScript::LoadColorChangeEvent( IXMLDOMNode* pNodeEvent, SEventColorChange* pEvent ) 
@@ -1338,16 +1339,16 @@ void CNtlCharacterXMLScript::LoadColorChangeEvent( IXMLDOMNode* pNodeEvent, SEve
 
 void CNtlCharacterXMLScript::SaveStretchEvent( IXMLDOMElement* pElemEvent, const SEventStretch* pEvent ) 
 {
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"TYPE", pEvent->eType);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"BONE1", pEvent->szBoneName[0]);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"BONE2", pEvent->szBoneName[1]);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SPEED", pEvent->fStretchSpeed);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"WITDH", pEvent->fWidth);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"ACCEL", pEvent->fAccel);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SCALE_BONE", pEvent->szScaleBone);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"SCALE", pEvent->fScaleSize);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"AXIS", pEvent->szAxisBone);
-    m_XMLScriptHelper.SaveAttribute(pElemEvent, L"EFFECT", pEvent->szTargetEffect);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("TYPE"), pEvent->eType);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("BONE1"), pEvent->szBoneName[0]);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("BONE2"), pEvent->szBoneName[1]);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SPEED"), pEvent->fStretchSpeed);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("WITDH"), pEvent->fWidth);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("ACCEL"), pEvent->fAccel);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SCALE_BONE"), pEvent->szScaleBone);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("SCALE"), pEvent->fScaleSize);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("AXIS"), pEvent->szAxisBone);
+    m_XMLScriptHelper.SaveAttribute(pElemEvent, NTL_W("EFFECT"), pEvent->szTargetEffect);
 }
 
 void CNtlCharacterXMLScript::LoadStretchEvent( IXMLDOMNode* pNodeEvent, SEventStretch* pEvent ) 

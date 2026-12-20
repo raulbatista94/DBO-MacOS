@@ -1,4 +1,5 @@
 #include "precomp_ntlpresentation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLXMLScriptHelper.h"
 
 #include <atlbase.h>
@@ -25,7 +26,7 @@ RwBool CNtlPLXMLScriptHelper::SaveTMQEvent(IXMLDOMElement* pElemEvent, const SEv
     if(!pElemEvent || !pEventTMQ)
         return FALSE;
 
-    SaveAttribute(pElemEvent, L"TYPE", pEventTMQ->eAnimCinematicEventType);
+    SaveAttribute(pElemEvent, NTL_W("TYPE"), pEventTMQ->eAnimCinematicEventType);
 
     return TRUE;
 }
@@ -48,12 +49,12 @@ RwBool CNtlPLXMLScriptHelper::SaveAlphaEvent( IXMLDOMElement* pElemEvent, const 
     if(!pElemEvent || !pEventAlpha)
         return FALSE;
     
-    SaveAttribute(pElemEvent, L"START_ALPHA", pEventAlpha->nStartAlpha);
-    SaveAttribute(pElemEvent, L"DEST_ALPHA", pEventAlpha->nDestAlpha);
-    SaveAttribute(pElemEvent, L"LIFE_TIME", pEventAlpha->fLifeTime);
-    SaveAttribute(pElemEvent, L"FADE_TIME", pEventAlpha->fFadeTime);
-    SaveAttribute(pElemEvent, L"TYPE", pEventAlpha->eAlphaEventType);
-    SaveAttribute(pElemEvent, L"ATOMIC", pEventAlpha->bfAtomicList);
+    SaveAttribute(pElemEvent, NTL_W("START_ALPHA"), pEventAlpha->nStartAlpha);
+    SaveAttribute(pElemEvent, NTL_W("DEST_ALPHA"), pEventAlpha->nDestAlpha);
+    SaveAttribute(pElemEvent, NTL_W("LIFE_TIME"), pEventAlpha->fLifeTime);
+    SaveAttribute(pElemEvent, NTL_W("FADE_TIME"), pEventAlpha->fFadeTime);
+    SaveAttribute(pElemEvent, NTL_W("TYPE"), pEventAlpha->eAlphaEventType);
+    SaveAttribute(pElemEvent, NTL_W("ATOMIC"), pEventAlpha->bfAtomicList);
 
     return TRUE;
 }
@@ -89,7 +90,7 @@ RwBool CNtlPLXMLScriptHelper::SaveExplosionEvent( IXMLDOMElement* pElemEvent, co
     if(!pElemEvent || !pEventExplosion)
         return FALSE;
 
-    SaveAttribute(pElemEvent, L"TYPE", pEventExplosion->eType);
+    SaveAttribute(pElemEvent, NTL_W("TYPE"), pEventExplosion->eType);
 
     return TRUE;
 }
@@ -110,17 +111,17 @@ RwBool CNtlPLXMLScriptHelper::SaveSoundEvent( IXMLDOMElement* pElemEvent, const 
     if(!pElemEvent || !pEventSound)
         return FALSE;
 
-    SaveAttribute(pElemEvent, L"SOUNDFILE", pEventSound->chSoundName);
-    SaveAttribute(pElemEvent, L"SOUNDFILE2", pEventSound->chSoundName2);
-    SaveAttribute(pElemEvent, L"SOUNDFILE3", pEventSound->chSoundName3);
-    SaveAttribute(pElemEvent, L"SOUNDFILE4", pEventSound->chSoundName4);
-    SaveAttribute(pElemEvent, L"TYPE", pEventSound->eSoundType);
-    SaveAttribute(pElemEvent, L"LOOP", pEventSound->bLoop);
-    SaveAttribute(pElemEvent, L"VOL", pEventSound->fSoundVolume);
-    SaveAttribute(pElemEvent, L"DIST", pEventSound->fSoundDist);
-    SaveAttribute(pElemEvent, L"DECAY", pEventSound->fSoundDecayDist);
-    SaveAttribute(pElemEvent, L"PITCH", pEventSound->fSoundPitchMin);
-    SaveAttribute(pElemEvent, L"PITCH_MAX", pEventSound->fSoundPitchMax);
+    SaveAttribute(pElemEvent, NTL_W("SOUNDFILE"), pEventSound->chSoundName);
+    SaveAttribute(pElemEvent, NTL_W("SOUNDFILE2"), pEventSound->chSoundName2);
+    SaveAttribute(pElemEvent, NTL_W("SOUNDFILE3"), pEventSound->chSoundName3);
+    SaveAttribute(pElemEvent, NTL_W("SOUNDFILE4"), pEventSound->chSoundName4);
+    SaveAttribute(pElemEvent, NTL_W("TYPE"), pEventSound->eSoundType);
+    SaveAttribute(pElemEvent, NTL_W("LOOP"), pEventSound->bLoop);
+    SaveAttribute(pElemEvent, NTL_W("VOL"), pEventSound->fSoundVolume);
+    SaveAttribute(pElemEvent, NTL_W("DIST"), pEventSound->fSoundDist);
+    SaveAttribute(pElemEvent, NTL_W("DECAY"), pEventSound->fSoundDecayDist);
+    SaveAttribute(pElemEvent, NTL_W("PITCH"), pEventSound->fSoundPitchMin);
+    SaveAttribute(pElemEvent, NTL_W("PITCH_MAX"), pEventSound->fSoundPitchMax);
 
     return TRUE;
 }
@@ -196,14 +197,14 @@ RwBool CNtlPLXMLScriptHelper::SaveEffectEvent( IXMLDOMElement* pElemEvent, const
     if(!pElemEvent || !pEventVisualEffect)
         return FALSE;
 
-   SaveAttribute(pElemEvent, L"NAME", pEventVisualEffect->chEffectName);
-   SaveAttribute(pElemEvent, L"BONE_TYPE", pEventVisualEffect->eBoneType);
-   SaveAttribute(pElemEvent, L"BONE", pEventVisualEffect->chBoneName);
-   SaveAttribute(pElemEvent, L"POS", pEventVisualEffect->vOffSetPos);
-   SaveAttribute(pElemEvent, L"ATTACH", pEventVisualEffect->bAttach);
-   SaveAttribute(pElemEvent, L"ATTACH_BONE", pEventVisualEffect->bAttachBone);
-   SaveAttribute(pElemEvent, L"APPLY_SCALE", pEventVisualEffect->bApplyScale);
-   SaveAttribute(pElemEvent, L"PROJECTILE", pEventVisualEffect->bProjectileType);   
+   SaveAttribute(pElemEvent, NTL_W("NAME"), pEventVisualEffect->chEffectName);
+   SaveAttribute(pElemEvent, NTL_W("BONE_TYPE"), pEventVisualEffect->eBoneType);
+   SaveAttribute(pElemEvent, NTL_W("BONE"), pEventVisualEffect->chBoneName);
+   SaveAttribute(pElemEvent, NTL_W("POS"), pEventVisualEffect->vOffSetPos);
+   SaveAttribute(pElemEvent, NTL_W("ATTACH"), pEventVisualEffect->bAttach);
+   SaveAttribute(pElemEvent, NTL_W("ATTACH_BONE"), pEventVisualEffect->bAttachBone);
+   SaveAttribute(pElemEvent, NTL_W("APPLY_SCALE"), pEventVisualEffect->bApplyScale);
+   SaveAttribute(pElemEvent, NTL_W("PROJECTILE"), pEventVisualEffect->bProjectileType);   
 
    return TRUE;
 }
@@ -250,45 +251,57 @@ RwBool CNtlPLXMLScriptHelper::LoadEffectEvent( IXMLDOMNode* pNodeEvent, SEventVi
     return TRUE;
 }
 
-void CNtlPLXMLScriptHelper::SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, RwInt32 nInt)
+namespace
 {
-    swprintf_s(wBuf, L"%d", nInt);
-    pElem->setAttribute(szKey, (_variant_t)wBuf);
+    void SetXmlAttribute(IXMLDOMElement* element, const WCHAR* key, const _variant_t& value)
+    {
+#ifdef _WIN32
+        element->setAttribute(CComBSTR(key), value);
+#else
+        element->setAttribute(key, value);
+#endif
+    }
 }
 
-void CNtlPLXMLScriptHelper::SaveAttribute( IXMLDOMElement* pElem, WCHAR* szKey, RwUInt32 nInt ) 
+void CNtlPLXMLScriptHelper::SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, RwInt32 nInt)
+{
+    swprintf_s(wBuf, NTL_W("%d"), nInt);
+    SetXmlAttribute(pElem, szKey, (_variant_t)wBuf);
+}
+
+void CNtlPLXMLScriptHelper::SaveAttribute( IXMLDOMElement* pElem, const WCHAR* szKey, RwUInt32 nInt ) 
 {
     SaveAttribute(pElem, szKey, (RwInt32)nInt);
 }
 
-void CNtlPLXMLScriptHelper::SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, RwReal fFloat)
+void CNtlPLXMLScriptHelper::SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, RwReal fFloat)
 {
-    swprintf_s(wBuf, L"%.2f", fFloat);
-    pElem->setAttribute(szKey, (_variant_t)wBuf);
+    swprintf_s(wBuf, NTL_W("%.2f"), fFloat);
+    SetXmlAttribute(pElem, szKey, (_variant_t)wBuf);
 }
 
-void CNtlPLXMLScriptHelper::SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, const char* szChar)
+void CNtlPLXMLScriptHelper::SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, const char* szChar)
 {
     USES_CONVERSION;
-    pElem->setAttribute(szKey, (_variant_t)A2W(szChar));
+    SetXmlAttribute(pElem, szKey, (_variant_t)A2W(szChar));
 }
 
-void CNtlPLXMLScriptHelper::SaveAttribute(IXMLDOMElement* pElem, WCHAR* szKey, const RwV3d& v3d)
+void CNtlPLXMLScriptHelper::SaveAttribute(IXMLDOMElement* pElem, const WCHAR* szKey, const RwV3d& v3d)
 {
     Helper_V3D2StringU(wBuf, v3d);
-    pElem->setAttribute(szKey, (_variant_t)wBuf);
+    SetXmlAttribute(pElem, szKey, (_variant_t)wBuf);
 }
 
-void CNtlPLXMLScriptHelper::SaveAttribute( IXMLDOMElement* pElem, WCHAR* szKey, const RwV2d& v2d ) 
+void CNtlPLXMLScriptHelper::SaveAttribute( IXMLDOMElement* pElem, const WCHAR* szKey, const RwV2d& v2d ) 
 {
     Helper_V2D2StringU(wBuf, v2d);
-    pElem->setAttribute(szKey, (_variant_t)wBuf);
+    SetXmlAttribute(pElem, szKey, (_variant_t)wBuf);
 }
 
-void CNtlPLXMLScriptHelper::SaveAttribute( IXMLDOMElement* pElem, WCHAR* szKey, const RwRGBA& rgba ) 
+void CNtlPLXMLScriptHelper::SaveAttribute( IXMLDOMElement* pElem, const WCHAR* szKey, const RwRGBA& rgba ) 
 {
     Helper_RGBA2String(wBuf, rgba);
-    pElem->setAttribute(szKey, (_variant_t)wBuf);
+    SetXmlAttribute(pElem, szKey, (_variant_t)wBuf);
 }
 
 RwBool CNtlPLXMLScriptHelper::SaveAnimData( IXMLDOMElement* pElemAnimData, const STypeAnimData* pAnimData ) 
@@ -296,10 +309,10 @@ RwBool CNtlPLXMLScriptHelper::SaveAnimData( IXMLDOMElement* pElemAnimData, const
     if(!pElemAnimData || !pAnimData)
         return FALSE;
 
-    SaveAttribute(pElemAnimData, L"KEYID", pAnimData->uiAnimKey);
-    SaveAttribute(pElemAnimData, L"FILE", pAnimData->strAnimName.c_str());
-    SaveAttribute(pElemAnimData, L"PLAYTIME", pAnimData->fPlayTime);
-    SaveAttribute(pElemAnimData, L"FLAG", pAnimData->flagAnim);
+    SaveAttribute(pElemAnimData, NTL_W("KEYID"), pAnimData->uiAnimKey);
+    SaveAttribute(pElemAnimData, NTL_W("FILE"), pAnimData->strAnimName.c_str());
+    SaveAttribute(pElemAnimData, NTL_W("PLAYTIME"), pAnimData->fPlayTime);
+    SaveAttribute(pElemAnimData, NTL_W("FLAG"), pAnimData->flagAnim);
 
     return TRUE;
 }

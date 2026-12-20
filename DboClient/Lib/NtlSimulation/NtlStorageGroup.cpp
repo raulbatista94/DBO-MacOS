@@ -29,7 +29,7 @@ bool CNtlStorageGroup::Create()
 
 void CNtlStorageGroup::Destroy()
 {
-	for each( std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair in m_mapStorageUnit )
+	for (std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair : m_mapStorageUnit)
 	{
 		if( pair.second )
 		{
@@ -76,7 +76,7 @@ bool CNtlStorageGroup::Load(CNtlStorageSerializer* pS)
 		std::string strKey, strValue;
 		for(;;)
 		{
-			std::string& token = lexer.PeekNextToken();
+			std::string token = lexer.PeekNextToken();
 
 			// 현재 토큰이 카테고리인지 확인하고 카테고리이면 다음 값은 키 -> = -> 값 -> ; 으로 데이터를 확인한다.
 			for( int i=0; i < eNTL_STORAGE_NUMS; ++i )
@@ -262,17 +262,17 @@ bool CNtlStorageGroup::Load(CNtlStorageSerializer* pS)
 		}
 
 		// ByNarySerializer에 다시 Data를 넣어줄 필요가 없다.
-		/*for each( std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair in m_mapStorageUnit )
+		/*for (std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair : m_mapStorageUnit)
 		{
 			if( pair.second )
 			{
 				(*pBianrySerializer) << (unsigned int)dSTORAGE_CATEGORY;
-				(*pBianrySerializer) << (std::string) g_acNtlStorageTypeString[pair.second->GetType()];
+				(*pBianrySerializer) << NtlAsLvalue((std::string) g_acNtlStorageTypeString[pair.second->GetType()]);
 
-				for each( std::pair< unsigned int, std::string > pairValue in pair.second->m_mapStorageData )
+				for (std::pair< unsigned int, std::string > pairValue : pair.second->m_mapStorageData)
 				{
-					(*pBianrySerializer) << (std::string)GetNtlStorageMTContainer()->GetString( pairValue.first );
-					(*pBianrySerializer) << (std::string)pairValue.second;
+					(*pBianrySerializer) << NtlAsLvalue((std::string)GetNtlStorageMTContainer()->GetString( pairValue.first ));
+					(*pBianrySerializer) << NtlAsLvalue((std::string)pairValue.second);
 				}			
 			}
 		}
@@ -300,18 +300,18 @@ bool CNtlStorageGroup::Save(CNtlStorageSerializer* pS)
 
 		CNtlStorageTextSerializer* pTextSerializer = (CNtlStorageTextSerializer*)pS;
 
-		for each( std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair in m_mapStorageUnit )
+		for (std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair : m_mapStorageUnit)
 		{
 			(*pTextSerializer) << g_acNtlStorageTypeString[pair.second->GetType()];
 			(*pTextSerializer) << "\n";
 
 			if( pair.second )
 			{
-				for each( std::pair< unsigned int, std::string > pairValue in pair.second->m_mapStorageData )
+				for (std::pair< unsigned int, std::string > pairValue : pair.second->m_mapStorageData)
 				{
-					(*pTextSerializer) << (std::string)GetNtlStorageMTContainer()->GetString( pairValue.first );
+					(*pTextSerializer) << NtlAsLvalue((std::string)GetNtlStorageMTContainer()->GetString( pairValue.first ));
 					(*pTextSerializer) << " = ";
-					(*pTextSerializer) << (std::string)pairValue.second;	// Data ( std::string )
+					(*pTextSerializer) << NtlAsLvalue((std::string)pairValue.second);	// Data ( std::string )
 					(*pTextSerializer) << ";\n";
 				}			
 			}
@@ -325,17 +325,17 @@ bool CNtlStorageGroup::Save(CNtlStorageSerializer* pS)
 	{
 		CNtlStorageBinarySerializer* pBianrySerializer = (CNtlStorageBinarySerializer*)pS;
 
-		for each( std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair in m_mapStorageUnit )
+		for (std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair : m_mapStorageUnit)
 		{
 			if( pair.second )
 			{
 				(*pBianrySerializer) << (unsigned int)dSTORAGE_CATEGORY;
-				(*pBianrySerializer) << (std::string) g_acNtlStorageTypeString[pair.second->GetType()];
+				(*pBianrySerializer) << NtlAsLvalue((std::string) g_acNtlStorageTypeString[pair.second->GetType()]);
 
-				for each( std::pair< unsigned int, std::string > pairValue in pair.second->m_mapStorageData )
+				for (std::pair< unsigned int, std::string > pairValue : pair.second->m_mapStorageData)
 				{
 					(*pBianrySerializer) << (unsigned int)pairValue.first;
-					(*pBianrySerializer) << (std::string)pairValue.second;
+					(*pBianrySerializer) << NtlAsLvalue((std::string)pairValue.second);
 				}			
 			}
 		}
@@ -350,7 +350,7 @@ bool CNtlStorageGroup::Save(CNtlStorageSerializer* pS)
 
 bool CNtlStorageGroup::Reset()
 {
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->Reset() )
 			return true;
 
@@ -363,7 +363,7 @@ bool CNtlStorageGroup::SetData(unsigned int uiKey, int nData)
 	outstream << nData;
 	std::string strData = outstream.str();
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->SetData( uiKey, strData ) )
 			return true;
 
@@ -376,7 +376,7 @@ bool CNtlStorageGroup::SetData(unsigned int uiKey, float fData)
 	outstream << fData;
 	std::string strData = outstream.str();
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->SetData( uiKey, strData ) )
 			return true;
 
@@ -385,7 +385,7 @@ bool CNtlStorageGroup::SetData(unsigned int uiKey, float fData)
 
 bool CNtlStorageGroup::SetData(unsigned int uiKey, std::string strData)
 {
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->SetData( uiKey, strData ) )
 			return true;
 
@@ -400,7 +400,7 @@ bool CNtlStorageGroup::SetData(unsigned int uiKey, bool bData)
 	else
 		strData = dSTORAGE_FALSE;
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->SetData( uiKey, strData ) )
 			return true;
 
@@ -411,7 +411,7 @@ bool CNtlStorageGroup::SetData( unsigned int uiKey, const char* acData )
 {
 	std::string strData( acData );
 	
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->SetData( uiKey, strData ) )
 			return true;
 
@@ -422,7 +422,7 @@ bool CNtlStorageGroup::GetIntData(unsigned int uiKey, int& nData)
 {
 	std::string strOut;
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->GetData( uiKey, strOut ) )
 		{
 			nData = atoi(strOut.c_str());
@@ -437,7 +437,7 @@ bool CNtlStorageGroup::GetStringData(unsigned int uiKey, std::string& strData)
 {
 	std::string strOut;
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->GetData( uiKey, strOut ) )
 		{
 			strData = strOut.c_str();
@@ -452,7 +452,7 @@ bool CNtlStorageGroup::GetBoolData(unsigned int uiKey, bool& bData)
 {
 	std::string strOut;
 
-	for each(std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit)
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 	{
 		if (pair.second->GetData(uiKey, strOut))
 		{
@@ -472,7 +472,7 @@ bool CNtlStorageGroup::GetFloatData(unsigned int uiKey, float& fData)
 {
 	std::string strOut;
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->GetData( uiKey, strOut ) )
 		{
 			fData = (float)atof( strOut.c_str() );
@@ -485,7 +485,7 @@ bool CNtlStorageGroup::GetFloatData(unsigned int uiKey, float& fData)
 
 void CNtlStorageGroup::UnitCheck()
 {
-	for each( std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair in m_mapStorageUnit )
+	for (std::pair< eNTL_STORAGE_TYPE, CNtlStorageUnit* > pair : m_mapStorageUnit)
 		pair.second->UnitCheck();
 }
 
@@ -503,7 +503,7 @@ int CNtlStorageGroup::GetIntData( unsigned int uiKey )
 {
 	std::string strOut;
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->GetData( uiKey, strOut ) )
 		{
 			return atoi(strOut.c_str());
@@ -516,7 +516,7 @@ bool CNtlStorageGroup::GetBoolData( unsigned int uiKey )
 {
 	std::string strOut;
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->GetData( uiKey, strOut ) )
 		{
 			if( strOut.compare( dSTORAGE_TRUE ) == 0 )
@@ -532,7 +532,7 @@ float CNtlStorageGroup::GetFloatData( unsigned int uiKey )
 {
 	std::string strOut;
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->GetData( uiKey, strOut ) )
 		{
 			return (float)atof( strOut.c_str() );
@@ -545,7 +545,7 @@ std::string CNtlStorageGroup::GetStringData( unsigned int uiKey )
 {
 	std::string strOut;
 
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		if( pair.second->GetData( uiKey, strOut ) )
 		{
 			return strOut;
@@ -578,7 +578,7 @@ CNtlStorageUnit* CNtlStorageGroup::GetStorageUnit( eNTL_STORAGE_TYPE eType )
 
 bool CNtlStorageGroup::SetUnitApplyFunc( NtlStorageUnitApplyFunc func )
 {
-	for each( std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair in m_mapStorageUnit )
+	for (std::pair<eNTL_STORAGE_TYPE, CNtlStorageUnit*> pair : m_mapStorageUnit)
 		pair.second->SetApplyFunc( func );
 
 	return true;

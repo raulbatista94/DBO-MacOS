@@ -18,6 +18,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // simulation
 #include "NtlSLDef.h"
@@ -50,7 +51,7 @@ class CVehicleGui : public CNtlPLGui, public RWS::CEventHandler
 		RwReal					fFuelGaugeRemainTime;
 		SERIAL_HANDLE			hVehicleItem;
 
-		std::wstring			wstrGaugeTooltop;
+		NtlWString			wstrGaugeTooltop;
 
 		sVEHICLE_TBLDAT*		pVEHICLE_TBLDAT;
 	};

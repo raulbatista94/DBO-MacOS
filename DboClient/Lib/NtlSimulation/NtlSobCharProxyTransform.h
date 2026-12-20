@@ -2,7 +2,7 @@
 
 #include "NtlSLEvent.h"
 
-class RWS::CEventHandler;
+// (RWS::CEventHandler comes from NtlSLEvent.h)
 class CNtlSobActor;
 class CNtlPLCharacter;
 class CNtlPLItem;

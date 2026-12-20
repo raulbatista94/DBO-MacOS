@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ChatGui.h"
 
 // core
@@ -69,7 +70,7 @@ RwBool CChatGui::Create(VOID)
 	m_pstbTextType = (gui::CStaticBox*)GetComponent("stbTextType");
 	m_pstbTextTypeSmall = (gui::CStaticBox*)GetComponent("stbTextTypeSmall");
 
-	m_pSelBtn->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_CHAT_FILTER" ) ) );
+	m_pSelBtn->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_CHAT_FILTER" ) ) );
 	m_pOptionBtn->SetToolTip( GetDisplayStringManager()->GetString( "DST_OPTION_CONTROL_ACTION_WINDOW_OPTION" ) );
 
 	m_pInput->SetCaretSize(dINPUTBOX_CARET_WIDTH, dINPUTBOX_CARET_HEIGHT);
@@ -116,9 +117,9 @@ RwBool CChatGui::Create(VOID)
 
 	m_pThis->SetPriority(dDIALOGPRIORITY_CHATTING);
 		
-	m_InputBackground.SetSurface(0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Chat.srf", "srfInputBackLeft" ) );
-	m_InputBackground.SetSurface(1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Chat.srf", "srfInputBackCenter" ) );
-	m_InputBackground.SetSurface(2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Chat.srf", "srfInputBackRight" ) );
+	m_InputBackground.SetSurface(0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Chat.srf", "srfInputBackLeft" )) );
+	m_InputBackground.SetSurface(1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Chat.srf", "srfInputBackCenter" )) );
+	m_InputBackground.SetSurface(2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "Chat.srf", "srfInputBackRight" )) );
 	m_InputBackground.SetSize(312, 24);
 
 	m_pChatOptionGui = NTL_NEW CChatOptionGui("ChatOption");
@@ -229,7 +230,7 @@ VOID CChatGui::Destroy(VOID)
 		NTL_DELETE( m_pChatOptionGui );
 	}
 
-	for each( CChatDisplayGui* pDisplayGui in m_listDisplayGui )
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 	{
 		pDisplayGui->Destroy();
 		NTL_DELETE( pDisplayGui );
@@ -295,7 +296,7 @@ RwInt32 CChatGui::ActionMapTabKey(VOID)
 
 RwInt32 CChatGui::ActionMapChangeTab(uintptr_t uiOption)
 {
-	for each( CChatDisplayGui* pDisplayGui in m_listDisplayGui )
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 	{
 		if( uiOption )
 			pDisplayGui->PageDown();			
@@ -344,7 +345,7 @@ VOID CChatGui::RemoveDisplayGui(RwUInt8 byDisplayIndex)
 
 	RwInt8 byCount = 0;
 	it_displayGui = m_listDisplayGui.begin();
-	for each( CChatDisplayGui* pDisplayGui in m_listDisplayGui )
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 	{
 		pDisplayGui->SetIndex(byCount);
 		++byCount;
@@ -355,7 +356,7 @@ VOID CChatGui::SetDismovableDisplayPositioin(RwBool bForce /* = FALSE */)
 {
 	CRectangle rtScreen = m_pThis->GetScreenRect();
 	RwInt32 iHeight = rtScreen.top;
-	for each( CChatDisplayGui* pDisplayGui in m_listDisplayGui )
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 	{
 		// 첫 번째 디스플레이창은 항상 붙어다닌다
 		iHeight -= pDisplayGui->GetHeight();
@@ -440,7 +441,7 @@ VOID CChatGui::SetChatType(eChatType eType, const WCHAR* wchReceiverName /*= NUL
 			m_pstbTextType->SetText(GetDisplayStringManager()->GetString("DST_CHAT_MODE_GENERAL"));
 
 			m_pstbTextTypeSmall->SetTextColor(uiColor);
-			m_pstbTextTypeSmall->SetText(L":");
+			m_pstbTextTypeSmall->SetText(NTL_W(":"));
 		}
 		break;
 		case CHAT_TYPE_TRADE:
@@ -451,7 +452,7 @@ VOID CChatGui::SetChatType(eChatType eType, const WCHAR* wchReceiverName /*= NUL
 			m_pstbTextType->SetText(GetDisplayStringManager()->GetString("DST_CHAT_MODE_TRADE"));
 
 			m_pstbTextTypeSmall->SetTextColor(uiColor);
-			m_pstbTextTypeSmall->SetText(L":");
+			m_pstbTextTypeSmall->SetText(NTL_W(":"));
 		}
 		break;
 		case CHAT_TYPE_FIND_PARTY:
@@ -462,7 +463,7 @@ VOID CChatGui::SetChatType(eChatType eType, const WCHAR* wchReceiverName /*= NUL
 			m_pstbTextType->SetText(GetDisplayStringManager()->GetString("DST_CHAT_MODE_FIND_PARTY"));
 
 			m_pstbTextTypeSmall->SetTextColor(uiColor);
-			m_pstbTextTypeSmall->SetText(L":");
+			m_pstbTextTypeSmall->SetText(NTL_W(":"));
 		}
 		break;
 		case CHAT_TYPE_WHISPER:
@@ -471,10 +472,10 @@ VOID CChatGui::SetChatType(eChatType eType, const WCHAR* wchReceiverName /*= NUL
 
 			m_pstbTextType->SetTextColor(uiColor);
 
-			m_pstbTextType->Format(L"%s %s", GetDisplayStringManager()->GetString("DST_CHAT_MODE_WHISPER"), wchReceiverName);
+			m_pstbTextType->Format(NTL_W("%s %s"), GetDisplayStringManager()->GetString("DST_CHAT_MODE_WHISPER"), wchReceiverName);
 
 			m_pstbTextTypeSmall->SetTextColor(uiColor);
-			m_pstbTextTypeSmall->SetText(L":");
+			m_pstbTextTypeSmall->SetText(NTL_W(":"));
 
 			m_wstrLastSentWhisperName = wchReceiverName;
 		}
@@ -487,7 +488,7 @@ VOID CChatGui::SetChatType(eChatType eType, const WCHAR* wchReceiverName /*= NUL
 			m_pstbTextType->SetText(GetDisplayStringManager()->GetString("DST_CHAT_MODE_PARTY"));
 
 			m_pstbTextTypeSmall->SetTextColor(uiColor);
-			m_pstbTextTypeSmall->SetText(L":");
+			m_pstbTextTypeSmall->SetText(NTL_W(":"));
 		}
 		break;
 		case CHAT_TYPE_GUILD:
@@ -498,7 +499,7 @@ VOID CChatGui::SetChatType(eChatType eType, const WCHAR* wchReceiverName /*= NUL
 			m_pstbTextType->SetText(GetDisplayStringManager()->GetString("DST_CHAT_MODE_GUILD"));
 
 			m_pstbTextTypeSmall->SetTextColor(uiColor);
-			m_pstbTextTypeSmall->SetText(L":");
+			m_pstbTextTypeSmall->SetText(NTL_W(":"));
 		}
 		break;
 		case CHAT_TYPE_SHOUT:
@@ -509,7 +510,7 @@ VOID CChatGui::SetChatType(eChatType eType, const WCHAR* wchReceiverName /*= NUL
 			m_pstbTextType->SetText(GetDisplayStringManager()->GetString("DST_CHAT_MODE_SHOUT"));
 
 			m_pstbTextTypeSmall->SetTextColor(uiColor);
-			m_pstbTextTypeSmall->SetText(L":");
+			m_pstbTextTypeSmall->SetText(NTL_W(":"));
 		}
 		break;
 	//	case CHAT_TYPE_RAID:		uiColor = CHATGUI_COLOR_RAID;		break;
@@ -524,7 +525,7 @@ VOID CChatGui::SetChatType(eChatType eType, const WCHAR* wchReceiverName /*= NUL
 	}
 	
 
-	std::wstring strText = m_pInput->GetText();
+	NtlWString strText = m_pInput->GetText();
 	m_pInput->Clear();
 	m_pInput->SetTextColor( uiColor );
 	m_pInput->SetText( strText.c_str() );
@@ -644,7 +645,7 @@ VOID CChatGui::Option_LockChatDisplay(bool bEnable)
 
 	m_ChatOption.bLockChatDisplay = bEnable;
 
-	for each(CChatDisplayGui* pDisplayGui in m_listDisplayGui)
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 		pDisplayGui->Lock(m_ChatOption.bLockChatDisplay);
 }
 
@@ -694,13 +695,13 @@ VOID CChatGui::Option_Alpha(RwUInt8 byAlpha)
 
 	m_ChatOption.byAlpha = byAlpha;
 
-	for each(CChatDisplayGui* pDisplayGui in m_listDisplayGui)
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 		pDisplayGui->SetAlphaWeight(m_ChatOption.byAlpha);
 }
 
 VOID CChatGui::Option_DisplayChatLogType(RwUInt8 byDisplayIndex, eChatType eType, RwBool bEnable)
 {
-	for each( CChatDisplayGui* pDisplayGui in m_listDisplayGui )
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 	{
 		if( pDisplayGui->GetIndex() == byDisplayIndex )
 		{
@@ -712,7 +713,7 @@ VOID CChatGui::Option_DisplayChatLogType(RwUInt8 byDisplayIndex, eChatType eType
 
 VOID CChatGui::Option_RefreshDisplayChatLog(RwUInt8 byDisplayIndex)
 {
-	for each( CChatDisplayGui* pDisplayGui in m_listDisplayGui )
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 	{
 		if( pDisplayGui->GetIndex() == byDisplayIndex )
 		{
@@ -767,16 +768,16 @@ void CChatGui::OnInputSpaceUp()
 		DBO_FAIL("Not exist avatar instance");
 	}
 
-	std::wstring wstrText = m_pInput->GetText();
+	NtlWString wstrText = m_pInput->GetText();
 
 	// 1. Check if text starts with '/'
-	if (wstrText[0] != L'/')
+	if (wstrText[0] != NTL_W('/'))
 	{
 		return;
 	}
 
 	//2. Check ShortCut
-	std::wstring wstrOutputText;
+	NtlWString wstrOutputText;
 
 	// Normal (General)
 	if (m_eChatType != CHAT_TYPE_GENERAL)
@@ -865,7 +866,7 @@ void CChatGui::OnInputSpaceUp()
 		int iLine;
 
 		lexer.PopToPeek();
-		std::wstring wstrToken = lexer.PeekNextToken(NULL, &iLine);
+		NtlWString wstrToken = lexer.PeekNextToken(NULL, &iLine);
 
 		lexer.PopToPeek();
 		wstrToken = lexer.PeekNextToken(NULL, &iLine);
@@ -1007,7 +1008,7 @@ RwInt32 CChatGui::SwitchDialog( bool bOpen )
 {
 	Show( bOpen );
 
-	for each( CChatDisplayGui* pDisplayGui in m_listDisplayGui )
+	for (CChatDisplayGui* pDisplayGui : m_listDisplayGui)
 		pDisplayGui->Show( bOpen );
 
 	if( !bOpen )

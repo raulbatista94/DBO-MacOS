@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DBOCheatCommand.h"
 
 // shared
@@ -278,12 +279,12 @@ RwBool CDBOCheatCommand::OnDumpToFile( CNtlTokenizer* pLexer )
     std::string strCommand = pLexer->PeekNextToken(NULL, &iLine);
     if(strCommand == "on")
     {
-		GetAlarmManager()->AlarmMessage(L"file dump target on");
+		GetAlarmManager()->AlarmMessage(NTL_W("file dump target on"));
         GetDumpCmdManager()->ActiveDumpTarget(CDumpCmdManager::DUMP_TARGET_FILE, TRUE);
     }
     else if(strCommand == "off")
     {
-		GetAlarmManager()->AlarmMessage(L"file dump target off");
+		GetAlarmManager()->AlarmMessage(NTL_W("file dump target off"));
         GetDumpCmdManager()->ActiveDumpTarget(CDumpCmdManager::DUMP_TARGET_FILE, FALSE);
     }
     else 
@@ -300,12 +301,12 @@ RwBool CDBOCheatCommand::OnDump_Action(CNtlTokenizer* pLexer)
 	std::string strCommand = pLexer->PeekNextToken(NULL, &iLine);
 	if(strCommand == "on")
 	{
-		GetAlarmManager()->AlarmMessage(L"action dump on");
+		GetAlarmManager()->AlarmMessage(NTL_W("action dump on"));
 		GetDumpCmdManager()->ActiveDumpType(DUMP_ACTION, TRUE);
 	}
 	else if(strCommand == "off")
 	{
-		GetAlarmManager()->AlarmMessage(L"action dump off");
+		GetAlarmManager()->AlarmMessage(NTL_W("action dump off"));
 		GetDumpCmdManager()->ActiveDumpType(DUMP_ACTION, FALSE);
 	}
 	else
@@ -322,12 +323,12 @@ RwBool CDBOCheatCommand::OnDump_Sob(CNtlTokenizer* pLexer)
 	std::string strCommand = pLexer->PeekNextToken(NULL, &iLine);
 	if(strCommand == "on")
 	{
-		GetAlarmManager()->AlarmMessage(L"sob create/destroy dump on");
+		GetAlarmManager()->AlarmMessage(NTL_W("sob create/destroy dump on"));
 		GetDumpCmdManager()->ActiveDumpType(DUMP_SOB_CREATE_DESTROY, TRUE);
 	}
 	else if(strCommand == "off")
 	{
-		GetAlarmManager()->AlarmMessage(L"sob create/destroy dump off");
+		GetAlarmManager()->AlarmMessage(NTL_W("sob create/destroy dump off"));
 		GetDumpCmdManager()->ActiveDumpType(DUMP_SOB_CREATE_DESTROY, FALSE);
 	}
 	else
@@ -344,12 +345,12 @@ RwBool CDBOCheatCommand::OnDump_FSM(CNtlTokenizer* pLexer)
 	std::string strCommand = pLexer->PeekNextToken(NULL, &iLine);
 	if(strCommand == "on")
 	{
-		GetAlarmManager()->AlarmMessage(L"FSM dump on");
+		GetAlarmManager()->AlarmMessage(NTL_W("FSM dump on"));
 		GetDumpCmdManager()->ActiveDumpType(DUMP_FSM, TRUE);
 	}
 	else if(strCommand == "off")
 	{
-		GetAlarmManager()->AlarmMessage(L"FSM dump off");
+		GetAlarmManager()->AlarmMessage(NTL_W("FSM dump off"));
 		GetDumpCmdManager()->ActiveDumpType(DUMP_FSM, FALSE);
 	}
 	else
@@ -366,12 +367,12 @@ RwBool CDBOCheatCommand::OnDump_Contents(CNtlTokenizer* pLexer)
 	std::string strCommand = pLexer->PeekNextToken(NULL, &iLine);
 	if(strCommand == "on")
 	{
-		GetAlarmManager()->AlarmMessage(L"contents dump on");
+		GetAlarmManager()->AlarmMessage(NTL_W("contents dump on"));
 		GetDumpCmdManager()->ActiveDumpType(DUMP_CONTENTS, TRUE);
 	}
 	else if(strCommand == "off")
 	{
-		GetAlarmManager()->AlarmMessage(L"contents dump off");
+		GetAlarmManager()->AlarmMessage(NTL_W("contents dump off"));
 		GetDumpCmdManager()->ActiveDumpType(DUMP_CONTENTS, FALSE);
 	}
 	else
@@ -578,7 +579,7 @@ RwBool CDBOCheatCommand::OnTest(CNtlTokenizer* pLexer)
 	{
 		if(strCommand == "1")	
 		{
-			GetAlarmManager()->FormattedAlarmMessage("DST_COMMERCIAL_MB_DIRECT_BUY_MSG", FALSE, NULL, L"test_item", 1000);
+			GetAlarmManager()->FormattedAlarmMessage("DST_COMMERCIAL_MB_DIRECT_BUY_MSG", FALSE, NULL, NTL_W("test_item"), 1000);
 		}
 		else if(strCommand == "2")	
 		{
@@ -861,13 +862,13 @@ RwBool CDBOCheatCommand::OnMiniNarration(CNtlTokenizer* pLexer)
 	sQUEST_NARRATION_TBLDAT* pQUEST_NARRATION_TBLDAT = reinterpret_cast<sQUEST_NARRATION_TBLDAT*>( pQuestNarrationTable->FindData(uiMiniNarrationIndex) );
 	if( !pQUEST_NARRATION_TBLDAT )
 	{
-		GetAlarmManager()->AlarmMessage(L"Not exist quest narration table");
+		GetAlarmManager()->AlarmMessage(NTL_W("Not exist quest narration table"));
 		return FALSE;
 	}
 
 	if( !pQUEST_NARRATION_TBLDAT->bType )
 	{
-		GetAlarmManager()->AlarmMessage(L"Not exist quest narration table");
+		GetAlarmManager()->AlarmMessage(NTL_W("Not exist quest narration table"));
 		return FALSE;
 	}
 
@@ -978,8 +979,8 @@ RwBool CDBOCheatCommand::OnCreatePC(CNtlTokenizer* pLexer)
 	sPcBrief.tblidx			= pAvatarAttr->GetPcTbl()->tblidx;;
 	sPcBrief.bIsAdult		= B2b(pAvatarAttr->IsAdult());
 
-	wcscpy_s( sPcBrief.awchName, NTL_MAX_SIZE_CHAR_NAME, L"이름1" );
-	wcscpy_s( sPcBrief.wszGuildName, NTL_MAX_SIZE_CHAR_NAME, L"길드1" );
+	wcscpy_s( sPcBrief.awchName, NTL_MAX_SIZE_CHAR_NAME, NTL_W("이름1") );
+	wcscpy_s( sPcBrief.wszGuildName, NTL_MAX_SIZE_CHAR_NAME, NTL_W("길드1") );
 
 	sPcBrief.sPcShape.byFace		= 1;
 	sPcBrief.sPcShape.byHair		= 1;
@@ -1042,35 +1043,35 @@ RwBool CDBOCheatCommand::LoadPalette( CNtlTokenizer* pLexer )
 	{
 	case LOAD_RESULT_OK:
 		{
-			GetAlarmManager()->AlarmMessage(L"Success load palette");
+			GetAlarmManager()->AlarmMessage(NTL_W("Success load palette"));
 			break;
 		}
 	case LOAD_RESULT_FAIL_LOAD_FILE:
 		{
-			GetAlarmManager()->AlarmMessage(L"Error! Not exist Palette.xml file");
+			GetAlarmManager()->AlarmMessage(NTL_W("Error! Not exist Palette.xml file"));
 			break;
 		}
 	case LOAD_RESULT_NOT_EXIST_PALETTE:
 		{			
-			swprintf_s(awcBuffer, 256, L"Error! Not exist element %s", dPALETTE_EMBLEM_ELEMENT_NAME);
+			swprintf_s(awcBuffer, 256, NTL_W("Error! Not exist element %s"), dPALETTE_EMBLEM_ELEMENT_NAME);
 			GetAlarmManager()->AlarmMessage(awcBuffer);
 			break;
 		}
 	case LOAD_RESULT_LESS_ELEMENT_COUNT:
 		{
-			swprintf_s(awcBuffer, 256, L"Error! Less element count than %d", dEMBLEM_PALETTE_COUNT);
+			swprintf_s(awcBuffer, 256, NTL_W("Error! Less element count than %d"), dEMBLEM_PALETTE_COUNT);
 			GetAlarmManager()->AlarmMessage(awcBuffer);
 			break;
 		}
 	case LOAD_RESULT_MORE_ELEMENT_COUNT:
 		{
-			swprintf_s(awcBuffer, 256, L"Error! More element count than %d", dEMBLEM_PALETTE_COUNT);
+			swprintf_s(awcBuffer, 256, NTL_W("Error! More element count than %d"), dEMBLEM_PALETTE_COUNT);
 			GetAlarmManager()->AlarmMessage(awcBuffer);
 			break;
 		}
 	default:
 		{
-			GetAlarmManager()->AlarmMessage(L"Error! I have no idea");
+			GetAlarmManager()->AlarmMessage(NTL_W("Error! I have no idea"));
 			return FALSE;
 		}
 	}
@@ -1331,7 +1332,7 @@ RwBool CDBOCheatCommand::OnPlayManySound(CNtlTokenizer* pLexer)
 {
 	if( false == m_listPlayList.empty() )
 	{
-		GetAlarmManager()->AlarmMessage(L"It's already working");
+		GetAlarmManager()->AlarmMessage(NTL_W("It's already working"));
 		return FALSE;
 	}
 
@@ -1381,10 +1382,10 @@ RwBool CDBOCheatCommand::OnPlayManySound(CNtlTokenizer* pLexer)
 		m_listPlayList.push_back(tSoundParam.hHandle);
 	}
 
-	WCHAR awcBuf[64] = L"";
-	swprintf_s(awcBuf, 64, L"Play Count : %d", iPlayCount);
+	WCHAR awcBuf[64] = NTL_W("");
+	swprintf_s(awcBuf, 64, NTL_W("Play Count : %d"), iPlayCount);
 	GetAlarmManager()->AlarmMessage(awcBuf);
-	swprintf_s(awcBuf, 64, L"Position  x : %f, y : %f, z : %f", v3Pos.x, v3Pos.y, v3Pos.z);
+	swprintf_s(awcBuf, 64, NTL_W("Position  x : %f, y : %f, z : %f"), v3Pos.x, v3Pos.y, v3Pos.z);
 	GetAlarmManager()->AlarmMessage(awcBuf);
 
 	return TRUE;
@@ -1395,7 +1396,7 @@ RwBool CDBOCheatCommand::OnStopManySound(CNtlTokenizer* pLexer)
 	if( m_listPlayList.empty() )
 		return FALSE;
 
-	for each( SOUND_HANDLE hHandle in m_listPlayList )
+	for (SOUND_HANDLE hHandle : m_listPlayList)
 		GetSoundManager()->Stop(hHandle);
 
 	return TRUE;

@@ -30,6 +30,7 @@
 #include <tchar.h>
 #include <imm.h>
 #include <usp10.h>
+#include "../../../NtlLib/Shared/NtlPlatform/NtlLvalue.h"
 #include <dimm.h>
 
 // standard

@@ -10,6 +10,7 @@
 *****************************************************************************/
 
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "DboLogic.h"
 
 // shared
@@ -70,7 +71,7 @@ const WCHAR* Logic_GetClassName(RwUInt8 byClass)
 	case PC_CLASS_KAR_MA:					return GetDisplayStringManager()->GetString( "DST_KAR_MA" );
 	}
 
-	static WCHAR awcBuffer[] = L"Not exist class name";
+	static WCHAR awcBuffer[] = NTL_W("Not exist class name");
 	NTL_ASSERT(false, "Logic_GetClassName, Not exist class name of class index : " << byClass);
 
 	return awcBuffer;
@@ -88,7 +89,7 @@ const WCHAR* Logic_GetHoipoiMixSkillName(RwUInt8 byType)
 		case eRECIPE_TYPE_SUBWEAPON:		return GetDisplayStringManager()->GetString( "DST_ITEM_RECIPE_TYPE_SUB_WEAPON" );
 	}
 
-	static WCHAR awcBuffer[] = L"Not exist class name";
+	static WCHAR awcBuffer[] = NTL_W("Not exist class name");
 	NTL_ASSERT(false, "Logic_GetClassName, Not exist job name of recipe type : " << byType );
 
 	return awcBuffer;
@@ -213,7 +214,7 @@ const WCHAR* Logic_GetMobRaceName(RwUInt8 byRace)
 	case MOB_TYPE_ITEM_BOX:					return GetDisplayStringManager()->GetString("DST_MOB_TYPE_ITEM_BOX");
 	}
 
-	static WCHAR awcBuffer[] = L"Not exist race name";
+	static WCHAR awcBuffer[] = NTL_W("Not exist race name");
 	NTL_ASSERT(false, "Logic_GetMobRaceName, Not exist race name of race index : " << byRace);
 
 	return awcBuffer;
@@ -236,10 +237,10 @@ const WCHAR* Logic_GetSkillName(RwUInt32 tblidx)
 			return pTextData->wstrText.c_str();
 		}
 		else
-			swprintf_s( wBuf, 256, L"Invalid Name Text Index : %u", pSkillData->Skill_Name );
+			swprintf_s( wBuf, 256, NTL_W("Invalid Name Text Index : %u"), pSkillData->Skill_Name );
 	}
 	else
-		swprintf_s( wBuf, 256, L"Invalid Skill Table Index : %u", tblidx );
+		swprintf_s( wBuf, 256, NTL_W("Invalid Skill Table Index : %u"), tblidx );
 	
 	return wBuf;
 }	
@@ -261,10 +262,10 @@ const WCHAR* Logic_GetHTBName(RwUInt32 tblidx)
 			return pTextData->wstrText.c_str();
 		}
 		else
-			swprintf_s( wBuf, 256, L"Invalid Name Text Index : %u", pHTBData->HTB_Skill_Name );
+			swprintf_s( wBuf, 256, NTL_W("Invalid Name Text Index : %u"), pHTBData->HTB_Skill_Name );
 	}
 	else
-		swprintf_s( wBuf, 256, L"Invalid Skill Table Index : %u", tblidx );
+		swprintf_s( wBuf, 256, NTL_W("Invalid Skill Table Index : %u"), tblidx );
 
 	return wBuf;
 }
@@ -286,15 +287,15 @@ const WCHAR* Logic_GetItemName(RwUInt32 tblidx)
 			return pTextData->wstrText.c_str();
 		}
 		else
-			swprintf_s( wBuf, 256, L"Invalid Name Text Index : %u", pItemData->Name );
+			swprintf_s( wBuf, 256, NTL_W("Invalid Name Text Index : %u"), pItemData->Name );
 	}
 	else
-		swprintf_s( wBuf, 256, L"Invalid Item Table Index : %u", tblidx );
+		swprintf_s( wBuf, 256, NTL_W("Invalid Item Table Index : %u"), tblidx );
 
 	return wBuf;
 }
 
-RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, std::wstring& wstrText, RwUInt8 byPercentType, sSKILL_TBLDAT* pSkillData /* = NULL */, RwUInt32* pColor /* = NULL  */, RwBool* pBuffShow /* = NULL */ )
+RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, NtlWString& wstrText, RwUInt8 byPercentType, sSKILL_TBLDAT* pSkillData /* = NULL */, RwUInt32* pColor /* = NULL  */, RwBool* pBuffShow /* = NULL */ )
 {
 	if( uiSystemEffectIdx == INVALID_TBLIDX )
 		return FALSE;
@@ -307,7 +308,7 @@ RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, std
 		if( Logic_IsUIDevInfoVisible() )
 		{
 			WCHAR strError[256];
-			swprintf_s( strError, 256, L" (%u) SystemEffectError", uiSystemEffectIdx );
+			swprintf_s( strError, 256, NTL_W(" (%u) SystemEffectError"), uiSystemEffectIdx );
 			wstrText = strError;		
 		}					
 
@@ -400,13 +401,13 @@ RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, std
 			}*/
 		}
 	}
-	WCHAR* szFormat = L"%d";
+	const WCHAR* szFormat = NTL_W("%d");
 	RwInt32 nInsertPosition = wstrText.find( szFormat );
 	RwBool bINTValue = TRUE;
 
-	if( (RwUInt32)nInsertPosition == std::wstring::npos )
+	if( (RwUInt32)nInsertPosition == NtlWString::npos )
 	{
-		szFormat = L"%g";
+		szFormat = NTL_W("%g");
 		nInsertPosition = wstrText.find( szFormat );
 		bINTValue = FALSE;
 	}	
@@ -415,7 +416,7 @@ RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, std
 	if( byPercentType && pSystemEffectData->byActive_Effect_Type != SKILL_ACTIVE_TYPE_DOT)
 	{
 		if( nInsertPosition >= 0 )
-			wstrText.insert( nInsertPosition + 2, L"%%" );		
+			wstrText.insert( nInsertPosition + 2, NTL_W("%%") );		
 
 		if( bINTValue )
 			swprintf_s( buf, 256, wstrText.c_str(), (RwInt32)fValue );
@@ -435,7 +436,7 @@ RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, std
 			pSystemEffectData->effectCode == ACTIVE_STOMACHACHE_KEEPTIME_DOWN )
 		{
 			if( nInsertPosition >= 0 )
-				wstrText.replace( nInsertPosition, 2, L"%s" );
+				wstrText.replace( nInsertPosition, 2, NTL_W("%s") );
 
 			swprintf_s( buf, 256, wstrText.c_str(), Logic_GetTimeString( fValue ) );			
 		}	
@@ -459,14 +460,14 @@ RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, std
 			if( pSkillData && pSkillData->Root_Skill != INVALID_TBLIDX )
 			{
 				if( nInsertPosition >= 0 )
-					wstrText.replace( nInsertPosition, 2, L"%s" );
+					wstrText.replace( nInsertPosition, 2, NTL_W("%s") );
 
 				swprintf_s( buf, 256, wstrText.c_str(), Logic_GetTimeString( fValue ) );			
 			}
 			else
 			{
 				if( nInsertPosition >= 0 )
-					wstrText.insert( nInsertPosition + 2, L"%%" );		
+					wstrText.insert( nInsertPosition + 2, NTL_W("%%") );		
 
 				if( bINTValue )
 					swprintf_s( buf, 256, wstrText.c_str(), (RwInt32)fValue );
@@ -486,7 +487,7 @@ RwBool	Logic_GetSystemEffectText( RwUInt32 uiSystemEffectIdx, RwReal fValue, std
 			else
 			{
 				if( nInsertPosition >= 0 )
-					wstrText.insert( nInsertPosition + 2, L"%%" );		
+					wstrText.insert( nInsertPosition + 2, NTL_W("%%") );		
 
 				if( bINTValue )
 					swprintf_s( buf, 256, wstrText.c_str(), (RwInt32)fValue );
@@ -704,7 +705,7 @@ void Logic_WarnningWorldConceptActionMessage(RwUInt32 uiGrade)
 
 // 테이블 인덱스로 지역의 이름을 가져온다.
 // return FALSE면 테이블에 없음
-RwBool Logic_GetAreaNameFromTblIDX( TBLIDX tblIdx, std::wstring* pstrString ) 
+RwBool Logic_GetAreaNameFromTblIDX( TBLIDX tblIdx, NtlWString* pstrString ) 
 {
 	CMapNameTextTable* pTable = API_GetTableContainer()->GetTextAllTable()->GetMapNameTbl();
 	if(!pTable->GetAreaName(tblIdx, pstrString))
@@ -714,7 +715,7 @@ RwBool Logic_GetAreaNameFromTblIDX( TBLIDX tblIdx, std::wstring* pstrString )
 			if(!pTable->GetZoneName(tblIdx, pstrString))
 			{
 				// 텍스트 테이블이 존재하지 않는다
-				static WCHAR awcBuffer[] = L"Not exist terrain name";
+				static WCHAR awcBuffer[] = NTL_W("Not exist terrain name");
 				*pstrString = awcBuffer;
 				return FALSE;
 			}
@@ -734,10 +735,10 @@ const WCHAR* Logic_GetBattleAttributeName(RwUInt8 byAttr)
 	case BATTLE_ATTRIBUTE_WILD:				return GetDisplayStringManager()->GetString( "DST_ITEM_ATTR_WILD" );
 	case BATTLE_ATTRIBUTE_ELEGANCE:			return GetDisplayStringManager()->GetString( "DST_ITEM_ATTR_ELEGANCE" );
 	case BATTLE_ATTRIBUTE_FUNNY:			return GetDisplayStringManager()->GetString( "DST_ITEM_ATTR_FUNNY" );
-	case BATTLE_ATTRIBUTE_UNKNOWN:			return L"";
+	case BATTLE_ATTRIBUTE_UNKNOWN:			return NTL_W("");
 	}
 
-	static WCHAR awcBuffer[] = L"Not exist attribute name";
+	static WCHAR awcBuffer[] = NTL_W("Not exist attribute name");
 	NTL_ASSERT(false, "Logic_GetBattleAttributeName, Not exist attribute name of attribute index : " << byAttr);
 
 	return awcBuffer;
@@ -775,7 +776,7 @@ void Logic_timeToDetailTime(time_t tTime, sDetailTime& sTime)
 
 WCHAR* Logic_GetTimeString(RwReal fSecond)
 {
-	static WCHAR awcBuffer[256] = L"";
+	static WCHAR awcBuffer[256] = NTL_W("");
 	RwUInt32 uiDay, uiHour, uiMinute, uiSecond;
 	RwReal fLeftSecond = fSecond;
 
@@ -800,7 +801,7 @@ WCHAR* Logic_GetTimeString(RwReal fSecond)
 	if( uiDay > 0 )
 	{
 		const WCHAR* pwcText = GetDisplayStringManager()->GetString("DST_TIME_DAY");
-		swprintf_s(awcBuffer, 64, L"%u%s", uiDay, pwcText);
+		swprintf_s(awcBuffer, 64, NTL_W("%u%s"), uiDay, pwcText);
 	}
 
 	if( uiHour > 0 )
@@ -811,11 +812,11 @@ WCHAR* Logic_GetTimeString(RwReal fSecond)
 		// 이미 스트링이 있다. 빈칸을 확보하자
 		if( uiBufferStart > 0 )
 		{
-			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L" ");
+			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W(" "));
 			++uiBufferStart;
 		}
 
-		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L"%u%s", uiHour, pwcText);
+		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W("%u%s"), uiHour, pwcText);
 	}
 
 	if( uiMinute > 0 )
@@ -826,11 +827,11 @@ WCHAR* Logic_GetTimeString(RwReal fSecond)
 		// 이미 스트링이 있다. 빈칸을 확보하자
 		if( uiBufferStart > 0 )
 		{
-			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L" ");
+			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W(" "));
 			++uiBufferStart;
 		}
 
-		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L"%u%s", uiMinute, pwcText);
+		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W("%u%s"), uiMinute, pwcText);
 	}
 
 	if( uiSecond > 0 ||
@@ -842,11 +843,11 @@ WCHAR* Logic_GetTimeString(RwReal fSecond)
 		// 이미 스트링이 있다. 빈칸을 확보하자
 		if( uiBufferStart > 0 )
 		{
-			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L" ");
+			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W(" "));
 			++uiBufferStart;
 		}
 
-		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L"%u%s", uiSecond, pwcText);
+		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W("%u%s"), uiSecond, pwcText);
 	}
 	
 	return awcBuffer;
@@ -854,7 +855,7 @@ WCHAR* Logic_GetTimeString(RwReal fSecond)
 
 WCHAR * Logic_GetTimeStringWithMillisecond(RwReal fSecond)
 {
-	static WCHAR awcBuffer[256] = L"";
+	static WCHAR awcBuffer[256] = NTL_W("");
 	RwUInt32 uiDay, uiHour, uiMinute;
 	float fSecondWithMs = 0.f;
 	RwReal fLeftSecond = fSecond;
@@ -880,7 +881,7 @@ WCHAR * Logic_GetTimeStringWithMillisecond(RwReal fSecond)
 	if (uiDay > 0)
 	{
 		const WCHAR* pwcText = GetDisplayStringManager()->GetString("DST_TIME_DAY");
-		swprintf_s(awcBuffer, 64, L"%u%s", uiDay, pwcText);
+		swprintf_s(awcBuffer, 64, NTL_W("%u%s"), uiDay, pwcText);
 	}
 
 	if (uiHour > 0)
@@ -891,11 +892,11 @@ WCHAR * Logic_GetTimeStringWithMillisecond(RwReal fSecond)
 		// 이미 스트링이 있다. 빈칸을 확보하자
 		if (uiBufferStart > 0)
 		{
-			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L" ");
+			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W(" "));
 			++uiBufferStart;
 		}
 
-		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L"%u%s", uiHour, pwcText);
+		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W("%u%s"), uiHour, pwcText);
 	}
 
 	if (uiMinute > 0)
@@ -906,11 +907,11 @@ WCHAR * Logic_GetTimeStringWithMillisecond(RwReal fSecond)
 		// 이미 스트링이 있다. 빈칸을 확보하자
 		if (uiBufferStart > 0)
 		{
-			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L" ");
+			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W(" "));
 			++uiBufferStart;
 		}
 
-		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L"%u%s", uiMinute, pwcText);
+		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W("%u%s"), uiMinute, pwcText);
 	}
 
 	if (fSecondWithMs > 0.0f ||
@@ -922,11 +923,11 @@ WCHAR * Logic_GetTimeStringWithMillisecond(RwReal fSecond)
 		// 이미 스트링이 있다. 빈칸을 확보하자
 		if (uiBufferStart > 0)
 		{
-			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L" ");
+			swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W(" "));
 			++uiBufferStart;
 		}
 
-		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, L"%.1f%s", fSecondWithMs, pwcText);
+		swprintf_s(awcBuffer + uiBufferStart, 64 - uiBufferStart, NTL_W("%.1f%s"), fSecondWithMs, pwcText);
 	}
 
 	return awcBuffer;
@@ -934,7 +935,7 @@ WCHAR * Logic_GetTimeStringWithMillisecond(RwReal fSecond)
 
 WCHAR * Logic_GetTimeRemainString(DBOTIME timeRemain)
 {
-	static WCHAR awcBuffer[256] = L"";
+	static WCHAR awcBuffer[256] = NTL_W("");
 
 	memset(awcBuffer, 0, 64);
 
@@ -949,20 +950,20 @@ WCHAR * Logic_GetTimeRemainString(DBOTIME timeRemain)
 		if (uiHour > 0)
 		{
 			const WCHAR* pStringHour = GetDisplayStringManager()->GetString("DST_TIME_AN_HOUR");
-			swprintf_s(awcBuffer, 256, L"%u%s %u%s", uiDay, pStringDay, uiHour, pStringHour);
+			swprintf_s(awcBuffer, 256, NTL_W("%u%s %u%s"), uiDay, pStringDay, uiHour, pStringHour);
 		}
 		else
-			swprintf_s(awcBuffer, 256, L"%u%s", uiDay, pStringDay);
+			swprintf_s(awcBuffer, 256, NTL_W("%u%s"), uiDay, pStringDay);
 	}
 	else
 	{
 		if (uiHour > 0)
 		{
 			const WCHAR* pStringHour = GetDisplayStringManager()->GetString("DST_TIME_AN_HOUR");
-			swprintf_s(awcBuffer, 256, L"%u%s", uiHour, pStringHour);
+			swprintf_s(awcBuffer, 256, NTL_W("%u%s"), uiHour, pStringHour);
 		}
 		else
-			swprintf_s(awcBuffer, 256, L"%s", GetDisplayStringManager()->GetString("DST_COMMERCIAL_USE_TERM_LIMETED_ITEM_INFO_BELOW_HOUR"));
+			swprintf_s(awcBuffer, 256, NTL_W("%s"), GetDisplayStringManager()->GetString("DST_COMMERCIAL_USE_TERM_LIMETED_ITEM_INFO_BELOW_HOUR"));
 	}
 
 	return awcBuffer;
@@ -970,7 +971,7 @@ WCHAR * Logic_GetTimeRemainString(DBOTIME timeRemain)
 
 WCHAR * Logic_GetTimeTotalString(DWORD timeSeconds)
 {
-	static WCHAR awcBuffer[256] = L"";
+	static WCHAR awcBuffer[256] = NTL_W("");
 
 	memset(awcBuffer, 0, 64);
 
@@ -985,17 +986,17 @@ WCHAR * Logic_GetTimeTotalString(DWORD timeSeconds)
 		if (uiHour > 0)
 		{
 			const WCHAR* pStringHour = GetDisplayStringManager()->GetString("DST_TIME_AN_HOUR");
-			swprintf_s(awcBuffer, 256, L"%u%s %u%s", uiDay, pStringDay, uiHour, pStringHour);
+			swprintf_s(awcBuffer, 256, NTL_W("%u%s %u%s"), uiDay, pStringDay, uiHour, pStringHour);
 		}
 		else
-			swprintf_s(awcBuffer, 256, L"%u%s", uiDay, pStringDay);
+			swprintf_s(awcBuffer, 256, NTL_W("%u%s"), uiDay, pStringDay);
 	}
 	else
 	{
 		if (uiHour > 0)
 		{
 			const WCHAR* pStringHour = GetDisplayStringManager()->GetString("DST_TIME_AN_HOUR");
-			swprintf_s(awcBuffer, 256, L"%u%s", uiHour, pStringHour);
+			swprintf_s(awcBuffer, 256, NTL_W("%u%s"), uiHour, pStringHour);
 		}
 	}
 
@@ -1004,20 +1005,20 @@ WCHAR * Logic_GetTimeTotalString(DWORD timeSeconds)
 
 WCHAR* Logic_GetCoolTimeString(RwReal fSecond)
 {
-	static WCHAR awcBuffer[64] = L"";	
+	static WCHAR awcBuffer[64] = NTL_W("");	
 
 	if( fSecond <= 60.f )
 	{
 		const WCHAR* pwcText	= GetDisplayStringManager()->GetString("DST_TIME_SECOND");
 
-		swprintf_s(awcBuffer, 64, L"%u%s", (RwUInt32)fSecond, pwcText);
+		swprintf_s(awcBuffer, 64, NTL_W("%u%s"), (RwUInt32)fSecond, pwcText);
 	}
 	else if( fSecond < 3600.f )
 	{
 		const WCHAR* pwcText	= GetDisplayStringManager()->GetString("DST_TIME_MINUTE");
 		RwUInt32 uiMinute		= (RwUInt32)(fSecond / 60.f) + 1;
 
-		swprintf_s(awcBuffer, 64, L"%u%s", uiMinute, pwcText);
+		swprintf_s(awcBuffer, 64, NTL_W("%u%s"), uiMinute, pwcText);
 	}
 	else if( fSecond <= 86400.f )
 	{
@@ -1030,10 +1031,10 @@ WCHAR* Logic_GetCoolTimeString(RwReal fSecond)
 		if( uiMinute > 0 )
 		{
 			const WCHAR* pwcText2 = GetDisplayStringManager()->GetString("DST_TIME_MINUTE");
-			swprintf_s(awcBuffer, 64, L"%u%s %d%s", uiHour, pwcText, uiMinute, pwcText2);
+			swprintf_s(awcBuffer, 64, NTL_W("%u%s %d%s"), uiHour, pwcText, uiMinute, pwcText2);
 		}
 		else
-			swprintf_s(awcBuffer, 64, L"%u%s", uiHour, pwcText);
+			swprintf_s(awcBuffer, 64, NTL_W("%u%s"), uiHour, pwcText);
 	}
 	else
 	{
@@ -1046,10 +1047,10 @@ WCHAR* Logic_GetCoolTimeString(RwReal fSecond)
 		if( uiHour > 0 )
 		{
 			const WCHAR* pwcText2 = GetDisplayStringManager()->GetString("DST_TIME_AN_HOUR");
-			swprintf_s(awcBuffer, 64, L"%u%s %u%s", uiDay, pwcText, uiHour, pwcText2);
+			swprintf_s(awcBuffer, 64, NTL_W("%u%s %u%s"), uiDay, pwcText, uiHour, pwcText2);
 		}
 		else
-			swprintf_s(awcBuffer, 64, L"%u%s", uiDay, pwcText);
+			swprintf_s(awcBuffer, 64, NTL_W("%u%s"), uiDay, pwcText);
 	}
 
 	return awcBuffer;
@@ -1069,7 +1070,7 @@ const WCHAR* Logic_GetStringTBMatchType( RwUInt8 byTBMatchType )
 		return GetDisplayStringManager()->GetString( "DST_BUDOKAI_NOTICE_PARTY" );
 	}
 	
-	static WCHAR awcBuffer[] = L"Invalid Budokai Match Type(INDI/TEAM)";
+	static WCHAR awcBuffer[] = NTL_W("Invalid Budokai Match Type(INDI/TEAM)");
 	return awcBuffer;
 }
 
@@ -1107,7 +1108,7 @@ const WCHAR* Logic_GetStringTBMatchState( RwUInt8 byTBMatchState )
 		break;
 	}
 
-	static WCHAR awcBuffer[] = L"Invalid Budokai Match State(REGISTER ~ END)";
+	static WCHAR awcBuffer[] = NTL_W("Invalid Budokai Match State(REGISTER ~ END)");
 	return awcBuffer;
 }
 
@@ -1205,7 +1206,7 @@ const WCHAR* Logic_GetAvatarTBJoinState()
 */
 const WCHAR* Logic_GetTBRemainTimeString( BUDOKAITIME tmTime )
 {
-	static WCHAR awcBuffer[256] = L"";
+	static WCHAR awcBuffer[256] = NTL_W("");
 	
 	RwReal fDay = (RwReal)tmTime / 86400.f;
 	if( fDay >= 1.f )
@@ -1265,7 +1266,7 @@ const WCHAR* Logic_GetTBDateToDateString( tm tmAtTime, tm tmToTime )
 
 const WCHAR* Logic_GetTBTypeString( RwUInt8 byMainState )
 {
-	static WCHAR awcBuffer[16] = L"";
+	static WCHAR awcBuffer[16] = NTL_W("");
 
 	if( GetBudokaiType(byMainState) == BUDOKAI_TYPE_JUNIOR )
 	{
@@ -1294,7 +1295,7 @@ const WCHAR* Logic_GetTBDateString( tm tmTime )
 
 const WCHAR* Logic_GetMailRemainTimeString( DBOTIME tmTime )
 {
-	static WCHAR awcBuffer[256] = L"";
+	static WCHAR awcBuffer[256] = NTL_W("");
 
 	DBOTIME serverTime = GetNtlSLGlobal()->GetServerTime();
 
@@ -1445,10 +1446,10 @@ const WCHAR* Logic_GetHoipoiMixRecipeName(RwUInt32 tblIdx)
 			return pTextData->wstrText.c_str();
 		}
 		else
-			swprintf_s( wBuf, 256, L"Invalid Name Text Index : %u", pRecipeItemData->dwName );
+			swprintf_s( wBuf, 256, NTL_W("Invalid Name Text Index : %u"), pRecipeItemData->dwName );
 	}
 	else
-		swprintf_s( wBuf, 256, L"Invalid Item Table Index : %u", tblIdx );
+		swprintf_s( wBuf, 256, NTL_W("Invalid Item Table Index : %u"), tblIdx );
 
 	return wBuf;
 }
@@ -1486,7 +1487,7 @@ const WCHAR* Logic_GetTeleportTypeName(RwUInt32 uiTeleportType)
 	}
 
 	static WCHAR awcBuffer[32];
-	swprintf_s( awcBuffer, 32, L"%u", uiTeleportType );
+	swprintf_s( awcBuffer, 32, NTL_W("%u"), uiTeleportType );
 	
 	return awcBuffer;
 }
@@ -1506,9 +1507,9 @@ const WCHAR * Logic_GetPartyItemLootingMethod(BYTE byLootingMethod)
 	}
 
 	static WCHAR awcBuffer[32];
-	swprintf_s(awcBuffer, 32, L"%u", byLootingMethod);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), byLootingMethod);
 
-	return L"";
+	return NTL_W("");
 }
 
 const WCHAR * Logic_GetPartyZeniLootingMethod(BYTE byLootingMethod)
@@ -1522,9 +1523,9 @@ const WCHAR * Logic_GetPartyZeniLootingMethod(BYTE byLootingMethod)
 	}
 
 	static WCHAR awcBuffer[32];
-	swprintf_s(awcBuffer, 32, L"%u", byLootingMethod);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), byLootingMethod);
 
-	return L"";
+	return NTL_W("");
 }
 
 const WCHAR * Logic_GetGuildFunctionString(BYTE byFunction)
@@ -1579,9 +1580,9 @@ const WCHAR * Logic_GetGuildFunctionString(BYTE byFunction)
 	DBO_WARNING_MESSAGE("Not defined guild function : " << byFunction);
 
 	static WCHAR awcBuffer[32];
-	swprintf_s(awcBuffer, 32, L"%u", byFunction);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), byFunction);
 
-	return L"";
+	return NTL_W("");
 }
 
 const WCHAR * GetActionDisplayStringNum(RwUInt32 actionId)
@@ -1696,7 +1697,7 @@ const WCHAR * GetActionDisplayStringNum(RwUInt32 actionId)
 	DBO_WARNING_MESSAGE("Not defined action string ID : " << actionId);
 
 	static WCHAR awcBuffer[32];
-	swprintf_s(awcBuffer, 32, L"%u", actionId);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), actionId);
 
 	return awcBuffer;
 }
@@ -1754,7 +1755,7 @@ const WCHAR * Logic_GetItemRestrictionString(BYTE byRestrictState)
 	DBO_WARNING_MESSAGE("Not defined restriction ID : " << (int)byRestrictState);
 
 	static WCHAR awcBuffer[32];
-	swprintf_s(awcBuffer, 32, L"%u", byRestrictState);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), byRestrictState);
 
 	return awcBuffer;
 
@@ -1806,7 +1807,7 @@ const WCHAR * Logic_GetItemRestrictionTypeString(BYTE byRestrictType)
 	}
 
 	static WCHAR awcBuffer[32];
-	swprintf_s(awcBuffer, 32, L"%u", byRestrictType);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), byRestrictType);
 
 	return awcBuffer;
 
@@ -1859,13 +1860,13 @@ const WCHAR* Logic_GetItemWorldRuleRestrictionString(BYTE byWorldRule)
 		case GAMERULE_FINALMATCH:
 		case GAMERULE_TEINKAICHIBUDOKAI: return GetDisplayStringManager()->GetString("DST_RESTRICTION_TEINKAICHIBUDOKAI"); break;
 		case GAMERULE_CCBATTLEDUNGEON: return GetDisplayStringManager()->GetString("DST_RESTRICTION_CCBD"); break;
-		case GAMERULE_SKD: return L"DST_RESTRICTION_SKD"; break;
+		case GAMERULE_SKD: return NTL_W("DST_RESTRICTION_SKD"); break;
 
 		default:  DBO_WARNING_MESSAGE("Unknown world rule : " << (int)byWorldRule); break;
 	}
 
 	static WCHAR awcBuffer[32];
-	swprintf_s(awcBuffer, 32, L"%u", byWorldRule);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), byWorldRule);
 
 	return awcBuffer;
 }
@@ -1878,7 +1879,7 @@ RwChar* Logic_GetFormatString(const RwChar* pcFormat, ...)
 	va_list args;
 	va_start(args, pcFormat);
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vsprintf_s(acBuffer, 1024, pcFormat, args);
 #else
 	vsprintf(acBuffer, pcFormat, args);
@@ -1895,7 +1896,7 @@ WCHAR* Logic_GetFormatWideString(const WCHAR* pwcFormat, ...)
 	va_list args;
 	va_start(args, pwcFormat);
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	vswprintf_s(awcBuffer, 1024, pwcFormat, args);
 #else
 	vswprintf(awcBuffer, pwcFormat, args);
@@ -1909,7 +1910,7 @@ WCHAR* Logic_NumToWchar(int nNumber)
 {
 	static WCHAR awcBuffer[32];
 
-	swprintf_s(awcBuffer, 32, L"%u", nNumber);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), nNumber);
 
 	return awcBuffer;
 }
@@ -1918,7 +1919,7 @@ WCHAR * Logic_NumToWchar(float fNumber)
 {
 	static WCHAR awcBuffer[32];
 
-	swprintf_s(awcBuffer, 32, L"%.2f", fNumber);
+	swprintf_s(awcBuffer, 32, NTL_W("%.2f"), fNumber);
 
 	return awcBuffer;
 }
@@ -1927,19 +1928,22 @@ WCHAR * Logic_NumToWchar(DWORD dwNumber)
 {
 	static WCHAR awcBuffer[32];
 
-	swprintf_s(awcBuffer, 32, L"%u", dwNumber);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), dwNumber);
 
 	return awcBuffer;
 }
 
+#ifdef _WIN32		// where DWORD is not RwUInt32; here they are the same type
 WCHAR * Logic_NumToWchar(RwUInt32 dwNumber)
 {
 	static WCHAR awcBuffer[32];
 
-	swprintf_s(awcBuffer, 32, L"%u", dwNumber);
+	swprintf_s(awcBuffer, 32, NTL_W("%u"), dwNumber);
 
 	return awcBuffer;
 }
+
+#endif
 
 WCHAR * Logic_FormatZeni(DWORD dwZeni)
 {
@@ -1962,7 +1966,7 @@ WCHAR * Logic_FormatZeni(DWORD dwZeni)
 	{
 		if (i && i % 3 == CommaOffset) // If our Index%3 == CommaOffset and this isn't first character, add a comma
 		{
-			awcFinal[n++] = L','; // Add the comma
+			awcFinal[n++] = NTL_W(','); // Add the comma
 		}
 
 		awcFinal[n++] = awcZeni[i]; // Add the original character

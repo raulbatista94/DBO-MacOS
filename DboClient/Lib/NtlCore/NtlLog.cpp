@@ -39,7 +39,7 @@ void CNtlLog::Create(RwChar* strFileName)
 
 	m_strFileName = strFileName;
 
-#if defined(_MSC_VER) && (_MSC_VER >= 1400)
+#if !defined(_MSC_VER) || (_MSC_VER >= 1400)
 	if(fopen_s(&m_pFile, m_strFileName.c_str(), "wt") != 0)
 		return;
 #else

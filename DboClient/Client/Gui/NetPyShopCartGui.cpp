@@ -178,7 +178,7 @@ RwBool CNetPyShopCartGui::Create()
 	m_pTotalBuyMoney->Enable(false);
 
 	// 슬롯 포커스 이펙트
-	m_FocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_FocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 
 	// Sig
 	m_slotMouseDown		= m_pThis->SigMouseDown().Connect( this, &CNetPyShopCartGui::OnMouseDown );

@@ -1,4 +1,5 @@
 #include "precomp_ntlsimulation.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSobCharProxy.h"
 #include "NtlSobCharProxyDecoration.h"
 
@@ -459,7 +460,7 @@ void CNtlSobCharDecorationProxy::CreatePLShadowDecal(void)
 		
 		// Color settings
 		RwRGBA clrShadow;
-		GetSceneManager()->GetWorldShadowColor(m_pPLCharacter->GetPosition(), &clrShadow);
+		GetSceneManager()->GetWorldShadowColor(NtlAsLvalue(m_pPLCharacter->GetPosition()), &clrShadow);
 		clrShadow.red = (RwUInt8)((RwReal)clrShadow.red * DECAL_RATIO);
 		clrShadow.green = (RwUInt8)((RwReal)clrShadow.green * DECAL_RATIO);
 		clrShadow.blue = (RwUInt8)((RwReal)clrShadow.blue * DECAL_RATIO);
@@ -629,7 +630,7 @@ void CNtlSobCharDecorationProxy::CreatePLPlayerTitle(const char* pEffectKey, con
 					if (pItemPropertyNode)
 					{
 						IXMLDOMNodeList* pLMPNodeList = NULL;
-						pItemPropertyNode->selectNodes(L"titleeffect", &pLMPNodeList);
+						pItemPropertyNode->selectNodes(NTL_W("titleeffect"), &pLMPNodeList);
 						if (pLMPNodeList == NULL)
 						{
 							NTL_ASSERTFAIL("CNtlSobCharDecorationProxy::CreatePLPlayerTitle(), pLMPNodeList == NULL");
@@ -660,7 +661,7 @@ void CNtlSobCharDecorationProxy::CreatePLPlayerTitle(const char* pEffectKey, con
 									IXMLDOMNode* pTypeNode = NULL;
 									IXMLDOMNodeList* pTypeNodeList = NULL;
 
-									pLMPTypeNode->selectNodes(L"effect_element", &pTypeNodeList);
+									pLMPTypeNode->selectNodes(NTL_W("effect_element"), &pTypeNodeList);
 
 									if (pTypeNodeList)
 									{
@@ -1284,7 +1285,7 @@ void CNtlSobCharDecorationProxy::ChangePLShadowDecal()
         return;
 
     RwRGBA color;    
-    GetSceneManager()->GetWorldShadowColor(m_pPLCharacter->GetPosition(), &color);
+    GetSceneManager()->GetWorldShadowColor(NtlAsLvalue(m_pPLCharacter->GetPosition()), &color);
     color.red   = (RwUInt8)((RwReal)color.red * DECAL_RATIO);
     color.green = (RwUInt8)((RwReal)color.green * DECAL_RATIO);
     color.blue  = (RwUInt8)((RwReal)color.blue * DECAL_RATIO);
@@ -1340,7 +1341,7 @@ RwBool CNtlSobCharDecorationProxy::DetachRPBonusEffect()
     if(m_vecRPBonusEffect.empty())
         return FALSE;
 
-    for each(CNtlInstanceEffect* pEffect in m_vecRPBonusEffect)
+    for (CNtlInstanceEffect* pEffect : m_vecRPBonusEffect)
     {
         pEffect->Finish();
     }

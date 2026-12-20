@@ -10,6 +10,7 @@
 #define __TERRITORY_NOTIFY_GUI_H__
 
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlPLGui.h"
 
 class CTerritoryNotifyGui : public CNtlPLGui, public RWS::CEventHandler
@@ -50,8 +51,8 @@ private:
 	RwInt32		m_eState;
 	RwUInt32	m_uiNextMapIndex;
 
-	std::wstring m_strOldZoneName;
-	std::wstring m_strOldSectorName;
+	NtlWString m_strOldZoneName;
+	NtlWString m_strOldSectorName;
 
 	VOID	(CTerritoryNotifyGui::*StateUpdate)();
 };

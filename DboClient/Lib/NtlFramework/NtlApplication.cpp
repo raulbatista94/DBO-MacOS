@@ -782,6 +782,12 @@ RwBool CNtlApplication::RsInstallFileSystem()
     {
         return (FALSE);
     }
+
+#ifdef __APPLE__
+    /* No drive letters on macOS: the file system rooted at the current directory is the only one, and the default. */
+    RtFSManagerSetDefaultFileSystem(unc);
+    return (TRUE);
+#endif
     
     /* Now register local file systems */
     

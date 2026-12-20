@@ -14,6 +14,7 @@
 
 // core
 #include "ceventhandler.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 
 // presentation
 #include "NtlPLGui.h"
@@ -118,7 +119,7 @@ private:
 
 	std::vector<sCARD*>	m_vecCard;			///< every card, in table order
 	RwInt32				m_iListTop;			///< y of pnlCardList without the scroll
-	std::wstring		m_wstrTooltip;
+	NtlWString		m_wstrTooltip;
 };
 
 #endif//__DWC_CHALLENGE_GUI_H__

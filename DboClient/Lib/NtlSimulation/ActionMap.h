@@ -15,6 +15,7 @@
 
 // Simulation
 #include "NtlActionMapDef.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "InputHandler.h"
 
 // shared
@@ -101,7 +102,7 @@ public:
 	WORD	GetLastReleaseAction()					{ return m_pActionMap->GetLastReleaseAction(); }
 	VOID			ClearReleaseAction()			{ m_pActionMap->ClearReleaseAction(); }
 
-	std::wstring	GetKeyName( WORD wAction );
+	NtlWString	GetKeyName( WORD wAction );
 
 	WORD	InputHandlerDown( BYTE byKey );
 	WORD	InputHandlerUp( BYTE byKey, std::list< WORD >& listUpAction );

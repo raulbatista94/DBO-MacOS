@@ -577,7 +577,7 @@ void CNtlGameCameraManager::CollisionObj()
     RwReal fLength = 0.0f;
     CNtlSob* pSobObj = NULL;    
     CNtlPLCharacter* pPLChar = NULL;    
-    for each(CNtlSobGroup* pGroup in vecSobGroups)
+    for (CNtlSobGroup* pGroup : vecSobGroups)
     {
         if(!pGroup)
             continue;

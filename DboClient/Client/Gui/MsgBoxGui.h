@@ -14,6 +14,7 @@
 #define __MSGBOX_GUI_H__
 
 #include "NtlPLGui.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "ceventhandler.h"
 #include "DboDef.h"
 #include "SurfaceGui.h"
@@ -127,7 +128,7 @@ private:
 
 	RwBool				m_bHide;
 
-	std::wstring		m_wstrDisplayText;
+	NtlWString		m_wstrDisplayText;
 
 	sMsgBoxData			m_Data;
 	std::list<sMsgBoxCustomBtnData> m_listCustomBtn;

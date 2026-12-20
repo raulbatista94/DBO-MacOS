@@ -18,6 +18,7 @@
 #define __IL_H__
 
 #ifdef __cplusplus
+#include "../../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 extern "C" {
 #endif
 
@@ -77,7 +78,7 @@ typedef void           ILvoid;
 	#endif
 	//if we use a define instead of a typedef,
 	//const ILstring works as intended
-	#define ILstring wchar_t*
+	#define ILstring WCHAR*
 #else
 	//if we use a define instead of a typedef,
 	//const ILstring works as intended

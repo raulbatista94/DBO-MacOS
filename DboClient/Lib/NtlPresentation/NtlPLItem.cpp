@@ -276,7 +276,7 @@ void CNtlPLItem::Destroy(void)
 	}
 
     // Upgrade Effect Delete
-    for each(CNtlInstanceEffect* pUpgradeEffect in m_pUpgradeEffects)
+    for (CNtlInstanceEffect* pUpgradeEffect : m_pUpgradeEffects)
     {
         if(!pUpgradeEffect)
             continue;
@@ -285,7 +285,7 @@ void CNtlPLItem::Destroy(void)
     }
     m_pUpgradeEffects.clear();
 
-	for each(SPLAttachAttr* pPLAttachAttr in m_listAttachAttr)
+	for (SPLAttachAttr* pPLAttachAttr : m_listAttachAttr)
     {
         if(!pPLAttachAttr->pPLEntity)
             continue;
@@ -1148,7 +1148,7 @@ RwBool CNtlPLItem::SetUpgradeEffect(ENtlPLItemGrade eGrade)
     // Erase existing effects.
     if(!m_pUpgradeEffects.empty())
     {
-        for each(CNtlInstanceEffect* pEffect in m_pUpgradeEffects)
+        for (CNtlInstanceEffect* pEffect : m_pUpgradeEffects)
         {
             if(pEffect)
                 pEffect->Finish();
@@ -1465,7 +1465,7 @@ void CNtlPLItem::SetEnableUpgradeEffect( RwBool bEnable )
 
     m_bEnableUpgradeEffect = bEnable;
 
-    for each(CNtlInstanceEffect* pEffect in m_pUpgradeEffects)
+    for (CNtlInstanceEffect* pEffect : m_pUpgradeEffects)
     {
         if(pEffect)
             pEffect->SetVisible(bEnable);

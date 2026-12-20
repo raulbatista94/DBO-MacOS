@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "PetitionManager.h"
 
 // core
@@ -114,7 +115,7 @@ void CPetitionManager::StartGMChatting(PETITIONID petitionID, ACCOUNTID GMID, co
 	if( pwcName )
 		m_GMChat.wstrGMName		= pwcName;
 	else
-		m_GMChat.wstrGMName		= L"GM";
+		m_GMChat.wstrGMName		= NTL_W("GM");
 }
 
 void CPetitionManager::EndGMChatting()

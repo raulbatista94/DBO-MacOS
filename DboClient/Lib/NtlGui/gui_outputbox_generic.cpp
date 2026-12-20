@@ -1,4 +1,5 @@
 #include "gui_precomp.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "gui_outputbox_generic.h"
 #include "gui_componentoption.h"
 #include "gui_texture.h"
@@ -566,7 +567,7 @@ VOID COutputBox_Generic::AddDrawItem( COutputBox_Item* pItem )
 			wCurrentChar = (*pItem->m_pBuffer)[i];
 			wNextChar = (*pItem->m_pBuffer)[i+1];
 
-			if( wCurrentChar == L'\\' && wNextChar == L'n' )
+			if( wCurrentChar == NTL_W('\\') && wNextChar == NTL_W('n') )
 				bLineFeed = TRUE;
 		}
 

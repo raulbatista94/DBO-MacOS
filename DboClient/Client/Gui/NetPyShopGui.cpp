@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NetPyShopGui.h"
 
 // Core
@@ -111,9 +112,9 @@ RwBool CNetPyShopGui::Create()
 
 	// 백라인
 	m_BackLineSurface.SetType(CWindowby3::WT_HORIZONTAL);
-	m_BackLineSurface.SetSurface( 0, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineTop" ) );
-	m_BackLineSurface.SetSurface( 1, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineCenter" ) );
-	m_BackLineSurface.SetSurface( 2, GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineBottom" ) );
+	m_BackLineSurface.SetSurface( 0, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineTop" )) );
+	m_BackLineSurface.SetSurface( 1, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineCenter" )) );
+	m_BackLineSurface.SetSurface( 2, NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "srfBackLineBottom" )) );
 	m_BackLineSurface.SetSize(303, 351);
 	m_BackLineSurface.SetPositionfromParent(9, 50);
 
@@ -122,17 +123,17 @@ RwBool CNetPyShopGui::Create()
 	m_slotTab = m_pTabButton->SigSelectChanged().Connect( this, &CNetPyShopGui::OnSelectChangeTabButton );	
 
 	// 슬롯 포커스 이펙트
-	m_FocusEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" ) );
+	m_FocusEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotFocusEffect" )) );
 
 	// 슬롯 셀렉트 이펙트
-	m_SelectEffect.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" ) );
+	m_SelectEffect.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "GameCommon.srf", "srfSlotGrayedEffect" )) );
 
 	// 소지금 배경 ( 현재 없음 요청해야함 )
-	m_MoneyBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "MoneyBackPanel" ) );
+	m_MoneyBackPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "MoneyBackPanel" )) );
 	m_MoneyBackPanel.SetPositionfromParent(194, 439);
 
 	// 페이지 배경
-	m_PageBackPanel.SetSurface( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "PageBackPanel" ) );
+	m_PageBackPanel.SetSurface( NtlAsLvalue(GetNtlGuiManager()->GetSurfaceManager()->GetSurface( acSurfaceName, "PageBackPanel" )) );
 	m_PageBackPanel.SetPositionfromParent(203, 406);
 
 	// Exit Button
@@ -303,7 +304,7 @@ VOID CNetPyShopGui::OpenShop()
 			continue;
 
 		// Tab 이름			
-		const wchar_t* pwcMerchantName = pMerchantTextTable->GetText(pMERCHANT_TBLDAT->Tab_Name).c_str();
+		const WCHAR* pwcMerchantName = pMerchantTextTable->GetText(pMERCHANT_TBLDAT->Tab_Name).c_str();
 		WideCharToMultiByte(GetACP(), 0, pwcMerchantName, -1, acBuffer, 256, NULL, NULL);
 		std::string str = acBuffer;
 		m_pTabButton->AddTab(str);
@@ -437,7 +438,7 @@ bool CNetPyShopGui::SetPage(RwInt32 iPage)
 	else
 	{
 		RwUInt8 byPageCount = GetPageCount_of_CurTab();
-		m_pCurrentPage->Format(L"%d / %d", m_iCurPage+1, byPageCount);
+		m_pCurrentPage->Format(NTL_W("%d / %d"), m_iCurPage+1, byPageCount);
 		return true;		
 	}
 }
@@ -522,7 +523,7 @@ VOID CNetPyShopGui::SelectItem(RwInt32 iPanelIndex)
 	CDboEventGenerator::NetPyShopEvent(eNETPYSHOP_EVENT_REG_ITEM,
 		m_aShopItem[m_iCurTab][iItemIndex].hItem,
 		m_aShopItem[m_iCurTab][iItemIndex].uiPrice,
-		(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
+		(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
 		m_iCurTab, iItemIndex, 1);
 }
 
@@ -712,7 +713,7 @@ VOID CNetPyShopGui::OnMouseUp( const CKey& key )
 				CDboEventGenerator::NetPyShopEvent(eNETPYSHOP_EVENT_REG_ITEM_MAX,
 					m_aShopItem[m_iCurTab][iItemIndex].hItem,
 					m_aShopItem[m_iCurTab][iItemIndex].pITEM_DATA->CommonPoint,
-					(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
+					(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
 					m_iCurTab, iItemIndex, m_aShopItem[m_iCurTab][iItemIndex].pITEM_DATA->byMax_Stack);
 			}
 			else
@@ -720,7 +721,7 @@ VOID CNetPyShopGui::OnMouseUp( const CKey& key )
 				CDboEventGenerator::NetPyShopEvent(eNETPYSHOP_EVENT_REG_ITEM,
 					m_aShopItem[m_iCurTab][iItemIndex].hItem,
 					m_aShopItem[m_iCurTab][iItemIndex].pITEM_DATA->CommonPoint,
-					(wchar_t*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
+					(WCHAR*)m_aShopItem[m_iCurTab][iItemIndex].wstrItemName.c_str(),
 					m_iCurTab, iItemIndex, 1);
 			}
 		}
@@ -809,8 +810,8 @@ VOID CNetPyShopGui::OnMouseMove(RwInt32 nFlags, RwInt32 nX, RwInt32 nY)
 					}
 					else
 					{
-						WCHAR awcBuffer[128] = L"";
-						swprintf_s(awcBuffer, 128, L"Not exist item table of index : %u", m_aShopItem[m_iCurTab][m_iCurPage*dMAX_ITEM_PANEL + iSmallIconSlot].pITEM_DATA->NeedItemTblidx);
+						WCHAR awcBuffer[128] = NTL_W("");
+						swprintf_s(awcBuffer, 128, NTL_W("Not exist item table of index : %u"), m_aShopItem[m_iCurTab][m_iCurPage*dMAX_ITEM_PANEL + iSmallIconSlot].pITEM_DATA->NeedItemTblidx);
 						GetInfoWndManager()->ShowInfoWindow( TRUE, CInfoWndManager::INFOWND_JUST_WTEXT,
 							rtScreen.left + m_ItemPanel[iSmallIconSlot].slot.GetX_fromParent(),
 							rtScreen.top + m_ItemPanel[iSmallIconSlot].slot.GetY_fromParent(),

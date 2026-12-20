@@ -1,12 +1,45 @@
 #include "precomp_ntlcore.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "NtlSystemInfo.h"
 
+#ifdef _WIN32
 #include <lm.h>
+#else
+#include <ifaddrs.h>
+#include <net/if.h>
+#include <net/if_dl.h>
+#endif
 #include "NtlDebug.h"
 
 
 #pragma comment(lib, "Netapi32.lib")
 
+#ifndef _WIN32
+// The MAC address of the first Ethernet / Wi-Fi interface that has one (en0 on a Mac), as the Windows version reports.
+const BYTE* GetSystemMacAddress()
+{
+	static unsigned char acMACAddress[6];
+	struct ifaddrs* pInterfaces = NULL;
+	if( getifaddrs(&pInterfaces) != 0 )
+		return NULL;
+
+	const BYTE* pResult = NULL;
+	for( struct ifaddrs* pInterface = pInterfaces; pInterface; pInterface = pInterface->ifa_next )
+	{
+		if( !pInterface->ifa_addr || pInterface->ifa_addr->sa_family != AF_LINK || (pInterface->ifa_flags & IFF_LOOPBACK) )
+			continue;
+		const struct sockaddr_dl* pLink = (const struct sockaddr_dl*)pInterface->ifa_addr;
+		if( pLink->sdl_alen != 6 )
+			continue;
+		memcpy(acMACAddress, LLADDR(pLink), 6);
+		pResult = acMACAddress;
+		if( strncmp(pInterface->ifa_name, "en", 2) == 0 )
+			break;
+	}
+	freeifaddrs(pInterfaces);
+	return pResult;
+}
+#else
 const BYTE* GetSystemMacAddress()
 {
 	WKSTA_TRANSPORT_INFO_0*	pwkti;                  // Allocate data structure for Netbios
@@ -36,7 +69,7 @@ const BYTE* GetSystemMacAddress()
 	for( DWORD dwLoop = 1 ; dwLoop < dwEntriesRead; dwLoop++ )            
 	{
 		// enumerate MACs and print
-		swscanf((wchar_t *)pwkti[dwLoop].wkti0_transport_address, L"%2hx%2hx%2hx%2hx%2hx%2hx", 
+		swscanf((WCHAR *)pwkti[dwLoop].wkti0_transport_address, NTL_W("%2hx%2hx%2hx%2hx%2hx%2hx"), 
 				&acMACAddress[0], &acMACAddress[1], &acMACAddress[2],
 				&acMACAddress[3], &acMACAddress[4], &acMACAddress[5]);
 	}
@@ -49,3 +82,4 @@ const BYTE* GetSystemMacAddress()
 
 	return acMACAddress;
 }
+#endif // !_WIN32

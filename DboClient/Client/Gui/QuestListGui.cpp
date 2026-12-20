@@ -1,4 +1,5 @@
 #include "precomp_dboclient.h"
+#include "../../../NtlLib/Shared/NtlPlatform/NtlWide.h"
 #include "QuestListGui.h"
 
 // core
@@ -153,7 +154,7 @@ RwBool CQuestListGui::Create( CQuestGui* pQuestGui )
 	
 	m_pstbQuestTotalCount->SetMargin(m_pstbTitle->GetFitWidthToString() * 2, 0);
 	//m_pstbQuestTotalCount->SetText("( 0 / 20 )");
-	m_pstbQuestTotalCount->Format(L"( %i / %i )", m_questCounter, (int)eMAX_CAN_PROGRESS_QUEST_NUM);
+	m_pstbQuestTotalCount->Format(NTL_W("( %i / %i )"), m_questCounter, (int)eMAX_CAN_PROGRESS_QUEST_NUM);
 
 	m_pstbInventoryTitle->SetText( GetDisplayStringManager()->GetString( "DST_QUESTLIST_INVENTITLE" ) );
 	m_pstbNoQuest->SetText( GetDisplayStringManager()->GetString( "DST_QUESTLIST_NOQUEST" ) );
@@ -250,7 +251,7 @@ VOID CQuestListGui::HandleEvents( RWS::CMsg& msg )
 	if( msg.Id == g_EventRegQuest_Nfy )
 	{
 		m_pQuestList->RegistQuest( msg.pData );
-		m_pstbQuestTotalCount->Format(L" ( %i / %i )", ++m_questCounter, (int)eMAX_CAN_PROGRESS_QUEST_NUM);
+		m_pstbQuestTotalCount->Format(NTL_W(" ( %i / %i )"), ++m_questCounter, (int)eMAX_CAN_PROGRESS_QUEST_NUM);
 
 		if( m_pstbNoQuest->IsVisible() )
 			m_pstbNoQuest->Show( false );
@@ -260,7 +261,7 @@ VOID CQuestListGui::HandleEvents( RWS::CMsg& msg )
 		SNtlEventUnregQuest_Nfy* pData = reinterpret_cast<SNtlEventUnregQuest_Nfy*>( msg.pData );
 		
 		m_pQuestList->UnRegistQuest( pData->sTSKey.tID );
-		m_pstbQuestTotalCount->Format(L" ( %i / %i )", --m_questCounter, (int)eMAX_CAN_PROGRESS_QUEST_NUM);
+		m_pstbQuestTotalCount->Format(NTL_W(" ( %i / %i )"), --m_questCounter, (int)eMAX_CAN_PROGRESS_QUEST_NUM);
 
 		if( !m_pQuestList->GetRootNode()->IsChildExist() &&
 			!m_pstbNoQuest->IsVisible() )
@@ -273,7 +274,7 @@ VOID CQuestListGui::HandleEvents( RWS::CMsg& msg )
 		SNtlEventTSRemovingTMQQuest_Nfy* pData = reinterpret_cast<SNtlEventTSRemovingTMQQuest_Nfy*>( msg.pData );
 
 		m_pQuestList->UnRegistQuest( pData->tRmvTSId );
-		m_pstbQuestTotalCount->Format(L" ( %i / %i )", --m_questCounter, (int)eMAX_CAN_PROGRESS_QUEST_NUM);
+		m_pstbQuestTotalCount->Format(NTL_W(" ( %i / %i )"), --m_questCounter, (int)eMAX_CAN_PROGRESS_QUEST_NUM);
 
 		if( !m_pQuestList->GetRootNode()->IsChildExist() &&
 			!m_pstbNoQuest->IsVisible() )
@@ -415,7 +416,7 @@ VOID CQuestList::RegistQuest( VOID* pData )
 	CQuestTextDataTable* pQuestTextTable = API_GetTableContainer()->GetQuestTextDataTable();
 	sQUEST_TEXT_DATA_TBLDAT* pQuestNodeText = reinterpret_cast<sQUEST_TEXT_DATA_TBLDAT*>( pQuestTextTable->FindData( pAddData->uiQuestTitle ) );
 
-	std::wstring wstr1;
+	NtlWString wstr1;
 	
 	switch( pAddData->eQuestSortType )
 	{
@@ -430,7 +431,7 @@ VOID CQuestList::RegistQuest( VOID* pData )
 				if( pAddData->uiQuestAreaName != INVALID_TBLIDX )
 				{
 					WCHAR wBuf[256];
-					swprintf_s( wBuf, 256, L"%u QuestTextData is Missing", pAddData->uiQuestAreaName );
+					swprintf_s( wBuf, 256, NTL_W("%u QuestTextData is Missing"), pAddData->uiQuestAreaName );
 					wstr1 = wBuf;
 				}
 			}
@@ -461,14 +462,14 @@ VOID CQuestList::RegistQuest( VOID* pData )
 		wstr1 = GetDisplayStringManager()->GetString("DST_QUEST_CAT_ELITE");
 		break;
 	default :
-		wstr1 = L"QuestSortTypeError";
+		wstr1 = NTL_W("QuestSortTypeError");
 		break;
 	}
 	
 	RwInt32 nID = RegionNameToID( wstr1 );
 	CRegionNode* pRegionNode = reinterpret_cast<CRegionNode*>( FindNode( nID ) );
 
-	std::wstring wstr2;
+	NtlWString wstr2;
 	if( pQuestNodeText )
 		wstr2 = pQuestNodeText->wstrText;	
 	else
@@ -476,7 +477,7 @@ VOID CQuestList::RegistQuest( VOID* pData )
 		if( pAddData->uiQuestTitle != INVALID_TBLIDX )
 		{
 			WCHAR wBuf[256];
-			swprintf_s( wBuf, 256, L"%u QuestTextData is Missing", pAddData->uiQuestTitle );
+			swprintf_s( wBuf, 256, NTL_W("%u QuestTextData is Missing"), pAddData->uiQuestTitle );
 			wstr2 = wBuf;
 		}			
 	}	
@@ -545,7 +546,7 @@ VOID CQuestList::ToggleIndicator( sTS_KEY& stTSKey, bool bToggle, RwBool bAuto /
 	}	
 }
 	
-RwInt32 CQuestList::RegionNameToID( std::wstring wstrRegion )
+RwInt32 CQuestList::RegionNameToID( NtlWString wstrRegion )
 {
 	static RwInt32 sRegionID = 0x00010000;		// QuestID는 Short;
 
@@ -569,7 +570,7 @@ RwInt32 CQuestList::RegionNameToID( std::wstring wstrRegion )
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CRegionNode
 
-CRegionNode::CRegionNode( CGuiLineTree* pTree, RwInt32 nRegionID, std::wstring wstrRegionName )
+CRegionNode::CRegionNode( CGuiLineTree* pTree, RwInt32 nRegionID, NtlWString wstrRegionName )
 : CGuiLineTreeNode( pTree, nRegionID ), m_pbtnExpand( NULL ), m_pbtnReduce( NULL )
 {
 	CRectangle rect;
@@ -594,8 +595,8 @@ CRegionNode::CRegionNode( CGuiLineTree* pTree, RwInt32 nRegionID, std::wstring w
 	m_pbtnReduce->AddSurfaceFocus( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuestList.srf", "srfReduceBtnFoc" ) );
 	m_pbtnReduce->AddSurfaceDown( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuestList.srf", "srfReduceBtnDown" ) );
 	
-	m_pbtnExpand->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_QUEST_SHOW_QUEST_CATALOG" ) ) );
-	m_pbtnReduce->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_QUEST_HIDE_QUEST_CATALOG" ) ) );
+	m_pbtnExpand->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_QUEST_SHOW_QUEST_CATALOG" ) ) );
+	m_pbtnReduce->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_QUEST_HIDE_QUEST_CATALOG" ) ) );
 
 	m_slotClickExpand = m_pbtnExpand->SigClicked().Connect( this, &CRegionNode::OnClickExpand );
 	m_slotClickReduce = m_pbtnReduce->SigClicked().Connect( this, &CRegionNode::OnClickReduce );
@@ -663,7 +664,7 @@ VOID CRegionNode::OnClickReduce( gui::CComponent* pComponent )
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CQuestNode
 
-CQuestNode::CQuestNode( CGuiLineTree* pTree, sTS_KEY stTSKey, std::wstring wstrTitle, RwUInt32 uiType, RwUInt32 uiState, bool bShare, bool bIsNew )
+CQuestNode::CQuestNode( CGuiLineTree* pTree, sTS_KEY stTSKey, NtlWString wstrTitle, RwUInt32 uiType, RwUInt32 uiState, bool bShare, bool bIsNew )
 : CGuiLineTreeNode( pTree, (RwInt32)stTSKey.tID ), m_pbtnIndicator( NULL ), m_pbtnTitle( NULL ), m_bShare( bShare ), 
   m_dwClickTime( 0 ), m_ppnlState( NULL ), m_uiState( 0xffffffff ), m_bReserveIndicator( FALSE )
 {
@@ -709,7 +710,7 @@ CQuestNode::CQuestNode( CGuiLineTree* pTree, sTS_KEY stTSKey, std::wstring wstrT
 	m_pbtnIndicator->AddSurfaceUp( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuestList.srf", "srfQuestIndicatorUp" ) );
 	m_pbtnIndicator->AddSurfaceDown( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuestList.srf", "srfQuestIndicatorDown" ) );
 	m_pbtnIndicator->AddSurfaceFocus( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuestList.srf", "srfQuestIndicatorFoc" ) );
-	m_pbtnIndicator->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_QUEST_INDICATOR" ) ) );
+	m_pbtnIndicator->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_QUEST_INDICATOR" ) ) );
 
 	CNtlWorldConcept* pWorldConcept = GetNtlWorldConcept();
 	if( pWorldConcept->IsActivePlayConcept( WORLD_PLAY_TIME_MACHINE ) )			
@@ -720,7 +721,7 @@ CQuestNode::CQuestNode( CGuiLineTree* pTree, sTS_KEY stTSKey, std::wstring wstrT
 	m_pbtnShare->AddSurfaceUp( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuestList.srf", "srfQuestShareBtnUp" ) );
 	m_pbtnShare->AddSurfaceDown( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuestList.srf", "srfQuestShareBtnDown" ) );
 	m_pbtnShare->AddSurfaceFocus( GetNtlGuiManager()->GetSurfaceManager()->GetSurface( "QuestList.srf", "srfQuestShareBtnFoc" ) );
-	m_pbtnShare->SetToolTip( std::wstring( GetDisplayStringManager()->GetString( "DST_QUEST_SHARE" ) ) );
+	m_pbtnShare->SetToolTip( NtlWString( GetDisplayStringManager()->GetString( "DST_QUEST_SHARE" ) ) );
 		
 	rect.SetRectWH( QUEST_QUESTNODE_STATE_X, QUEST_QUESTNODE_STATE_Y, QUEST_QUESTNODE_STATE_WIDTH, QUEST_QUESTNODE_STATE_HEIGHT );
 	m_ppnlState = NTL_NEW gui::CPanel( rect, pTree->GetParentGui(), GetNtlGuiManager()->GetSurfaceManager() );
